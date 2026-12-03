@@ -1,24 +1,22 @@
 :root {
-  --bg: #f4efe6;
-  --bg-warm: #ebe3d5;
-  --paper: #fffdf9;
-  --ink: #1b2432;
-  --muted: #5b6778;
-  --line: #d9cfc0;
-  --crimson: #c81d25;
-  --crimson-deep: #8f1118;
-  --crimson-tint: rgba(200, 29, 37, 0.11);
-  --pine: #194a38;
-  --pine-tint: rgba(25, 74, 56, 0.12);
-  --amber: #e09f1f;
-  --amber-tint: rgba(224, 159, 31, 0.18);
-  --berry: #e84a7f;
-  --berry-tint: rgba(232, 74, 127, 0.14);
-  --sidebar-w: 268px;
+  --bg: #11090c;
+  --bg-2: #1a0d12;
+  --surface: #231218;
+  --surface-2: #2d1720;
+  --ink: #fff8f5;
+  --muted: #cbb5b8;
+  --line: rgba(255, 224, 178, 0.16);
+  --red: #e01e37;
+  --red-bright: #ff2e4c;
+  --pine: #1b5e3a;
+  --pine-bright: #2a8c56;
+  --gold: #ffbe2e;
+  --gold-soft: rgba(255, 190, 46, 0.16);
+  --sidebar-w: 266px;
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 12px;
-  --shadow-soft: 0 10px 28px rgba(27, 36, 50, 0.07);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
 
 * {
@@ -30,16 +28,17 @@ html, body {
   padding: 0;
   min-height: 100%;
   background:
-    radial-gradient(circle at 92% 8%, rgba(200, 29, 37, 0.08), transparent 36%),
-    radial-gradient(circle at 75% 88%, rgba(25, 74, 56, 0.09), transparent 40%),
-    linear-gradient(160deg, var(--bg), var(--bg-warm));
+    radial-gradient(circle at 82% 8%, rgba(224, 30, 55, 0.22), transparent 38%),
+    radial-gradient(circle at 20% 88%, rgba(27, 94, 58, 0.24), transparent 42%),
+    linear-gradient(170deg, var(--bg), var(--bg-2));
   color: var(--ink);
   font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.55;
+  overflow-x: hidden;
 }
 
 a {
-  color: var(--crimson);
+  color: var(--gold);
   text-decoration: none;
 }
 
@@ -47,14 +46,183 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Guirlande lumineuse festive en haut */
+.garland {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  background: rgba(14, 7, 10, 0.85);
+  border-bottom: 1px solid var(--line);
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.bulb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: bulbPulse 1.8s infinite ease-in-out;
+}
+
+.bulb:nth-child(3n+1) {
+  background: var(--red-bright);
+  box-shadow: 0 0 10px var(--red-bright);
+  animation-delay: 0s;
+}
+
+.bulb:nth-child(3n+2) {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  animation-delay: 0.45s;
+}
+
+.bulb:nth-child(3n) {
+  background: #4cd97b;
+  box-shadow: 0 0 10px #4cd97b;
+  animation-delay: 0.9s;
+}
+
+@keyframes bulbPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Animation d'intro Bienvenue Noel */
+.welcome-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 190, 46, 0.16), transparent 48%),
+    linear-gradient(155deg, #16070c, #0c1912 65%, #19090e);
+  transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+}
+
+.welcome-splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.splash-card {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  padding: 2.2rem 1.75rem;
+  border-radius: 28px;
+  background: rgba(28, 13, 19, 0.86);
+  border: 1px solid rgba(255, 190, 46, 0.35);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+  animation: splashPop 0.65s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes splashPop {
+  0% { opacity: 0; transform: translateY(22px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.splash-logo {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 28px rgba(255, 190, 46, 0.35);
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+.splash-kicker {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(255, 190, 46, 0.14);
+  border: 1px solid rgba(255, 190, 46, 0.3);
+}
+
+.splash-title {
+  margin: 0.8rem 0 0.45rem;
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #fff8f5, var(--gold), #ff6b81);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.splash-sub {
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.splash-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.splash-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--red-bright), var(--gold), #4cd97b);
+  animation: fillBar 2.4s linear forwards;
+}
+
+@keyframes fillBar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Flocons de neige legers */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0% { transform: translateY(-12px) translateX(0); opacity: 0.85; }
+  50% { transform: translateY(50vh) translateX(14px); opacity: 0.95; }
+  100% { transform: translateY(105vh) translateX(-10px); opacity: 0.2; }
+}
+
 .topbar {
   display: none;
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 64px;
+  height: 62px;
   padding: 0 1rem;
-  background: rgba(255, 253, 249, 0.92);
+  background: rgba(24, 11, 16, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   align-items: center;
@@ -73,7 +241,7 @@ a:hover {
   height: 40px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--surface);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -105,20 +273,20 @@ a:hover {
   height: 38px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--crimson);
-  background: var(--paper);
+  border: 2px solid var(--gold);
+  background: var(--surface);
   flex-shrink: 0;
 }
 
 .brand span {
-  color: var(--crimson);
+  color: var(--red-bright);
 }
 
 .nav-backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(27, 36, 50, 0.45);
+  background: rgba(0, 0, 0, 0.58);
   z-index: 55;
 }
 
@@ -132,7 +300,7 @@ a:hover {
   left: 0;
   bottom: 0;
   width: var(--sidebar-w);
-  background: var(--paper);
+  background: var(--surface);
   border-right: 1px solid var(--line);
   z-index: 60;
   padding: 1.1rem 0.95rem;
@@ -157,7 +325,7 @@ a:hover {
   height: 34px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--surface-2);
   color: var(--ink);
   font-size: 1.2rem;
   cursor: pointer;
@@ -189,14 +357,14 @@ a:hover {
 }
 
 .drawer nav a:hover {
-  background: var(--bg);
-  color: var(--crimson);
+  background: var(--surface-2);
+  color: var(--gold);
 }
 
 .drawer nav a.active {
-  background: var(--crimson-tint);
-  color: var(--crimson-deep);
-  border-left-color: var(--crimson);
+  background: rgba(224, 30, 55, 0.18);
+  color: #ff8596;
+  border-left-color: var(--red-bright);
 }
 
 .profile-widget {
@@ -205,7 +373,7 @@ a:hover {
   gap: 0.65rem;
   padding: 0.7rem;
   border-radius: var(--radius-lg);
-  background: var(--bg);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   margin-top: auto;
 }
@@ -246,15 +414,15 @@ a:hover {
   border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 800;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   color: var(--muted);
 }
 
 .profile-tag.admin {
-  background: var(--amber-tint);
-  border-color: rgba(224, 159, 31, 0.5);
-  color: #7c5200;
+  background: var(--gold-soft);
+  border-color: rgba(255, 190, 46, 0.45);
+  color: var(--gold);
 }
 
 .page-shell {
@@ -267,17 +435,17 @@ a:hover {
 .container {
   width: 100%;
   max-width: 1060px;
-  margin: 1.5rem auto 2.5rem;
+  margin: 1.35rem auto 2.2rem;
   padding: 0 1.25rem;
   flex: 1;
 }
 
 .card-sheet {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   padding: 1.45rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow);
 }
 
 .tag {
@@ -288,18 +456,21 @@ a:hover {
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 800;
-  background: var(--berry-tint);
-  color: #9e1b49;
+  background: rgba(224, 30, 55, 0.18);
+  color: #ff94a2;
+  border: 1px solid rgba(255, 46, 76, 0.3);
 }
 
 .tag-pine {
-  background: var(--pine-tint);
-  color: var(--pine);
+  background: rgba(27, 94, 58, 0.28);
+  color: #7ee8ab;
+  border-color: rgba(76, 217, 123, 0.3);
 }
 
 .tag-amber {
-  background: var(--amber-tint);
-  color: #7c5200;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-color: rgba(255, 190, 46, 0.35);
 }
 
 .muted {
@@ -314,28 +485,28 @@ a:hover {
   padding: 0.64rem 1.08rem;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
-  background: var(--crimson);
+  background: linear-gradient(135deg, var(--red), #a81024);
   color: #fff;
   font-weight: 800;
   font-size: 0.88rem;
   cursor: pointer;
   text-decoration: none !important;
-  transition: transform 0.12s ease, background 0.12s ease;
+  transition: transform 0.12s ease, filter 0.12s ease;
 }
 
 .btn:hover {
   transform: translateY(-1px);
-  background: var(--crimson-deep);
+  filter: brightness(1.08);
 }
 
 .btn-secondary {
-  background: var(--bg);
+  background: var(--surface-2);
   color: var(--ink);
   border-color: var(--line);
 }
 
 .btn-secondary:hover {
-  background: var(--bg-warm);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .btn-small {
@@ -348,7 +519,7 @@ footer {
   margin: 0 1.25rem 1.5rem;
   padding: 1rem 1.25rem;
   border-radius: var(--radius-lg);
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.85rem;

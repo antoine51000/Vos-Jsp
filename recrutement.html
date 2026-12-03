@@ -4,101 +4,688 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recrutement — Jeunes Sapeurs-Pompiers de France</title>
-  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
-    .recruit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 1.15rem;
-      margin-top: 1.2rem;
-      align-items: start;
+    :root {
+      --bg: #120d10;
+      --surface: #1b1318;
+      --surface-2: #241920;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(251, 191, 36, 0.24);
+      --crimson: #e11d48;
+      --crimson-dark: #9f1239;
+      --pine: #15803d;
+      --pine-dark: #14532d;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --radius: 20px;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
     }
 
-    @media (max-width: 900px) {
-      .recruit-grid {
-        grid-template-columns: 1fr;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(21, 128, 61, 0.18), transparent 48%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .garland {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 12px;
+      background: #0d090b;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+      position: relative;
+      z-index: 50;
+    }
+
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .bulb:nth-child(3n + 1) {
+      background: #f43f5e;
+      box-shadow: 0 0 8px #f43f5e;
+    }
+
+    .bulb:nth-child(3n + 2) {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
       }
     }
 
-    .role-tabs {
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.35rem;
+      background: rgba(18, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .role-tab {
-      appearance: none;
-      padding: 0.45rem 0.78rem;
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
       border-radius: 999px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 60;
+      display: none;
+    }
+
+    .nav-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 88vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 70;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 1.3rem;
+      line-height: 1;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
-    .role-tab:hover {
-      border-color: rgba(251, 191, 36, 0.5);
+    .drawer-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
     }
 
-    .role-tab.is-active {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: var(--gold);
-      color: #fde68a;
+    .drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
     }
 
-    .role-spotlight {
-      padding: 1rem;
+    .drawer nav a {
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .drawer nav a:hover {
+      background: var(--surface-2);
+      color: var(--gold-soft);
+    }
+
+    .profile-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.7rem;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      margin-top: auto;
     }
 
-    .field {
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-tag {
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      min-height: calc(100vh - 58px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      flex: 1;
+    }
+
+    .festive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fecdd3;
+    }
+
+    .ribbon-gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: var(--gold-soft);
+    }
+
+    .ribbon-pine {
+      background: rgba(21, 128, 61, 0.25);
+      border-color: rgba(74, 222, 128, 0.38);
+      color: #bbf7d0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-small {
+      padding: 0.46rem 0.82rem;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: #0d090b;
+      border-top: 1px solid var(--border);
+      padding: 1.15rem 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .footer-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    /* Styles specifiques Recrutement */
+    .rec-wrap {
+      max-width: 980px;
+      margin: 0.35rem auto 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .rec-hero {
+      background:
+        radial-gradient(circle at 92% 15%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(155deg, rgba(225, 29, 72, 0.2), rgba(20, 83, 45, 0.34)),
+        var(--surface);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .rec-hero h1 {
+      margin: 0.45rem 0 0.25rem;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .rec-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .rec-tabs {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .rec-tab-btn {
+      appearance: none;
+      padding: 0.65rem 1rem;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .rec-tab-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .rec-tab-btn.active {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.88), rgba(159, 18, 57, 0.96));
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .role-card {
+      background: rgba(16, 14, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .role-card.is-closed {
+      opacity: 0.85;
+      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(24, 12, 16, 0.65);
+    }
+
+    .role-card h3 {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 1rem;
+    }
+
+    .role-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .closed-notice {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fecdd3;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      display: none;
+    }
+
+    .closed-notice.visible {
+      display: block;
+    }
+
+    .form-group {
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
       margin-bottom: 0.85rem;
     }
 
-    .field label {
+    .form-group label {
       font-size: 0.82rem;
       font-weight: 800;
       color: var(--muted);
     }
 
-    .field input,
-    .field select,
-    .field textarea {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
-      padding: 0.65rem 0.8rem;
+      padding: 0.68rem 0.82rem;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-2);
       color: var(--ink);
-      font-family: inherit;
       font-size: 0.9rem;
     }
 
-    .field textarea {
-      min-height: 105px;
-      resize: vertical;
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
     }
 
-    .feedback-box {
-      margin-top: 0.75rem;
-      padding: 0.7rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.85rem;
+    .my-apps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .my-app-card {
+      background: rgba(16, 14, 18, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .my-app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold-soft);
+    }
+
+    .status-badge.accepted {
+      background: rgba(21, 128, 61, 0.28);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .status-badge.refused {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
+    .msg-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #181410;
+      font-size: 0.7rem;
+      font-weight: 900;
+      margin-left: 0.35rem;
+    }
+
+    .app-chat-panel {
       display: none;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      flex-direction: column;
+      gap: 0.55rem;
+      background: rgba(16, 14, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+
+    .app-chat-panel.open {
+      display: flex;
+    }
+
+    .app-chat-messages {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .app-chat-bubble {
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .app-chat-bubble.mine {
+      border-color: var(--gold);
+    }
+
+    .app-chat-sender {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      display: block;
+      margin-bottom: 0.14rem;
+    }
+
+    .app-chat-form {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .app-chat-form input {
+      flex: 1;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+
+    .rec-feedback {
+      margin-top: 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .rec-empty {
+      text-align: center;
+      padding: 1.15rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
     }
   </style>
 </head>
@@ -168,59 +755,86 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card">
-        <span class="ribbon-tag ribbon-gold">Equipe &amp; Staff</span>
-        <h1 style="margin: 0.5rem 0 0.25rem;">Recrutement</h1>
-        <p class="muted" style="margin: 0; font-size: 0.92rem;">
-          Choisis un poste ouvert pour voir ses missions puis envoie ta candidature.
-        </p>
-      </section>
+      <div class="rec-wrap">
+        <section class="festive-card rec-hero">
+          <span class="ribbon-tag ribbon-gold">Equipe &amp; Benevolat</span>
+          <h1>Rejoindre l'equipe <span style="color: var(--gold);">JSP France</span></h1>
+          <p class="rec-sub">Decouvre les postes ouverts, consulte l'etat des recrutements et envoie ta candidature.</p>
+        </section>
 
-      <section class="recruit-grid">
-        <div class="festive-card">
-          <h2 style="margin: 0 0 0.7rem; font-size: 1.12rem;">Postes disponibles</h2>
-          <div class="role-tabs" id="role-tabs"></div>
+        <nav class="rec-tabs" role="tablist">
+          <button type="button" class="rec-tab-btn active" data-tab="postes">Postes ouverts</button>
+          <button type="button" class="rec-tab-btn" data-tab="candidature">Candidater</button>
+          <button type="button" class="rec-tab-btn" data-tab="suivi">Mes candidatures</button>
+        </nav>
 
-          <div class="role-spotlight" id="role-spotlight">
-            <span class="ribbon-tag ribbon-pine" id="spotlight-badge">Poste ouvert</span>
-            <h3 id="spotlight-title" style="margin: 0.55rem 0 0.35rem; font-size: 1.1rem;"></h3>
-            <p class="muted" id="spotlight-desc" style="margin: 0; font-size: 0.88rem; line-height: 1.5;"></p>
+        <section class="festive-card" id="tab-postes">
+          <h2>Postes disponibles</h2>
+          <p class="rec-sub" style="margin-bottom: 0.9rem;">Clique sur « Postuler » pour un poste ouvert. Les postes fermes n'acceptent plus de candidatures.</p>
+          <div class="rec-grid" id="roles-grid"></div>
+        </section>
+
+        <section class="festive-card" id="tab-candidature" style="display: none;">
+          <h2>Envoyer une candidature</h2>
+          <p class="rec-sub" style="margin-bottom: 0.9rem;">Remplis ce formulaire pour proposer ta candidature a l'equipe.</p>
+
+          <div id="closed-role-notice" class="closed-notice">
+            Ce poste est actuellement ferme : nous ne prenons plus personne sur ce poste pour le moment. Choisis un autre poste ouvert.
           </div>
-        </div>
 
-        <div class="festive-card">
-          <h2 style="margin: 0 0 0.75rem; font-size: 1.15rem;">Envoyer une candidature</h2>
-          <form id="candidature-form">
-            <div class="field">
-              <label for="app-name">Nom ou pseudo</label>
-              <input type="text" id="app-name" required placeholder="Ton nom ou pseudo">
+          <form id="app-form">
+            <div class="form-group">
+              <label for="app-name">Prenom / Pseudo</label>
+              <input type="text" id="app-name" required placeholder="Ton prenom ou pseudo">
             </div>
 
-            <div class="field">
-              <label for="app-contact">Contact (e-mail ou Discord)</label>
-              <input type="text" id="app-contact" required placeholder="exemple@mail.fr ou pseudo_discord">
+            <div class="form-group">
+              <label for="app-contact">Contact (Email ou Discord)</label>
+              <input type="text" id="app-contact" required placeholder="ex. : prenom@email.com ou pseudo_discord">
             </div>
 
-            <div class="field">
-              <label for="app-role">Poste vise</label>
-              <select id="app-role"></select>
+            <div class="form-group">
+              <label for="app-role">Poste souhaite</label>
+              <select id="app-role" required>
+                <option value="">Chargement des postes...</option>
+              </select>
             </div>
 
-            <div class="field">
-              <label for="app-jsp">Niveau / Profil</label>
-              <input type="text" id="app-jsp" placeholder="Ex. : JSP2, membre actif, ancien JSP...">
+            <div class="form-group">
+              <label for="app-jsp-level">Ton niveau / parcours JSP ou secourisme</label>
+              <select id="app-jsp-level" required>
+                <option value="JSP 1">JSP 1</option>
+                <option value="JSP 2">JSP 2</option>
+                <option value="JSP 3">JSP 3</option>
+                <option value="JSP 4">JSP 4</option>
+                <option value="Ancien JSP / Sapeur-Pompier">Ancien JSP / Sapeur-Pompier</option>
+                <option value="PSC1 / Secourisme">PSC1 / Secourisme</option>
+                <option value="Passionne / Autre">Passionne / Autre</option>
+              </select>
             </div>
 
-            <div class="field">
-              <label for="app-motivation">Motivation</label>
-              <textarea id="app-motivation" placeholder="Pourquoi souhaites-tu rejoindre l'equipe ?"></textarea>
+            <div class="form-group">
+              <label for="app-availability">Tes disponibilites hebdomadaires</label>
+              <input type="text" id="app-availability" required placeholder="Ex. : Mercredi apres-midi et week-end">
             </div>
 
-            <button type="submit" class="btn btn-small">Envoyer ma candidature</button>
-            <div class="feedback-box" id="app-feedback"></div>
+            <div class="form-group">
+              <label for="app-motivation">Motivation et experience</label>
+              <textarea id="app-motivation" rows="4" required placeholder="Explique pourquoi tu veux rejoindre l'equipe et ce que tu peux apporter..."></textarea>
+            </div>
+
+            <button type="submit" id="app-submit-btn" class="btn">Envoyer ma candidature</button>
           </form>
-        </div>
-      </section>
+
+          <div id="app-feedback" class="rec-feedback"></div>
+        </section>
+
+        <section class="festive-card" id="tab-suivi" style="display: none;">
+          <h2>Mes candidatures</h2>
+          <p class="rec-sub" style="margin-bottom: 0.9rem;">Suis l'etat de tes candidatures et echange avec l'equipe admin.</p>
+          <div id="my-apps-list" class="my-apps-list"></div>
+        </section>
+      </div>
     </main>
 
     <footer>
@@ -256,135 +870,374 @@
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import {
+      collection, doc, getDoc, addDoc, updateDoc, onSnapshot, query, where, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const roleTabsEl = document.getElementById('role-tabs');
-    const spotlightTitleEl = document.getElementById('spotlight-title');
-    const spotlightDescEl = document.getElementById('spotlight-desc');
-    const appRoleSelect = document.getElementById('app-role');
-    const candidatureForm = document.getElementById('candidature-form');
+    const tabBtns = Array.from(document.querySelectorAll('.rec-tab-btn'));
+    const tabPanels = {
+      postes: document.getElementById('tab-postes'),
+      candidature: document.getElementById('tab-candidature'),
+      suivi: document.getElementById('tab-suivi')
+    };
+
+    const rolesGrid = document.getElementById('roles-grid');
+    const roleSelect = document.getElementById('app-role');
+    const closedNotice = document.getElementById('closed-role-notice');
+    const appSubmitBtn = document.getElementById('app-submit-btn');
+    const appForm = document.getElementById('app-form');
     const appFeedback = document.getElementById('app-feedback');
+    const myAppsList = document.getElementById('my-apps-list');
 
-    let currentUser = null;
-    let rolesData = [
-      {
-        title: 'Redacteur Fiches & Cours JSP',
-        description: 'Preparation et mise en ligne de fiches de revision, bilans et supports JSP1 a JSP4.'
-      },
-      {
-        title: 'Moderateur Forum & Galerie',
-        description: 'Accompagnement des membres, verification des publications et bonne tenue des discussions.'
-      },
-      {
-        title: 'Autre',
-        description: 'Tu as une autre competence ou idee pour aider la communaute ? Precisela dans ta motivation.'
-      }
+    const FALLBACK_ROLES = [
+      { id: 'def-1', title: 'Moderateur / Moderatrice', description: 'Veiller au respect des regles, accompagner les membres et moderer les discussions.', closed: false },
+      { id: 'def-2', title: 'Redacteur / Redactrice Actus', description: 'Rediger des articles clairs et fiables sur l actualite des JSP et de la securite civile.', closed: false },
+      { id: 'def-3', title: 'Redacteur Fiches & Cours JSP', description: 'Structurer des fiches de revision et ressources pedagogiques utiles aux jeunes sapeurs-pompiers.', closed: false }
     ];
-    let selectedTitle = rolesData[0].title;
 
-    function syncSelectOptions() {
-      appRoleSelect.innerHTML = '';
-      rolesData.forEach((r) => {
-        const opt = document.createElement('option');
-        opt.value = r.title;
-        opt.textContent = r.title === 'Autre' ? 'Autre role' : r.title;
-        appRoleSelect.appendChild(opt);
+    let rolesData = [];
+    let currentUser = null;
+    let currentUserProfile = null;
+    let myApps = [];
+    let unsubMyApps = null;
+    let chatSubs = {};
+    let openChats = new Set();
+    let messagesByApp = {};
+
+    function switchTab(tabKey) {
+      tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tabKey));
+      Object.entries(tabPanels).forEach(([k, el]) => {
+        el.style.display = k === tabKey ? 'block' : 'none';
       });
-      appRoleSelect.value = selectedTitle;
     }
 
-    function renderSpotlightAndTabs() {
-      roleTabsEl.innerHTML = '';
-      rolesData.forEach((r) => {
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function isSelectedRoleClosed() {
+      const chosen = roleSelect.value;
+      if (!chosen) return false;
+      const found = rolesData.find((r) => (r.title || '').trim() === chosen.trim());
+      return Boolean(found && found.closed === true);
+    }
+
+    function syncClosedRoleState() {
+      const closed = isSelectedRoleClosed();
+      closedNotice.classList.toggle('visible', closed);
+      appSubmitBtn.disabled = closed;
+      appSubmitBtn.textContent = closed ? 'Poste ferme (candidatures closes)' : 'Envoyer ma candidature';
+    }
+
+    roleSelect.addEventListener('change', syncClosedRoleState);
+
+    function renderRolesAndSelect() {
+      const list = rolesData.length ? rolesData : FALLBACK_ROLES;
+      rolesGrid.innerHTML = '';
+
+      list.forEach((r) => {
+        const closed = r.closed === true;
+        const card = document.createElement('div');
+        card.className = `role-card ${closed ? 'is-closed' : ''}`;
+
+        const top = document.createElement('div');
+        const badge = document.createElement('span');
+        badge.className = `ribbon-tag ${closed ? '' : 'ribbon-pine'}`;
+        badge.textContent = closed ? 'Ferme — plus de recrutement' : 'Ouvert';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = r.title || 'Poste';
+
+        const p = document.createElement('p');
+        p.textContent = r.description || '';
+
+        top.append(badge, h3, p);
+
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `role-tab ${r.title === selectedTitle ? 'is-active' : ''}`;
-        btn.textContent = r.title === 'Autre' ? 'Autre role' : r.title;
+        btn.className = closed ? 'btn btn-secondary btn-small' : 'btn btn-small';
+        btn.disabled = closed;
+        btn.textContent = closed ? 'Recrutement ferme' : 'Postuler';
         btn.addEventListener('click', () => {
-          selectedTitle = r.title;
-          appRoleSelect.value = selectedTitle;
-          renderSpotlightAndTabs();
+          if (closed) return;
+          roleSelect.value = r.title || '';
+          syncClosedRoleState();
+          switchTab('candidature');
         });
-        roleTabsEl.appendChild(btn);
+
+        card.append(top, btn);
+        rolesGrid.appendChild(card);
       });
 
-      const active = rolesData.find((r) => r.title === selectedTitle) || rolesData[0];
-      spotlightTitleEl.textContent = active.title === 'Autre' ? 'Autre role' : active.title;
-      spotlightDescEl.textContent = active.description;
+      const prevVal = roleSelect.value;
+      roleSelect.innerHTML = '<option value="">Choisis un poste...</option>';
+      list.forEach((r) => {
+        const title = r.title || 'Poste';
+        const closed = r.closed === true;
+        const opt = document.createElement('option');
+        opt.value = title;
+        opt.textContent = closed ? `${title} (Ferme — recrutement clos)` : title;
+        opt.dataset.closed = closed ? '1' : '0';
+        roleSelect.appendChild(opt);
+      });
+      if (prevVal && list.some((r) => (r.title || '') === prevVal)) {
+        roleSelect.value = prevVal;
+      }
+      syncClosedRoleState();
     }
 
-    appRoleSelect.addEventListener('change', () => {
-      selectedTitle = appRoleSelect.value;
-      renderSpotlightAndTabs();
+    onSnapshot(collection(db, 'recrutement_postes'), (snap) => {
+      rolesData = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      renderRolesAndSelect();
+    }, () => {
+      rolesData = FALLBACK_ROLES;
+      renderRolesAndSelect();
     });
 
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user || null;
-    });
+    function clearChatListeners() {
+      Object.values(chatSubs).forEach((fn) => { try { fn(); } catch (_) {} });
+      chatSubs = {};
+      messagesByApp = {};
+    }
 
-    async function loadOpenRoles() {
-      try {
-        const snap = await getDocs(collection(db, 'recrutement_postes'));
-        const remote = [];
-        snap.forEach((docSnap) => {
-          const d = docSnap.data() || {};
-          if (d.title) {
-            remote.push({
-              title: d.title,
-              description: d.description || 'Poste ouvert au sein de l\'equipe du portail.'
-            });
+    function ensureChatListener(appId) {
+      if (chatSubs[appId]) return;
+      const qChat = query(collection(db, 'candidatures', appId, 'messages'), orderBy('createdAt', 'asc'));
+      chatSubs[appId] = onSnapshot(qChat, (snap) => {
+        messagesByApp[appId] = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderMyApps();
+      });
+    }
+
+    function formatStatusBadge(status) {
+      const s = String(status || 'en_attente').toLowerCase();
+      if (s === 'acceptee' || s === 'accepte') return { label: 'Acceptee', cls: 'accepted' };
+      if (s === 'refusee' || s === 'refuse') return { label: 'Refusee', cls: 'refused' };
+      return { label: 'En attente', cls: '' };
+    }
+
+    function renderMyApps() {
+      if (!currentUser) {
+        myAppsList.innerHTML = '<div class="rec-empty">Connecte-toi pour consulter tes candidatures et discuter avec l equipe admin.</div>';
+        return;
+      }
+      if (!myApps.length) {
+        myAppsList.innerHTML = '<div class="rec-empty">Tu n as pas encore envoye de candidature.</div>';
+        return;
+      }
+
+      myAppsList.innerHTML = '';
+      myApps.forEach((a) => {
+        ensureChatListener(a.id);
+        const msgs = messagesByApp[a.id] || [];
+        const unread = Number(a.unreadForApplicant) || 0;
+        const isOpen = openChats.has(a.id);
+        const st = formatStatusBadge(a.status);
+
+        const card = document.createElement('div');
+        card.className = 'my-app-card';
+
+        const top = document.createElement('div');
+        top.className = 'my-app-top';
+
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <strong>${a.roleTitle || a.role || 'Poste'}</strong>
+          <div class="muted" style="font-size: 0.82rem; margin-top: 0.2rem;">
+            Niveau : ${a.jspLevel || 'Non precise'} • Dispos : ${a.availability || 'Non precise'}
+          </div>
+        `;
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.gap = '0.45rem';
+        right.style.alignItems = 'center';
+        right.style.flexWrap = 'wrap';
+
+        const badge = document.createElement('span');
+        badge.className = `status-badge ${st.cls}`;
+        badge.textContent = st.label;
+
+        const chatBtn = document.createElement('button');
+        chatBtn.type = 'button';
+        chatBtn.className = 'btn btn-secondary btn-small';
+        chatBtn.innerHTML = `Discussion${unread > 0 ? `<span class="msg-count-badge">${unread}</span>` : ''}`;
+        chatBtn.addEventListener('click', async () => {
+          if (openChats.has(a.id)) {
+            openChats.delete(a.id);
+          } else {
+            openChats.add(a.id);
+            if (unread > 0) {
+              await updateDoc(doc(db, 'candidatures', a.id), { unreadForApplicant: 0 });
+            }
           }
+          renderMyApps();
         });
-        if (remote.length) {
-          rolesData = [...remote, {
-            title: 'Autre',
-            description: 'Tu as une autre competence ou idee pour aider la communaute ? Precisela dans ta motivation.'
-          }];
-          selectedTitle = rolesData[0].title;
-          syncSelectOptions();
-          renderSpotlightAndTabs();
+
+        right.append(badge, chatBtn);
+        top.append(info, right);
+
+        const mot = document.createElement('div');
+        mot.className = 'muted';
+        mot.style.fontSize = '0.84rem';
+        mot.textContent = a.motivation || '';
+
+        card.append(top, mot);
+
+        const panel = document.createElement('div');
+        panel.className = `app-chat-panel ${isOpen ? 'open' : ''}`;
+
+        const listEl = document.createElement('div');
+        listEl.className = 'app-chat-messages';
+        if (!msgs.length) {
+          listEl.innerHTML = '<div class="rec-empty">Aucun message pour le moment. Ecris un message a l equipe ci-dessous.</div>';
+        } else {
+          msgs.forEach((m) => {
+            const bubble = document.createElement('div');
+            bubble.className = `app-chat-bubble ${m.senderRole === 'applicant' ? 'mine' : ''}`;
+            const sender = document.createElement('span');
+            sender.className = 'app-chat-sender';
+            sender.textContent = m.senderName || (m.senderRole === 'applicant' ? 'Moi' : 'Admin');
+            const txt = document.createElement('div');
+            txt.textContent = m.text || '';
+            bubble.append(sender, txt);
+            listEl.appendChild(bubble);
+          });
         }
-      } catch (_) {}
+
+        const form = document.createElement('form');
+        form.className = 'app-chat-form';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.required = true;
+        input.placeholder = 'Ecrire un message a l equipe...';
+        const sendBtn = document.createElement('button');
+        sendBtn.type = 'submit';
+        sendBtn.className = 'btn btn-small';
+        sendBtn.textContent = 'Envoyer';
+
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const text = input.value.trim();
+          if (!text) return;
+          const senderLabel = (currentUserProfile && (currentUserProfile.pseudo || currentUserProfile.prenom))
+            || a.applicantName
+            || currentUser.displayName
+            || 'Candidat';
+
+          await addDoc(collection(db, 'candidatures', a.id, 'messages'), {
+            text,
+            senderUid: currentUser.uid,
+            senderName: senderLabel,
+            senderRole: 'applicant',
+            createdAt: serverTimestamp()
+          });
+          await updateDoc(doc(db, 'candidatures', a.id), {
+            unreadForAdmin: (Number(a.unreadForAdmin) || 0) + 1,
+            unreadForApplicant: 0,
+            lastMessageAt: serverTimestamp(),
+            lastMessagePreview: text.slice(0, 120)
+          });
+          input.value = '';
+        });
+
+        form.append(input, sendBtn);
+        panel.append(listEl, form);
+        card.appendChild(panel);
+        myAppsList.appendChild(card);
+      });
     }
 
-    candidatureForm.addEventListener('submit', async (e) => {
+    appForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSelectedRoleClosed()) {
+        syncClosedRoleState();
+        appFeedback.textContent = 'Ce poste est ferme : impossible d envoyer une candidature.';
+        return;
+      }
+
       const applicantName = document.getElementById('app-name').value.trim();
       const contact = document.getElementById('app-contact').value.trim();
-      const roleTitle = appRoleSelect.value;
-      const jspLevel = document.getElementById('app-jsp').value.trim();
+      const roleTitle = roleSelect.value.trim();
+      const jspLevel = document.getElementById('app-jsp-level').value;
+      const availability = document.getElementById('app-availability').value.trim();
       const motivation = document.getElementById('app-motivation').value.trim();
 
-      if (!applicantName || !contact) return;
+      if (!applicantName || !contact || !roleTitle || !availability || !motivation) {
+        appFeedback.textContent = 'Merci de remplir tous les champs.';
+        return;
+      }
+
+      appSubmitBtn.disabled = true;
+      appFeedback.textContent = 'Envoi en cours...';
 
       try {
         await addDoc(collection(db, 'candidatures'), {
+          applicantUid: currentUser ? currentUser.uid : null,
           applicantName,
           contact,
           roleTitle,
-          role: roleTitle,
           jspLevel,
-          source: 'recrutement.html',
-          availability: null,
-          motivation: motivation || null,
+          availability,
+          motivation,
           status: 'en_attente',
-          applicantUid: currentUser ? currentUser.uid : null,
+          unreadForAdmin: 0,
+          unreadForApplicant: 0,
           createdAt: serverTimestamp()
         });
-
-        candidatureForm.reset();
-        appRoleSelect.value = selectedTitle;
-        appFeedback.textContent = 'Candidature envoyee avec succes.';
-        appFeedback.style.display = 'block';
+        appForm.reset();
+        syncClosedRoleState();
+        appFeedback.textContent = 'Candidature envoyee avec succes !';
       } catch (err) {
-        appFeedback.textContent = err && err.message ? err.message : 'Erreur lors de l\'envoi.';
-        appFeedback.style.display = 'block';
+        appFeedback.textContent = `Erreur lors de l envoi : ${err.message || err}`;
+        syncClosedRoleState();
       }
     });
 
-    syncSelectOptions();
-    renderSpotlightAndTabs();
-    loadOpenRoles();
+    onAuthStateChanged(auth, async (user) => {
+      if (unsubMyApps) {
+        unsubMyApps();
+        unsubMyApps = null;
+      }
+      clearChatListeners();
+      myApps = [];
+      currentUser = user;
+      currentUserProfile = null;
+
+      if (!user) {
+        renderMyApps();
+        return;
+      }
+
+      try {
+        const pSnap = await getDoc(doc(db, 'users', user.uid));
+        if (pSnap.exists()) {
+          currentUserProfile = pSnap.data() || {};
+          const nameInput = document.getElementById('app-name');
+          if (nameInput && !nameInput.value) {
+            nameInput.value = currentUserProfile.pseudo || currentUserProfile.prenom || user.displayName || '';
+          }
+          const contactInput = document.getElementById('app-contact');
+          if (contactInput && !contactInput.value && user.email) {
+            contactInput.value = user.email;
+          }
+        }
+      } catch (_) {}
+
+      const qApps = query(collection(db, 'candidatures'), where('applicantUid', '==', user.uid));
+      unsubMyApps = onSnapshot(qApps, (snap) => {
+        myApps = snap.docs
+          .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+          .sort((a, b) => {
+            const ta = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
+            const tb = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
+            return tb - ta;
+          });
+        renderMyApps();
+      }, () => {
+        renderMyApps();
+      });
+    });
   </script>
 </body>
 </html>

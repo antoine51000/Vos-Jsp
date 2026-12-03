@@ -195,17 +195,8 @@
       border: 1.5px solid rgba(251, 191, 36, 0.45);
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 1.15rem;
+    .loot-section {
       margin-top: 1.25rem;
-    }
-
-    @media (max-width: 860px) {
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .loot-list {
@@ -339,28 +330,15 @@
         </div>
       </section>
 
-      <section class="info-grid">
-        <div class="festive-card">
-          <span class="ribbon-tag ribbon-pine">Recompenses</span>
-          <h3 style="margin: 0.5rem 0 0.25rem;">Ce que tu as debloque</h3>
-          <p class="muted" style="margin: 0; font-size: 0.88rem;">
-            Historique de tes recompenses recuperees et points cumules.
-          </p>
-          <ul class="loot-list" id="loot-list">
-            <li class="muted">Aucune recompense recuperee pour le moment.</li>
-          </ul>
-        </div>
-
-        <div class="festive-card">
-          <span class="ribbon-tag">Navigation rapide</span>
-          <h3 style="margin: 0.5rem 0 0.6rem;">Pages du portail</h3>
-          <div style="display:flex; flex-direction:column; gap:0.55rem;">
-            <a href="forum.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">Forum</a>
-            <a href="galerie.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">Galerie</a>
-            <a href="proposer.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">Proposer un contenu</a>
-            <a href="recrutement.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">Recrutement</a>
-          </div>
-        </div>
+      <section class="festive-card loot-section">
+        <span class="ribbon-tag ribbon-pine">Recompenses</span>
+        <h3 style="margin: 0.5rem 0 0.25rem;">Ce que tu as debloque</h3>
+        <p class="muted" style="margin: 0; font-size: 0.88rem;">
+          Historique de tes recompenses recuperees et points cumules.
+        </p>
+        <ul class="loot-list" id="loot-list">
+          <li class="muted">Aucune recompense recuperee pour le moment.</li>
+        </ul>
       </section>
     </main>
 
@@ -458,7 +436,7 @@
 
     let currentUser = null;
     let claimedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_CLAIMED_KEY) || '[]'));
-    let openDoorDays = new Set(); // Par defaut toutes les portes sont fermees
+    let openDoorDays = new Set();
     let pointsTotal = Number(localStorage.getItem(STORAGE_PTS_KEY) || '0');
 
     function refreshSummary() {
@@ -487,7 +465,6 @@
     }
 
     async function handleDoorClick(day, leafEl) {
-      // Case pas encore a la date
       if (day > maxDay) {
         showPanel(
           `Jour ${day} — Porte fermee`,
@@ -497,20 +474,17 @@
         return;
       }
 
-      // Si la porte est deja ouverte, recliquer dessus la referme
       if (openDoorDays.has(day)) {
         openDoorDays.delete(day);
         if (leafEl) leafEl.classList.remove('swing-open');
         return;
       }
 
-      // Sinon on ouvre la porte
       openDoorDays.add(day);
       if (leafEl) leafEl.classList.add('swing-open');
 
       const item = REWARDS[day] || { title: `Recompense du ${day}`, pts: 50, desc: "Recompense debloquee." };
 
-      // Deja recuperee auparavant : pas de double gain + message clair
       if (claimedDays.has(day)) {
         showPanel(
           `Jour ${day} — Deja recupere`,
@@ -520,7 +494,6 @@
         return;
       }
 
-      // Premiere recuperation
       claimedDays.add(day);
       pointsTotal += item.pts;
       localStorage.setItem(STORAGE_CLAIMED_KEY, JSON.stringify(Array.from(claimedDays)));
@@ -592,7 +565,6 @@
           if (Array.isArray(d.adventOpenedDays)) {
             d.adventOpenedDays.forEach((n) => claimedDays.add(Number(n)));
           }
-          // Les portes restent fermees par defaut
           openDoorDays.clear();
           localStorage.setItem(STORAGE_CLAIMED_KEY, JSON.stringify(Array.from(claimedDays)));
           localStorage.setItem(STORAGE_PTS_KEY, String(pointsTotal));

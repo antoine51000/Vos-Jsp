@@ -3,97 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vos JSP — Maintenance en cours</title>
+  <title>Maintenance en cours — Jeunes Sapeurs-Pompiers de France</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    @keyframes pulseBeacon {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(225, 29, 42, 0.34), 0 24px 52px -18px rgba(11, 17, 32, 0.2);
-      }
-      50% {
-        box-shadow: 0 0 36px 4px rgba(245, 158, 11, 0.26), 0 24px 52px -18px rgba(225, 29, 42, 0.24);
-      }
-    }
-
     .mnt-wrap {
-      max-width: 720px;
-      margin: 2.5rem auto 3rem;
+      max-width: 780px;
+      margin: 1.75rem auto 3rem;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
-    .mnt-card {
-      position: relative;
-      overflow: hidden;
+    .mnt-hero {
       background:
-        radial-gradient(circle at 88% 16%, rgba(245, 158, 11, 0.2), transparent 44%),
-        radial-gradient(circle at 14% 86%, rgba(225, 29, 42, 0.16), transparent 48%),
+        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(150deg, rgba(225, 29, 72, 0.18), rgba(20, 83, 45, 0.32)),
         var(--surface);
-      border: 1.5px solid rgba(225, 29, 42, 0.28);
-      border-radius: 28px;
-      padding: 2.4rem 2rem;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 22px;
+      padding: 1.75rem 1.5rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9rem;
-      animation: pulseBeacon 3.8s infinite ease-in-out;
+      gap: 0.75rem;
     }
 
-    .mnt-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--red), #f59e0b, var(--cyber));
+    .mnt-hero h1 {
+      margin: 0.2rem 0;
+      font-size: clamp(1.45rem, 3.2vw, 1.95rem);
     }
 
-    .mnt-icon {
-      width: 66px;
-      height: 66px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      background: var(--red-soft);
-      border: 1px solid rgba(225, 29, 42, 0.26);
-    }
-
-    .mnt-card h1 {
-      margin: 0.15rem 0 0;
-      font-size: clamp(1.6rem, 4vw, 2.25rem);
-      letter-spacing: -0.03em;
-    }
-
-    .mnt-card p {
-      margin: 0;
-      max-width: 530px;
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.58;
-    }
-
-    .mnt-msg-box {
+    .mnt-live-box {
       width: 100%;
-      max-width: 540px;
-      background: var(--bg);
+      max-width: 560px;
+      background: rgba(16, 14, 18, 0.62);
       border: 1px solid var(--border);
-      border-left: 4px solid #f59e0b;
-      border-radius: 16px;
-      padding: 0.95rem 1.1rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 0.9rem 1.05rem;
       text-align: left;
       font-size: 0.9rem;
-      color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .mnt-discrete-footer {
       text-align: center;
-      margin-top: 0.6rem;
     }
 
     .mnt-discrete-btn {
@@ -101,30 +57,22 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      opacity: 0.55;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       padding: 0.35rem 0.65rem;
       border-radius: 8px;
-      transition: opacity 0.18s ease, color 0.18s ease;
+      transition: color 0.15s ease;
     }
 
     .mnt-discrete-btn:hover {
-      opacity: 1;
-      color: var(--red);
+      color: var(--gold-soft);
     }
 
     .mnt-secret-panel {
       display: none;
       flex-direction: column;
       gap: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--red);
-      border-radius: 26px;
-      padding: 1.65rem 1.75rem;
-      box-shadow: var(--shadow-hover);
     }
 
     .mnt-secret-panel.open {
@@ -133,28 +81,25 @@
 
     .mnt-auth-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.15rem;
+      align-items: start;
     }
 
     @media (max-width: 720px) {
       .mnt-auth-grid {
         grid-template-columns: 1fr;
       }
-
-      .mnt-card {
-        padding: 1.9rem 1.3rem;
-      }
     }
 
     .mnt-auth-box {
-      background: var(--bg);
+      background: rgba(16, 14, 18, 0.58);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.25rem;
+      border-radius: 16px;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .mnt-auth-box h2 {
@@ -168,82 +113,186 @@
       color: var(--muted);
       line-height: 1.45;
     }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .form-group input.is-hint {
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.1);
+    }
+
+    .field-hint {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+      padding-left: 0.15rem;
+    }
+
+    .field-hint.visible {
+      display: block;
+    }
+
+    .mnt-msg {
+      margin-top: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      display: none;
+    }
+
+    .mnt-msg.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-left">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <div>VOS <span>JSP</span></div>
-      </div>
-    </div>
-    <span class="badge" style="margin:0;">Maintenance</span>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
   </div>
 
-  <main>
-    <div class="mnt-wrap">
-      <section class="mnt-card">
-        <div class="mnt-icon">🛠️</div>
-        <span class="badge">Intervention technique en cours</span>
-        <h1>Le site est momentanément en maintenance</h1>
-        <p>Nous effectuons actuellement des améliorations et vérifications sur <strong>Vos JSP</strong>. Le site reviendra en ligne très rapidement.</p>
-        <div class="mnt-msg-box" id="mnt-live-message">
-          Maintenance programmée par l'administration. Merci de patienter quelques instants !
-        </div>
-      </section>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
-      <div class="mnt-discrete-footer">
-        <button type="button" class="mnt-discrete-btn" id="toggle-secret-login">Vous êtes superadmin ?</button>
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+    </div>
+    <span class="ribbon-tag ribbon-gold">Maintenance</span>
+  </div>
+
+  <div class="page-shell">
+    <main class="container">
+      <div class="mnt-wrap">
+        <section class="mnt-hero">
+          <span class="ribbon-tag ribbon-pine">Intervention Technique en Cours</span>
+          <h1>Le site est momentanément <span style="color: var(--gold);">en maintenance</span></h1>
+          <p class="muted" style="margin: 0; max-width: 520px; font-size: 0.92rem;">
+            Nous effectuons des améliorations et vérifications sur la plateforme. Merci de patienter quelques instants.
+          </p>
+          <div class="mnt-live-box" id="mnt-live-message">
+            Maintenance programmée par l'administration. Le site reviendra en ligne très rapidement.
+          </div>
+        </section>
+
+        <div class="mnt-discrete-footer">
+          <button type="button" class="mnt-discrete-btn" id="toggle-secret-login">Accès maintenance / SuperAdmin</button>
+        </div>
+
+        <section class="festive-card mnt-secret-panel" id="mnt-secret-panel">
+          <div class="mnt-auth-grid">
+            <div class="mnt-auth-box">
+              <span class="ribbon-tag ribbon-gold">SuperAdmin</span>
+              <h2>Connexion Spéciale</h2>
+              <p>Réservée au compte SuperAdmin. Les autres comptes doivent utiliser un code OTP.</p>
+
+              <form id="superadmin-mnt-form" novalidate>
+                <div class="form-group">
+                  <label for="sa-email">Adresse e-mail SuperAdmin</label>
+                  <input type="email" id="sa-email" placeholder="superadmin@exemple.fr">
+                  <span class="field-hint" id="hint-sa-email">Adresse e-mail invalide</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="sa-pass">Mot de passe</label>
+                  <input type="password" id="sa-pass" placeholder="Mot de passe">
+                  <span class="field-hint" id="hint-sa-pass">Mot de passe requis</span>
+                </div>
+
+                <button type="submit" id="sa-submit" class="btn btn-small">Connexion SuperAdmin</button>
+              </form>
+            </div>
+
+            <div class="mnt-auth-box">
+              <span class="ribbon-tag ribbon-pine">Usage Unique</span>
+              <h2>Se connecter via OTP</h2>
+              <p>Saisis l'identifiant temporaire et le code OTP généré par le SuperAdmin.</p>
+
+              <form id="otp-mnt-form" novalidate>
+                <div class="form-group">
+                  <label for="otp-login">Identifiant temporaire</label>
+                  <input type="text" id="otp-login" placeholder="Ex. : prenom.nom" autocomplete="off">
+                  <span class="field-hint" id="hint-otp-login">Identifiant requis</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="otp-code">Code OTP à usage unique</label>
+                  <input type="text" id="otp-code" placeholder="Ex. : JSP-8492-X9" autocomplete="off">
+                  <span class="field-hint" id="hint-otp-code">Code OTP requis</span>
+                </div>
+
+                <button type="submit" id="otp-submit" class="btn btn-secondary btn-small">Se connecter via OTP</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="mnt-msg" id="mnt-feedback"></div>
+        </section>
       </div>
+    </main>
 
-      <section class="mnt-secret-panel" id="mnt-secret-panel">
-        <div id="mnt-alert" class="alert"></div>
-
-        <!-- 1. CONNEXION SPÉCIALE SUPERADMIN -->
-        <div class="mnt-auth-box">
-          <span class="card-meta">Accès SuperAdmin uniquement</span>
-          <h2>Connexion Spéciale Maintenance</h2>
-          <p>Réservé exclusivement au compte <strong>SuperAdmin</strong>. Les comptes admins classiques sont bloqués ici et doivent utiliser un code OTP ci-dessous.</p>
-          <form id="superadmin-mnt-form">
-            <div class="form-group">
-              <label for="sa-email">Adresse e-mail SuperAdmin</label>
-              <input type="email" id="sa-email" required placeholder="superadmin@vos-jsp.com">
-            </div>
-            <div class="form-group">
-              <label for="sa-pass">Mot de passe</label>
-              <input type="password" id="sa-pass" required placeholder="••••••••">
-            </div>
-            <button type="submit" class="btn btn-small">Connexion SuperAdmin</button>
-          </form>
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions legales</a>
+          <a href="confidentialite.html">Confidentialite</a>
+          <a href="a-propos.html">Contact</a>
         </div>
+      </div>
+    </footer>
+  </div>
 
-        <!-- 2. EN DESSOUS : SE CONNECTER VIA OTP -->
-        <div class="mnt-auth-box">
-          <span class="badge" style="margin:0; width:fit-content;">Usage unique</span>
-          <h2>Se connecter via OTP</h2>
-          <p>Saisis l'identifiant temporaire (ex. <code>prenom.nom</code>) et le code OTP à usage unique généré par le SuperAdmin.</p>
-          <form id="otp-mnt-form">
-            <div class="form-group">
-              <label for="otp-login">Identifiant temporaire (prenom.nom)</label>
-              <input type="text" id="otp-login" required placeholder="Ex. : leo.pujolas" autocomplete="off">
-            </div>
-            <div class="form-group">
-              <label for="otp-code">Mot de passe OTP à usage unique</label>
-              <input type="text" id="otp-code" required placeholder="Ex. : JSP-8492-X9" autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-secondary btn-small">Se connecter via OTP</button>
-          </form>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-container">
-      <div><strong>Vos JSP</strong> — Maintenance système sécurisée.</div>
-    </div>
-  </footer>
+  <script>
+    (function initSnow() {
+      const snowLayer = document.getElementById('snow-layer');
+      if (!snowLayer) return;
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const px = 3 + (i % 4) * 1.5;
+        flake.style.width = `${px}px`;
+        flake.style.height = `${px}px`;
+        flake.style.left = `${(i * 4.5) % 100}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
+        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
+        snowLayer.appendChild(flake);
+      }
+    })();
+  </script>
 
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
@@ -266,19 +315,40 @@
     const mntLiveMsg = document.getElementById('mnt-live-message');
     const toggleBtn = document.getElementById('toggle-secret-login');
     const secretPanel = document.getElementById('mnt-secret-panel');
-    const alertEl = document.getElementById('mnt-alert');
+    const feedbackEl = document.getElementById('mnt-feedback');
 
-    function showAlert(msg, ok = false) {
-      alertEl.style.display = 'block';
-      alertEl.className = ok ? 'alert success' : 'alert';
-      alertEl.textContent = msg;
+    const saForm = document.getElementById('superadmin-mnt-form');
+    const saEmail = document.getElementById('sa-email');
+    const saPass = document.getElementById('sa-pass');
+    const hintSaEmail = document.getElementById('hint-sa-email');
+    const hintSaPass = document.getElementById('hint-sa-pass');
+    const saSubmit = document.getElementById('sa-submit');
+
+    const otpForm = document.getElementById('otp-mnt-form');
+    const otpLogin = document.getElementById('otp-login');
+    const otpCode = document.getElementById('otp-code');
+    const hintOtpLogin = document.getElementById('hint-otp-login');
+    const hintOtpCode = document.getElementById('hint-otp-code');
+    const otpSubmit = document.getElementById('otp-submit');
+
+    function showFeedback(text) {
+      feedbackEl.textContent = text;
+      feedbackEl.classList.add('visible');
+    }
+
+    function hideFeedback() {
+      feedbackEl.textContent = '';
+      feedbackEl.classList.remove('visible');
+    }
+
+    function isValidEmail(raw) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(raw || '').trim());
     }
 
     toggleBtn.addEventListener('click', () => {
       secretPanel.classList.toggle('open');
     });
 
-    // Suivi en direct de l'état maintenance : si désactivé, renvoie vers index.html
     onSnapshot(doc(db, 'site_config', 'maintenance'), (snap) => {
       if (!snap.exists()) return;
       const d = snap.data() || {};
@@ -288,12 +358,44 @@
       }
     });
 
-    // 1. Connexion Spéciale SuperAdmin uniquement
-    document.getElementById('superadmin-mnt-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('sa-email').value.trim();
-      const pass = document.getElementById('sa-pass').value;
+    saEmail.addEventListener('input', () => {
+      saEmail.classList.remove('is-hint');
+      hintSaEmail.classList.remove('visible');
+    });
 
+    saPass.addEventListener('input', () => {
+      saPass.classList.remove('is-hint');
+      hintSaPass.classList.remove('visible');
+    });
+
+    saForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideFeedback();
+      saEmail.classList.remove('is-hint');
+      saPass.classList.remove('is-hint');
+      hintSaEmail.classList.remove('visible');
+      hintSaPass.classList.remove('visible');
+
+      const email = saEmail.value.trim();
+      const pass = saPass.value;
+      let invalid = false;
+
+      if (!isValidEmail(email)) {
+        saEmail.classList.add('is-hint');
+        hintSaEmail.classList.add('visible');
+        invalid = true;
+      }
+      if (!pass) {
+        saPass.classList.add('is-hint');
+        hintSaPass.classList.add('visible');
+        invalid = true;
+      }
+      if (invalid) {
+        showFeedback('Vérifie les identifiants SuperAdmin.');
+        return;
+      }
+
+      saSubmit.disabled = true;
       try {
         const cred = await signInWithEmailAndPassword(auth, email, pass);
         const uSnap = await getDoc(doc(db, 'users', cred.user.uid));
@@ -302,7 +404,7 @@
 
         if (uData.banned === true || role !== 'superadmin') {
           await signOut(auth);
-          showAlert("Accès refusé : ce formulaire est strictement réservé au SuperAdmin. Utilise la connexion OTP.");
+          showFeedback("Accès réservé au SuperAdmin. Utilise un code OTP si tu es staff.");
           return;
         }
 
@@ -311,24 +413,53 @@
           uid: cred.user.uid,
           at: Date.now()
         }));
-        showAlert('Accès SuperAdmin validé ! Redirection...', true);
-        setTimeout(() => window.location.replace('admin.html'), 600);
-      } catch (err) {
-        showAlert('Identifiants SuperAdmin invalides.');
+        showFeedback('Accès SuperAdmin validé. Redirection...');
+        setTimeout(() => window.location.replace('admin.html'), 500);
+      } catch (_) {
+        showFeedback('Identifiants SuperAdmin invalides.');
+      } finally {
+        saSubmit.disabled = false;
       }
     });
 
-    // 2. Connexion via OTP à usage unique
-    document.getElementById('otp-mnt-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const loginId = document.getElementById('otp-login').value.trim().toLowerCase();
-      const code = document.getElementById('otp-code').value.trim();
+    otpLogin.addEventListener('input', () => {
+      otpLogin.classList.remove('is-hint');
+      hintOtpLogin.classList.remove('visible');
+    });
 
-      if (!loginId || !code) {
-        showAlert('Renseigne ton identifiant temporaire et le code OTP.');
+    otpCode.addEventListener('input', () => {
+      otpCode.classList.remove('is-hint');
+      hintOtpCode.classList.remove('visible');
+    });
+
+    otpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideFeedback();
+      otpLogin.classList.remove('is-hint');
+      otpCode.classList.remove('is-hint');
+      hintOtpLogin.classList.remove('visible');
+      hintOtpCode.classList.remove('visible');
+
+      const loginId = otpLogin.value.trim().toLowerCase();
+      const code = otpCode.value.trim();
+      let invalid = false;
+
+      if (!loginId) {
+        otpLogin.classList.add('is-hint');
+        hintOtpLogin.classList.add('visible');
+        invalid = true;
+      }
+      if (!code) {
+        otpCode.classList.add('is-hint');
+        hintOtpCode.classList.add('visible');
+        invalid = true;
+      }
+      if (invalid) {
+        showFeedback('Saisis ton identifiant et ton code OTP.');
         return;
       }
 
+      otpSubmit.disabled = true;
       try {
         const qOtp = query(
           collection(db, 'maintenance_otps'),
@@ -339,17 +470,16 @@
         const matchDoc = snap.docs.find((d) => String((d.data() || {}).otpCode || '').trim() === code);
 
         if (!matchDoc) {
-          showAlert('Code OTP invalide, expiré ou déjà utilisé.');
+          showFeedback('Code OTP invalide, expiré ou déjà utilisé.');
           return;
         }
 
         const otpData = matchDoc.data() || {};
         if (otpData.expiresAtMs && Date.now() > Number(otpData.expiresAtMs)) {
-          showAlert('Ce code OTP est expiré.');
+          showFeedback('Ce code OTP est expiré.');
           return;
         }
 
-        // Consomme immédiatement le code (usage unique strict)
         await updateDoc(doc(db, 'maintenance_otps', matchDoc.id), {
           used: true,
           usedAt: serverTimestamp()
@@ -362,10 +492,12 @@
           at: Date.now()
         }));
 
-        showAlert(`Code OTP validé pour ${loginId} ! Accès autorisé...`, true);
-        setTimeout(() => window.location.replace('index.html'), 650);
+        showFeedback(`Code OTP validé pour ${loginId}. Redirection...`);
+        setTimeout(() => window.location.replace('index.html'), 550);
       } catch (err) {
-        showAlert('Erreur lors de la vérification OTP : ' + (err.code || err.message));
+        showFeedback(`Erreur OTP : ${err.code || err.message || err}`);
+      } finally {
+        otpSubmit.disabled = false;
       }
     });
   </script>

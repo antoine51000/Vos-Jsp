@@ -8,20 +8,233 @@
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
-    .res-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.2rem;
-    }
-
-    .res-list {
-      margin: 0.65rem 0 0;
-      padding-left: 1.15rem;
-      font-size: 0.88rem;
+    .res-wrap {
+      max-width: 1060px;
+      margin: 1.5rem auto 3rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 1.25rem;
+    }
+
+    .res-hero {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(150deg, rgba(225, 29, 72, 0.18), rgba(20, 83, 45, 0.32)),
+        var(--surface);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 22px;
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .res-hero h1 {
+      margin: 0.45rem 0 0.25rem;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+    }
+
+    .res-toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .res-main-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .res-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .res-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .folder-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(16, 14, 18, 0.52);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .folder-btn.active {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .subfolder-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .sub-pill {
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sub-pill.active {
+      color: var(--ink);
+      border-color: rgba(251, 191, 36, 0.6);
+      background: rgba(251, 191, 36, 0.14);
+    }
+
+    .courses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .course-card {
+      background: rgba(16, 14, 18, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .course-title {
+      margin: 0.25rem 0 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .course-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .course-body {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .file-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: var(--surface);
+      color: var(--gold-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.64rem 0.78rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .form-group input.is-hint,
+    .form-group textarea.is-hint {
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.1);
+    }
+
+    .field-hint {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .field-hint.visible {
+      display: block;
+    }
+
+    .res-msg {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      display: none;
+    }
+
+    .res-msg.visible {
+      display: block;
+    }
+
+    .res-empty {
+      text-align: center;
+      padding: 1.3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
     }
   </style>
 </head>
@@ -91,51 +304,141 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card">
-        <span class="ribbon-tag ribbon-pine">Documentation &amp; Revisions</span>
-        <h1 style="margin: 0.5rem 0 0.25rem;">Ressources JSP</h1>
-        <p class="muted" style="margin: 0; font-size: 0.92rem;">
-          Fiches pratiques, reperes de secourisme, vocabulaires et supports utiles pour ta formation.
-        </p>
-      </section>
-
-      <section class="res-grid">
-        <article class="festive-card">
-          <span class="ribbon-tag">Secourisme</span>
-          <h2 style="margin: 0.5rem 0 0.25rem; font-size: 1.15rem;">Gestes et bilans</h2>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">Points cles a revoir regulierement.</p>
-          <ul class="res-list">
-            <li>Protection de la zone et evaluation des risques</li>
-            <li>Alerte et transmission d'un bilan clair</li>
-            <li>PLS, hemorragies et etouffement</li>
-            <li>DSA et prise en charge d'une victime inconsciente</li>
-          </ul>
-        </article>
-
-        <article class="festive-card">
-          <span class="ribbon-tag ribbon-gold">Technique &amp; Vie JSP</span>
-          <h2 style="margin: 0.5rem 0 0.25rem; font-size: 1.15rem;">Materiel &amp; organisation</h2>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">Reperes pour les seances en centre.</p>
-          <ul class="res-list">
-            <li>Tenue, discipline et esprit de cohesion</li>
-            <li>Hydraulique de base et reconnaissance du materiel</li>
-            <li>Preparation physique et esprit d'equipe</li>
-            <li>Fiches d'entrainement a proposer a la commu</li>
-          </ul>
-        </article>
-      </section>
-
-      <section class="festive-card" style="margin-top: 1.15rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+      <div class="res-wrap">
+        <section class="res-hero">
           <div>
-            <h3 style="margin: 0;">Tu veux partager une fiche ou un support ?</h3>
-            <p class="muted" style="margin: 0.2rem 0 0; font-size: 0.88rem;">
-              Envoie ta proposition depuis la page Proposer pour qu'elle soit examinee.
+            <span class="ribbon-tag ribbon-pine">Cours, Dossiers &amp; Fichiers</span>
+            <h1>Ressources <span style="color: var(--gold);">JSP</span></h1>
+            <p class="muted" style="margin: 0; font-size: 0.9rem;">
+              Fiches, dossiers, sous-dossiers et supports de revision. Ajout de cours ouvert dès <strong>300 XP</strong> ou avec le <strong>role JSP confirme</strong>.
             </p>
           </div>
-          <a href="proposer.html" class="btn btn-small">Proposer un contenu</a>
+          <div class="res-toolbar" id="level-filters">
+            <button type="button" class="btn btn-small" data-level="ALL">Tous</button>
+            <button type="button" class="btn btn-secondary btn-small" data-level="JSP1">JSP1</button>
+            <button type="button" class="btn btn-secondary btn-small" data-level="JSP2">JSP2</button>
+            <button type="button" class="btn btn-secondary btn-small" data-level="JSP3">JSP3</button>
+            <button type="button" class="btn btn-secondary btn-small" data-level="JSP4">JSP4</button>
+          </div>
+        </section>
+
+        <div class="res-main-grid">
+          <aside class="res-col">
+            <section class="festive-card">
+              <h2 style="font-size: 1.1rem; margin-bottom: 0.65rem;">Dossiers</h2>
+              <div class="folder-list" id="folders-list">
+                <div class="res-empty">Chargement des dossiers...</div>
+              </div>
+            </section>
+
+            <section class="festive-card" id="creator-box">
+              <h2 style="font-size: 1.1rem; margin-bottom: 0.3rem;">Ajouter un dossier ou sous-dossier</h2>
+              <p class="muted" id="creator-status-text" style="font-size: 0.8rem; margin-bottom: 0.8rem;">
+                Verification des droits (300 XP minimum ou JSP confirme)...
+              </p>
+
+              <div id="creator-forms" style="display: none;">
+                <form id="folder-form" novalidate>
+                  <div class="form-group">
+                    <label for="f-jsp-level">Niveau</label>
+                    <select id="f-jsp-level">
+                      <option value="JSP1">JSP1</option>
+                      <option value="JSP2">JSP2</option>
+                      <option value="JSP3">JSP3</option>
+                      <option value="JSP4">JSP4</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="f-name">Nom du dossier</label>
+                    <input type="text" id="f-name" placeholder="Ex. : Secourisme">
+                    <span class="field-hint" id="hint-f-name">Nom de dossier requis</span>
+                  </div>
+                  <button type="submit" class="btn btn-secondary btn-small">Creer le dossier</button>
+                </form>
+
+                <hr style="border:none; border-top:1px solid rgba(251,191,36,0.14); margin:1rem 0;">
+
+                <form id="subfolder-form" novalidate>
+                  <div class="form-group">
+                    <label for="sf-parent">Dossier parent</label>
+                    <select id="sf-parent"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="sf-name">Nom du sous-dossier</label>
+                    <input type="text" id="sf-name" placeholder="Ex. : Bilans & PLS">
+                    <span class="field-hint" id="hint-sf-name">Nom de sous-dossier requis</span>
+                  </div>
+                  <button type="submit" class="btn btn-secondary btn-small">Creer le sous-dossier</button>
+                </form>
+
+                <div class="res-msg" id="folder-msg"></div>
+              </div>
+            </section>
+          </aside>
+
+          <div class="res-col">
+            <section class="festive-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+                <h2 style="font-size: 1.15rem; margin: 0;" id="active-folder-title">Tous les cours</h2>
+                <span class="ribbon-tag ribbon-gold" id="courses-count">0 cours</span>
+              </div>
+
+              <div class="subfolder-pills" id="subfolder-pills"></div>
+
+              <div class="courses-list" id="courses-list">
+                <div class="res-empty">Chargement des cours...</div>
+              </div>
+            </section>
+
+            <section class="festive-card" id="course-creator-box" style="display: none;">
+              <h2 style="font-size: 1.15rem; margin-bottom: 0.3rem;">Publier un cours &amp; des fichiers</h2>
+              <p class="muted" style="font-size: 0.84rem; margin-bottom: 0.9rem;">
+                Choisis le dossier, le sous-dossier, le contenu du cours et ajoute un lien de fichier ou des fichiers joints.
+              </p>
+
+              <form id="course-form" novalidate>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
+                  <div class="form-group">
+                    <label for="c-folder">Dossier</label>
+                    <select id="c-folder"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="c-subfolder">Sous-dossier</label>
+                    <select id="c-subfolder">
+                      <option value="">Aucun sous-dossier</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="c-title">Titre du cours</label>
+                  <input type="text" id="c-title" placeholder="Ex. : Prise en charge d'une victime inconsciente">
+                  <span class="field-hint" id="hint-c-title">Titre du cours requis</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="c-content">Contenu / Resume du cours</label>
+                  <textarea id="c-content" rows="4" placeholder="Points cles, etapes, consignes..."></textarea>
+                  <span class="field-hint" id="hint-c-content">Contenu du cours requis</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="c-file-url">Lien de fichier externe (PDF, Drive, image... optionnel)</label>
+                  <input type="url" id="c-file-url" placeholder="https://...">
+                </div>
+
+                <div class="form-group">
+                  <label for="c-files">Fichiers joints (images ou petits documents, optionnel)</label>
+                  <input type="file" id="c-files" multiple>
+                </div>
+
+                <button type="submit" id="c-submit-btn" class="btn btn-small">Publier le cours</button>
+              </form>
+              <div class="res-msg" id="course-msg"></div>
+            </section>
+          </div>
         </div>
-      </section>
+      </div>
     </main>
 
     <footer>
@@ -166,6 +469,481 @@
         snowLayer.appendChild(flake);
       }
     })();
+  </script>
+
+  <script type="module">
+    import { auth, db } from './js/firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      collection,
+      doc,
+      getDoc,
+      addDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const foldersListEl = document.getElementById('folders-list');
+    const subfolderPillsEl = document.getElementById('subfolder-pills');
+    const coursesListEl = document.getElementById('courses-list');
+    const activeFolderTitle = document.getElementById('active-folder-title');
+    const coursesCountEl = document.getElementById('courses-count');
+
+    const creatorStatusText = document.getElementById('creator-status-text');
+    const creatorForms = document.getElementById('creator-forms');
+    const courseCreatorBox = document.getElementById('course-creator-box');
+
+    const folderForm = document.getElementById('folder-form');
+    const fJspLevel = document.getElementById('f-jsp-level');
+    const fName = document.getElementById('f-name');
+    const hintFName = document.getElementById('hint-f-name');
+
+    const subfolderForm = document.getElementById('subfolder-form');
+    const sfParent = document.getElementById('sf-parent');
+    const sfName = document.getElementById('sf-name');
+    const hintSfName = document.getElementById('hint-sf-name');
+    const folderMsg = document.getElementById('folder-msg');
+
+    const courseForm = document.getElementById('course-form');
+    const cFolder = document.getElementById('c-folder');
+    const cSubfolder = document.getElementById('c-subfolder');
+    const cTitle = document.getElementById('c-title');
+    const cContent = document.getElementById('c-content');
+    const cFileUrl = document.getElementById('c-file-url');
+    const cFiles = document.getElementById('c-files');
+    const hintCTitle = document.getElementById('hint-c-title');
+    const hintCContent = document.getElementById('hint-c-content');
+    const cSubmitBtn = document.getElementById('c-submit-btn');
+    const courseMsg = document.getElementById('course-msg');
+
+    let currentUser = null;
+    let currentPseudo = 'Membre';
+    let canPublish = false;
+
+    let selectedLevel = 'ALL';
+    let selectedFolderId = 'ALL';
+    let selectedSubfolder = 'ALL';
+
+    let folders = [];
+    let subfolders = [];
+    let courses = [];
+
+    function showMsg(el, txt) {
+      el.textContent = txt;
+      el.classList.add('visible');
+    }
+
+    function hideMsg(el) {
+      el.textContent = '';
+      el.classList.remove('visible');
+    }
+
+    function computeCanPublish(user, data) {
+      if (!user || !data || data.banned === true) return false;
+      const role = String(data.role || data.grade || '').toLowerCase();
+      if (role === 'admin' || role === 'superadmin') return true;
+      const xp = Number(data.xp || data.points || 0);
+      if (xp >= 300) return true;
+      if (data.jspConfirmed === true || data.jspVerified === true || data.jspValide === true) return true;
+      if (Array.isArray(data.staffRoles) && data.staffRoles.includes('JSP Confirmé')) return true;
+      return false;
+    }
+
+    function updatePermissionsUI(user, data) {
+      canPublish = computeCanPublish(user, data);
+      if (!user) {
+        creatorStatusText.textContent = 'Connecte-toi avec 300 XP minimum ou le role JSP confirme pour ajouter des dossiers et cours.';
+        creatorForms.style.display = 'none';
+        courseCreatorBox.style.display = 'none';
+        return;
+      }
+
+      const xp = Number(data?.xp || data?.points || 0);
+      if (canPublish) {
+        creatorStatusText.textContent = `Acces de publication actif (${xp} XP / JSP confirme).`;
+        creatorForms.style.display = 'block';
+        courseCreatorBox.style.display = 'block';
+      } else {
+        creatorStatusText.textContent = `Tu as ${xp} XP. Il faut 300 XP minimum ou le role JSP confirme par l'admin pour publier.`;
+        creatorForms.style.display = 'none';
+        courseCreatorBox.style.display = 'none';
+      }
+    }
+
+    function syncFolderSelects() {
+      const optionsHtml = folders
+        .map((f) => `<option value="${f.id}">${f.jspLevel ? `[${f.jspLevel}] ` : ''}${f.name}</option>`)
+        .join('');
+
+      sfParent.innerHTML = optionsHtml || '<option value="">Aucun dossier</option>';
+      cFolder.innerHTML = optionsHtml || '<option value="">Aucun dossier</option>';
+      syncCourseSubfolderSelect();
+    }
+
+    function syncCourseSubfolderSelect() {
+      const parentId = cFolder.value;
+      const subs = subfolders.filter((s) => s.folderId === parentId);
+      cSubfolder.innerHTML = '<option value="">Aucun sous-dossier</option>' +
+        subs.map((s) => `<option value="${s.name.replace(/"/g, '&quot;')}">${s.name}</option>`).join('');
+    }
+
+    cFolder.addEventListener('change', syncCourseSubfolderSelect);
+
+    function renderFolders() {
+      const visibleFolders = folders.filter((f) => selectedLevel === 'ALL' || f.jspLevel === selectedLevel);
+      foldersListEl.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `folder-btn ${selectedFolderId === 'ALL' ? 'active' : ''}`;
+      allBtn.innerHTML = `<span>Tous les dossiers</span><span>${courses.length}</span>`;
+      allBtn.addEventListener('click', () => {
+        selectedFolderId = 'ALL';
+        selectedSubfolder = 'ALL';
+        renderAll();
+      });
+      foldersListEl.appendChild(allBtn);
+
+      if (!visibleFolders.length) {
+        const empty = document.createElement('div');
+        empty.className = 'res-empty';
+        empty.textContent = 'Aucun dossier pour ce filtre.';
+        foldersListEl.appendChild(empty);
+        return;
+      }
+
+      visibleFolders.forEach((f) => {
+        const count = courses.filter((c) => c.folderId === f.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `folder-btn ${selectedFolderId === f.id ? 'active' : ''}`;
+        btn.innerHTML = `<span>${f.jspLevel ? `[${f.jspLevel}] ` : ''}${f.name}</span><span>${count}</span>`;
+        btn.addEventListener('click', () => {
+          selectedFolderId = f.id;
+          selectedSubfolder = 'ALL';
+          renderAll();
+        });
+        foldersListEl.appendChild(btn);
+      });
+    }
+
+    function renderSubfolders() {
+      subfolderPillsEl.innerHTML = '';
+      const relevantSubs = selectedFolderId === 'ALL'
+        ? subfolders
+        : subfolders.filter((s) => s.folderId === selectedFolderId);
+
+      if (!relevantSubs.length) return;
+
+      const allSub = document.createElement('button');
+      allSub.type = 'button';
+      allSub.className = `sub-pill ${selectedSubfolder === 'ALL' ? 'active' : ''}`;
+      allSub.textContent = 'Tous sous-dossiers';
+      allSub.addEventListener('click', () => {
+        selectedSubfolder = 'ALL';
+        renderCourses();
+        renderSubfolders();
+      });
+      subfolderPillsEl.appendChild(allSub);
+
+      const uniqueNames = [...new Set(relevantSubs.map((s) => s.name))];
+      uniqueNames.forEach((name) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `sub-pill ${selectedSubfolder === name ? 'active' : ''}`;
+        pill.textContent = name;
+        pill.addEventListener('click', () => {
+          selectedSubfolder = name;
+          renderCourses();
+          renderSubfolders();
+        });
+        subfolderPillsEl.appendChild(pill);
+      });
+    }
+
+    function renderCourses() {
+      const currentFolderObj = folders.find((f) => f.id === selectedFolderId);
+      activeFolderTitle.textContent = currentFolderObj ? currentFolderObj.name : 'Tous les cours';
+
+      const filtered = courses.filter((c) => {
+        if (selectedLevel !== 'ALL' && c.jspLevel && c.jspLevel !== selectedLevel) return false;
+        if (selectedFolderId !== 'ALL' && c.folderId !== selectedFolderId) return false;
+        if (selectedSubfolder !== 'ALL' && (c.subfolder || '') !== selectedSubfolder) return false;
+        return true;
+      });
+
+      coursesCountEl.textContent = `${filtered.length} cours`;
+      coursesListEl.innerHTML = '';
+
+      if (!filtered.length) {
+        coursesListEl.innerHTML = '<div class="res-empty">Aucun cours dans cette selection.</div>';
+        return;
+      }
+
+      filtered.forEach((c) => {
+        const card = document.createElement('article');
+        card.className = 'course-card';
+
+        const badges = document.createElement('div');
+        badges.style.display = 'flex';
+        badges.style.gap = '0.4rem';
+        badges.style.flexWrap = 'wrap';
+
+        if (c.jspLevel) {
+          const b1 = document.createElement('span');
+          b1.className = 'ribbon-tag ribbon-pine';
+          b1.textContent = c.jspLevel;
+          badges.appendChild(b1);
+        }
+        if (c.subfolder) {
+          const b2 = document.createElement('span');
+          b2.className = 'ribbon-tag ribbon-gold';
+          b2.textContent = c.subfolder;
+          badges.appendChild(b2);
+        }
+
+        const h3 = document.createElement('h3');
+        h3.className = 'course-title';
+        h3.textContent = c.title || 'Cours';
+
+        const meta = document.createElement('div');
+        meta.className = 'course-meta';
+        meta.textContent = `Publie par ${c.authorPseudo || 'Membre'}`;
+
+        const p = document.createElement('p');
+        p.className = 'course-body';
+        p.textContent = c.content || '';
+
+        card.append(badges, h3, meta, p);
+
+        const attachments = [];
+        if (c.fileUrl) attachments.push({ name: 'Fichier / Lien joint', url: c.fileUrl });
+        if (Array.isArray(c.files)) {
+          c.files.forEach((f) => {
+            if (f && f.url) attachments.push({ name: f.name || 'Fichier', url: f.url });
+          });
+        }
+
+        if (attachments.length) {
+          const filesBox = document.createElement('div');
+          filesBox.className = 'files-list';
+          attachments.forEach((att) => {
+            const a = document.createElement('a');
+            a.className = 'file-link';
+            a.href = att.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = `📎 ${att.name}`;
+            filesBox.appendChild(a);
+          });
+          card.appendChild(filesBox);
+        }
+
+        coursesListEl.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderFolders();
+      renderSubfolders();
+      renderCourses();
+    }
+
+    document.querySelectorAll('#level-filters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedLevel = btn.dataset.level;
+        selectedFolderId = 'ALL';
+        selectedSubfolder = 'ALL';
+        document.querySelectorAll('#level-filters button').forEach((b) => {
+          b.className = b === btn ? 'btn btn-small' : 'btn btn-secondary btn-small';
+        });
+        renderAll();
+      });
+    });
+
+    folderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMsg(folderMsg);
+      fName.classList.remove('is-hint');
+      hintFName.classList.remove('visible');
+
+      if (!canPublish || !currentUser) return;
+      const name = fName.value.trim();
+      if (!name) {
+        fName.classList.add('is-hint');
+        hintFName.classList.add('visible');
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, 'ressources_dossiers'), {
+          name,
+          jspLevel: fJspLevel.value,
+          authorUid: currentUser.uid,
+          authorPseudo: currentPseudo,
+          createdAt: serverTimestamp()
+        });
+        fName.value = '';
+        showMsg(folderMsg, 'Dossier cree.');
+      } catch (err) {
+        showMsg(folderMsg, `Erreur : ${err.message || err}`);
+      }
+    });
+
+    subfolderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMsg(folderMsg);
+      sfName.classList.remove('is-hint');
+      hintSfName.classList.remove('visible');
+
+      if (!canPublish || !currentUser) return;
+      const parentId = sfParent.value;
+      const name = sfName.value.trim();
+      if (!parentId) {
+        showMsg(folderMsg, 'Cree d abord un dossier parent.');
+        return;
+      }
+      if (!name) {
+        sfName.classList.add('is-hint');
+        hintSfName.classList.add('visible');
+        return;
+      }
+
+      const parentFolder = folders.find((f) => f.id === parentId);
+      try {
+        await addDoc(collection(db, 'ressources_subfolders'), {
+          folderId: parentId,
+          jspLevel: parentFolder?.jspLevel || 'JSP1',
+          name,
+          authorUid: currentUser.uid,
+          authorPseudo: currentPseudo,
+          createdAt: serverTimestamp()
+        });
+        sfName.value = '';
+        showMsg(folderMsg, 'Sous-dossier cree.');
+      } catch (err) {
+        showMsg(folderMsg, `Erreur : ${err.message || err}`);
+      }
+    });
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    courseForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMsg(courseMsg);
+      cTitle.classList.remove('is-hint');
+      cContent.classList.remove('is-hint');
+      hintCTitle.classList.remove('visible');
+      hintCContent.classList.remove('visible');
+
+      if (!canPublish || !currentUser) return;
+      const title = cTitle.value.trim();
+      const content = cContent.value.trim();
+      let errFlag = false;
+
+      if (!title) {
+        cTitle.classList.add('is-hint');
+        hintCTitle.classList.add('visible');
+        errFlag = true;
+      }
+      if (!content) {
+        cContent.classList.add('is-hint');
+        hintCContent.classList.add('visible');
+        errFlag = true;
+      }
+      if (errFlag) {
+        showMsg(courseMsg, 'Complete le titre et le contenu du cours.');
+        return;
+      }
+
+      cSubmitBtn.disabled = true;
+      try {
+        const parentObj = folders.find((f) => f.id === cFolder.value);
+        const uploadedFiles = [];
+        const picked = Array.from(cFiles.files || []);
+
+        for (const file of picked) {
+          if (file.size <= 700 * 1024) {
+            const dataUrl = await readFileAsDataUrl(file);
+            uploadedFiles.push({ name: file.name, url: dataUrl });
+          }
+        }
+
+        await addDoc(collection(db, 'ressources'), {
+          title,
+          content,
+          folderId: cFolder.value || '',
+          jspLevel: parentObj?.jspLevel || 'JSP1',
+          subfolder: cSubfolder.value || '',
+          fileUrl: cFileUrl.value.trim(),
+          files: uploadedFiles,
+          authorUid: currentUser.uid,
+          authorPseudo: currentPseudo,
+          createdAt: serverTimestamp()
+        });
+
+        cTitle.value = '';
+        cContent.value = '';
+        cFileUrl.value = '';
+        cFiles.value = '';
+        showMsg(courseMsg, 'Cours publie.');
+      } catch (err) {
+        showMsg(courseMsg, `Erreur : ${err.message || err}`);
+      } finally {
+        cSubmitBtn.disabled = false;
+      }
+    });
+
+    onSnapshot(collection(db, 'ressources_dossiers'), (snap) => {
+      folders = snap.docs
+        .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+        .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+      syncFolderSelects();
+      renderAll();
+    });
+
+    onSnapshot(collection(db, 'ressources_subfolders'), (snap) => {
+      subfolders = snap.docs
+        .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+        .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+      syncCourseSubfolderSelect();
+      renderSubfolders();
+    });
+
+    onSnapshot(collection(db, 'ressources'), (snap) => {
+      courses = snap.docs
+        .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      renderAll();
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        currentPseudo = 'Membre';
+        updatePermissionsUI(null, null);
+        return;
+      }
+
+      currentPseudo = user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
+      let userData = null;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) {
+          userData = snap.data() || {};
+          currentPseudo = userData.pseudo || userData.prenom || currentPseudo;
+        }
+      } catch (_) {}
+
+      updatePermissionsUI(user, userData);
+    });
   </script>
 </body>
 </html>

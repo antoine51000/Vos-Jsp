@@ -4,13 +4,412 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin — Jeunes Sapeurs-Pompiers de France</title>
-  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
+    :root {
+      --bg: #120d10;
+      --surface: #1b1318;
+      --surface-2: #241920;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(251, 191, 36, 0.24);
+      --crimson: #e11d48;
+      --crimson-dark: #9f1239;
+      --pine: #15803d;
+      --pine-dark: #14532d;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --radius: 20px;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(21, 128, 61, 0.18), transparent 48%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .garland {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 12px;
+      background: #0d090b;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+      position: relative;
+      z-index: 50;
+    }
+
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .bulb:nth-child(3n + 1) {
+      background: #f43f5e;
+      box-shadow: 0 0 8px #f43f5e;
+    }
+
+    .bulb:nth-child(3n + 2) {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
+      }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1.35rem;
+      background: rgba(18, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 60;
+      display: none;
+    }
+
+    .nav-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 88vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 70;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .drawer nav a {
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .drawer nav a:hover {
+      background: var(--surface-2);
+      color: var(--gold-soft);
+    }
+
+    .profile-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.7rem;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-tag {
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      min-height: calc(100vh - 58px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      flex: 1;
+    }
+
+    .festive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fecdd3;
+    }
+
+    .ribbon-gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.42);
+      color: var(--gold-soft);
+    }
+
+    .ribbon-pine {
+      background: rgba(21, 128, 61, 0.25);
+      border-color: rgba(74, 222, 128, 0.38);
+      color: #bbf7d0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-small {
+      padding: 0.46rem 0.82rem;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: #0d090b;
+      border-top: 1px solid var(--border);
+      padding: 1.15rem 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .footer-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    /* Styles specifiques Admin */
     .adm-wrap {
       max-width: 1120px;
-      margin: 1.35rem auto 3.5rem;
+      margin: 0.35rem auto 2.5rem;
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
@@ -47,7 +446,6 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      font-family: inherit;
       font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
@@ -139,7 +537,6 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-2);
       color: var(--ink);
-      font-family: inherit;
       font-size: 0.88rem;
     }
 
@@ -244,7 +641,6 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--ink);
-      font-family: inherit;
       font-weight: 800;
       font-size: 0.82rem;
       padding: 0.5rem 0.85rem;
@@ -255,7 +651,7 @@
     .role-pick-btn.active {
       background: rgba(251, 191, 36, 0.18);
       border-color: var(--gold);
-      color: #fde68a;
+      color: var(--gold-soft);
     }
 
     .person-check-row {
@@ -344,7 +740,7 @@
     .app-chat-sender {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #fde68a;
+      color: var(--gold-soft);
       display: block;
       margin-bottom: 0.12rem;
     }
@@ -361,7 +757,6 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-2);
       color: var(--ink);
-      font-family: inherit;
       font-size: 0.84rem;
     }
 
@@ -383,7 +778,7 @@
       font-weight: 700;
       background: rgba(251, 191, 36, 0.14);
       border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
+      color: var(--gold-soft);
     }
   </style>
 </head>
@@ -467,7 +862,7 @@
           <header class="festive-card adm-header">
             <div>
               <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
-              <h1>Panneau <span>Administration</span></h1>
+              <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
               <p class="adm-sub">Gestion des membres, contenus, candidatures, compte a rebours et maintenance.</p>
             </div>
             <div class="adm-actions">
@@ -601,7 +996,7 @@
           <section class="festive-card adm-card" id="sec-recrut" style="display: none;">
             <div>
               <h2>Recrutement &amp; Candidatures</h2>
-              <p class="adm-sub">Ajoute un poste, consulte les candidatures et echange avec les candidats.</p>
+              <p class="adm-sub">Ajoute un poste, ferme un poste quand il est complet et gere les candidatures.</p>
             </div>
 
             <div class="adm-two">
@@ -1190,12 +1585,29 @@
         return;
       }
       roles.forEach((r) => {
+        const isClosed = r.closed === true;
         const row = document.createElement('div');
         row.className = 'adm-row';
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-title">${r.title || 'Poste'}</span><span class="adm-meta">${r.description || ''}</span>`;
+        info.innerHTML = `
+          <span class="adm-title">${r.title || 'Poste'} ${isClosed ? '• FERME' : '• OUVERT'}</span>
+          <span class="adm-meta">${r.description || ''}</span>
+        `;
+        const acts = document.createElement('div');
+        acts.className = 'adm-actions';
+
+        const toggleCloseBtn = document.createElement('button');
+        toggleCloseBtn.type = 'button';
+        toggleCloseBtn.className = isClosed ? 'btn btn-small' : 'btn btn-secondary btn-small';
+        toggleCloseBtn.textContent = isClosed ? 'Reouvrir' : 'Fermer';
+        toggleCloseBtn.addEventListener('click', async () => {
+          const nextClosed = !isClosed;
+          await updateDoc(doc(db, 'recrutement_postes', r.id), { closed: nextClosed });
+          notify(nextClosed ? `Poste « ${r.title || 'Poste'} » ferme.` : `Poste « ${r.title || 'Poste'} » reouvert.`);
+        });
+
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-secondary btn-small';
@@ -1204,7 +1616,9 @@
           await deleteDoc(doc(db, 'recrutement_postes', r.id));
           notify('Poste supprime.');
         });
-        top.append(info, del);
+
+        acts.append(toggleCloseBtn, del);
+        top.append(info, acts);
         row.appendChild(top);
         box.appendChild(row);
       });
@@ -1216,6 +1630,7 @@
       await addDoc(collection(db, 'recrutement_postes'), {
         title: document.getElementById('role-title').value.trim(),
         description: document.getElementById('role-desc').value.trim(),
+        closed: false,
         createdAt: serverTimestamp()
       });
       e.target.reset();

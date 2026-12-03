@@ -4,417 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recrutement — Jeunes Sapeurs-Pompiers de France</title>
+  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
-    :root {
-      --bg: #120d10;
-      --surface: #1b1318;
-      --surface-2: #241920;
-      --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(251, 191, 36, 0.24);
-      --crimson: #e11d48;
-      --crimson-dark: #9f1239;
-      --pine: #15803d;
-      --pine-dark: #14532d;
-      --gold: #fbbf24;
-      --gold-soft: #fde68a;
-      --radius: 20px;
-      --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(21, 128, 61, 0.18), transparent 48%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .garland {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 6px 12px;
-      background: #0d090b;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
-      position: relative;
-      z-index: 50;
-    }
-
-    .bulb {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
-    }
-
-    .bulb:nth-child(3n + 1) {
-      background: #f43f5e;
-      box-shadow: 0 0 8px #f43f5e;
-    }
-
-    .bulb:nth-child(3n + 2) {
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-    }
-
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    .flake {
-      position: absolute;
-      top: -12px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.72);
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh);
-      }
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.75rem 1.35rem;
-      background: rgba(18, 13, 16, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
-    .menu-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    .menu-btn span {
-      width: 18px;
-      height: 2px;
-      background: var(--ink);
-      border-radius: 999px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      font-size: 1.05rem;
-    }
-
-    .brand span {
-      color: var(--gold);
-    }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--gold);
-    }
-
-    .nav-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 60;
-      display: none;
-    }
-
-    .nav-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 290px;
-      max-width: 88vw;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      z-index: 70;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-      overflow-y: auto;
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-size: 1.3rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .drawer-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .drawer nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .drawer nav a {
-      padding: 0.55rem 0.75rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .drawer nav a:hover {
-      background: var(--surface-2);
-      color: var(--gold-soft);
-    }
-
-    .profile-widget {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.7rem;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-top: auto;
-    }
-
-    .profile-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-      color: #fff;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .profile-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .profile-name {
-      font-size: 0.88rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .profile-tag {
-      font-size: 0.72rem;
-      color: var(--gold-soft);
-      font-weight: 700;
-    }
-
-    .page-shell {
-      position: relative;
-      z-index: 10;
-      min-height: calc(100vh - 58px);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 1.25rem;
-      flex: 1;
-    }
-
-    .festive-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      box-shadow: var(--shadow);
-    }
-
-    .ribbon-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.26rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      background: rgba(225, 29, 72, 0.2);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #fecdd3;
-    }
-
-    .ribbon-gold {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: rgba(251, 191, 36, 0.42);
-      color: var(--gold-soft);
-    }
-
-    .ribbon-pine {
-      background: rgba(21, 128, 61, 0.25);
-      border-color: rgba(74, 222, 128, 0.38);
-      color: #bbf7d0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.68rem 1.15rem;
-      border-radius: 12px;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .btn-small {
-      padding: 0.46rem 0.82rem;
-      font-size: 0.8rem;
-      border-radius: 10px;
-    }
-
-    footer {
-      background: #0d090b;
-      border-top: 1px solid var(--border);
-      padding: 1.15rem 1.35rem;
-      margin-top: 2rem;
-    }
-
-    .footer-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.1rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold-soft);
-    }
-
-    /* Styles specifiques Recrutement */
     .rec-wrap {
       max-width: 980px;
-      margin: 0.35rem auto 2.5rem;
+      margin: 1.25rem auto 3rem;
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
@@ -453,6 +49,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.85rem;
       cursor: pointer;
@@ -505,6 +102,61 @@
       line-height: 1.45;
     }
 
+    .role-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.2rem;
+    }
+
+    .role-pick-card {
+      appearance: none;
+      text-align: left;
+      padding: 0.8rem 0.9rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: rgba(16, 14, 18, 0.62);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.15s ease;
+    }
+
+    .role-pick-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    .role-pick-card.is-selected {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.16);
+    }
+
+    .role-pick-card.is-closed {
+      opacity: 0.62;
+      border-color: rgba(244, 63, 94, 0.35);
+      cursor: not-allowed;
+    }
+
+    .role-pick-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .role-pick-state {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .role-pick-card.is-closed .role-pick-state {
+      color: #fda4af;
+    }
+
     .closed-notice {
       padding: 0.85rem 1rem;
       border-radius: 12px;
@@ -525,7 +177,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
     .form-group label {
@@ -543,14 +195,30 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-2);
       color: var(--ink);
+      font-family: inherit;
       font-size: 0.9rem;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--gold);
+    .form-group input.has-error,
+    .form-group select.has-error,
+    .form-group textarea.has-error {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fda4af;
+      padding: 0.35rem 0.55rem;
+      border-radius: 8px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+    }
+
+    .field-error.visible {
+      display: block;
     }
 
     .my-apps-list {
@@ -673,10 +341,19 @@
     }
 
     .rec-feedback {
-      margin-top: 0.75rem;
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--gold-soft);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: none;
+    }
+
+    .rec-feedback.visible {
+      display: block;
     }
 
     .rec-empty {
@@ -782,27 +459,29 @@
             Ce poste est actuellement ferme : nous ne prenons plus personne sur ce poste pour le moment. Choisis un autre poste ouvert.
           </div>
 
-          <form id="app-form">
+          <form id="app-form" novalidate>
             <div class="form-group">
               <label for="app-name">Prenom / Pseudo</label>
-              <input type="text" id="app-name" required placeholder="Ton prenom ou pseudo">
+              <input type="text" id="app-name" placeholder="Ton prenom ou pseudo">
+              <div class="field-error" id="err-name">Indique ton prenom ou pseudo.</div>
             </div>
 
             <div class="form-group">
               <label for="app-contact">Contact (Email ou Discord)</label>
-              <input type="text" id="app-contact" required placeholder="ex. : prenom@email.com ou pseudo_discord">
+              <input type="text" id="app-contact" placeholder="ex. : prenom@email.com ou pseudo_discord">
+              <div class="field-error" id="err-contact">Indique un moyen de contact valide.</div>
             </div>
 
             <div class="form-group">
-              <label for="app-role">Poste souhaite</label>
-              <select id="app-role" required>
-                <option value="">Chargement des postes...</option>
-              </select>
+              <label>Poste souhaite</label>
+              <div class="role-picker-grid" id="role-picker-grid"></div>
+              <input type="hidden" id="app-role">
+              <div class="field-error" id="err-role">Selectionne un poste ouvert.</div>
             </div>
 
             <div class="form-group">
               <label for="app-jsp-level">Ton niveau / parcours JSP ou secourisme</label>
-              <select id="app-jsp-level" required>
+              <select id="app-jsp-level">
                 <option value="JSP 1">JSP 1</option>
                 <option value="JSP 2">JSP 2</option>
                 <option value="JSP 3">JSP 3</option>
@@ -815,12 +494,14 @@
 
             <div class="form-group">
               <label for="app-availability">Tes disponibilites hebdomadaires</label>
-              <input type="text" id="app-availability" required placeholder="Ex. : Mercredi apres-midi et week-end">
+              <input type="text" id="app-availability" placeholder="Ex. : Mercredi apres-midi et week-end">
+              <div class="field-error" id="err-availability">Precise tes disponibilites.</div>
             </div>
 
             <div class="form-group">
               <label for="app-motivation">Motivation et experience</label>
-              <textarea id="app-motivation" rows="4" required placeholder="Explique pourquoi tu veux rejoindre l'equipe et ce que tu peux apporter..."></textarea>
+              <textarea id="app-motivation" rows="4" placeholder="Explique pourquoi tu veux rejoindre l'equipe et ce que tu peux apporter..."></textarea>
+              <div class="field-error" id="err-motivation">Ecris un petit message de motivation.</div>
             </div>
 
             <button type="submit" id="app-submit-btn" class="btn">Envoyer ma candidature</button>
@@ -882,12 +563,26 @@
     };
 
     const rolesGrid = document.getElementById('roles-grid');
-    const roleSelect = document.getElementById('app-role');
+    const rolePickerGrid = document.getElementById('role-picker-grid');
+    const roleHiddenInput = document.getElementById('app-role');
     const closedNotice = document.getElementById('closed-role-notice');
     const appSubmitBtn = document.getElementById('app-submit-btn');
     const appForm = document.getElementById('app-form');
     const appFeedback = document.getElementById('app-feedback');
     const myAppsList = document.getElementById('my-apps-list');
+
+    const nameInput = document.getElementById('app-name');
+    const contactInput = document.getElementById('app-contact');
+    const availInput = document.getElementById('app-availability');
+    const motivInput = document.getElementById('app-motivation');
+
+    const errs = {
+      name: document.getElementById('err-name'),
+      contact: document.getElementById('err-contact'),
+      role: document.getElementById('err-role'),
+      availability: document.getElementById('err-availability'),
+      motivation: document.getElementById('err-motivation')
+    };
 
     const FALLBACK_ROLES = [
       { id: 'def-1', title: 'Moderateur / Moderatrice', description: 'Veiller au respect des regles, accompagner les membres et moderer les discussions.', closed: false },
@@ -915,10 +610,20 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    function clearFieldErrors() {
+      [nameInput, contactInput, availInput, motivInput].forEach((el) => el.classList.remove('has-error'));
+      Object.values(errs).forEach((el) => el.classList.remove('visible'));
+    }
+
+    function showFeedback(msg) {
+      appFeedback.textContent = msg;
+      appFeedback.classList.add('visible');
+    }
+
     function isSelectedRoleClosed() {
-      const chosen = roleSelect.value;
+      const chosen = roleHiddenInput.value.trim();
       if (!chosen) return false;
-      const found = rolesData.find((r) => (r.title || '').trim() === chosen.trim());
+      const found = rolesData.find((r) => (r.title || '').trim() === chosen);
       return Boolean(found && found.closed === true);
     }
 
@@ -929,7 +634,38 @@
       appSubmitBtn.textContent = closed ? 'Poste ferme (candidatures closes)' : 'Envoyer ma candidature';
     }
 
-    roleSelect.addEventListener('change', syncClosedRoleState);
+    function selectRole(title, closed) {
+      if (closed) {
+        closedNotice.classList.add('visible');
+        return;
+      }
+      roleHiddenInput.value = title;
+      errs.role.classList.remove('visible');
+      renderRolePicker();
+      syncClosedRoleState();
+    }
+
+    function renderRolePicker() {
+      const list = rolesData.length ? rolesData : FALLBACK_ROLES;
+      rolePickerGrid.innerHTML = '';
+
+      list.forEach((r) => {
+        const title = r.title || 'Poste';
+        const closed = r.closed === true;
+        const selected = !closed && roleHiddenInput.value === title;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `role-pick-card ${selected ? 'is-selected' : ''} ${closed ? 'is-closed' : ''}`;
+        btn.disabled = closed;
+        btn.innerHTML = `
+          <span class="role-pick-title">${title}</span>
+          <span class="role-pick-state">${closed ? 'Ferme — recrutement clos' : (selected ? 'Selectionne' : 'Cliquer pour choisir')}</span>
+        `;
+        btn.addEventListener('click', () => selectRole(title, closed));
+        rolePickerGrid.appendChild(btn);
+      });
+    }
 
     function renderRolesAndSelect() {
       const list = rolesData.length ? rolesData : FALLBACK_ROLES;
@@ -960,7 +696,9 @@
         btn.textContent = closed ? 'Recrutement ferme' : 'Postuler';
         btn.addEventListener('click', () => {
           if (closed) return;
-          roleSelect.value = r.title || '';
+          roleHiddenInput.value = r.title || '';
+          errs.role.classList.remove('visible');
+          renderRolePicker();
           syncClosedRoleState();
           switchTab('candidature');
         });
@@ -969,20 +707,12 @@
         rolesGrid.appendChild(card);
       });
 
-      const prevVal = roleSelect.value;
-      roleSelect.innerHTML = '<option value="">Choisis un poste...</option>';
-      list.forEach((r) => {
-        const title = r.title || 'Poste';
-        const closed = r.closed === true;
-        const opt = document.createElement('option');
-        opt.value = title;
-        opt.textContent = closed ? `${title} (Ferme — recrutement clos)` : title;
-        opt.dataset.closed = closed ? '1' : '0';
-        roleSelect.appendChild(opt);
-      });
-      if (prevVal && list.some((r) => (r.title || '') === prevVal)) {
-        roleSelect.value = prevVal;
+      const currentClosed = list.find((r) => (r.title || '') === roleHiddenInput.value && r.closed === true);
+      if (currentClosed) {
+        roleHiddenInput.value = '';
       }
+
+      renderRolePicker();
       syncClosedRoleState();
     }
 
@@ -1148,28 +878,67 @@
       });
     }
 
+    [nameInput, contactInput, availInput, motivInput].forEach((inp) => {
+      inp.addEventListener('input', () => {
+        inp.classList.remove('has-error');
+        if (inp === nameInput) errs.name.classList.remove('visible');
+        if (inp === contactInput) errs.contact.classList.remove('visible');
+        if (inp === availInput) errs.availability.classList.remove('visible');
+        if (inp === motivInput) errs.motivation.classList.remove('visible');
+      });
+    });
+
     appForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearFieldErrors();
+      appFeedback.classList.remove('visible');
+
       if (isSelectedRoleClosed()) {
         syncClosedRoleState();
-        appFeedback.textContent = 'Ce poste est ferme : impossible d envoyer une candidature.';
+        showFeedback('Ce poste est ferme : impossible d envoyer une candidature.');
         return;
       }
 
-      const applicantName = document.getElementById('app-name').value.trim();
-      const contact = document.getElementById('app-contact').value.trim();
-      const roleTitle = roleSelect.value.trim();
+      const applicantName = nameInput.value.trim();
+      const contact = contactInput.value.trim();
+      const roleTitle = roleHiddenInput.value.trim();
       const jspLevel = document.getElementById('app-jsp-level').value;
-      const availability = document.getElementById('app-availability').value.trim();
-      const motivation = document.getElementById('app-motivation').value.trim();
+      const availability = availInput.value.trim();
+      const motivation = motivInput.value.trim();
 
-      if (!applicantName || !contact || !roleTitle || !availability || !motivation) {
-        appFeedback.textContent = 'Merci de remplir tous les champs.';
+      let hasError = false;
+      if (!applicantName) {
+        nameInput.classList.add('has-error');
+        errs.name.classList.add('visible');
+        hasError = true;
+      }
+      if (!contact) {
+        contactInput.classList.add('has-error');
+        errs.contact.classList.add('visible');
+        hasError = true;
+      }
+      if (!roleTitle) {
+        errs.role.classList.add('visible');
+        hasError = true;
+      }
+      if (!availability) {
+        availInput.classList.add('has-error');
+        errs.availability.classList.add('visible');
+        hasError = true;
+      }
+      if (!motivation) {
+        motivInput.classList.add('has-error');
+        errs.motivation.classList.add('visible');
+        hasError = true;
+      }
+
+      if (hasError) {
+        showFeedback('Merci de remplir tous les champs marques en rouge.');
         return;
       }
 
       appSubmitBtn.disabled = true;
-      appFeedback.textContent = 'Envoi en cours...';
+      showFeedback('Envoi en cours...');
 
       try {
         await addDoc(collection(db, 'candidatures'), {
@@ -1186,10 +955,12 @@
           createdAt: serverTimestamp()
         });
         appForm.reset();
+        roleHiddenInput.value = '';
+        renderRolePicker();
         syncClosedRoleState();
-        appFeedback.textContent = 'Candidature envoyee avec succes !';
+        showFeedback('Candidature envoyee avec succes.');
       } catch (err) {
-        appFeedback.textContent = `Erreur lors de l envoi : ${err.message || err}`;
+        showFeedback(`Erreur lors de l envoi : ${err.message || err}`);
         syncClosedRoleState();
       }
     });
@@ -1213,11 +984,9 @@
         const pSnap = await getDoc(doc(db, 'users', user.uid));
         if (pSnap.exists()) {
           currentUserProfile = pSnap.data() || {};
-          const nameInput = document.getElementById('app-name');
           if (nameInput && !nameInput.value) {
             nameInput.value = currentUserProfile.pseudo || currentUserProfile.prenom || user.displayName || '';
           }
-          const contactInput = document.getElementById('app-contact');
           if (contactInput && !contactInput.value && user.email) {
             contactInput.value = user.email;
           }

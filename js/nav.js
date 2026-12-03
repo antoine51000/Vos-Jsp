@@ -1,21 +1,50 @@
 import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const scriptEl = document.querySelector('script[type="module"][src*="nav.js"]');
-const activeHref = (scriptEl && scriptEl.dataset.active) || (window.location.pathname.split('/').pop() || 'index.html');
-const logoutRedirect = (scriptEl && scriptEl.dataset.logoutRedirect) || activeHref || 'index.html';
+const drawer = document.getElementById('drawer');
+const backdrop = document.getElementById('nav-backdrop');
+const openBtn = document.getElementById('menu-open');
+const closeBtn = document.getElementById('menu-close');
 
-const NAV_LINKS = [
-  { href: 'index.html', label: 'Accueil' },
-  { href: 'actus.html', label: 'Actualités' },
-  { href: 'galerie.html', label: 'Galerie' },
-  { href: 'proposer.html', label: 'Proposer' },
-  { href: 'a-propos.html', label: 'À propos' },
-  { href: 'forum.html', label: 'Forum' },
-  { href: 'profil.html', label: 'Profil' },
-  { href: 'contester.html', label: 'Contester' }
-];
+function closeDrawer() {
+  if (drawer) drawer.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('open');
+}
+
+if (openBtn && drawer && backdrop) {
+  openBtn.addEventListener('click', () => {
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+  });
+}
+if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+if (backdrop) backdrop.addEventListener('click', closeDrawer);
+if (drawer) {
+  drawer.querySelectorAll('nav a').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+}
+
+const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+if (drawer) {
+  drawer.querySelectorAll('nav a').forEach((link) => {
+    const href = (link.getAttribute('href') || '').split('/').pop();
+    if (href && href === currentFile) link.classList.add('active');
+  });
+}
+
+const topAuthBtn = document.getElementById('top-auth-btn');
+const profileBox = document.getElementById('drawer-profile-box');
+const profileAvatar = document.getElementById('drawer-profile-avatar');
+const profileName = document.getElementById('drawer-profile-name');
+const profileRole = document.getElementById('drawer-profile-role');
+const drawerAuthBtn = document.getElementById('drawer-auth-btn');
+const drawerLogoutBtn = document.getElementById('drawer-logout-btn');
+const drawerAdminLink = document.getElementById('drawer-admin-link');
+const drawerMailLink = document.getElementById('drawer-mail-link');
+
+let userUnsub = null;
 
 function getInitials(label) {
   const clean = String(label || 'JS')
@@ -25,157 +54,80 @@ function getInitials(label) {
   return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : clean.slice(0, 2).toUpperCase();
 }
 
-function mountNavMarkup() {
-  const mount = document.createElement('div');
-  mount.id = 'site-nav-root';
+function formatAdminPseudo(d, fallback) {
+  const raw = (d && (d.prenom || d.pseudo || d.displayName)) || fallback || 'Membre';
+  const first = String(raw).replace(/^\s*\[[^\]]+\]\s*/g, '').trim().split(/\s+/)[0] || 'Membre';
+  return `[ ADMIN ] ${first}`;
+}
 
-  const navItemsHtml = NAV_LINKS.map((item) => {
-    const cls = item.href === activeHref ? ' class="active"' : '';
-    return `<a href="${item.href}"${cls}>${item.label}</a>`;
-  }).join('\n      ');
-
-  const adminCls = activeHref === 'admin.html' ? ' class="active"' : '';
-  const mailCls = activeHref === 'mail.html' ? ' class="active"' : '';
-  const loginCls = activeHref === 'login.html' ? ' active' : '';
-
-  mount.innerHTML = `
-    <div class="topbar">
-      <div class="topbar-left">
-        <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <a href="index.html" class="brand">
-          <span class="brand-dot"></span>
-          <div>VOS <span>JSP</span></div>
-        </a>
-      </div>
-      <div id="topbar-right-slot" style="display: flex; align-items: center; gap: 0.5rem;"></div>
-    </div>
-
-    <div class="nav-backdrop" id="nav-backdrop"></div>
-
-    <aside class="drawer" id="drawer">
-      <div class="drawer-header">
-        <a href="index.html" class="brand" style="box-shadow:none; border:none; padding:0.25rem;">
-          <span class="brand-dot"></span>
-          <div>VOS <span>JSP</span></div>
-        </a>
-        <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
-      </div>
-
-      <div class="drawer-label">Navigation</div>
-      <nav>
-        ${navItemsHtml}
-        <a href="admin.html" id="drawer-admin-link"${adminCls} style="display: none;">Panel Admin</a>
-        <a href="mail.html" id="drawer-mail-link"${mailCls} style="display: none;">Messagerie Admin</a>
-      </nav>
-
-      <div id="drawer-profile-box" class="profile-widget" style="display: none;">
-        <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
-        <div class="profile-meta">
-          <strong class="profile-name" id="drawer-profile-name"></strong>
-          <span class="profile-tag" id="drawer-profile-role">membre</span>
-        </div>
-      </div>
-
-      <a href="login.html" id="drawer-auth-btn" class="btn${loginCls}">Connexion</a>
-      <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Déconnexion</button>
-    </aside>
-  `;
-
-  document.body.prepend(mount);
-
-  const drawer = document.getElementById('drawer');
-  const backdrop = document.getElementById('nav-backdrop');
-  const openBtn = document.getElementById('menu-open');
-  const closeBtn = document.getElementById('menu-close');
-
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    backdrop.classList.remove('open');
+function paintAvatar(el, src, pseudo) {
+  if (!el) return;
+  el.innerHTML = '';
+  if (src) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = pseudo || 'Avatar';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;';
+    el.appendChild(img);
+  } else {
+    el.textContent = getInitials(pseudo);
   }
+}
 
-  openBtn.addEventListener('click', () => {
-    drawer.classList.add('open');
-    backdrop.classList.add('open');
-  });
-  closeBtn.addEventListener('click', closeDrawer);
-  backdrop.addEventListener('click', closeDrawer);
-  drawer.querySelectorAll('nav a').forEach((link) => {
-    link.addEventListener('click', closeDrawer);
+if (drawerLogoutBtn) {
+  drawerLogoutBtn.addEventListener('click', async () => {
+    await signOut(auth);
+    window.location.replace('login.html');
   });
 }
 
-mountNavMarkup();
-
-const profileBox = document.getElementById('drawer-profile-box');
-const profileAvatar = document.getElementById('drawer-profile-avatar');
-const profileName = document.getElementById('drawer-profile-name');
-const profileRole = document.getElementById('drawer-profile-role');
-const authBtn = document.getElementById('drawer-auth-btn');
-const logoutBtn = document.getElementById('drawer-logout-btn');
-const adminLink = document.getElementById('drawer-admin-link');
-const mailLink = document.getElementById('drawer-mail-link');
-
-let userUnsub = null;
-
-function applyUserState(user, data = {}) {
-  if (!user) {
-    profileBox.style.display = 'none';
-    logoutBtn.style.display = 'none';
-    adminLink.style.display = 'none';
-    mailLink.style.display = 'none';
-    authBtn.style.display = 'inline-flex';
-    return;
-  }
-
-  const isBanned = data.banned === true;
-  const rawRole = String(data.role || data.grade || 'membre').toLowerCase();
-  const isAdmin = !isBanned && (rawRole === 'admin' || rawRole === 'superadmin' || rawRole.includes('admin'));
-  const pseudo = data.pseudo || user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
-  const roleLabel = isBanned ? 'banni' : (rawRole === 'superadmin' ? 'superadmin' : (isAdmin ? 'admin' : 'membre'));
-
-  profileName.textContent = pseudo;
-  profileAvatar.textContent = getInitials(pseudo);
-  profileRole.textContent = roleLabel;
-  profileRole.className = isAdmin ? 'profile-tag admin' : 'profile-tag';
-  adminLink.style.display = isAdmin ? 'block' : 'none';
-  mailLink.style.display = isAdmin ? 'block' : 'none';
-  profileBox.style.display = 'flex';
-  authBtn.style.display = 'none';
-  logoutBtn.style.display = 'inline-flex';
-}
-
-logoutBtn.addEventListener('click', async () => {
-  await signOut(auth);
-  window.location.replace(logoutRedirect);
-});
-
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, (user) => {
   if (userUnsub) {
     userUnsub();
     userUnsub = null;
   }
 
   if (!user) {
-    applyUserState(null);
+    if (topAuthBtn) {
+      topAuthBtn.textContent = 'Connexion';
+      topAuthBtn.href = 'login.html';
+    }
+    if (profileBox) profileBox.style.display = 'none';
+    if (drawerLogoutBtn) drawerLogoutBtn.style.display = 'none';
+    if (drawerAdminLink) drawerAdminLink.style.display = 'none';
+    if (drawerMailLink) drawerMailLink.style.display = 'none';
+    if (drawerAuthBtn) drawerAuthBtn.style.display = 'inline-flex';
     return;
   }
 
-  applyUserState(user, {});
+  if (topAuthBtn) {
+    topAuthBtn.textContent = 'Mon profil';
+    topAuthBtn.href = 'profil.html';
+  }
+  if (drawerAuthBtn) drawerAuthBtn.style.display = 'none';
+  if (drawerLogoutBtn) drawerLogoutBtn.style.display = 'inline-flex';
 
-  try {
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (snap.exists()) {
-      applyUserState(user, snap.data() || {});
-    }
-  } catch (_) {}
+  const fallback = user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
 
   userUnsub = onSnapshot(doc(db, 'users', user.uid), (snap) => {
-    if (snap.exists()) {
-      applyUserState(user, snap.data() || {});
+    const d = snap.exists() ? (snap.data() || {}) : {};
+    if (d.banned === true && currentFile !== 'ban.html') {
+      window.location.replace('ban.html');
+      return;
     }
-  }, () => {});
+
+    const r = String(d.role || d.grade || 'membre').toLowerCase();
+    const isAdmin = r === 'admin' || r === 'superadmin';
+    const pseudo = isAdmin ? formatAdminPseudo(d, fallback) : (d.pseudo || fallback);
+
+    if (profileBox) profileBox.style.display = 'flex';
+    paintAvatar(profileAvatar, d.photoDataUrl || '', pseudo);
+    if (profileName) profileName.textContent = pseudo;
+    if (profileRole) {
+      profileRole.textContent = r === 'superadmin' ? 'superadmin' : (isAdmin ? 'admin' : 'membre');
+      profileRole.className = isAdmin ? 'profile-tag admin' : 'profile-tag';
+    }
+    if (drawerAdminLink) drawerAdminLink.style.display = isAdmin ? 'block' : 'none';
+    if (drawerMailLink) drawerMailLink.style.display = isAdmin ? 'block' : 'none';
+  });
 });

@@ -94,7 +94,7 @@
       }
     }
 
-    /* Niche interieure revelee quand la porte s'ouvre */
+    /* Niche interieure revelee quand la porte pivote */
     .door-slot {
       position: relative;
       width: 100%;
@@ -156,9 +156,9 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
-    .door-leaf:hover:not(:disabled) {
+    .door-leaf:hover {
       border-color: var(--gold);
-      filter: brightness(1.1);
+      filter: brightness(1.08);
     }
 
     .door-leaf.swing-open {
@@ -168,9 +168,8 @@
     }
 
     .door-leaf.locked {
-      opacity: 0.44;
-      cursor: not-allowed;
-      background: rgba(15, 12, 18, 0.72);
+      opacity: 0.52;
+      background: rgba(15, 12, 18, 0.78);
     }
 
     .chalet-door-num {
@@ -310,7 +309,7 @@
         </div>
         <div class="hero-pills">
           <span class="ribbon-tag ribbon-gold" id="stat-points">0 pts</span>
-          <span class="ribbon-tag ribbon-pine" id="stat-opened">0 / 24 ouverts</span>
+          <span class="ribbon-tag ribbon-pine" id="stat-opened">0 / 24 recuperes</span>
         </div>
       </section>
 
@@ -319,13 +318,10 @@
           <div>
             <h2 style="margin: 0;">Calendrier de l'Avent</h2>
             <p class="muted" style="margin: 0.2rem 0 0; font-size: 0.88rem;">
-              Clique sur la porte du jour pour l'ouvrir.
+              Clique sur une porte pour l'ouvrir, et reclique dessus pour la refermer.
             </p>
           </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" id="reset-doors-btn" class="btn btn-secondary btn-small">Refermer les cases</button>
-            <a href="ressources.html" class="btn btn-secondary btn-small">Ressources JSP</a>
-          </div>
+          <a href="ressources.html" class="btn btn-secondary btn-small">Ressources JSP</a>
         </div>
 
         <div class="chalet-board">
@@ -348,10 +344,10 @@
           <span class="ribbon-tag ribbon-pine">Recompenses</span>
           <h3 style="margin: 0.5rem 0 0.25rem;">Ce que tu as debloque</h3>
           <p class="muted" style="margin: 0; font-size: 0.88rem;">
-            Historique de tes portes ouvertes et points cumules.
+            Historique de tes recompenses recuperees et points cumules.
           </p>
           <ul class="loot-list" id="loot-list">
-            <li class="muted">Aucune porte ouverte pour le moment.</li>
+            <li class="muted">Aucune recompense recuperee pour le moment.</li>
           </ul>
         </div>
 
@@ -445,8 +441,8 @@
       24: { title: "Porte Speciale Noel JSP", pts: 250, desc: "Recompense finale : +250 points et badge Noel 2026." }
     };
 
-    const STORAGE_DAYS_KEY = 'jsp_chalet_days_v3';
-    const STORAGE_PTS_KEY = 'jsp_chalet_pts_v3';
+    const STORAGE_CLAIMED_KEY = 'jsp_chalet_claimed_v4';
+    const STORAGE_PTS_KEY = 'jsp_chalet_pts_v4';
 
     const facadeGrid = document.getElementById('facade-grid');
     const statPoints = document.getElementById('stat-points');
@@ -456,23 +452,23 @@
     const rewardPts = document.getElementById('reward-pts');
     const rewardDesc = document.getElementById('reward-desc');
     const lootList = document.getElementById('loot-list');
-    const resetDoorsBtn = document.getElementById('reset-doors-btn');
 
     const now = new Date();
     const maxDay = now.getMonth() === 11 ? now.getDate() : 24;
 
     let currentUser = null;
-    let openedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_DAYS_KEY) || '[]'));
+    let claimedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_CLAIMED_KEY) || '[]'));
+    let openDoorDays = new Set(); // Par defaut toutes les portes sont fermees
     let pointsTotal = Number(localStorage.getItem(STORAGE_PTS_KEY) || '0');
 
     function refreshSummary() {
       statPoints.textContent = `${pointsTotal} pts`;
-      statOpened.textContent = `${openedDays.size} / 24 ouverts`;
+      statOpened.textContent = `${claimedDays.size} / 24 recuperes`;
 
-      const list = Array.from(openedDays).sort((a, b) => a - b);
+      const list = Array.from(claimedDays).sort((a, b) => a - b);
       lootList.innerHTML = '';
       if (!list.length) {
-        lootList.innerHTML = '<li class="muted">Aucune porte ouverte pour le moment.</li>';
+        lootList.innerHTML = '<li class="muted">Aucune recompense recuperee pour le moment.</li>';
         return;
       }
       list.forEach((d) => {
@@ -483,71 +479,78 @@
       });
     }
 
-    function displayReward(day) {
-      const item = REWARDS[day] || { title: `Recompense du ${day}`, pts: 50, desc: "Recompense debloquee." };
-      rewardTitle.textContent = `Jour ${day} — ${item.title}`;
-      rewardPts.textContent = `+${item.pts} pts`;
-      rewardDesc.textContent = item.desc;
+    function showPanel(title, ptsText, desc) {
+      rewardTitle.textContent = title;
+      rewardPts.textContent = ptsText;
+      rewardDesc.textContent = desc;
       rewardPanel.style.display = 'block';
     }
 
-    async function openDoor(day, leafEl) {
-      if (day > maxDay) return;
+    async function handleDoorClick(day, leafEl) {
+      // Case pas encore a la date
+      if (day > maxDay) {
+        showPanel(
+          `Jour ${day} — Porte fermee`,
+          `${day} decembre`,
+          `Cette case n'est pas encore disponible : elle ouvrira le ${day} decembre.`
+        );
+        return;
+      }
+
+      // Si la porte est deja ouverte, recliquer dessus la referme
+      if (openDoorDays.has(day)) {
+        openDoorDays.delete(day);
+        if (leafEl) leafEl.classList.remove('swing-open');
+        return;
+      }
+
+      // Sinon on ouvre la porte
+      openDoorDays.add(day);
+      if (leafEl) leafEl.classList.add('swing-open');
+
       const item = REWARDS[day] || { title: `Recompense du ${day}`, pts: 50, desc: "Recompense debloquee." };
 
-      if (leafEl) {
-        leafEl.classList.add('swing-open');
-        const tagEl = leafEl.querySelector('.chalet-door-tag');
-        if (tagEl) tagEl.textContent = 'OUVERT';
+      // Deja recuperee auparavant : pas de double gain + message clair
+      if (claimedDays.has(day)) {
+        showPanel(
+          `Jour ${day} — Deja recupere`,
+          'Deja recupere',
+          `Tu as deja recupere la recompense du jour ${day} (${item.title}). Reclique sur la porte pour la refermer.`
+        );
+        return;
       }
 
-      if (!openedDays.has(day)) {
-        openedDays.add(day);
-        pointsTotal += item.pts;
-        localStorage.setItem(STORAGE_DAYS_KEY, JSON.stringify(Array.from(openedDays)));
-        localStorage.setItem(STORAGE_PTS_KEY, String(pointsTotal));
-
-        if (currentUser) {
-          const payload = {
-            adventPoints: increment(item.pts),
-            adventOpenedDays: arrayUnion(day)
-          };
-          if (item.title.startsWith('Badge') || item.title.startsWith('Titre')) {
-            payload.adventBadges = arrayUnion(item.title);
-          }
-          await setDoc(doc(db, 'users', currentUser.uid), payload, { merge: true }).catch(() => {});
-        }
-
-        refreshSummary();
-      }
-
-      displayReward(day);
-    }
-
-    async function closeAllDoors() {
-      openedDays.clear();
-      pointsTotal = 0;
-      localStorage.setItem(STORAGE_DAYS_KEY, '[]');
-      localStorage.setItem(STORAGE_PTS_KEY, '0');
-      rewardPanel.style.display = 'none';
+      // Premiere recuperation
+      claimedDays.add(day);
+      pointsTotal += item.pts;
+      localStorage.setItem(STORAGE_CLAIMED_KEY, JSON.stringify(Array.from(claimedDays)));
+      localStorage.setItem(STORAGE_PTS_KEY, String(pointsTotal));
 
       if (currentUser) {
-        await setDoc(doc(db, 'users', currentUser.uid), {
-          adventPoints: 0,
-          adventOpenedDays: [],
-          adventBadges: []
-        }, { merge: true }).catch(() => {});
+        const payload = {
+          adventPoints: increment(item.pts),
+          adventOpenedDays: arrayUnion(day)
+        };
+        if (item.title.startsWith('Badge') || item.title.startsWith('Titre')) {
+          payload.adventBadges = arrayUnion(item.title);
+        }
+        await setDoc(doc(db, 'users', currentUser.uid), payload, { merge: true }).catch(() => {});
       }
 
-      renderDoors();
       refreshSummary();
+      showPanel(
+        `Jour ${day} — ${item.title}`,
+        `+${item.pts} pts`,
+        `${item.desc} Reclique sur la porte pour la refermer.`
+      );
     }
 
     function renderDoors() {
       facadeGrid.innerHTML = '';
       for (let day = 1; day <= 24; day++) {
         const isUnlocked = day <= maxDay;
-        const isOpened = openedDays.has(day);
+        const isOpen = openDoorDays.has(day);
+        const isClaimed = claimedDays.has(day);
         const pts = (REWARDS[day] && REWARDS[day].pts) || 50;
 
         const slot = document.createElement('div');
@@ -556,31 +559,26 @@
         const inside = document.createElement('div');
         inside.className = 'door-inside';
         inside.innerHTML = `
-          <span class="door-inside-num">+${pts}</span>
-          <span class="door-inside-tag">PTS</span>
+          <span class="door-inside-num">${isClaimed ? 'OK' : `+${pts}`}</span>
+          <span class="door-inside-tag">${isClaimed ? 'RECUPERE' : 'PTS'}</span>
         `;
 
         const leaf = document.createElement('button');
         leaf.type = 'button';
-        leaf.className = `door-leaf ${isOpened ? 'swing-open' : ''} ${!isUnlocked ? 'locked' : ''}`;
-        leaf.disabled = !isUnlocked;
+        leaf.className = `door-leaf ${isOpen ? 'swing-open' : ''} ${!isUnlocked ? 'locked' : ''}`;
 
-        const tagText = isOpened ? 'OUVERT' : (isUnlocked ? 'OUVRIR' : `${day} DEC`);
+        const tagText = !isUnlocked ? `${day} DEC` : (isClaimed ? 'RECUPERE' : 'OUVRIR');
         leaf.innerHTML = `
           <span class="chalet-door-num">${day}</span>
           <span class="chalet-door-tag">${tagText}</span>
         `;
 
-        leaf.addEventListener('click', () => openDoor(day, leaf));
+        leaf.addEventListener('click', () => handleDoorClick(day, leaf));
 
         slot.appendChild(inside);
         slot.appendChild(leaf);
         facadeGrid.appendChild(slot);
       }
-    }
-
-    if (resetDoorsBtn) {
-      resetDoorsBtn.addEventListener('click', closeAllDoors);
     }
 
     onAuthStateChanged(auth, async (user) => {
@@ -592,9 +590,11 @@
           const d = snap.data() || {};
           if (typeof d.adventPoints === 'number') pointsTotal = d.adventPoints;
           if (Array.isArray(d.adventOpenedDays)) {
-            openedDays = new Set(d.adventOpenedDays.map(Number));
+            d.adventOpenedDays.forEach((n) => claimedDays.add(Number(n)));
           }
-          localStorage.setItem(STORAGE_DAYS_KEY, JSON.stringify(Array.from(openedDays)));
+          // Les portes restent fermees par defaut
+          openDoorDays.clear();
+          localStorage.setItem(STORAGE_CLAIMED_KEY, JSON.stringify(Array.from(claimedDays)));
           localStorage.setItem(STORAGE_PTS_KEY, String(pointsTotal));
           renderDoors();
           refreshSummary();

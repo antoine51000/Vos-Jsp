@@ -8,130 +8,156 @@
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
-    .bento-top {
+    .top-banner {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: auto 1fr auto;
       gap: 1.15rem;
-      margin-bottom: 1.35rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
     }
 
-    @media (max-width: 900px) {
-      .bento-top {
+    .hero-emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--crimson);
+      box-shadow: 0 8px 20px rgba(200, 29, 37, 0.18);
+      background: var(--paper);
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .top-banner {
         grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-emblem {
+        margin: 0 auto;
+      }
+      .stats-strip {
+        justify-content: center;
       }
     }
 
-    .bento-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .quick-tile {
+    .weeks-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      padding: 0.9rem;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text) !important;
-      text-decoration: none !important;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 1.1rem;
     }
 
-    .quick-tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
+    .week-row {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem;
     }
 
-    .quick-tile small {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .advent-header {
+    .week-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
     }
 
-    .advent-grid {
+    .doors-row {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.6rem;
     }
 
-    @media (max-width: 960px) {
-      .advent-grid {
+    @media (max-width: 820px) {
+      .doors-row {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 560px) {
-      .advent-grid {
+    @media (max-width: 480px) {
+      .doors-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    .door-btn {
+    .door-card {
       appearance: none;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: linear-gradient(145deg, rgba(255, 46, 76, 0.16), rgba(255, 255, 255, 0.03));
-      color: var(--text);
-      padding: 0.65rem;
+      min-height: 92px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.65rem 0.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .door-btn:hover:not(:disabled) {
-      transform: translateY(-3px) scale(1.02);
-      border-color: var(--gold);
+    .door-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--crimson);
     }
 
-    .door-btn.opened {
-      background: linear-gradient(145deg, rgba(255, 190, 46, 0.22), rgba(255, 107, 157, 0.14));
-      border-color: rgba(255, 190, 46, 0.5);
+    .door-card.opened {
+      background: var(--amber-tint);
+      border-color: var(--amber);
     }
 
-    .door-btn.locked {
-      opacity: 0.48;
+    .door-card.locked {
+      opacity: 0.45;
       cursor: not-allowed;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.45);
     }
 
-    .door-num {
-      font-size: 1.35rem;
+    .door-day {
+      font-size: 1.2rem;
       font-weight: 900;
-      color: var(--gold);
+      color: var(--crimson);
     }
 
-    .door-tag {
-      font-size: 0.7rem;
+    .door-status {
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--muted);
-      text-align: center;
     }
 
-    .reward-spotlight {
-      margin-top: 1.15rem;
-      padding: 1.1rem 1.25rem;
-      border-radius: 20px;
-      background: rgba(255, 190, 46, 0.1);
-      border: 1px solid rgba(255, 190, 46, 0.35);
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 860px) {
+      .bottom-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reward-box {
       display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: var(--pine-tint);
+      border: 1px solid rgba(25, 74, 56, 0.28);
+    }
+
+    .unlocked-list {
+      margin: 0.6rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
@@ -144,7 +170,7 @@
         <span></span>
       </button>
       <a href="index.html" class="brand">
-        <span class="brand-dot"></span>
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
         <div>JSP <span>FRANCE</span></div>
       </a>
     </div>
@@ -155,8 +181,8 @@
 
   <aside class="drawer" id="drawer">
     <div class="drawer-header">
-      <a href="index.html" class="brand" style="box-shadow:none; border:none; padding:0.25rem;">
-        <span class="brand-dot"></span>
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
         <div>JSP <span>FRANCE</span></div>
       </a>
       <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
@@ -164,7 +190,7 @@
 
     <div class="drawer-label">Navigation</div>
     <nav>
-      <a href="index.html">Accueil &amp; Avent</a>
+      <a href="index.html">Calendrier &amp; Accueil</a>
       <a href="actus.html">Actualités</a>
       <a href="ressources.html">Ressources</a>
       <a href="galerie.html">Galerie</a>
@@ -190,221 +216,255 @@
     <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Déconnexion</button>
   </aside>
 
-  <main class="container">
-    <section class="bento-top">
-      <div class="glass-box">
-        <span class="pill">🎄 Édition d'Hiver • Jeunes Sapeurs-Pompiers de France</span>
-        <h1 style="margin: 0.7rem 0 0.4rem; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.15;">
-          Nouvelle saison, nouvel esprit, calendrier ouvert
-        </h1>
-        <p class="muted" style="margin: 0 0 1.1rem;">
-          Ouvre ta case du jour pour récupérer des récompenses de saison, badges, défis et bonus avant de filer réviser ou discuter avec la commu.
-        </p>
-        <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
-          <a href="#calendrier-avent" class="btn">Ouvrir la case du jour</a>
-          <a href="ressources.html" class="btn btn-secondary">Fiches JSP1–JSP4</a>
-        </div>
-      </div>
-
-      <div class="glass-box">
-        <span class="pill pill-gold">⚡ Accès express</span>
-        <div class="bento-actions">
-          <a href="forum.html" class="quick-tile">
-            <strong>💬 Forum</strong>
-            <small>Discussions &amp; entraide</small>
-          </a>
-          <a href="galerie.html" class="quick-tile">
-            <strong>📸 Galerie</strong>
-            <small>Photos de la commu</small>
-          </a>
-          <a href="recrutement.html" class="quick-tile">
-            <strong>🎯 Recrutement</strong>
-            <small>Rejoindre l'équipe</small>
-          </a>
-          <a href="profil.html" class="quick-tile">
-            <strong>🏅 Mon Profil</strong>
-            <small id="xp-summary">0 pts • 0 badge</small>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass-box" id="calendrier-avent">
-      <div class="advent-header">
+  <div class="page-shell">
+    <main class="container">
+      <section class="card-sheet top-banner">
+        <img src="logo-jspdefrance.jpg" alt="Logo Jeunes Sapeurs-Pompiers de France" class="hero-emblem">
         <div>
-          <span class="pill pill-gold">🎁 Calendrier de l'Avent</span>
-          <h2 style="margin: 0.4rem 0 0.2rem;">Cases de décembre</h2>
-          <p class="muted" style="margin: 0; font-size: 0.88rem;">
-            Chaque jour débloque une récompense (points de saison, titre ou défi spécial).
+          <span class="tag">🎄 Calendrier de l'Avent • Décembre</span>
+          <h1 style="margin: 0.45rem 0 0.25rem; font-size: clamp(1.45rem, 3.2vw, 2.05rem);">
+            Jeunes Sapeurs-Pompiers de France
+          </h1>
+          <p class="muted" style="margin: 0; font-size: 0.92rem;">
+            Ouvre les cases semaine par semaine pour cumuler des points, des badges de saison et des petits défis.
           </p>
         </div>
-        <div class="pill" id="opened-counter">0 / 24 cases ouvertes</div>
-      </div>
-
-      <div class="advent-grid" id="advent-grid"></div>
-
-      <div class="reward-spotlight" id="reward-spotlight">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <strong id="reward-title" style="font-size:1.05rem;"></strong>
-          <span class="pill pill-gold" id="reward-points"></span>
+        <div class="stats-strip">
+          <span class="tag tag-amber" id="stat-points">0 pts</span>
+          <span class="tag tag-pine" id="stat-opened">0 / 24 ouverts</span>
         </div>
-        <p class="muted" id="reward-desc" style="margin: 0.45rem 0 0; font-size: 0.9rem;"></p>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer>
-    <div class="footer-container">
-      <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire indépendant.</div>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="a-propos.html">Contact</a>
+      <section class="card-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <div>
+            <h2 style="margin: 0;">Cases de l'Avent par semaine</h2>
+            <p class="muted" style="margin: 0.2rem 0 0; font-size: 0.88rem;">
+              Clique sur une case débloquée pour voir ta récompense du jour.
+            </p>
+          </div>
+          <a href="ressources.html" class="btn btn-secondary btn-small">Fiches JSP1–JSP4</a>
+        </div>
+
+        <div class="weeks-stack" id="weeks-stack"></div>
+
+        <div class="reward-box" id="reward-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <strong id="reward-heading" style="font-size:1rem; color:var(--pine);"></strong>
+            <span class="tag tag-amber" id="reward-gain"></span>
+          </div>
+          <p class="muted" id="reward-text" style="margin: 0.4rem 0 0; font-size: 0.9rem;"></p>
+        </div>
+      </section>
+
+      <section class="bottom-split">
+        <div class="card-sheet">
+          <span class="tag tag-pine">🏆 Récompenses débloquées</span>
+          <h3 style="margin: 0.5rem 0 0.25rem;">Ton butin de décembre</h3>
+          <p class="muted" style="margin: 0; font-size: 0.88rem;">
+            Retrouve ici ce que tu as déjà ouvert (badges, bonus points et petits défis).
+          </p>
+          <ul class="unlocked-list" id="unlocked-list">
+            <li class="muted">Aucune récompense ouverte pour l'instant.</li>
+          </ul>
+        </div>
+
+        <div class="card-sheet">
+          <span class="tag">🧭 Accès rapide</span>
+          <h3 style="margin: 0.5rem 0 0.6rem;">Coin communauté</h3>
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
+            <a href="forum.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">💬 Aller sur le forum</a>
+            <a href="galerie.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">📸 Voir la galerie photo</a>
+            <a href="proposer.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">✉️ Proposer une actu ou fiche</a>
+            <a href="recrutement.html" class="btn btn-secondary btn-small" style="justify-content:flex-start;">🎯 Candidater à l'équipe</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Plateforme communautaire indépendante.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="a-propos.html">Contact</a>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { doc, getDoc, setDoc, updateDoc, arrayUnion, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { doc, getDoc, setDoc, arrayUnion, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const REWARDS = {
-      1: { title: "Badge « Premiers Secours d'Hiver »", pts: 50, desc: "Ouverture du calendrier ! Tu gagnes un badge symbolique de saison et 50 pts." },
-      2: { title: "Bonus Révision : Check-list Matériel", pts: 40, desc: "Petit boost de points pour bien attaquer tes modules JSP." },
-      3: { title: "Badge « Lutin de Caserne »", pts: 75, desc: "Récompense du jour : un titre festif pour ton profil + 75 pts." },
-      4: { title: "Défi Photo de Noël", pts: 60, desc: "Poste une photo hivernale ou festive dans la galerie si tu as l'inspi." },
-      5: { title: "Pack Points Express", pts: 80, desc: "80 points de saison ajoutés à ton compteur." },
-      6: { title: "Badge « Saint-Nicolas JSP »", pts: 100, desc: "Gros bonus du 6 décembre : +100 pts et badge spécial." },
-      7: { title: "Question Flash Sécurité Civile", pts: 50, desc: "Récompense du dimanche : +50 pts pour la motivation." },
-      8: { title: "Titre « Étoile du Réseau »", pts: 70, desc: "Un badge brillant pour ton profil de saison." },
-      9: { title: "Coffre de Noël (+65 pts)", pts: 65, desc: "65 points bonus débloqués." },
-      10: { title: "Badge « Esprit d'Équipe »", pts: 90, desc: "Parce qu'en section ou sur le site, on avance ensemble." },
-      11: { title: "Bonus Givrés (+55 pts)", pts: 55, desc: "55 points de saison ajoutés." },
-      12: { title: "Badge « Flash Hiver »", pts: 85, desc: "Badge rapide et efficace pour ton profil." },
-      13: { title: "Cadeau Mi-Décembre", pts: 110, desc: "110 points pour fêter la moitié du mois." },
-      14: { title: "Titre « Sentinelle d'Hiver »", pts: 75, desc: "Nouveau titre débloqué pour ta collection." },
-      15: { title: "Coffre Doré (+95 pts)", pts: 95, desc: "95 points de saison offerts." },
-      16: { title: "Badge « Renne de Garde »", pts: 80, desc: "Toujours prêt même en plein décembre." },
-      17: { title: "Bonus Commu (+70 pts)", pts: 70, desc: "70 points ajoutés à ton profil." },
-      18: { title: "Badge « Flocon Rouge »", pts: 90, desc: "Badge aux couleurs rouge et hiver." },
-      19: { title: "Coffre Surprise (+85 pts)", pts: 85, desc: "85 points bonus débloqués." },
-      20: { title: "Titre « Chef Lutin JSP »", pts: 120, desc: "Gros bonus à l'approche des fêtes : +120 pts." },
-      21: { title: "Défi Hiver & Entraide", pts: 80, desc: "80 points pour encourager l'entraide sur le forum." },
-      22: { title: "Badge « Étincelle d'Or »", pts: 100, desc: "Badge doré pour ton profil." },
-      23: { title: "Veille de Réveillon (+130 pts)", pts: 130, desc: "130 points avant le grand jour." },
-      24: { title: "Coffre Spécial Noël JSP", pts: 250, desc: "La récompense finale de l'Avent : +250 pts et badge Noël 2026 !" }
+    const PRIZES = {
+      1: { name: "Badge « Premiers Secours d'Hiver »", pts: 50, text: "Tu démarres décembre fort avec un badge de saison et 50 points." },
+      2: { name: "Bonus Révision Matériel", pts: 40, text: "+40 points pour relire tes fiches JSP au chaud." },
+      3: { name: "Badge « Lutin de Caserne »", pts: 75, text: "Badge festif débloqué + 75 points ajoutés." },
+      4: { name: "Défi Photo d'Hiver", pts: 60, text: "Partage une photo de saison dans la galerie si tu veux + 60 points." },
+      5: { name: "Coffre Express", pts: 80, text: "+80 points de saison pour ton profil." },
+      6: { name: "Badge « Saint-Nicolas JSP »", pts: 100, text: "Gros bonus du 6 décembre : badge spécial + 100 points." },
+      7: { name: "Pause Dimanche (+50 pts)", pts: 50, text: "50 points offerts pour recharger les batteries." },
+      8: { name: "Titre « Étoile du Réseau »", pts: 70, text: "Un titre brillant + 70 points." },
+      9: { name: "Coffre Rouge (+65 pts)", pts: 65, text: "+65 points ajoutés à ton compteur." },
+      10: { name: "Badge « Esprit d'Équipe »", pts: 90, text: "Badge collectif + 90 points." },
+      11: { name: "Bonus Givre (+55 pts)", pts: 55, text: "+55 points de saison." },
+      12: { name: "Badge « Flash Hiver »", pts: 85, text: "Badge rapide + 85 points." },
+      13: { name: "Coffre Mi-Décembre", pts: 110, text: "Déjà la moitié du chemin : +110 points." },
+      14: { name: "Titre « Sentinelle d'Hiver »", pts: 75, text: "Nouveau titre de saison + 75 points." },
+      15: { name: "Coffre Doré (+95 pts)", pts: 95, text: "+95 points ajoutés." },
+      16: { name: "Badge « Renne de Garde »", pts: 80, text: "Badge hivernal + 80 points." },
+      17: { name: "Bonus Commu (+70 pts)", pts: 70, text: "+70 points de saison." },
+      18: { name: "Badge « Flocon Rouge »", pts: 90, text: "Badge aux couleurs pompier + 90 points." },
+      19: { name: "Coffre Surprise (+85 pts)", pts: 85, text: "+85 points débloqués." },
+      20: { name: "Titre « Chef Lutin JSP »", pts: 120, text: "Gros bonus avant les fêtes : +120 points." },
+      21: { name: "Défi Entraide Forum", pts: 80, text: "+80 points pour encourager l'entraide sur le site." },
+      22: { name: "Badge « Étincelle d'Or »", pts: 100, text: "Badge doré + 100 points." },
+      23: { name: "Veille de Réveillon", pts: 130, text: "+130 points juste avant le 24." },
+      24: { name: "Coffre Spécial Noël JSP", pts: 250, text: "La grosse récompense finale : +250 points et badge Noël 2026." }
     };
 
-    const gridEl = document.getElementById('advent-grid');
-    const counterEl = document.getElementById('opened-counter');
-    const spotlightEl = document.getElementById('reward-spotlight');
-    const rewardTitleEl = document.getElementById('reward-title');
-    const rewardPtsEl = document.getElementById('reward-points');
-    const rewardDescEl = document.getElementById('reward-desc');
-    const xpSummaryEl = document.getElementById('xp-summary');
+    const WEEKS = [
+      { label: "Semaine 1 • Mise en route", days: [1, 2, 3, 4, 5, 6, 7] },
+      { label: "Semaine 2 • Esprit d'équipe", days: [8, 9, 10, 11, 12, 13, 14] },
+      { label: "Semaine 3 • Cap sur l'hiver", days: [15, 16, 17, 18, 19, 20, 21] },
+      { label: "Semaine 4 • Final de Noël", days: [22, 23, 24] }
+    ];
+
+    const weeksStack = document.getElementById('weeks-stack');
+    const statPoints = document.getElementById('stat-points');
+    const statOpened = document.getElementById('stat-opened');
+    const rewardBox = document.getElementById('reward-box');
+    const rewardHeading = document.getElementById('reward-heading');
+    const rewardGain = document.getElementById('reward-gain');
+    const rewardText = document.getElementById('reward-text');
+    const unlockedList = document.getElementById('unlocked-list');
 
     const now = new Date();
-    const isDec = now.getMonth() === 11;
-    const allowedDay = isDec ? now.getDate() : 24;
+    const maxDay = now.getMonth() === 11 ? now.getDate() : 24;
 
     let currentUser = null;
-    let openedDays = new Set(JSON.parse(localStorage.getItem('jsp_advent_2026') || '[]'));
-    let userPts = 0;
-    let userBadges = 0;
+    let openedSet = new Set(JSON.parse(localStorage.getItem('jsp_advent_v2') || '[]'));
+    let totalPoints = Number(localStorage.getItem('jsp_advent_pts_v2') || '0');
 
-    function updateSummary() {
-      xpSummaryEl.textContent = `${userPts} pts • ${userBadges} badge${userBadges > 1 ? 's' : ''}`;
-      counterEl.textContent = `${openedDays.size} / 24 cases ouvertes`;
+    function renderStatsAndList() {
+      statPoints.textContent = `${totalPoints} pts`;
+      statOpened.textContent = `${openedSet.size} / 24 ouverts`;
+
+      const sortedDays = Array.from(openedSet).sort((a, b) => a - b);
+      unlockedList.innerHTML = '';
+      if (!sortedDays.length) {
+        unlockedList.innerHTML = '<li class="muted">Aucune récompense ouverte pour l\'instant.</li>';
+        return;
+      }
+      sortedDays.forEach((d) => {
+        const p = PRIZES[d];
+        const li = document.createElement('li');
+        li.textContent = `Jour ${d} — ${p ? p.name : 'Récompense'} (+${p ? p.pts : 50} pts)`;
+        unlockedList.appendChild(li);
+      });
     }
 
-    function showReward(day) {
-      const r = REWARDS[day] || { title: `Récompense du ${day} décembre`, pts: 50, desc: "Bonus de saison débloqué !" };
-      rewardTitleEl.textContent = `Jour ${day} — ${r.title}`;
-      rewardPtsEl.textContent = `+${r.pts} pts`;
-      rewardDescEl.textContent = r.desc;
-      spotlightEl.style.display = 'block';
+    function openRewardPreview(day) {
+      const p = PRIZES[day] || { name: `Récompense du ${day}`, pts: 50, text: "Récompense débloquée !" };
+      rewardHeading.textContent = `Jour ${day} — ${p.name}`;
+      rewardGain.textContent = `+${p.pts} pts`;
+      rewardText.textContent = p.text;
+      rewardBox.style.display = 'block';
     }
 
-    async function claimDay(day) {
-      if (day > allowedDay) return;
-      const r = REWARDS[day];
-      const alreadyOpened = openedDays.has(day);
+    async function handleDoorClick(day) {
+      if (day > maxDay) return;
+      const p = PRIZES[day] || { name: `Récompense du ${day}`, pts: 50, text: "Récompense débloquée !" };
 
-      if (!alreadyOpened) {
-        openedDays.add(day);
-        localStorage.setItem('jsp_advent_2026', JSON.stringify(Array.from(openedDays)));
+      if (!openedSet.has(day)) {
+        openedSet.add(day);
+        totalPoints += p.pts;
+        localStorage.setItem('jsp_advent_v2', JSON.stringify(Array.from(openedSet)));
+        localStorage.setItem('jsp_advent_pts_v2', String(totalPoints));
 
-        if (currentUser && r) {
-          const ref = doc(db, 'users', currentUser.uid);
+        if (currentUser) {
           const payload = {
-            adventPoints: increment(r.pts),
+            adventPoints: increment(p.pts),
             adventOpenedDays: arrayUnion(day)
           };
-          if (r.title.startsWith('Badge') || r.title.startsWith('Titre')) {
-            payload.adventBadges = arrayUnion(r.title);
+          if (p.name.startsWith('Badge') || p.name.startsWith('Titre')) {
+            payload.adventBadges = arrayUnion(p.name);
           }
-          await setDoc(ref, payload, { merge: true }).catch(() => {});
-          userPts += r.pts;
-          if (payload.adventBadges) userBadges += 1;
+          await setDoc(doc(db, 'users', currentUser.uid), payload, { merge: true }).catch(() => {});
         }
-        updateSummary();
-        renderGrid();
+
+        renderCalendar();
+        renderStatsAndList();
       }
 
-      showReward(day);
+      openRewardPreview(day);
     }
 
-    function renderGrid() {
-      gridEl.innerHTML = '';
-      for (let day = 1; day <= 24; day++) {
-        const isUnlocked = day <= allowedDay;
-        const isOpened = openedDays.has(day);
+    function renderCalendar() {
+      weeksStack.innerHTML = '';
+      WEEKS.forEach((w) => {
+        const row = document.createElement('div');
+        row.className = 'week-row';
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `door-btn ${isOpened ? 'opened' : ''} ${!isUnlocked ? 'locked' : ''}`;
-        btn.disabled = !isUnlocked;
+        const head = document.createElement('div');
+        head.className = 'week-head';
+        head.innerHTML = `<strong>${w.label}</strong><span class="muted" style="font-size:0.8rem;">${w.days.length} cases</span>`;
+        row.appendChild(head);
 
-        const icon = isOpened ? '✨' : (isUnlocked ? '🎁' : '🔒');
-        const label = isOpened ? 'Ouverte' : (isUnlocked ? 'Ouvrir' : `${day} déc.`);
+        const grid = document.createElement('div');
+        grid.className = 'doors-row';
 
-        btn.innerHTML = `
-          <span class="door-num">${day}</span>
-          <span style="font-size:1.15rem;">${icon}</span>
-          <span class="door-tag">${label}</span>
-        `;
+        w.days.forEach((day) => {
+          const unlocked = day <= maxDay;
+          const isOpened = openedSet.has(day);
 
-        btn.addEventListener('click', () => claimDay(day));
-        gridEl.appendChild(btn);
-      }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `door-card ${isOpened ? 'opened' : ''} ${!unlocked ? 'locked' : ''}`;
+          btn.disabled = !unlocked;
+
+          const icon = isOpened ? '⭐' : (unlocked ? '🎁' : '🔒');
+          const statusText = isOpened ? 'Débloqué' : (unlocked ? 'Ouvrir' : `${day} déc.`);
+
+          btn.innerHTML = `
+            <span class="door-day">${day}</span>
+            <span style="font-size:1.1rem;">${icon}</span>
+            <span class="door-status">${statusText}</span>
+          `;
+
+          btn.addEventListener('click', () => handleDoorClick(day));
+          grid.appendChild(btn);
+        });
+
+        row.appendChild(grid);
+        weeksStack.appendChild(row);
+      });
     }
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user || null;
-      if (!user) {
-        updateSummary();
-        return;
-      }
+      if (!user) return;
       try {
         const snap = await getDoc(doc(db, 'users', user.uid));
         if (snap.exists()) {
           const d = snap.data() || {};
-          userPts = Number(d.adventPoints) || 0;
-          const badgesArr = Array.isArray(d.adventBadges) ? d.adventBadges : [];
-          userBadges = badgesArr.length;
+          if (typeof d.adventPoints === 'number') totalPoints = d.adventPoints;
           if (Array.isArray(d.adventOpenedDays)) {
-            d.adventOpenedDays.forEach((n) => openedDays.add(Number(n)));
-            localStorage.setItem('jsp_advent_2026', JSON.stringify(Array.from(openedDays)));
+            d.adventOpenedDays.forEach((n) => openedSet.add(Number(n)));
           }
-          updateSummary();
-          renderGrid();
+          localStorage.setItem('jsp_advent_v2', JSON.stringify(Array.from(openedSet)));
+          localStorage.setItem('jsp_advent_pts_v2', String(totalPoints));
+          renderCalendar();
+          renderStatsAndList();
         }
       } catch (_) {}
     });
 
-    updateSummary();
-    renderGrid();
+    renderCalendar();
+    renderStatsAndList();
   </script>
 </body>
 </html>

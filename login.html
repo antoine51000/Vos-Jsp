@@ -177,6 +177,11 @@
       box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14);
     }
 
+    .input-shell input.is-error {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+    }
+
     .input-shell.has-toggle input {
       padding-right: 4.5rem;
     }
@@ -218,6 +223,11 @@
     .legal-consent-box.is-checked {
       border-color: rgba(251, 191, 36, 0.5);
       background: rgba(26, 15, 22, 0.9);
+    }
+
+    .legal-consent-box.is-error {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
     }
 
     .custom-check-btn {
@@ -288,14 +298,17 @@
       padding: 0.72rem 0.9rem;
       border-radius: 12px;
       font-size: 0.84rem;
+      font-weight: 700;
       display: none;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #ffe2e8;
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(255, 77, 109, 0.55);
     }
 
     .auth-feedback.is-ok {
-      background: rgba(20, 83, 45, 0.35);
-      border-color: rgba(74, 222, 128, 0.45);
+      color: #dcfce7;
+      background: rgba(20, 83, 45, 0.38);
+      border-color: rgba(74, 222, 128, 0.5);
     }
   </style>
 </head>
@@ -398,7 +411,7 @@
             Entre tes identifiants pour acceder a ton espace.
           </p>
 
-          <form id="auth-form" autocomplete="off">
+          <form id="auth-form" autocomplete="off" novalidate>
             <div class="field-group" id="pseudo-field" style="display: none;">
               <div class="field-label-row">
                 <label for="auth-pseudo">Pseudo</label>
@@ -413,7 +426,7 @@
                 <label for="auth-email">Adresse e-mail</label>
               </div>
               <div class="input-shell">
-                <input type="email" id="auth-email" required placeholder="ton.email@exemple.fr" autocomplete="username">
+                <input type="email" id="auth-email" placeholder="ton.email@exemple.fr" autocomplete="username">
               </div>
             </div>
 
@@ -423,7 +436,7 @@
                 <button type="button" class="link-mini" id="reset-pass-btn">Mot de passe oublie ?</button>
               </div>
               <div class="input-shell has-toggle">
-                <input type="password" id="auth-password" required minlength="6" placeholder="Minimum 6 caracteres" autocomplete="new-password">
+                <input type="password" id="auth-password" placeholder="Minimum 6 caracteres" autocomplete="new-password">
                 <button type="button" class="toggle-pass-btn" id="toggle-pass-btn">Voir</button>
               </div>
             </div>
@@ -520,10 +533,22 @@
     let isSignupMode = false;
     let isLegalAccepted = false;
 
+    function clearErrors() {
+      pseudoInput.classList.remove('is-error');
+      emailInput.classList.remove('is-error');
+      passInput.classList.remove('is-error');
+      legalConsentBox.classList.remove('is-error');
+      authFeedback.style.display = 'none';
+      authFeedback.classList.remove('is-ok');
+    }
+
     function setLegalAccepted(checked) {
       isLegalAccepted = Boolean(checked);
       legalConsentBtn.setAttribute('aria-checked', String(isLegalAccepted));
       legalConsentBox.classList.toggle('is-checked', isLegalAccepted);
+      if (isLegalAccepted) {
+        legalConsentBox.classList.remove('is-error');
+      }
     }
 
     legalConsentBtn.addEventListener('click', () => {
@@ -535,12 +560,15 @@
       setLegalAccepted(!isLegalAccepted);
     });
 
+    pseudoInput.addEventListener('input', () => pseudoInput.classList.remove('is-error'));
+    emailInput.addEventListener('input', () => emailInput.classList.remove('is-error'));
+    passInput.addEventListener('input', () => passInput.classList.remove('is-error'));
+
     function setMode(signup) {
       isSignupMode = signup;
       tabSignin.classList.toggle('is-active', !signup);
       tabSignup.classList.toggle('is-active', signup);
       pseudoField.style.display = signup ? 'flex' : 'none';
-      pseudoInput.required = signup;
       legalConsentBox.style.display = signup ? 'flex' : 'none';
       if (!signup) {
         setLegalAccepted(false);
@@ -553,8 +581,7 @@
       authSubmitBtn.textContent = signup ? 'Creer mon compte' : 'Se connecter';
       switchPrompt.textContent = signup ? 'Vous avez deja un compte ?' : 'Pas encore de compte ?';
       switchModeLink.textContent = signup ? 'Se connecter' : 'Creer un compte';
-      authFeedback.style.display = 'none';
-      authFeedback.classList.remove('is-ok');
+      clearErrors();
     }
 
     function showFeedback(msg, ok = false) {
@@ -586,16 +613,18 @@
 
     resetPassBtn.addEventListener('click', async () => {
       if (isSignupMode) return;
+      clearErrors();
       const email = emailInput.value.trim();
       if (!email) {
-        showFeedback('Entre d\'abord ton adresse e-mail pour recevoir le lien de reinitialisation.');
+        emailInput.classList.add('is-error');
+        showFeedback('Saisis ton adresse e-mail pour recevoir le lien de reinitialisation.');
         return;
       }
       try {
         await sendPasswordResetEmail(auth, email);
         showFeedback('E-mail de reinitialisation envoye. Verifie ta boite de reception.', true);
       } catch (err) {
-        showFeedback(err && err.message ? err.message : 'Impossible d\'envoyer l\'e-mail.');
+        showFeedback(err && err.message ? err.message : 'Impossible d\'envoyer l\'e-mail.', false);
       }
     });
 
@@ -605,17 +634,34 @@
 
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearErrors();
+
       const email = emailInput.value.trim();
       const password = passInput.value;
       const pseudo = pseudoInput.value.trim();
 
+      if (isSignupMode && !pseudo) {
+        pseudoInput.classList.add('is-error');
+        showFeedback('Saisis un pseudo avant de creer ton compte.', false);
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.classList.add('is-error');
+        showFeedback('Saisis une adresse e-mail valide.', false);
+        return;
+      }
+      if (!password || password.length < 6) {
+        passInput.classList.add('is-error');
+        showFeedback('Le mot de passe doit contenir au moins 6 caracteres.', false);
+        return;
+      }
       if (isSignupMode && !isLegalAccepted) {
-        showFeedback('Merci d\'accepter les mentions legales et la politique de confidentialite pour creer un compte.', false);
+        legalConsentBox.classList.add('is-error');
+        showFeedback('Accepte les mentions legales et la politique de confidentialite pour continuer.', false);
         return;
       }
 
       authSubmitBtn.disabled = true;
-      authFeedback.style.display = 'none';
 
       try {
         if (isSignupMode) {

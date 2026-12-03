@@ -94,7 +94,7 @@
       padding: 0.28rem;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       margin-bottom: 1.15rem;
     }
 
@@ -198,6 +198,36 @@
 
     .toggle-pass-btn:hover {
       border-color: var(--gold);
+    }
+
+    .legal-consent-box {
+      margin: 0.25rem 0 0.95rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(16, 14, 18, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .legal-consent-box input[type="checkbox"] {
+      margin-top: 0.18rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .legal-consent-box a {
+      color: #fde68a;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .switch-footer {
@@ -357,6 +387,13 @@
               </div>
             </div>
 
+            <div class="legal-consent-box" id="legal-consent-box" style="display: none;">
+              <input type="checkbox" id="legal-consent">
+              <label for="legal-consent">
+                En vous inscrivant, vous acceptez les <a href="mentions-legales.html" target="_blank" rel="noopener">mentions legales</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialite</a>, ainsi que le respect des regles de la communaute.
+              </label>
+            </div>
+
             <button type="submit" class="btn" id="auth-submit-btn" style="width: 100%; margin-top: 0.25rem;">
               Se connecter
             </button>
@@ -418,6 +455,8 @@
     const pseudoInput = document.getElementById('auth-pseudo');
     const emailInput = document.getElementById('auth-email');
     const passInput = document.getElementById('auth-password');
+    const legalConsentBox = document.getElementById('legal-consent-box');
+    const legalConsentInput = document.getElementById('legal-consent');
     const togglePassBtn = document.getElementById('toggle-pass-btn');
     const resetPassBtn = document.getElementById('reset-pass-btn');
     const switchPrompt = document.getElementById('switch-prompt');
@@ -437,6 +476,10 @@
       tabSignup.classList.toggle('is-active', signup);
       pseudoField.style.display = signup ? 'flex' : 'none';
       pseudoInput.required = signup;
+      legalConsentBox.style.display = signup ? 'flex' : 'none';
+      if (!signup) {
+        legalConsentInput.checked = false;
+      }
       resetPassBtn.style.display = signup ? 'none' : 'inline';
       formHeading.textContent = signup ? 'Creer un compte' : 'Bon retour';
       formSub.textContent = signup
@@ -501,6 +544,11 @@
       const password = passInput.value;
       const pseudo = pseudoInput.value.trim();
 
+      if (isSignupMode && !legalConsentInput.checked) {
+        showFeedback('Merci d\'accepter les mentions legales et la politique de confidentialite pour creer un compte.', false);
+        return;
+      }
+
       authSubmitBtn.disabled = true;
       authFeedback.style.display = 'none';
 
@@ -515,6 +563,7 @@
             pseudo: cleanPseudo,
             role: 'membre',
             banned: false,
+            acceptedLegalAt: serverTimestamp(),
             createdAt: serverTimestamp()
           }, { merge: true });
 

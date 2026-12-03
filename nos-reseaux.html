@@ -260,24 +260,33 @@
 
   <div class="page-shell">
     <main class="container">
-      <div class="reseaux-stack">
+      <section class="festive-card" id="access-status-card">
+        <span class="ribbon-tag ribbon-gold">Vérification</span>
+        <h1 style="margin: 0.45rem 0 0.3rem; font-size: clamp(1.4rem, 3vw, 1.9rem);">Nos réseaux</h1>
+        <p class="muted" id="access-status-text" style="margin: 0 0 1rem;">
+          Vérification de tes droits administrateur en cours...
+        </p>
+        <a href="index.html" class="btn btn-secondary btn-small">Retour à l'accueil</a>
+      </section>
+
+      <div class="reseaux-stack" id="admin-reseaux-app" style="display: none;">
         <section class="festive-card">
-          <span class="ribbon-tag ribbon-gold">Espace Réseaux</span>
+          <span class="ribbon-tag ribbon-gold">Espace Réseaux • Admin</span>
           <h1 style="margin: 0.45rem 0 0.3rem; font-size: clamp(1.5rem, 3.2vw, 2.05rem);">Nos réseaux</h1>
           <p class="muted" style="margin: 0;">
-            Retrouve ici les liens officiels et communautaires de JSP France.
+            Gère ici les liens officiels et communautaires affichés pour JSP France.
           </p>
 
           <div class="wip-banner">
             <div>
               <strong>Page Nos réseaux en cours de construction</strong>
-              <span>L'ajout et la gestion des réseaux sont actuellement ouverts aux administrateurs.</span>
+              <span>Accès actif pour les administrateurs afin de préparer et publier les réseaux.</span>
             </div>
             <a href="index.html" class="btn btn-secondary btn-small">Retour accueil</a>
           </div>
         </section>
 
-        <section class="festive-card" id="admin-network-panel" style="display: none;">
+        <section class="festive-card">
           <span class="ribbon-tag">Administration</span>
           <h2 style="margin: 0.4rem 0 0.3rem; font-size: 1.25rem;">Ajouter un réseau</h2>
           <p class="muted" style="margin: 0 0 0.85rem; font-size: 0.86rem;">
@@ -309,7 +318,7 @@
         </section>
 
         <section class="festive-card">
-          <h2 style="margin: 0 0 0.95rem; font-size: 1.25rem;">Réseaux disponibles</h2>
+          <h2 style="margin: 0 0 0.95rem; font-size: 1.25rem;">Réseaux enregistrés</h2>
           <div class="networks-grid" id="networks-list">
             <div class="network-card">
               <div>
@@ -367,6 +376,8 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    const ADMIN_ROLES = new Set(['admin', 'superadmin', 'ADMIN', 'SUPERADMIN']);
+
     const PRESET_NETWORKS = [
       {
         id: 'discord',
@@ -411,8 +422,10 @@
     ];
 
     const presetMap = Object.fromEntries(PRESET_NETWORKS.map((p) => [p.id, p]));
+    const statusCard = document.getElementById('access-status-card');
+    const statusText = document.getElementById('access-status-text');
+    const adminApp = document.getElementById('admin-reseaux-app');
     const presetPicker = document.getElementById('preset-picker');
-    const adminPanel = document.getElementById('admin-network-panel');
     const addForm = document.getElementById('add-network-form');
     const titleInput = document.getElementById('net-title');
     const handleInput = document.getElementById('net-handle');
@@ -422,6 +435,7 @@
 
     let selectedPreset = 'discord';
     let isAdmin = false;
+    let unsubscribeLinks = null;
 
     function showFeedback(msg, ok = false) {
       feedbackEl.textContent = msg;
@@ -464,8 +478,8 @@
         empty.className = 'network-card';
         empty.innerHTML = `
           <div>
-            <h3 class="network-title">Aucun réseau publié pour l'instant</h3>
-            <div class="network-handle">La page est en cours de construction, les liens arrivent bientôt.</div>
+            <h3 class="network-title">Aucun réseau enregistré</h3>
+            <div class="network-handle">Ajoute ton premier réseau avec le formulaire ci-dessus.</div>
           </div>
         `;
         listEl.appendChild(empty);
@@ -528,6 +542,17 @@
       });
     }
 
+    function startLinksListener() {
+      if (unsubscribeLinks) unsubscribeLinks();
+      const q = query(collection(db, 'social_links'), orderBy('createdAt', 'asc'));
+      unsubscribeLinks = onSnapshot(q, (snap) => {
+        const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderNetworks(items);
+      }, () => {
+        renderNetworks([]);
+      });
+    }
+
     renderPresetPicker();
 
     addForm?.addEventListener('submit', async (e) => {
@@ -567,33 +592,43 @@
       }
     });
 
-    let latestItems = [];
-    const q = query(collection(db, 'social_links'), orderBy('createdAt', 'asc'));
-    onSnapshot(q, (snap) => {
-      latestItems = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-      renderNetworks(latestItems);
-    }, () => {
-      renderNetworks(latestItems);
-    });
-
     onAuthStateChanged(auth, async (user) => {
+      if (unsubscribeLinks) {
+        unsubscribeLinks();
+        unsubscribeLinks = null;
+      }
+
       if (!user) {
-        window.location.replace('index.html');
+        isAdmin = false;
+        adminApp.style.display = 'none';
+        statusCard.style.display = 'block';
+        statusText.textContent = 'La page Nos réseaux est en cours de construction et réservée aux administrateurs.';
         return;
       }
 
       try {
         const snap = await getDoc(doc(db, 'users', user.uid));
-        const role = snap.exists() ? (snap.data()?.role || 'membre') : 'membre';
-        if (role !== 'admin') {
-          window.location.replace('index.html');
+        const data = snap.exists() ? (snap.data() || {}) : {};
+        const roleVal = data.role || data.grade || '';
+        const allowed = data.banned !== true && ADMIN_ROLES.has(roleVal);
+
+        if (!allowed) {
+          isAdmin = false;
+          adminApp.style.display = 'none';
+          statusCard.style.display = 'block';
+          statusText.textContent = 'La page Nos réseaux est en cours de construction — accès réservé aux administrateurs.';
           return;
         }
+
         isAdmin = true;
-        if (adminPanel) adminPanel.style.display = 'block';
-        renderNetworks(latestItems);
+        statusCard.style.display = 'none';
+        adminApp.style.display = 'flex';
+        startLinksListener();
       } catch (_) {
-        window.location.replace('index.html');
+        isAdmin = false;
+        adminApp.style.display = 'none';
+        statusCard.style.display = 'block';
+        statusText.textContent = 'Impossible de vérifier les droits administrateur pour le moment.';
       }
     });
   </script>

@@ -3,386 +3,395 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vos JSP — Mon profil</title>
+  <title>Mon Profil — Jeunes Sapeurs-Pompiers de France</title>
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/maintenance-guard.js"></script>
+  <script type="module" src="js/nav.js"></script>
   <style>
-    .profile-banner {
-      position: relative;
-      border-radius: 24px;
-      padding: 2.2rem 2rem;
-      margin-bottom: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .profile-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 6px;
-      background: var(--accent-custom, #e11d48);
-    }
-
-    .profile-top-row {
+    .profil-wrap {
+      max-width: 900px;
+      margin: 1.25rem auto 3rem;
       display: flex;
-      align-items: center;
-      gap: 1.1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.75rem;
+      flex-direction: column;
+      gap: 1.15rem;
     }
 
-    .big-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+    .profil-hero {
+      background:
+        radial-gradient(circle at 92% 15%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(155deg, rgba(225, 29, 72, 0.2), rgba(20, 83, 45, 0.34)),
+        var(--surface);
+      border-color: rgba(251, 191, 36, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .profil-hero h1 {
+      margin: 0.45rem 0 0.2rem;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+    }
+
+    .profil-grid {
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .profil-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.12);
+      font-size: 0.88rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .info-val {
+      color: var(--ink);
       font-weight: 800;
-      font-size: 1.35rem;
-      color: #fff;
-      background: var(--accent-custom, #e11d48);
-      flex-shrink: 0;
+      text-align: right;
+      word-break: break-word;
     }
 
-    .chips-row {
+    .form-group {
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-top: 0.5rem;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.9rem;
     }
 
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
+    .form-group label {
       font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .form-group input.is-gentle-hint,
+    .form-group select.is-gentle-hint {
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.09);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.76rem;
       font-weight: 600;
-      background: var(--surface-2, #f1f5f9);
-      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      padding-left: 0.15rem;
     }
 
-    .swatch-grid {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-top: 0.35rem;
+    .field-error.visible {
+      display: block;
     }
 
-    .swatch-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 3px solid transparent;
-      cursor: pointer;
-      outline: 1px solid var(--border);
-      transition: transform 0.12s ease;
+    .profil-feedback {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      display: none;
     }
 
-    .swatch-btn.active {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px var(--text);
-      transform: scale(1.08);
+    .profil-feedback.visible {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="card" id="guest-profile" style="display: none; max-width: 560px; margin: 2rem auto; text-align: center;">
-      <span class="card-meta" style="margin: 0 auto;">Compte membre</span>
-      <h1 style="font-size: 1.55rem; margin: 0.4rem 0;">Tu n'es pas connecté</h1>
-      <p style="margin-bottom: 1rem;">Connecte-toi avec ton compte Vos JSP pour personnaliser ton profil.</p>
-      <a href="login.html" class="btn btn-small">Se connecter</a>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+    </div>
+    <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
+  </div>
+
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+      <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
     </div>
 
-    <div id="user-profile" style="display: none; max-width: 720px; margin: 0 auto;">
-      <section class="profile-banner" id="profile-banner">
-        <div class="profile-top-row">
-          <div class="big-avatar" id="preview-avatar">JS</div>
+    <div class="drawer-label">Navigation</div>
+    <nav>
+      <a href="index.html">Calendrier &amp; Accueil</a>
+      <a href="actus.html">Actualites</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contester.html">Contester</a>
+      <a href="forum.html">Forum</a>
+      <a href="recrutement.html">Recrutement</a>
+      <a href="profil.html">Profil</a>
+      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
+      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
+    </nav>
+
+    <div id="drawer-profile-box" class="profile-widget" style="display: none;">
+      <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
+      <div class="profile-meta">
+        <strong class="profile-name" id="drawer-profile-name"></strong>
+        <span class="profile-tag" id="drawer-profile-role">membre</span>
+      </div>
+    </div>
+
+    <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
+    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
+  </aside>
+
+  <div class="page-shell">
+    <main class="container">
+      <div class="profil-wrap">
+        <section class="festive-card profil-hero">
           <div>
-            <span class="badge" id="preview-role-badge">membre</span>
-            <h1 id="preview-heading" style="margin-top: 0.35rem; font-size: 1.75rem;">Mon profil</h1>
-            <p id="profile-email-text" class="subtitle" style="margin: 0; font-size: 0.9rem;"></p>
+            <span class="ribbon-tag ribbon-gold">Espace Membre</span>
+            <h1>Mon <span style="color: var(--gold);">Profil</span></h1>
+            <p class="muted" style="margin: 0; font-size: 0.9rem;">
+              Consulte tes informations et mets a jour ton pseudo ou ta section.
+            </p>
           </div>
+          <span class="ribbon-tag ribbon-pine" id="profil-role-badge">Invite</span>
+        </section>
+
+        <div id="not-logged-card" class="festive-card" style="display: none; text-align: center;">
+          <h2 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Tu n'es pas connecte</h2>
+          <p class="muted" style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Connecte-toi pour voir et modifier ton profil.
+          </p>
+          <a href="login.html" class="btn btn-small">Se connecter</a>
         </div>
 
-        <p id="preview-bio" style="margin-top: 0.5rem; color: var(--text);">Aucune bio renseignée pour l'instant.</p>
-
-        <div class="chips-row">
-          <span class="chip" id="preview-grade">JSP</span>
-          <span class="chip" id="preview-section">Section / Centre non précisé</span>
-        </div>
-      </section>
-
-      <div id="profile-alert" class="alert"></div>
-
-      <div class="card" style="margin-bottom: 1.25rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.15rem;">
-          <div>
-            <div style="font-size: 0.8rem; color: var(--muted);">Statut &amp; accès</div>
-            <strong id="profile-status-text" style="font-size: 1.02rem;">Compte actif</strong>
-          </div>
-          <div id="profile-extra-actions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
-        </div>
-
-        <form id="custom-profile-form">
-          <div class="form-group">
-            <label for="pseudo-input">Pseudo</label>
-            <input type="text" id="pseudo-input" placeholder="Ton pseudo" required>
-          </div>
-
-          <div class="form-group">
-            <label for="grade-select">Niveau / Parcours</label>
-            <select id="grade-select">
-              <option value="JSP1">JSP1</option>
-              <option value="JSP2">JSP2</option>
-              <option value="JSP3">JSP3</option>
-              <option value="JSP4">JSP4</option>
-              <option value="Ancien JSP">Ancien JSP</option>
-              <option value="SPV">SPV</option>
-              <option value="Sympathisant">Sympathisant</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="section-input">Section / Centre de secours (optionnel)</label>
-            <input type="text" id="section-input" placeholder="Ex: Arpajon • SDIS 91">
-          </div>
-
-          <div class="form-group">
-            <label for="bio-input">Bio / Présentation</label>
-            <textarea id="bio-input" rows="3" maxlength="240" placeholder="Quelques mots sur ton parcours, tes manœuvres ou ce que tu aimes sur Vos JSP..."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label>Couleur d'accent du profil</label>
-            <div class="swatch-grid" id="swatch-grid">
-              <button type="button" class="swatch-btn active" data-color="#e11d48" style="background:#e11d48;" aria-label="Rouge"></button>
-              <button type="button" class="swatch-btn" data-color="#2563eb" style="background:#2563eb;" aria-label="Bleu"></button>
-              <button type="button" class="swatch-btn" data-color="#ec4899" style="background:#ec4899;" aria-label="Rose"></button>
-              <button type="button" class="swatch-btn" data-color="#7c3aed" style="background:#7c3aed;" aria-label="Violet"></button>
-              <button type="button" class="swatch-btn" data-color="#059669" style="background:#059669;" aria-label="Vert"></button>
+        <div id="profil-content" class="profil-grid" style="display: none;">
+          <section class="festive-card">
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Informations du compte</h2>
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <span class="info-val" id="info-email">-</span>
             </div>
-          </div>
+            <div class="info-row">
+              <span class="info-label">Role</span>
+              <span class="info-val" id="info-role">membre</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">UID</span>
+              <span class="info-val" id="info-uid" style="font-size: 0.78rem; color: var(--muted);">-</span>
+            </div>
+          </section>
 
-          <button type="submit" id="profile-save-btn" class="btn" style="width: 100%;">Enregistrer ma personnalisation</button>
-        </form>
+          <section class="festive-card">
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Modifier mon profil</h2>
+            <form id="profil-form" novalidate>
+              <div class="form-group">
+                <label for="prof-pseudo">Pseudo</label>
+                <input type="text" id="prof-pseudo" placeholder="Ton pseudo">
+                <div class="field-error" id="err-pseudo">Champ requis</div>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-prenom">Prenom</label>
+                <input type="text" id="prof-prenom" placeholder="Ton prenom">
+              </div>
+
+              <div class="form-group">
+                <label for="prof-nom">Nom</label>
+                <input type="text" id="prof-nom" placeholder="Ton nom">
+              </div>
+
+              <div class="form-group">
+                <label for="prof-section">Section / Parcours</label>
+                <input type="text" id="prof-section" placeholder="Ex. : JSP 2, Arpajon, Secourisme...">
+              </div>
+
+              <button type="submit" id="prof-save-btn" class="btn btn-small">Enregistrer</button>
+            </form>
+            <div id="prof-feedback" class="profil-feedback"></div>
+          </section>
+        </div>
       </div>
+    </main>
 
-      <button type="button" id="profile-logout-btn" class="btn btn-secondary" style="width: 100%;">Se déconnecter</button>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-container">
-      <div>
-        <strong>Vos JSP</strong> — Plateforme communautaire indépendante dédiée aux Jeunes Sapeurs-Pompiers.
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions legales</a>
+          <a href="confidentialite.html">Confidentialite</a>
+          <a href="a-propos.html">Contact</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="a-propos.html">Contact</a>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
-  <script type="module" src="js/nav.js" data-active="profil.html" data-logout-redirect="index.html"></script>
+  <script>
+    (function initSnow() {
+      const snowLayer = document.getElementById('snow-layer');
+      if (!snowLayer) return;
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const px = 3 + (i % 4) * 1.5;
+        flake.style.width = `${px}px`;
+        flake.style.height = `${px}px`;
+        flake.style.left = `${(i * 4.5) % 100}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
+        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
+        snowLayer.appendChild(flake);
+      }
+    })();
+  </script>
+
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
-    import { onAuthStateChanged, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const rightSlot = document.getElementById('topbar-right-slot');
-    if (rightSlot) rightSlot.innerHTML = '<a href="index.html" class="btn btn-secondary btn-small">Accueil</a>';
+    const notLoggedCard = document.getElementById('not-logged-card');
+    const profilContent = document.getElementById('profil-content');
+    const roleBadge = document.getElementById('profil-role-badge');
 
-    const guestEl = document.getElementById('guest-profile');
-    const userEl = document.getElementById('user-profile');
-    const bannerEl = document.getElementById('profile-banner');
-    const previewAvatar = document.getElementById('preview-avatar');
-    const previewRoleBadge = document.getElementById('preview-role-badge');
-    const previewHeading = document.getElementById('preview-heading');
-    const previewBio = document.getElementById('preview-bio');
-    const previewGrade = document.getElementById('preview-grade');
-    const previewSection = document.getElementById('preview-section');
-    const emailTextEl = document.getElementById('profile-email-text');
-    const statusTextEl = document.getElementById('profile-status-text');
-    const extraActionsEl = document.getElementById('profile-extra-actions');
+    const infoEmail = document.getElementById('info-email');
+    const infoRole = document.getElementById('info-role');
+    const infoUid = document.getElementById('info-uid');
 
-    const form = document.getElementById('custom-profile-form');
-    const pseudoInput = document.getElementById('pseudo-input');
-    const gradeSelect = document.getElementById('grade-select');
-    const sectionInput = document.getElementById('section-input');
-    const bioInput = document.getElementById('bio-input');
-    const swatchBtns = Array.from(document.querySelectorAll('.swatch-btn'));
-    const saveBtn = document.getElementById('profile-save-btn');
-    const alertBox = document.getElementById('profile-alert');
-    const logoutMainBtn = document.getElementById('profile-logout-btn');
+    const form = document.getElementById('profil-form');
+    const pseudoInput = document.getElementById('prof-pseudo');
+    const prenomInput = document.getElementById('prof-prenom');
+    const nomInput = document.getElementById('prof-nom');
+    const sectionInput = document.getElementById('prof-section');
+    const errPseudo = document.getElementById('err-pseudo');
+    const saveBtn = document.getElementById('prof-save-btn');
+    const feedback = document.getElementById('prof-feedback');
 
     let currentUser = null;
-    let isBanned = false;
-    let selectedColor = '#e11d48';
 
-    function getInitials(label) {
-      const clean = (label || 'JS').trim();
-      const parts = clean.split(/[\s._-]+/).filter(Boolean);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[1][0]).toUpperCase();
-      }
-      return clean.slice(0, 2).toUpperCase();
+    function showFeedback(msg) {
+      feedback.textContent = msg;
+      feedback.classList.add('visible');
     }
 
-    function showAlert(msg, isSuccess = false) {
-      alertBox.style.display = 'block';
-      alertBox.className = isSuccess ? 'alert success' : 'alert';
-      alertBox.textContent = msg;
-    }
-
-    function setAccentColor(color) {
-      selectedColor = color || '#e11d48';
-      bannerEl.style.setProperty('--accent-custom', selectedColor);
-      previewAvatar.style.background = selectedColor;
-      swatchBtns.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.color === selectedColor);
-      });
-    }
-
-    function refreshPreview() {
-      const p = pseudoInput.value.trim() || 'Membre';
-      const g = gradeSelect.value || 'JSP2';
-      const s = sectionInput.value.trim();
-      const b = bioInput.value.trim();
-
-      previewHeading.textContent = p;
-      previewAvatar.textContent = getInitials(p);
-      previewGrade.textContent = g;
-      previewSection.textContent = s || 'Section / Centre non précisé';
-      previewBio.textContent = b || 'Aucune bio renseignée pour l\'instant.';
-    }
-
-    swatchBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        setAccentColor(btn.dataset.color);
-      });
-    });
-
-    pseudoInput.addEventListener('input', refreshPreview);
-    gradeSelect.addEventListener('change', refreshPreview);
-    sectionInput.addEventListener('input', refreshPreview);
-    bioInput.addEventListener('input', refreshPreview);
-
-    logoutMainBtn.addEventListener('click', async () => {
-      await signOut(auth);
-      window.location.replace('index.html');
+    pseudoInput.addEventListener('input', () => {
+      pseudoInput.classList.remove('is-gentle-hint');
+      errPseudo.classList.remove('visible');
     });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      feedback.classList.remove('visible');
+      pseudoInput.classList.remove('is-gentle-hint');
+      errPseudo.classList.remove('visible');
+
       if (!currentUser) return;
-      if (isBanned) {
-        showAlert('Ton compte est suspendu : modification impossible.');
-        return;
-      }
 
-      const nextPseudo = pseudoInput.value.trim();
-      const nextGrade = gradeSelect.value;
-      const nextSection = sectionInput.value.trim();
-      const nextBio = bioInput.value.trim();
-
-      if (!nextPseudo) {
-        showAlert('Entre un pseudo valide.');
+      const pseudo = pseudoInput.value.trim();
+      if (!pseudo) {
+        pseudoInput.classList.add('is-gentle-hint');
+        errPseudo.classList.add('visible');
+        showFeedback('Complete le pseudo.');
         return;
       }
 
       saveBtn.disabled = true;
-      saveBtn.textContent = 'Enregistrement...';
-      alertBox.style.display = 'none';
-
       try {
-        await updateProfile(currentUser, { displayName: nextPseudo });
-        await setDoc(doc(db, "users", currentUser.uid), {
-          pseudo: nextPseudo,
-          grade: nextGrade,
-          section: nextSection,
-          bio: nextBio,
-          accentColor: selectedColor
+        await setDoc(doc(db, 'users', currentUser.uid), {
+          pseudo,
+          prenom: prenomInput.value.trim(),
+          nom: nomInput.value.trim(),
+          section: sectionInput.value.trim(),
+          email: currentUser.email || '',
+          updatedAt: serverTimestamp()
         }, { merge: true });
 
-        refreshPreview();
-        showAlert('Profil personnalisé et enregistré !', true);
+        showFeedback('Profil enregistre.');
       } catch (err) {
-        showAlert('Impossible d\'enregistrer (' + (err.code || err.message) + ').');
+        showFeedback(`Erreur : ${err.message || err}`);
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = 'Enregistrer ma personnalisation';
       }
     });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      isBanned = false;
-
       if (!user) {
-        userEl.style.display = 'none';
-        guestEl.style.display = 'flex';
+        notLoggedCard.style.display = 'block';
+        profilContent.style.display = 'none';
+        roleBadge.textContent = 'Invite';
         return;
       }
 
-      let pseudo = user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
-      let role = 'membre';
-      let grade = 'JSP2';
-      let section = '';
-      let bio = '';
-      let accentColor = '#e11d48';
+      notLoggedCard.style.display = 'none';
+      profilContent.style.display = 'grid';
 
+      infoEmail.textContent = user.email || '-';
+      infoUid.textContent = user.uid;
+
+      let data = {};
       try {
-        const snap = await getDoc(doc(db, "users", user.uid));
-        if (snap.exists()) {
-          const data = snap.data();
-          if (data.pseudo) pseudo = data.pseudo;
-          if (data.role) role = data.role;
-          if (data.grade) grade = data.grade;
-          if (data.section) section = data.section;
-          if (data.bio) bio = data.bio;
-          if (data.accentColor) accentColor = data.accentColor;
-          isBanned = data.banned === true;
-        }
-      } catch (e) {}
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) data = snap.data() || {};
+      } catch (_) {}
 
-      const isAdmin = !isBanned && (role === 'admin' || role === 'superadmin');
+      const role = data.role || data.grade || 'membre';
+      infoRole.textContent = role;
+      roleBadge.textContent = role;
 
-      guestEl.style.display = 'none';
-      userEl.style.display = 'block';
-      emailTextEl.textContent = user.email || '';
-      previewRoleBadge.textContent = isBanned ? 'banni' : role;
-      statusTextEl.textContent = isBanned ? 'Compte banni' : ('Compte actif • Rôle : ' + role);
-
-      pseudoInput.value = pseudo;
-      gradeSelect.value = grade;
-      sectionInput.value = section;
-      bioInput.value = bio;
-      setAccentColor(accentColor);
-      refreshPreview();
-
-      extraActionsEl.innerHTML = '';
-      if (isAdmin) {
-        const adm = document.createElement('a');
-        adm.href = 'admin.html';
-        adm.className = 'btn btn-small';
-        adm.textContent = 'Ouvrir Panel Admin';
-        extraActionsEl.appendChild(adm);
-      }
-      if (isBanned) {
-        saveBtn.disabled = true;
-        const app = document.createElement('a');
-        app.href = 'contester.html';
-        app.className = 'btn btn-small';
-        app.textContent = 'Contester le ban';
-        extraActionsEl.appendChild(app);
-      } else {
-        saveBtn.disabled = false;
-      }
+      pseudoInput.value = data.pseudo || user.displayName || '';
+      prenomInput.value = data.prenom || '';
+      nomInput.value = data.nom || '';
+      sectionInput.value = data.section || '';
     });
   </script>
 </body>

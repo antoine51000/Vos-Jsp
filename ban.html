@@ -3,125 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compte suspendu — Vos JSP</title>
+  <title>Compte suspendu — Jeunes Sapeurs-Pompiers de France</title>
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/nav.js"></script>
+  <style>
+    .ban-wrap {
+      max-width: 780px;
+      margin: 2rem auto 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .ban-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.28), transparent 46%),
+        radial-gradient(circle at 90% 22%, rgba(251, 191, 36, 0.14), transparent 45%),
+        rgba(14, 13, 18, 0.92);
+      border: 1px solid rgba(225, 29, 72, 0.55);
+      border-radius: 26px;
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .ban-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ban-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1.5px solid rgba(225, 29, 72, 0.65);
+      flex-shrink: 0;
+    }
+
+    .ban-header h1 {
+      margin: 0.25rem 0 0;
+      font-size: clamp(1.5rem, 3.4vw, 2.05rem);
+      line-height: 1.12;
+    }
+
+    .ban-reason-box {
+      background: rgba(9, 8, 12, 0.8);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-left: 4px solid #e11d48;
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ban-reason-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fda4af;
+    }
+
+    .ban-reason-text {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .ban-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+  </style>
 </head>
 <body>
-  <main class="container" style="max-width:760px;">
-    <section class="panel" style="text-align:center; padding:3rem 2rem; border-color:rgba(214,40,40,0.28);">
-      <div class="badge badge-danger" style="margin-bottom:1rem;">Accès suspendu</div>
-      <h1 style="margin-bottom:0.8rem;">Votre accès à Vos JSP a été restreint</h1>
-      <p id="ban-reason" class="muted" style="max-width:560px; margin:0 auto 1.2rem;">
-        Votre compte ou votre adresse réseau fait actuellement l'objet d'une mesure de suspension.
-      </p>
-      <div id="ban-meta" class="muted" style="font-size:0.88rem; margin-bottom:1.8rem;"></div>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
 
-      <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
-        <a href="contester.html" class="btn">Contester la sanction</a>
-        <a href="index.html" class="btn btn-secondary">Retour à l'accueil</a>
-      </div>
-    </section>
-  </main>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
-  <footer>
-    <div class="footer-container">
-      <div><strong>Vos JSP</strong> — Plateforme communautaire indépendante dédiée aux Jeunes Sapeurs-Pompiers.</div>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="contester.html">Contester</a>
-      </div>
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
     </div>
-  </footer>
+    <span class="ribbon-tag ribbon-gold">Compte Suspendu</span>
+  </div>
+
+  <div class="page-shell">
+    <main class="container">
+      <div class="ban-wrap">
+        <section class="ban-card">
+          <div class="ban-header">
+            <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="ban-logo">
+            <div>
+              <span class="ribbon-tag ribbon-pine">Accès Restreint</span>
+              <h1>Votre compte est <span style="color: #fda4af;">banni</span></h1>
+            </div>
+          </div>
+
+          <p class="muted" id="ban-account-line" style="margin: 0; font-size: 0.9rem;">
+            L'accès à ton espace membre a été suspendu par l'équipe d'administration.
+          </p>
+
+          <div class="ban-reason-box">
+            <span class="ban-reason-label">Motif indiqué</span>
+            <p class="ban-reason-text" id="ban-reason-text">
+              Non-respect des règles de la communauté ou décision de modération.
+            </p>
+          </div>
+
+          <p class="muted" style="margin: 0; font-size: 0.86rem; line-height: 1.55;">
+            Si tu penses qu'il s'agit d'une erreur ou que la situation mérite un réexamen, tu peux envoyer une contestation.
+          </p>
+
+          <div class="ban-actions">
+            <a href="contester.html" class="btn btn-small">Contester le bannissement</a>
+            <button type="button" id="ban-logout-btn" class="btn btn-secondary btn-small">Se déconnecter</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions legales</a>
+          <a href="confidentialite.html">Confidentialite</a>
+          <a href="a-propos.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function initSnow() {
+      const snowLayer = document.getElementById('snow-layer');
+      if (!snowLayer) return;
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const px = 3 + (i % 4) * 1.5;
+        flake.style.width = `${px}px`;
+        flake.style.height = `${px}px`;
+        flake.style.left = `${(i * 4.5) % 100}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
+        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
+        snowLayer.appendChild(flake);
+      }
+    })();
+  </script>
 
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const reasonEl = document.getElementById('ban-reason');
-    const metaEl = document.getElementById('ban-meta');
+    const accountLine = document.getElementById('ban-account-line');
+    const reasonText = document.getElementById('ban-reason-text');
+    const logoutBtn = document.getElementById('ban-logout-btn');
 
-    function formatBanDate(val) {
-      if (!val) return '';
-      const d = typeof val?.toDate === 'function' ? val.toDate() : new Date(val);
-      if (Number.isNaN(d.getTime())) return '';
-      return d.toLocaleString('fr-FR');
+    const params = new URLSearchParams(window.location.search);
+    const paramReason = (params.get('reason') || params.get('msg') || '').trim();
+    if (paramReason) {
+      reasonText.textContent = paramReason;
     }
 
-    async function getClientIp() {
+    logoutBtn.addEventListener('click', async () => {
       try {
-        const res = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
-        if (!res.ok) return '';
-        const data = await res.json();
-        return String(data?.ip || '').trim();
-      } catch (_) {
-        return '';
+        await signOut(auth);
+      } finally {
+        window.location.replace('login.html');
       }
-    }
-
-    async function checkIpBan(ip) {
-      if (!ip) return null;
-      try {
-        const directSnap = await getDoc(doc(db, 'banned_ips', encodeURIComponent(ip)));
-        if (directSnap.exists()) {
-          return { id: directSnap.id, ...(directSnap.data() || {}) };
-        }
-      } catch (_) {}
-
-      try {
-        const snap = await getDocs(collection(db, 'banned_ips'));
-        let match = null;
-        snap.forEach((docSnap) => {
-          const data = docSnap.data() || {};
-          if (String(data.ip || '').trim() === ip || decodeURIComponent(docSnap.id) === ip) {
-            match = { id: docSnap.id, ...data };
-          }
-        });
-        return match;
-      } catch (_) {
-        return null;
-      }
-    }
+    });
 
     onAuthStateChanged(auth, async (user) => {
-      const currentIp = await getClientIp();
-      const ipBan = await checkIpBan(currentIp);
+      if (!user) return;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        const pseudo = d.pseudo || d.prenom || user.email || 'Compte';
+        accountLine.textContent = `Compte concerné : ${pseudo}. L'accès à la plateforme est actuellement suspendu.`;
 
-      if (user) {
-        try {
-          const snap = await getDoc(doc(db, 'users', user.uid));
-          if (snap.exists()) {
-            const d = snap.data() || {};
-            if (d.banned === true) {
-              const reason = d.banReason || d.reason || 'Non-respect des règles de la communauté.';
-              const dateStr = formatBanDate(d.bannedAt || d.updatedAt);
-              reasonEl.textContent = `Motif de la suspension : ${reason}`;
-              metaEl.textContent = [
-                d.pseudo ? `Compte : ${d.pseudo}` : '',
-                dateStr ? `Date : ${dateStr}` : '',
-                currentIp ? `IP détectée : ${currentIp}` : ''
-              ].filter(Boolean).join(' • ');
-              return;
-            }
-          }
-        } catch (_) {}
-      }
-
-      if (ipBan) {
-        const reason = ipBan.reason || ipBan.banReason || 'Suspension associée à cette adresse IP.';
-        const dateStr = formatBanDate(ipBan.createdAt || ipBan.bannedAt);
-        reasonEl.textContent = `Motif de la restriction IP : ${reason}`;
-        metaEl.textContent = [
-          `IP : ${ipBan.ip || currentIp}`,
-          dateStr ? `Date : ${dateStr}` : ''
-        ].filter(Boolean).join(' • ');
-        return;
-      }
-
-      reasonEl.textContent = 'Aucune suspension active n’a été détectée pour votre session actuelle.';
-      metaEl.textContent = currentIp ? `IP vérifiée : ${currentIp}` : '';
+        const dbReason = String(d.banReason || d.banMessage || '').trim();
+        if (dbReason) {
+          reasonText.textContent = dbReason;
+        }
+      } catch (_) {}
     });
   </script>
 </body>

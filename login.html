@@ -202,28 +202,69 @@
 
     .legal-consent-box {
       margin: 0.25rem 0 0.95rem;
-      padding: 0.75rem 0.85rem;
-      border-radius: 12px;
-      background: rgba(16, 14, 18, 0.65);
-      border: 1px solid rgba(251, 191, 36, 0.22);
+      padding: 0.8rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(14, 12, 17, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.24);
       display: flex;
       align-items: flex-start;
-      gap: 0.6rem;
-      font-size: 0.79rem;
-      line-height: 1.45;
+      gap: 0.72rem;
+      font-size: 0.8rem;
+      line-height: 1.48;
       color: var(--muted);
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    .legal-consent-box input[type="checkbox"] {
-      margin-top: 0.18rem;
-      width: 16px;
-      height: 16px;
-      accent-color: var(--gold);
+    .legal-consent-box.is-checked {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: rgba(26, 15, 22, 0.9);
+    }
+
+    .custom-check-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 22px;
+      height: 22px;
+      margin-top: 0.06rem;
+      padding: 0;
+      border-radius: 7px;
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      background: rgba(255, 255, 255, 0.05);
       cursor: pointer;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
     }
 
-    .legal-consent-box a {
+    .custom-check-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+    }
+
+    .custom-check-btn[aria-checked="true"] {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      box-shadow: 0 0 14px rgba(225, 29, 72, 0.42);
+    }
+
+    .custom-check-btn[aria-checked="true"]::after {
+      content: "";
+      width: 5px;
+      height: 10px;
+      border: solid #fff9f2;
+      border-width: 0 2.3px 2.3px 0;
+      transform: rotate(42deg) translate(-0.5px, -0.8px);
+    }
+
+    .legal-consent-text {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .legal-consent-text a {
       color: #fde68a;
       font-weight: 700;
       text-decoration: underline;
@@ -388,10 +429,17 @@
             </div>
 
             <div class="legal-consent-box" id="legal-consent-box" style="display: none;">
-              <input type="checkbox" id="legal-consent">
-              <label for="legal-consent">
+              <button
+                type="button"
+                class="custom-check-btn"
+                id="legal-consent-btn"
+                role="checkbox"
+                aria-checked="false"
+                aria-label="Accepter les mentions legales et la politique de confidentialite"
+              ></button>
+              <span class="legal-consent-text" id="legal-consent-label">
                 En vous inscrivant, vous acceptez les <a href="mentions-legales.html" target="_blank" rel="noopener">mentions legales</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialite</a>, ainsi que le respect des regles de la communaute.
-              </label>
+              </span>
             </div>
 
             <button type="submit" class="btn" id="auth-submit-btn" style="width: 100%; margin-top: 0.25rem;">
@@ -456,7 +504,8 @@
     const emailInput = document.getElementById('auth-email');
     const passInput = document.getElementById('auth-password');
     const legalConsentBox = document.getElementById('legal-consent-box');
-    const legalConsentInput = document.getElementById('legal-consent');
+    const legalConsentBtn = document.getElementById('legal-consent-btn');
+    const legalConsentLabel = document.getElementById('legal-consent-label');
     const togglePassBtn = document.getElementById('toggle-pass-btn');
     const resetPassBtn = document.getElementById('reset-pass-btn');
     const switchPrompt = document.getElementById('switch-prompt');
@@ -469,6 +518,22 @@
     const authFeedback = document.getElementById('auth-feedback');
 
     let isSignupMode = false;
+    let isLegalAccepted = false;
+
+    function setLegalAccepted(checked) {
+      isLegalAccepted = Boolean(checked);
+      legalConsentBtn.setAttribute('aria-checked', String(isLegalAccepted));
+      legalConsentBox.classList.toggle('is-checked', isLegalAccepted);
+    }
+
+    legalConsentBtn.addEventListener('click', () => {
+      setLegalAccepted(!isLegalAccepted);
+    });
+
+    legalConsentLabel.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      setLegalAccepted(!isLegalAccepted);
+    });
 
     function setMode(signup) {
       isSignupMode = signup;
@@ -478,7 +543,7 @@
       pseudoInput.required = signup;
       legalConsentBox.style.display = signup ? 'flex' : 'none';
       if (!signup) {
-        legalConsentInput.checked = false;
+        setLegalAccepted(false);
       }
       resetPassBtn.style.display = signup ? 'none' : 'inline';
       formHeading.textContent = signup ? 'Creer un compte' : 'Bon retour';
@@ -544,7 +609,7 @@
       const password = passInput.value;
       const pseudo = pseudoInput.value.trim();
 
-      if (isSignupMode && !legalConsentInput.checked) {
+      if (isSignupMode && !isLegalAccepted) {
         showFeedback('Merci d\'accepter les mentions legales et la politique de confidentialite pour creer un compte.', false);
         return;
       }

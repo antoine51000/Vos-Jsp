@@ -3,175 +3,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Actualités — Vos JSP</title>
+  <title>Actualites — Jeunes Sapeurs-Pompiers de France</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
+  <style>
+    .filter-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.9rem;
+    }
+
+    .actus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.2rem;
+    }
+
+    .actu-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+  </style>
 </head>
 <body>
-  <main class="container">
-    <section class="panel" style="margin-bottom:1.5rem;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
-        <div>
-          <div class="badge" style="margin-bottom:0.6rem;">Fil d’actualités</div>
-          <h1>Actualités & annonces JSP</h1>
-          <p class="muted" style="margin-top:0.4rem;">
-            Retrouvez les dernières publications, rendez-vous et informations partagées par la communauté.
-          </p>
-        </div>
-        <a href="proposer.html" class="btn btn-small">Proposer un article</a>
-      </div>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
 
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem;">
-        <input type="search" id="actus-search" class="input" placeholder="Rechercher un titre, un mot-clé..." style="max-width:320px;">
-        <select id="actus-category" class="input" style="max-width:220px;">
-          <option value="all">Toutes les catégories</option>
-          <option value="Annonce">Annonce</option>
-          <option value="Vie des sections">Vie des sections</option>
-          <option value="Formation">Formation</option>
-          <option value="Événement">Événement</option>
-          <option value="Communauté">Communauté</option>
-        </select>
-      </div>
-    </section>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
-    <section id="actus-reader" class="panel" style="display:none; margin-bottom:1.5rem;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
-        <span class="badge" id="reader-category">Article</span>
-        <button type="button" id="reader-close" class="btn btn-secondary btn-small">Fermer la lecture</button>
-      </div>
-      <h2 id="reader-title" style="margin-bottom:0.5rem;"></h2>
-      <div id="reader-meta" class="muted" style="font-size:0.86rem; margin-bottom:1.2rem;"></div>
-      <div id="reader-image-wrap" style="display:none; margin-bottom:1.25rem;">
-        <img id="reader-image" alt="" style="width:100%; max-height:420px; object-fit:cover; border-radius:14px;">
-      </div>
-      <div id="reader-body" style="line-height:1.7; white-space:pre-line;"></div>
-    </section>
+  <div class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+    </div>
+    <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
+  </div>
 
-    <section id="actus-list" class="grid-3">
-      <div class="panel">Chargement des actualités...</div>
-    </section>
-  </main>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
 
-  <footer>
-    <div class="footer-container">
-      <div><strong>Vos JSP</strong> — Plateforme communautaire indépendante dédiée aux Jeunes Sapeurs-Pompiers.</div>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="a-propos.html">Contact</a>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+      <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
+    </div>
+
+    <div class="drawer-label">Navigation</div>
+    <nav>
+      <a href="index.html">Calendrier &amp; Accueil</a>
+      <a href="actus.html">Actualites</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contester.html">Contester</a>
+      <a href="forum.html">Forum</a>
+      <a href="recrutement.html">Recrutement</a>
+      <a href="profil.html">Profil</a>
+      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
+      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
+    </nav>
+
+    <div id="drawer-profile-box" class="profile-widget" style="display: none;">
+      <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
+      <div class="profile-meta">
+        <strong class="profile-name" id="drawer-profile-name"></strong>
+        <span class="profile-tag" id="drawer-profile-role">membre</span>
       </div>
     </div>
-  </footer>
 
-  <script type="module">
-    import { db } from './js/firebase-config.js';
-    import { collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
+    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
+  </aside>
 
-    const listEl = document.getElementById('actus-list');
-    const searchEl = document.getElementById('actus-search');
-    const categoryEl = document.getElementById('actus-category');
-    const readerEl = document.getElementById('actus-reader');
-    const readerCloseBtn = document.getElementById('reader-close');
-    const readerCategory = document.getElementById('reader-category');
-    const readerTitle = document.getElementById('reader-title');
-    const readerMeta = document.getElementById('reader-meta');
-    const readerImageWrap = document.getElementById('reader-image-wrap');
-    const readerImage = document.getElementById('reader-image');
-    const readerBody = document.getElementById('reader-body');
+  <div class="page-shell">
+    <main class="container">
+      <section class="festive-card">
+        <span class="ribbon-tag">Annonces &amp; Vie du portail</span>
+        <h1 style="margin: 0.5rem 0 0.25rem;">Actualites</h1>
+        <p class="muted" style="margin: 0; font-size: 0.92rem;">
+          Dernieres nouvelles de la communaute JSP, evenements de decembre et mises a jour du site.
+        </p>
 
-    let allArticles = [];
+        <div class="filter-row" id="filter-row">
+          <button type="button" class="btn btn-small" data-cat="all">Toutes</button>
+          <button type="button" class="btn btn-secondary btn-small" data-cat="Portail">Portail</button>
+          <button type="button" class="btn btn-secondary btn-small" data-cat="Formation">Formation</button>
+          <button type="button" class="btn btn-secondary btn-small" data-cat="Evenement">Evenement</button>
+        </div>
+      </section>
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function formatDate(val) {
-      if (!val) return 'Date récente';
-      const d = typeof val?.toDate === 'function' ? val.toDate() : new Date(val);
-      if (Number.isNaN(d.getTime())) return 'Date récente';
-      return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
-    }
-
-    function openArticle(article) {
-      readerCategory.textContent = article.category || 'Actualité';
-      readerTitle.textContent = article.title || 'Sans titre';
-      readerMeta.textContent = `Publié le ${formatDate(article.createdAt)}${article.authorName ? ` • Par ${article.authorName}` : ''}`;
-      if (article.imageUrl) {
-        readerImage.src = article.imageUrl;
-        readerImage.alt = article.title || '';
-        readerImageWrap.style.display = 'block';
-      } else {
-        readerImageWrap.style.display = 'none';
-      }
-      readerBody.textContent = article.content || article.summary || '';
-      readerEl.style.display = 'block';
-      readerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    readerCloseBtn.addEventListener('click', () => {
-      readerEl.style.display = 'none';
-    });
-
-    function renderArticles() {
-      const qText = String(searchEl.value || '').trim().toLowerCase();
-      const cat = categoryEl.value;
-
-      const filtered = allArticles.filter((item) => {
-        if (item.status && item.status !== 'published') return false;
-        const matchesCat = cat === 'all' || String(item.category || '').toLowerCase() === cat.toLowerCase();
-        const hay = `${item.title || ''} ${item.summary || ''} ${item.content || ''} ${item.authorName || ''}`.toLowerCase();
-        const matchesSearch = !qText || hay.includes(qText);
-        return matchesCat && matchesSearch;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="panel">Aucune actualité ne correspond à votre recherche.</div>';
-        return;
-      }
-
-      listEl.innerHTML = '';
-      filtered.forEach((article) => {
-        const card = document.createElement('article');
-        card.className = 'card';
-        card.style.display = 'flex';
-        card.style.flexDirection = 'column';
-        card.style.justifyContent = 'space-between';
-
-        const preview = article.summary || article.content || '';
-        card.innerHTML = `
-          <div>
-            ${article.imageUrl ? `<img src="${escapeHtml(article.imageUrl)}" alt="${escapeHtml(article.title)}" style="width:100%; height:175px; object-fit:cover; border-radius:12px; margin-bottom:0.9rem;">` : ''}
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem;">
-              <span class="badge">${escapeHtml(article.category || 'Actualité')}</span>
-              <span class="muted" style="font-size:0.8rem;">${escapeHtml(formatDate(article.createdAt))}</span>
-            </div>
-            <h3 style="margin-bottom:0.5rem;">${escapeHtml(article.title || 'Sans titre')}</h3>
-            <p class="muted" style="font-size:0.92rem; line-height:1.55;">${escapeHtml(preview.slice(0, 170))}${preview.length > 170 ? '…' : ''}</p>
+      <section class="actus-grid" id="actus-grid">
+        <article class="festive-card" data-cat="Evenement">
+          <div class="actu-meta">
+            <span class="ribbon-tag ribbon-gold">Evenement</span>
+            <span>Decembre 2026</span>
           </div>
-          <div style="margin-top:1.1rem; display:flex; justify-content:space-between; align-items:center;">
-            <span class="muted" style="font-size:0.82rem;">${escapeHtml(article.authorName || 'Équipe Vos JSP')}</span>
-            <button type="button" class="btn btn-small read-btn">Lire l’article</button>
+          <h2 style="margin: 0 0 0.4rem; font-size: 1.15rem;">Ouverture du calendrier de l'Avent</h2>
+          <p class="muted" style="margin: 0; font-size: 0.88rem;">
+            Chaque jour de decembre, une nouvelle porte du chalet se debloque avec des points et badges a recuperer sur ton compte.
+          </p>
+        </article>
+
+        <article class="festive-card" data-cat="Formation">
+          <div class="actu-meta">
+            <span class="ribbon-tag ribbon-pine">Formation</span>
+            <span>Section JSP</span>
           </div>
-        `;
-        card.querySelector('.read-btn').addEventListener('click', () => openArticle(article));
-        listEl.appendChild(card);
+          <h2 style="margin: 0 0 0.4rem; font-size: 1.15rem;">Revisions PSC1 et manoeuvres d'hiver</h2>
+          <p class="muted" style="margin: 0; font-size: 0.88rem;">
+            Retrouve les fiches de revision, rappels de secourisme et conseils d'organisation dans la section Ressources.
+          </p>
+        </article>
+
+        <article class="festive-card" data-cat="Portail">
+          <div class="actu-meta">
+            <span class="ribbon-tag">Portail</span>
+            <span>Mise a jour</span>
+          </div>
+          <h2 style="margin: 0 0 0.4rem; font-size: 1.15rem;">Nouvelle navigation et espace membre</h2>
+          <p class="muted" style="margin: 0; font-size: 0.88rem;">
+            Accede plus simplement au forum, a la galerie, aux propositions de contenu et au suivi de ton profil.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions legales</a>
+          <a href="confidentialite.html">Confidentialite</a>
+          <a href="a-propos.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function initSnow() {
+      const snowLayer = document.getElementById('snow-layer');
+      if (!snowLayer) return;
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const px = 3 + (i % 4) * 1.5;
+        flake.style.width = `${px}px`;
+        flake.style.height = `${px}px`;
+        flake.style.left = `${(i * 4.5) % 100}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
+        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
+        snowLayer.appendChild(flake);
+      }
+    })();
+
+    (function initFilters() {
+      const buttons = document.querySelectorAll('#filter-row button');
+      const cards = document.querySelectorAll('#actus-grid article');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.cat;
+          buttons.forEach((b) => b.classList.add('btn-secondary'));
+          btn.classList.remove('btn-secondary');
+          cards.forEach((card) => {
+            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+          });
+        });
       });
-    }
-
-    searchEl.addEventListener('input', renderArticles);
-    categoryEl.addEventListener('change', renderArticles);
-
-    onSnapshot(query(collection(db, 'articles'), orderBy('createdAt', 'desc')), (snap) => {
-      allArticles = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      renderArticles();
-    }, () => {
-      listEl.innerHTML = '<div class="panel">Impossible de charger les actualités pour le moment.</div>';
-    });
+    })();
   </script>
 </body>
 </html>

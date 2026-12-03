@@ -3,587 +3,282 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vos JSP — Connexion &amp; Inscription</title>
+  <title>Connexion — Jeunes Sapeurs-Pompiers de France</title>
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/maintenance-guard.js"></script>
+  <script type="module" src="js/nav.js"></script>
   <style>
-    .step-auth-wrap {
-      max-width: 500px;
-      margin: 2.2rem auto 2.6rem;
+    .auth-wrap {
+      max-width: 480px;
+      margin: 1.4rem auto 0;
     }
 
-    .step-auth-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.75rem 1.65rem;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .step-header-row {
+    .auth-tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       margin-bottom: 1rem;
     }
 
-    .step-dots {
-      display: flex;
-      gap: 0.4rem;
-      align-items: center;
-    }
-
-    .step-dot {
-      width: 26px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border);
-      transition: background 0.25s ease, width 0.25s ease;
-    }
-
-    .step-dot.active {
-      width: 38px;
-      background: var(--primary);
-    }
-
-    .mode-switch-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.35rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.28rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .mode-btn {
+    .auth-tab {
+      flex: 1;
       appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 0.56rem 0.75rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-
-    @keyframes slideInForward {
-      0% {
-        opacity: 0;
-        transform: translateX(28px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes slideInBackward {
-      0% {
-        opacity: 0;
-        transform: translateX(-28px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    .step-stage {
-      will-change: transform, opacity;
-    }
-
-    .step-stage.anim-forward {
-      animation: slideInForward 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .step-stage.anim-backward {
-      animation: slideInBackward 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .step-stage.anim-forward,
-      .step-stage.anim-backward {
-        animation: none;
-      }
-    }
-
-    .identity-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--bg);
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.65rem 0.85rem;
-      margin-bottom: 1rem;
-      font-size: 0.86rem;
-    }
-
-    .identity-pill-left {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .mini-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: rgba(225, 29, 42, 0.14);
-      color: var(--primary);
-      font-weight: 800;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
       font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .identity-mail {
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pwd-field-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .pwd-field-box input {
-      width: 100%;
-      padding-right: 2.75rem;
-    }
-
-    .pwd-vis-btn {
-      position: absolute;
-      right: 0.5rem;
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
+      font-weight: 800;
       cursor: pointer;
-      padding: 0.25rem 0.4rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
     }
 
-    .pwd-vis-btn:hover {
-      background: var(--bg);
-      color: var(--text);
+    .auth-tab.is-active {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--gold);
+      color: #fde68a;
     }
 
-    .step-actions {
+    .field {
       display: flex;
-      gap: 0.6rem;
-      margin-top: 0.5rem;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
     }
 
-    .step-foot {
-      margin-top: 1.15rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      font-size: 0.83rem;
-    }
-
-    .step-foot a {
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 800;
       color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
     }
 
-    .step-foot a:hover {
-      color: var(--primary);
+    .field input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .feedback-box {
+      margin-top: 0.8rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      display: none;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="step-auth-wrap">
-      <div class="step-auth-card">
-        <div class="step-header-row">
-          <span class="badge">🚒 Accès Vos JSP</span>
-          <div class="step-dots" aria-hidden="true">
-            <span class="step-dot active" id="dot-step-1"></span>
-            <span class="step-dot" id="dot-step-2"></span>
-          </div>
-        </div>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
 
-        <div id="title-stage" class="step-stage">
-          <h1 id="step-heading" style="font-size: 1.65rem; margin: 0 0 0.25rem;">Connexion</h1>
-          <p id="step-subtitle" style="color: var(--muted); font-size: 0.9rem; margin: 0 0 1.2rem;">Étape 1/2 — Saisis ton adresse e-mail pour continuer.</p>
-        </div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
-        <div class="mode-switch-bar" role="tablist">
-          <button type="button" class="mode-btn active" id="mode-login-btn" role="tab" aria-selected="true">Connexion</button>
-          <button type="button" class="mode-btn" id="mode-register-btn" role="tab" aria-selected="false">Inscription</button>
-        </div>
+  <div class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+    </div>
+    <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
+  </div>
 
-        <div id="auth-alert" class="alert"></div>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
 
-        <form id="step-1-form" class="step-stage">
-          <div class="form-group">
-            <label for="step-email">Adresse e-mail</label>
-            <input type="email" id="step-email" placeholder="exemple@mail.com" autocomplete="email" required>
-          </div>
-          <button type="submit" id="step-next-btn" class="btn" style="width: 100%;">Continuer →</button>
-        </form>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+      <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
+    </div>
 
-        <form id="step-2-form" class="step-stage" style="display: none;">
-          <div class="identity-pill">
-            <div class="identity-pill-left">
-              <div class="mini-badge" id="step-mini-initials">JS</div>
-              <div class="identity-mail" id="step-confirmed-email">exemple@mail.com</div>
-            </div>
-            <button type="button" id="step-back-btn" class="btn btn-secondary btn-small">Modifier</button>
-          </div>
+    <div class="drawer-label">Navigation</div>
+    <nav>
+      <a href="index.html">Calendrier &amp; Accueil</a>
+      <a href="actus.html">Actualites</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contester.html">Contester</a>
+      <a href="forum.html">Forum</a>
+      <a href="recrutement.html">Recrutement</a>
+      <a href="profil.html">Profil</a>
+      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
+      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
+    </nav>
 
-          <div class="form-group" id="step-pseudo-group" style="display: none;">
-            <label for="step-pseudo">Pseudo JSP / Membre</label>
-            <input type="text" id="step-pseudo" placeholder="Ex. : Léo_JSP" maxlength="32">
-          </div>
-
-          <div class="form-group">
-            <label for="step-password">Mot de passe</label>
-            <div class="pwd-field-box">
-              <input type="password" id="step-password" placeholder="••••••••" autocomplete="current-password" required>
-              <button type="button" class="pwd-vis-btn" id="step-eye-btn" aria-label="Afficher ou masquer le mot de passe">👁️</button>
-            </div>
-          </div>
-
-          <div class="step-actions">
-            <button type="submit" id="step-submit-btn" class="btn" style="flex: 1;">Se connecter</button>
-          </div>
-        </form>
-
-        <div class="step-foot">
-          <a href="contester.html">Compte suspendu ? Contester</a>
-          <a href="a-propos.html">Besoin d'aide ?</a>
-        </div>
+    <div id="drawer-profile-box" class="profile-widget" style="display: none;">
+      <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
+      <div class="profile-meta">
+        <strong class="profile-name" id="drawer-profile-name"></strong>
+        <span class="profile-tag" id="drawer-profile-role">membre</span>
       </div>
     </div>
-  </main>
 
-  <footer>
-    <div class="footer-container">
-      <div>
-        <strong>Vos JSP</strong> — Plateforme communautaire indépendante dédiée aux Jeunes Sapeurs-Pompiers.
-      </div>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="a-propos.html">Contact</a>
-      </div>
-    </div>
-  </footer>
+    <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
+    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
+  </aside>
 
-  <script type="module" src="js/nav.js" data-active="login.html" data-logout-redirect="login.html"></script>
+  <div class="page-shell">
+    <main class="container">
+      <section class="festive-card auth-wrap">
+        <span class="ribbon-tag ribbon-gold">Espace membre</span>
+        <h1 style="margin: 0.5rem 0 0.25rem; font-size: 1.55rem;">Connexion</h1>
+        <p class="muted" style="margin: 0 0 1rem; font-size: 0.9rem;">
+          Connecte-toi a ton compte ou cree un acces pour participer au portail.
+        </p>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" id="tab-signin">Se connecter</button>
+          <button type="button" class="auth-tab" id="tab-signup">Creer un compte</button>
+        </div>
+
+        <form id="auth-form">
+          <div class="field" id="pseudo-field" style="display: none;">
+            <label for="auth-pseudo">Pseudo</label>
+            <input type="text" id="auth-pseudo" placeholder="Ton pseudo">
+          </div>
+
+          <div class="field">
+            <label for="auth-email">Adresse e-mail</label>
+            <input type="email" id="auth-email" required placeholder="exemple@mail.fr">
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Mot de passe</label>
+            <input type="password" id="auth-password" required minlength="6" placeholder="Ton mot de passe">
+          </div>
+
+          <button type="submit" class="btn" id="auth-submit-btn" style="width: 100%;">Se connecter</button>
+          <div class="feedback-box" id="auth-feedback"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions legales</a>
+          <a href="confidentialite.html">Confidentialite</a>
+          <a href="a-propos.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function initSnow() {
+      const snowLayer = document.getElementById('snow-layer');
+      if (!snowLayer) return;
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const px = 3 + (i % 4) * 1.5;
+        flake.style.width = `${px}px`;
+        flake.style.height = `${px}px`;
+        flake.style.left = `${(i * 4.5) % 100}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
+        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
+        snowLayer.appendChild(flake);
+      }
+    })();
+  </script>
+
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
-    import {
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      doc,
-      getDoc,
-      setDoc,
-      onSnapshot,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const rightSlot = document.getElementById('topbar-right-slot');
-    if (rightSlot) rightSlot.innerHTML = '<a href="index.html" class="btn btn-secondary btn-small">Accueil</a>';
+    const tabSignin = document.getElementById('tab-signin');
+    const tabSignup = document.getElementById('tab-signup');
+    const pseudoField = document.getElementById('pseudo-field');
+    const pseudoInput = document.getElementById('auth-pseudo');
+    const authForm = document.getElementById('auth-form');
+    const authSubmitBtn = document.getElementById('auth-submit-btn');
+    const authFeedback = document.getElementById('auth-feedback');
 
-    const dotStep1 = document.getElementById('dot-step-1');
-    const dotStep2 = document.getElementById('dot-step-2');
-    const titleStage = document.getElementById('title-stage');
-    const headingEl = document.getElementById('step-heading');
-    const subtitleEl = document.getElementById('step-subtitle');
+    let isSignupMode = false;
 
-    const modeLoginBtn = document.getElementById('mode-login-btn');
-    const modeRegisterBtn = document.getElementById('mode-register-btn');
-    const alertEl = document.getElementById('auth-alert');
-
-    const step1Form = document.getElementById('step-1-form');
-    const stepEmailInput = document.getElementById('step-email');
-
-    const step2Form = document.getElementById('step-2-form');
-    const miniInitialsEl = document.getElementById('step-mini-initials');
-    const confirmedEmailEl = document.getElementById('step-confirmed-email');
-    const stepBackBtn = document.getElementById('step-back-btn');
-    const stepPseudoGroup = document.getElementById('step-pseudo-group');
-    const stepPseudoInput = document.getElementById('step-pseudo');
-    const stepPasswordInput = document.getElementById('step-password');
-    const stepEyeBtn = document.getElementById('step-eye-btn');
-    const stepSubmitBtn = document.getElementById('step-submit-btn');
-
-    let isRegisterMode = false;
-    let currentStep = 1;
-    let userUnsubscribe = null;
-
-    function triggerStageAnim(el, animClass) {
-      if (!el) return;
-      el.classList.remove('anim-forward', 'anim-backward');
-      void el.offsetWidth;
-      el.classList.add(animClass);
+    function setMode(signup) {
+      isSignupMode = signup;
+      tabSignin.classList.toggle('is-active', !signup);
+      tabSignup.classList.toggle('is-active', signup);
+      pseudoField.style.display = signup ? 'flex' : 'none';
+      pseudoInput.required = signup;
+      authSubmitBtn.textContent = signup ? 'Creer mon compte' : 'Se connecter';
+      authFeedback.style.display = 'none';
     }
 
-    function showAlert(msg, isSuccess = false) {
-      alertEl.style.display = 'block';
-      alertEl.className = isSuccess ? 'alert success' : 'alert';
-      alertEl.textContent = msg;
+    function showError(msg) {
+      authFeedback.textContent = msg;
+      authFeedback.style.display = 'block';
     }
 
-    function getInitials(label) {
-      const clean = (label || 'JS').trim();
-      const parts = clean.split(/[\s._-]+/).filter(Boolean);
-      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-      return clean.slice(0, 2).toUpperCase();
-    }
+    tabSignin.addEventListener('click', () => setMode(false));
+    tabSignup.addEventListener('click', () => setMode(true));
 
-    function formatAuthError(err) {
-      const code = err && err.code ? err.code : '';
-      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-        return 'Adresse e-mail ou mot de passe incorrect.';
-      }
-      if (code === 'auth/email-already-in-use') {
-        return 'Cette adresse e-mail est déjà utilisée.';
-      }
-      if (code === 'auth/weak-password') {
-        return 'Le mot de passe doit contenir au moins 6 caractères.';
-      }
-      return 'Erreur : ' + (code || (err && err.message) || 'inconnue');
-    }
-
-    function goToStep(stepNum, direction = 'forward') {
-      const animClass = direction === 'backward' ? 'anim-backward' : 'anim-forward';
-      currentStep = stepNum;
-      alertEl.style.display = 'none';
-      triggerStageAnim(titleStage, animClass);
-
-      if (stepNum === 1) {
-        dotStep1.classList.add('active');
-        dotStep2.classList.remove('active');
-        step2Form.style.display = 'none';
-        step1Form.style.display = 'block';
-        triggerStageAnim(step1Form, animClass);
-        headingEl.textContent = isRegisterMode ? 'Inscription' : 'Connexion';
-        subtitleEl.textContent = 'Étape 1/2 — Saisis ton adresse e-mail pour continuer.';
-        stepEmailInput.focus();
-      } else {
-        dotStep1.classList.remove('active');
-        dotStep2.classList.add('active');
-        step1Form.style.display = 'none';
-        step2Form.style.display = 'block';
-        triggerStageAnim(step2Form, animClass);
-
-        const em = stepEmailInput.value.trim();
-        const ps = stepPseudoInput.value.trim();
-        confirmedEmailEl.textContent = em;
-        miniInitialsEl.textContent = getInitials(ps || em);
-
-        if (isRegisterMode) {
-          stepPseudoGroup.style.display = 'block';
-          stepPseudoInput.required = true;
-          stepPasswordInput.autocomplete = 'new-password';
-          stepSubmitBtn.textContent = 'Créer mon compte';
-          headingEl.textContent = 'Inscription';
-          subtitleEl.textContent = 'Étape 2/2 — Choisis ton pseudo et ton mot de passe.';
-        } else {
-          stepPseudoGroup.style.display = 'none';
-          stepPseudoInput.required = false;
-          stepPasswordInput.autocomplete = 'current-password';
-          stepSubmitBtn.textContent = 'Se connecter';
-          headingEl.textContent = 'Connexion';
-          subtitleEl.textContent = 'Étape 2/2 — Entre ton mot de passe.';
-        }
-        stepPasswordInput.focus();
-      }
-    }
-
-    function setMode(register) {
-      isRegisterMode = register;
-      modeLoginBtn.classList.toggle('active', !register);
-      modeLoginBtn.setAttribute('aria-selected', String(!register));
-      modeRegisterBtn.classList.toggle('active', register);
-      modeRegisterBtn.setAttribute('aria-selected', String(register));
-      goToStep(currentStep, 'forward');
-    }
-
-    function sanitizeIpDocId(ip) {
-      return String(ip || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
-    }
-
-    async function fetchPublicIp() {
-      try {
-        const res = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
-        if (!res.ok) return '';
-        const data = await res.json();
-        return data && data.ip ? String(data.ip).trim() : '';
-      } catch (_) {
-        return '';
-      }
-    }
-
-    async function redirectIfIpBanned() {
-      const ip = await fetchPublicIp();
-      if (!ip) return false;
-      try {
-        const snap = await getDoc(doc(db, "banned_ips", sanitizeIpDocId(ip)));
-        if (snap.exists()) {
-          window.location.replace('ban.html');
-          return true;
-        }
-      } catch (_) {}
-      return false;
-    }
-
-    modeLoginBtn.addEventListener('click', (e) => {
+    authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      setMode(false);
-    });
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const pseudo = pseudoInput.value.trim();
 
-    modeRegisterBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      setMode(true);
-    });
-
-    step1Form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      alertEl.style.display = 'none';
-      if (await redirectIfIpBanned()) return;
-
-      const em = stepEmailInput.value.trim();
-      if (!em) {
-        showAlert('Saisis une adresse e-mail valide.');
-        stepEmailInput.focus();
-        return;
-      }
-      goToStep(2, 'forward');
-    });
-
-    stepBackBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      goToStep(1, 'backward');
-    });
-
-    stepPseudoInput.addEventListener('input', () => {
-      const ps = stepPseudoInput.value.trim();
-      miniInitialsEl.textContent = getInitials(ps || stepEmailInput.value.trim());
-    });
-
-    stepEyeBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const nextType = stepPasswordInput.type === 'password' ? 'text' : 'password';
-      stepPasswordInput.type = nextType;
-      stepEyeBtn.textContent = nextType === 'password' ? '👁️' : '🙈';
-    });
-
-    step2Form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      alertEl.style.display = 'none';
-
-      if (await redirectIfIpBanned()) return;
-
-      const email = stepEmailInput.value.trim();
-      const password = stepPasswordInput.value;
-      const pseudo = stepPseudoInput.value.trim();
-
-      if (!email) {
-        goToStep(1, 'backward');
-        return;
-      }
-
-      stepSubmitBtn.disabled = true;
-      stepBackBtn.disabled = true;
-      stepSubmitBtn.textContent = isRegisterMode ? 'Création...' : 'Connexion...';
+      authSubmitBtn.disabled = true;
+      authFeedback.style.display = 'none';
 
       try {
-        const currentIp = await fetchPublicIp();
-
-        if (isRegisterMode) {
+        if (isSignupMode) {
+          const cleanPseudo = pseudo || email.split('@')[0] || 'Membre';
           const cred = await createUserWithEmailAndPassword(auth, email, password);
-          const finalPseudo = pseudo || email.split('@')[0];
-          await updateProfile(cred.user, { displayName: finalPseudo });
-          await setDoc(doc(db, "users", cred.user.uid), {
-            pseudo: finalPseudo,
+          await updateProfile(cred.user, { displayName: cleanPseudo }).catch(() => {});
+
+          await setDoc(doc(db, 'users', cred.user.uid), {
             email,
+            pseudo: cleanPseudo,
             role: 'membre',
             banned: false,
-            lastIp: currentIp,
-            createdAt: serverTimestamp(),
-            lastLoginAt: serverTimestamp()
+            createdAt: serverTimestamp()
+          }, { merge: true });
+
+          await setDoc(doc(db, 'public_profiles', cred.user.uid), {
+            email,
+            pseudo: cleanPseudo
           }, { merge: true });
         } else {
           const cred = await signInWithEmailAndPassword(auth, email, password);
-          const userRef = doc(db, "users", cred.user.uid);
-          const snap = await getDoc(userRef);
-
-          if (snap.exists() && snap.data().banned === true) {
-            window.location.replace('ban.html');
-            return;
-          }
-
-          const patch = {
+          const cleanPseudo = cred.user.displayName || email.split('@')[0] || 'Membre';
+          await setDoc(doc(db, 'public_profiles', cred.user.uid), {
             email,
-            lastLoginAt: serverTimestamp()
-          };
-          if (currentIp) patch.lastIp = currentIp;
-          if (!snap.exists()) {
-            patch.pseudo = cred.user.displayName || email.split('@')[0];
-            patch.role = 'membre';
-            patch.banned = false;
-          }
-          await setDoc(userRef, patch, { merge: true });
+            pseudo: cleanPseudo
+          }, { merge: true }).catch(() => {});
         }
+
+        window.location.href = 'profil.html';
       } catch (err) {
-        stepSubmitBtn.disabled = false;
-        stepBackBtn.disabled = false;
-        stepSubmitBtn.textContent = isRegisterMode ? 'Créer mon compte' : 'Se connecter';
-        showAlert(formatAuthError(err));
+        showError(err && err.message ? err.message : 'Erreur d\'authentification.');
+      } finally {
+        authSubmitBtn.disabled = false;
       }
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (userUnsubscribe) {
-        userUnsubscribe();
-        userUnsubscribe = null;
-      }
-
-      if (await redirectIfIpBanned()) return;
-      if (!user) return;
-
-      userUnsubscribe = onSnapshot(doc(db, "users", user.uid), (snap) => {
-        const data = snap.exists() ? (snap.data() || {}) : {};
-        if (data.banned === true) {
-          window.location.replace('ban.html');
-          return;
-        }
-        window.location.replace('index.html');
-      });
     });
   </script>
 </body>

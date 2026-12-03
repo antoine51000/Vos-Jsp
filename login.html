@@ -16,7 +16,7 @@
       grid-template-columns: 0.92fr 1.15fr;
       gap: 0;
       padding: 0;
-      overflow: hidden;
+      overflow: visible;
       border: 1.5px solid rgba(251, 191, 36, 0.36);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
@@ -33,6 +33,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1.2rem;
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
       background:
         radial-gradient(circle at top left, rgba(251, 191, 36, 0.18), transparent 55%),
         linear-gradient(165deg, rgba(225, 29, 72, 0.28), rgba(20, 83, 45, 0.42));
@@ -41,6 +42,7 @@
 
     @media (max-width: 820px) {
       .login-aside {
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
         border-right: none;
         border-bottom: 1px solid rgba(251, 191, 36, 0.22);
       }
@@ -85,6 +87,14 @@
     .login-main {
       padding: 1.8rem 1.65rem;
       background: var(--surface);
+      border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+      position: relative;
+    }
+
+    @media (max-width: 820px) {
+      .login-main {
+        border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      }
     }
 
     .mode-switcher {
@@ -119,10 +129,11 @@
     }
 
     .field-group {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
     }
 
     .field-label-row {
@@ -179,7 +190,7 @@
 
     .input-shell input.is-error {
       border-color: #ff4d6d;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
     }
 
     .input-shell.has-toggle input {
@@ -205,7 +216,60 @@
       border-color: var(--gold);
     }
 
+    .jsp-tooltip-bubble {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 12px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #250b13, #170d12);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(225, 29, 72, 0.35);
+      color: #fff9f2;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      animation: bubblePop 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .jsp-tooltip-bubble::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 14px;
+      width: 10px;
+      height: 10px;
+      background: #250b13;
+      border-top: 1px solid rgba(251, 191, 36, 0.55);
+      border-left: 1px solid rgba(251, 191, 36, 0.55);
+      transform: rotate(45deg);
+    }
+
+    .jsp-tooltip-icon {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      color: #14080c;
+      font-weight: 900;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translateY(-4px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .legal-consent-box {
+      position: relative;
       margin: 0.25rem 0 0.95rem;
       padding: 0.8rem 0.9rem;
       border-radius: 14px;
@@ -227,7 +291,7 @@
 
     .legal-consent-box.is-error {
       border-color: #ff4d6d;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
     }
 
     .custom-check-btn {
@@ -538,8 +602,26 @@
       emailInput.classList.remove('is-error');
       passInput.classList.remove('is-error');
       legalConsentBox.classList.remove('is-error');
+      document.querySelectorAll('.jsp-tooltip-bubble').forEach((el) => el.remove());
       authFeedback.style.display = 'none';
       authFeedback.classList.remove('is-ok');
+    }
+
+    function showJspBubble(targetContainer, message) {
+      clearErrors();
+      const bubble = document.createElement('div');
+      bubble.className = 'jsp-tooltip-bubble';
+      bubble.setAttribute('role', 'alert');
+
+      const badge = document.createElement('span');
+      badge.className = 'jsp-tooltip-icon';
+      badge.textContent = '!';
+
+      const text = document.createElement('span');
+      text.textContent = message;
+
+      bubble.append(badge, text);
+      targetContainer.appendChild(bubble);
     }
 
     function setLegalAccepted(checked) {
@@ -548,6 +630,8 @@
       legalConsentBox.classList.toggle('is-checked', isLegalAccepted);
       if (isLegalAccepted) {
         legalConsentBox.classList.remove('is-error');
+        const existingBubble = legalConsentBox.querySelector('.jsp-tooltip-bubble');
+        if (existingBubble) existingBubble.remove();
       }
     }
 
@@ -560,9 +644,26 @@
       setLegalAccepted(!isLegalAccepted);
     });
 
-    pseudoInput.addEventListener('input', () => pseudoInput.classList.remove('is-error'));
-    emailInput.addEventListener('input', () => emailInput.classList.remove('is-error'));
-    passInput.addEventListener('input', () => passInput.classList.remove('is-error'));
+    pseudoInput.addEventListener('input', () => {
+      pseudoInput.classList.remove('is-error');
+      pseudoField.querySelector('.jsp-tooltip-bubble')?.remove();
+    });
+
+    emailInput.addEventListener('input', () => {
+      emailInput.classList.remove('is-error');
+      emailInput.closest('.field-group')?.querySelector('.jsp-tooltip-bubble')?.remove();
+    });
+
+    passInput.addEventListener('input', () => {
+      passInput.classList.remove('is-error');
+      passInput.closest('.field-group')?.querySelector('.jsp-tooltip-bubble')?.remove();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.jsp-tooltip-bubble') && !e.target.closest('#auth-submit-btn')) {
+        document.querySelectorAll('.jsp-tooltip-bubble').forEach((el) => el.remove());
+      }
+    });
 
     function setMode(signup) {
       isSignupMode = signup;
@@ -617,7 +718,7 @@
       const email = emailInput.value.trim();
       if (!email) {
         emailInput.classList.add('is-error');
-        showFeedback('Saisis ton adresse e-mail pour recevoir le lien de reinitialisation.');
+        showJspBubble(emailInput.closest('.field-group'), 'Veuillez renseigner ce champ.');
         return;
       }
       try {
@@ -642,22 +743,32 @@
 
       if (isSignupMode && !pseudo) {
         pseudoInput.classList.add('is-error');
-        showFeedback('Saisis un pseudo avant de creer ton compte.', false);
+        showJspBubble(pseudoField, 'Veuillez renseigner ce champ.');
         return;
       }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!email) {
         emailInput.classList.add('is-error');
-        showFeedback('Saisis une adresse e-mail valide.', false);
+        showJspBubble(emailInput.closest('.field-group'), 'Veuillez renseigner ce champ.');
         return;
       }
-      if (!password || password.length < 6) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailInput.classList.add('is-error');
+        showJspBubble(emailInput.closest('.field-group'), 'Adresse e-mail invalide.');
+        return;
+      }
+      if (!password) {
         passInput.classList.add('is-error');
-        showFeedback('Le mot de passe doit contenir au moins 6 caracteres.', false);
+        showJspBubble(passInput.closest('.field-group'), 'Veuillez renseigner ce champ.');
+        return;
+      }
+      if (password.length < 6) {
+        passInput.classList.add('is-error');
+        showJspBubble(passInput.closest('.field-group'), '6 caracteres minimum requis.');
         return;
       }
       if (isSignupMode && !isLegalAccepted) {
         legalConsentBox.classList.add('is-error');
-        showFeedback('Accepte les mentions legales et la politique de confidentialite pour continuer.', false);
+        showJspBubble(legalConsentBox, 'Veuillez cocher cette case pour continuer.');
         return;
       }
 

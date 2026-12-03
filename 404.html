@@ -3,53 +3,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page introuvable (404) — Vos JSP</title>
+  <title>Page introuvable (404) — Jeunes Sapeurs-Pompiers de France</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/ban-guard.js"></script>
+  <style>
+    .notfound-wrap {
+      max-width: 820px;
+      margin: 2rem auto 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .notfound-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(225, 29, 72, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 25%, rgba(251, 191, 36, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(20, 83, 45, 0.3), transparent 55%),
+        rgba(14, 13, 18, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      border-radius: 26px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.48);
+    }
+
+    .notfound-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e11d48, #fbbf24, #22c55e, #fbbf24);
+    }
+
+    .notfound-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .notfound-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.22);
+    }
+
+    .notfound-code {
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, #fff9f2, var(--gold), #ff5c77);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .notfound-card h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3.2vw, 1.95rem);
+      line-height: 1.15;
+    }
+
+    .notfound-path {
+      max-width: 100%;
+      padding: 0.5rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(8, 7, 11, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      word-break: break-all;
+    }
+
+    .notfound-actions {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.35rem;
+    }
+  </style>
 </head>
 <body>
-  <main class="container" style="max-width:760px;">
-    <section class="panel" style="text-align:center; padding:3rem 2rem;">
-      <div class="badge" style="margin-bottom:1rem;">Erreur 404</div>
-      <h1 style="font-size:clamp(2.4rem,6vw,4rem); margin-bottom:0.5rem;">404</h1>
-      <h2 style="margin-bottom:0.8rem;">Cette page s’est évaporée en intervention</h2>
-      <p class="muted" style="max-width:520px; margin:0 auto 1.8rem;">
-        Le lien suivi n’existe plus, a été déplacé ou contient une faute de frappe. Revenez sur une zone active de la plateforme.
-      </p>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
 
-      <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:2rem;">
-        <a href="index.html" class="btn">Retour à l’accueil</a>
-        <a href="actus.html" class="btn btn-secondary">Voir les actualités</a>
-        <a href="ressources.html" class="btn btn-secondary">Explorer les ressources</a>
-      </div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
-      <div class="grid-3" style="text-align:left;">
-        <a href="forum.html" class="card" style="text-decoration:none; color:inherit;">
-          <strong>Forum JSP</strong>
-          <p class="muted" style="margin-top:0.35rem; font-size:0.88rem;">Échanger avec d’autres jeunes sapeurs-pompiers.</p>
-        </a>
-        <a href="recrutement.html" class="card" style="text-decoration:none; color:inherit;">
-          <strong>Recrutement</strong>
-          <p class="muted" style="margin-top:0.35rem; font-size:0.88rem;">Rejoindre l’équipe ou suivre une candidature.</p>
-        </a>
-        <a href="a-propos.html" class="card" style="text-decoration:none; color:inherit;">
-          <strong>À propos & Contact</strong>
-          <p class="muted" style="margin-top:0.35rem; font-size:0.88rem;">En savoir plus sur le projet et poser une question.</p>
-        </a>
-      </div>
-    </section>
-  </main>
+  <div class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+    </div>
+    <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
+  </div>
 
-  <footer>
-    <div class="footer-container">
-      <div><strong>Vos JSP</strong> — Plateforme communautaire indépendante dédiée aux Jeunes Sapeurs-Pompiers.</div>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="a-propos.html">Contact</a>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="brand">
+        <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
+        <div>JSP <span>FRANCE</span></div>
+      </a>
+      <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
+    </div>
+
+    <div class="drawer-label">Navigation</div>
+    <nav>
+      <a href="index.html">Calendrier &amp; Accueil</a>
+      <a href="actus.html">Actualites</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="proposer.html">Proposer</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contester.html">Contester</a>
+      <a href="forum.html">Forum</a>
+      <a href="recrutement.html">Recrutement</a>
+      <a href="profil.html">Profil</a>
+      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
+      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
+    </nav>
+
+    <div id="drawer-profile-box" class="profile-widget" style="display: none;">
+      <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
+      <div class="profile-meta">
+        <strong class="profile-name" id="drawer-profile-name"></strong>
+        <span class="profile-tag" id="drawer-profile-role">membre</span>
       </div>
     </div>
-  </footer>
+
+    <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
+    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
+  </aside>
+
+  <div class="page-shell">
+    <main class="container">
+      <div class="notfound-wrap">
+        <section class="notfound-card">
+          <div class="notfound-top">
+            <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="notfound-logo">
+            <div class="notfound-code">404</div>
+          </div>
+
+          <span class="ribbon-tag ribbon-gold">Chemin introuvable</span>
+          <h1>Cette page s'est <span style="color: var(--gold);">évaporée</span></h1>
+          <p class="muted" style="margin: 0; max-width: 500px; font-size: 0.92rem;">
+            Le lien suivi n'existe pas ou a été déplacé. Pas de panique, tu peux reprendre la route vers l'accueil ou les rubriques du site.
+          </p>
+
+          <div class="notfound-path" id="notfound-path"></div>
+
+          <div class="notfound-actions">
+            <a href="index.html" class="btn btn-small">Retour à l'accueil</a>
+            <a href="ressources.html" class="btn btn-secondary btn-small">Ressources</a>
+            <a href="forum.html" class="btn btn-secondary btn-small">Forum</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div class="footer-links">
+          <a href="mentions-legales.html">Mentions legales</a>
+          <a href="confidentialite.html">Confidentialite</a>
+          <a href="a-propos.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function initSnow() {
+      const snowLayer = document.getElementById('snow-layer');
+      if (!snowLayer) return;
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        const px = 3 + (i % 4) * 1.5;
+        flake.style.width = `${px}px`;
+        flake.style.height = `${px}px`;
+        flake.style.left = `${(i * 4.5) % 100}%`;
+        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
+        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
+        snowLayer.appendChild(flake);
+      }
+
+      const pathEl = document.getElementById('notfound-path');
+      if (pathEl) {
+        pathEl.textContent = `URL demandée : ${window.location.pathname}${window.location.search}`;
+      }
+    })();
+  </script>
 </body>
 </html>

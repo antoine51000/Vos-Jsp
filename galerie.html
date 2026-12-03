@@ -8,11 +8,86 @@
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
+    .xp-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      padding: 0.9rem 1.05rem;
+      border-radius: 16px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .xp-progress-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 0.55rem;
+    }
+
+    .xp-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1.15rem;
+      margin-top: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .locked-note {
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.38);
+      font-size: 0.86rem;
+      margin-bottom: 0.85rem;
+    }
+
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
     }
 
     .gallery-thumb {
@@ -25,13 +100,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .gallery-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .gallery-author {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
     }
   </style>
 </head>
@@ -102,40 +183,68 @@
   <div class="page-shell">
     <main class="container">
       <section class="festive-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <span class="ribbon-tag ribbon-gold">Galerie communautaire</span>
+        <h1 style="margin: 0.5rem 0 0.25rem;">Galerie</h1>
+        <p class="muted" style="margin: 0; font-size: 0.92rem;">
+          Pour publier une image dans la galerie, il faut etre connecte et avoir atteint le seuil d'XP requis.
+        </p>
+
+        <div class="xp-banner">
           <div>
-            <span class="ribbon-tag ribbon-gold">Visuels &amp; Moments</span>
-            <h1 style="margin: 0.5rem 0 0.25rem;">Galerie</h1>
-            <p class="muted" style="margin: 0; font-size: 0.92rem;">
-              Apercus visuels, decors de saison et visuels partages sur le portail.
-            </p>
+            <strong id="xp-status-text">Verification de ton XP...</strong>
+            <div class="muted" id="xp-sub-text" style="font-size: 0.84rem; margin-top: 0.15rem;"></div>
           </div>
-          <a href="proposer.html" class="btn btn-small">Proposer un visuel</a>
+          <span class="ribbon-tag ribbon-pine" id="xp-badge">0 / 150 XP</span>
+        </div>
+
+        <div class="xp-progress-wrap">
+          <div class="xp-progress-bar" id="xp-progress-bar"></div>
         </div>
       </section>
 
-      <section class="gallery-grid" id="gallery-grid">
-        <article class="festive-card">
-          <div class="gallery-thumb">
-            <img src="advent-chalet.jpg" alt="Chalet du calendrier de l'Avent">
+      <section class="gallery-layout">
+        <div class="festive-card">
+          <h2 style="margin: 0 0 0.65rem; font-size: 1.15rem;">Poster une image</h2>
+          <div class="locked-note" id="post-lock-box">
+            Connexion et XP requis pour publier.
           </div>
-          <span class="ribbon-tag">Avent 2026</span>
-          <h2 style="margin: 0.45rem 0 0.25rem; font-size: 1.1rem;">Chalet de l'Avent</h2>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">
-            Facade festive illustree avec les 24 cases de decembre.
-          </p>
-        </article>
 
-        <article class="festive-card">
-          <div class="gallery-thumb">
-            <img src="logo-jspdefrance.jpg" alt="Embleme Jeunes Sapeurs-Pompiers de France">
-          </div>
-          <span class="ribbon-tag ribbon-pine">Identite</span>
-          <h2 style="margin: 0.45rem 0 0.25rem; font-size: 1.1rem;">Embleme JSP de France</h2>
-          <p class="muted" style="margin: 0; font-size: 0.86rem;">
-            Visuel principal du portail et de la section communautaire.
-          </p>
-        </article>
+          <form id="gallery-form">
+            <div class="field">
+              <label for="img-title">Titre de l'image</label>
+              <input type="text" id="img-title" required placeholder="Ex. : Manoeuvre d'hiver">
+            </div>
+
+            <div class="field">
+              <label for="img-url">Lien de l'image (HTTPS)</label>
+              <input type="url" id="img-url" required placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn btn-small" id="submit-img-btn" disabled>Publier dans la galerie</button>
+          </form>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <article class="festive-card">
+            <div class="gallery-thumb">
+              <img src="advent-chalet.jpg" alt="Chalet du calendrier de l'Avent">
+            </div>
+            <span class="ribbon-tag">Avent 2026</span>
+            <h3 style="margin: 0.45rem 0 0.25rem; font-size: 1.05rem;">Chalet de l'Avent</h3>
+            <p class="muted" style="margin: 0; font-size: 0.84rem;">Facade festive avec les 24 cases.</p>
+            <div class="gallery-author">Par JSP France</div>
+          </article>
+
+          <article class="festive-card">
+            <div class="gallery-thumb">
+              <img src="logo-jspdefrance.jpg" alt="Embleme Jeunes Sapeurs-Pompiers de France">
+            </div>
+            <span class="ribbon-tag ribbon-pine">Identite</span>
+            <h3 style="margin: 0.45rem 0 0.25rem; font-size: 1.05rem;">Embleme JSP de France</h3>
+            <p class="muted" style="margin: 0; font-size: 0.84rem;">Visuel officiel de la section.</p>
+            <div class="gallery-author">Par JSP France</div>
+          </article>
+        </div>
       </section>
     </main>
 
@@ -167,6 +276,152 @@
         snowLayer.appendChild(flake);
       }
     })();
+  </script>
+
+  <script type="module">
+    import { auth, db } from './js/firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { doc, getDoc, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const MIN_XP_TO_POST = 150;
+
+    const xpStatusText = document.getElementById('xp-status-text');
+    const xpSubText = document.getElementById('xp-sub-text');
+    const xpBadge = document.getElementById('xp-badge');
+    const xpProgressBar = document.getElementById('xp-progress-bar');
+    const postLockBox = document.getElementById('post-lock-box');
+    const submitImgBtn = document.getElementById('submit-img-btn');
+    const galleryForm = document.getElementById('gallery-form');
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    let currentUser = null;
+    let userXp = 0;
+    let canPost = false;
+
+    function updateXpUi() {
+      const pct = Math.min(100, Math.round((userXp / MIN_XP_TO_POST) * 100));
+      xpProgressBar.style.width = `${pct}%`;
+      xpBadge.textContent = `${userXp} / ${MIN_XP_TO_POST} XP`;
+
+      if (!currentUser) {
+        canPost = false;
+        submitImgBtn.disabled = true;
+        xpStatusText.textContent = 'Connexion requise';
+        xpSubText.textContent = `Connecte-toi et atteins ${MIN_XP_TO_POST} XP pour publier une image.`;
+        postLockBox.textContent = `Tu dois etre connecte et avoir au moins ${MIN_XP_TO_POST} XP pour poster.`;
+        postLockBox.style.display = 'block';
+        return;
+      }
+
+      if (userXp < MIN_XP_TO_POST) {
+        canPost = false;
+        submitImgBtn.disabled = true;
+        const missing = MIN_XP_TO_POST - userXp;
+        xpStatusText.textContent = 'XP insuffisant pour publier';
+        xpSubText.textContent = `Il te manque ${missing} XP pour debloquer l'envoi d'images.`;
+        postLockBox.textContent = `Seuil requis : ${MIN_XP_TO_POST} XP. Il te manque ${missing} XP.`;
+        postLockBox.style.display = 'block';
+        return;
+      }
+
+      canPost = true;
+      submitImgBtn.disabled = false;
+      xpStatusText.textContent = 'Seuil XP atteint : publication debloquee';
+      xpSubText.textContent = 'Tu peux ajouter une image dans la galerie.';
+      postLockBox.style.display = 'none';
+    }
+
+    function appendGalleryCard(item) {
+      if (!item.url || !/^https?:\/\//i.test(item.url)) return;
+
+      const article = document.createElement('article');
+      article.className = 'festive-card';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'gallery-thumb';
+
+      const img = document.createElement('img');
+      img.src = item.url;
+      img.alt = item.title || 'Image de la galerie';
+      thumb.appendChild(img);
+
+      const h3 = document.createElement('h3');
+      h3.style.margin = '0.2rem 0 0.25rem';
+      h3.style.fontSize = '1.05rem';
+      h3.textContent = item.title || 'Sans titre';
+
+      const author = document.createElement('div');
+      author.className = 'gallery-author';
+      author.textContent = `Par ${item.authorName || 'Membre'}`;
+
+      article.appendChild(thumb);
+      article.appendChild(h3);
+      article.appendChild(author);
+
+      galleryGrid.appendChild(article);
+    }
+
+    async function loadGalleryItems() {
+      try {
+        const q = query(collection(db, 'gallery_items'), orderBy('createdAt', 'desc'), limit(24));
+        const snap = await getDocs(q);
+        snap.forEach((docSnap) => {
+          const d = docSnap.data() || {};
+          appendGalleryCard({
+            title: d.title,
+            url: d.url,
+            authorName: d.authorName || 'Membre'
+          });
+        });
+      } catch (_) {}
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user || null;
+      userXp = 0;
+
+      if (user) {
+        try {
+          const snap = await getDoc(doc(db, 'users', user.uid));
+          if (snap.exists()) {
+            const d = snap.data() || {};
+            userXp = Number(d.xp ?? d.adventPoints ?? 0) || 0;
+          }
+        } catch (_) {}
+      }
+
+      updateXpUi();
+    });
+
+    galleryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser || !canPost || userXp < MIN_XP_TO_POST) {
+        updateXpUi();
+        return;
+      }
+
+      const title = document.getElementById('img-title').value.trim();
+      const url = document.getElementById('img-url').value.trim();
+      if (!title || !/^https?:\/\//i.test(url)) return;
+
+      const authorName = currentUser.displayName || currentUser.email || 'Membre';
+
+      appendGalleryCard({ title, url, authorName });
+      galleryForm.reset();
+
+      try {
+        await addDoc(collection(db, 'gallery_items'), {
+          title,
+          url,
+          authorId: currentUser.uid,
+          authorName,
+          createdAt: serverTimestamp()
+        });
+      } catch (_) {}
+    });
+
+    updateXpUi();
+    loadGalleryItems();
   </script>
 </body>
 </html>

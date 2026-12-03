@@ -35,8 +35,7 @@
       color: var(--muted);
     }
 
-    .field input[type="text"],
-    .field input[type="file"] {
+    .field input[type="text"] {
       width: 100%;
       padding: 0.65rem 0.8rem;
       border-radius: 12px;
@@ -47,11 +46,49 @@
       font-size: 0.9rem;
     }
 
+    .file-input-hidden {
+      display: none;
+    }
+
+    .dropzone-clean {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 1.1rem 0.9rem;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(251, 191, 36, 0.45);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .dropzone-clean:hover,
+    .dropzone-clean.is-dragover {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .dropzone-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .dropzone-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
     .preview-box {
       width: 100%;
       aspect-ratio: 16 / 10;
       border-radius: 14px;
-      border: 1px dashed var(--border);
+      border: 1px solid var(--border);
       background: var(--surface-2);
       display: none;
       align-items: center;
@@ -196,7 +233,11 @@
 
             <div class="field">
               <label for="img-file">Image depuis ton PC</label>
-              <input type="file" id="img-file" accept="image/*" required>
+              <input type="file" id="img-file" class="file-input-hidden" accept="image/*">
+              <label for="img-file" class="dropzone-clean" id="dropzone-label">
+                <span class="dropzone-title" id="dropzone-title">Cliquer ou glisser une image</span>
+                <span class="dropzone-sub" id="dropzone-sub">PNG, JPG, WEBP — aucun fichier selectionne</span>
+              </label>
             </div>
 
             <div class="preview-box" id="preview-box">
@@ -266,7 +307,6 @@
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Optionnel : renseigne ton cloudName et uploadPreset Cloudinary si tu veux heberger sur Cloudinary
     const CLOUDINARY_CLOUD_NAME = '';
     const CLOUDINARY_UPLOAD_PRESET = '';
 
@@ -274,12 +314,30 @@
     const submitImgBtn = document.getElementById('submit-img-btn');
     const galleryForm = document.getElementById('gallery-form');
     const imgFileInput = document.getElementById('img-file');
+    const dropzoneLabel = document.getElementById('dropzone-label');
+    const dropzoneTitle = document.getElementById('dropzone-title');
+    const dropzoneSub = document.getElementById('dropzone-sub');
     const previewBox = document.getElementById('preview-box');
     const previewImg = document.getElementById('preview-img');
     const galleryGrid = document.getElementById('gallery-grid');
 
     let currentUser = null;
     let selectedFile = null;
+
+    function applySelectedFile(file) {
+      selectedFile = file || null;
+      if (!file) {
+        dropzoneTitle.textContent = 'Cliquer ou glisser une image';
+        dropzoneSub.textContent = 'PNG, JPG, WEBP — aucun fichier selectionne';
+        previewBox.style.display = 'none';
+        previewImg.removeAttribute('src');
+        return;
+      }
+      dropzoneTitle.textContent = 'Image prete';
+      dropzoneSub.textContent = file.name;
+      previewImg.src = URL.createObjectURL(file);
+      previewBox.style.display = 'flex';
+    }
 
     function compressImageToDataUrl(file, maxWidth = 1280, quality = 0.8) {
       return new Promise((resolve, reject) => {
@@ -370,15 +428,28 @@
 
     imgFileInput.addEventListener('change', () => {
       const file = imgFileInput.files && imgFileInput.files[0];
-      selectedFile = file || null;
-      if (!file) {
-        previewBox.style.display = 'none';
-        previewImg.removeAttribute('src');
-        return;
+      applySelectedFile(file || null);
+    });
+
+    ['dragenter', 'dragover'].forEach((evtName) => {
+      dropzoneLabel.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropzoneLabel.classList.add('is-dragover');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((evtName) => {
+      dropzoneLabel.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropzoneLabel.classList.remove('is-dragover');
+      });
+    });
+
+    dropzoneLabel.addEventListener('drop', (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        applySelectedFile(file);
       }
-      const objectUrl = URL.createObjectURL(file);
-      previewImg.src = objectUrl;
-      previewBox.style.display = 'flex';
     });
 
     onAuthStateChanged(auth, (user) => {
@@ -399,7 +470,10 @@
         return;
       }
       const title = document.getElementById('img-title').value.trim();
-      if (!title || !selectedFile) return;
+      if (!title || !selectedFile) {
+        authStatusMsg.textContent = 'Ajoute un titre et choisis une image avant de publier.';
+        return;
+      }
 
       submitImgBtn.disabled = true;
       submitImgBtn.textContent = 'Envoi...';
@@ -418,9 +492,7 @@
 
         appendGalleryCard({ title, imageUrl, authorName }, true);
         galleryForm.reset();
-        selectedFile = null;
-        previewBox.style.display = 'none';
-        previewImg.removeAttribute('src');
+        applySelectedFile(null);
         authStatusMsg.textContent = 'Image publiee dans la galerie.';
       } catch (err) {
         authStatusMsg.textContent = err && err.message ? err.message : 'Erreur lors de la publication.';

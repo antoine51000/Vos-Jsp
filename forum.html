@@ -188,6 +188,10 @@
       border-radius: 12px;
       padding: 0.65rem 0.8rem;
       font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
     }
 
     .reply-author {
@@ -469,7 +473,7 @@
       filtered.forEach((t) => {
         const isOpen = openThreads.has(t.id);
         const replies = repliesByThread[t.id] || [];
-        const canDelete = Boolean(currentUser && (currentUser.uid === t.authorUid || isStaff));
+        const canDeleteThread = Boolean(currentUser && (currentUser.uid === t.authorUid || isStaff));
 
         const card = document.createElement('article');
         card.className = 'thread-card';
@@ -515,7 +519,7 @@
         });
         actions.appendChild(toggleBtn);
 
-        if (canDelete) {
+        if (canDeleteThread) {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'btn btn-secondary btn-small';
@@ -542,14 +546,28 @@
               const rItem = document.createElement('div');
               rItem.className = 'reply-item';
 
+              const rContent = document.createElement('div');
               const rAuth = document.createElement('div');
               rAuth.className = 'reply-author';
               rAuth.textContent = `${r.authorPseudo || 'Membre'} • ${formatDate(r.createdAt)}`;
 
               const rTxt = document.createElement('div');
               rTxt.textContent = r.text || '';
+              rContent.append(rAuth, rTxt);
+              rItem.appendChild(rContent);
 
-              rItem.append(rAuth, rTxt);
+              const canDeleteReply = Boolean(currentUser && (currentUser.uid === r.authorUid || isStaff));
+              if (canDeleteReply) {
+                const delRepBtn = document.createElement('button');
+                delRepBtn.type = 'button';
+                delRepBtn.className = 'btn btn-secondary btn-small';
+                delRepBtn.textContent = 'Suppr.';
+                delRepBtn.addEventListener('click', async () => {
+                  await deleteDoc(doc(db, 'forum', t.id, 'replies', r.id));
+                });
+                rItem.appendChild(delRepBtn);
+              }
+
               repliesBox.appendChild(rItem);
             });
           }
@@ -567,21 +585,35 @@
             rSend.className = 'btn btn-small';
             rSend.textContent = 'Repondre';
 
+            const rStatus = document.createElement('div');
+            rStatus.className = 'thread-meta';
+
             rForm.addEventListener('submit', async (ev) => {
               ev.preventDefault();
+              rStatus.textContent = '';
               const txt = rInput.value.trim();
-              if (!txt) return;
-              await addDoc(collection(db, 'forum', t.id, 'replies'), {
-                text: txt,
-                authorUid: currentUser.uid,
-                authorPseudo: currentPseudo,
-                createdAt: serverTimestamp()
-              });
-              rInput.value = '';
+              if (!txt) {
+                rInput.focus();
+                return;
+              }
+              rSend.disabled = true;
+              try {
+                await addDoc(collection(db, 'forum', t.id, 'replies'), {
+                  text: txt,
+                  authorUid: currentUser.uid,
+                  authorPseudo: currentPseudo,
+                  createdAt: serverTimestamp()
+                });
+                rInput.value = '';
+              } catch (err) {
+                rStatus.textContent = `Erreur : ${err.message || err}`;
+              } finally {
+                rSend.disabled = false;
+              }
             });
 
             rForm.append(rInput, rSend);
-            repliesBox.appendChild(rForm);
+            repliesBox.append(rForm, rStatus);
           } else {
             const loginHint = document.createElement('div');
             loginHint.className = 'thread-meta';

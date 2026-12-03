@@ -8,119 +8,147 @@
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <style>
-    .profil-wrap {
-      max-width: 1020px;
-      margin: 1.25rem auto 3rem;
+    .profil-page {
+      max-width: 980px;
+      margin: 1.5rem auto 3rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.25rem;
     }
 
-    .profil-hero {
+    .profil-banner {
       background:
-        radial-gradient(circle at 92% 15%, rgba(251, 191, 36, 0.16), transparent 45%),
-        linear-gradient(155deg, rgba(225, 29, 72, 0.2), rgba(20, 83, 45, 0.34)),
+        radial-gradient(circle at 90% 20%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(150deg, rgba(225, 29, 72, 0.18), rgba(20, 83, 45, 0.32)),
         var(--surface);
-      border-color: rgba(251, 191, 36, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 22px;
+      padding: 1.4rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
     }
 
-    .profil-hero h1 {
-      margin: 0.45rem 0 0.2rem;
-      font-size: clamp(1.45rem, 3vw, 1.95rem);
-    }
-
-    .profil-grid {
-      display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 1.15rem;
-      align-items: start;
-    }
-
-    @media (max-width: 880px) {
-      .profil-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .profil-col {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .avatar-preview-box {
+    .profil-identity {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+      gap: 1.1rem;
+      min-width: 0;
     }
 
-    .avatar-big {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      object-fit: cover;
+    .profil-avatar-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.85), rgba(251, 191, 36, 0.85));
-      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      border: 2px solid rgba(251, 191, 36, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       color: #fff;
-      flex-shrink: 0;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .bio-preview {
-      margin: 0.75rem 0 0;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(251, 191, 36, 0.12);
-      font-size: 0.86rem;
+    .profil-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profil-name-title {
+      margin: 0.3rem 0 0.2rem;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      line-height: 1.2;
+    }
+
+    .profil-subline {
+      margin: 0;
       color: var(--muted);
-      line-height: 1.55;
+      font-size: 0.88rem;
+    }
+
+    .profil-bio-box {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(251, 191, 36, 0.14);
+      color: var(--muted);
+      font-size: 0.86rem;
       white-space: pre-wrap;
+      max-width: 560px;
     }
 
-    .info-row {
-      display: flex;
-      justify-content: space-between;
+    .profil-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 0.75rem;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
-      font-size: 0.86rem;
     }
 
-    .info-row:last-child {
-      border-bottom: none;
+    .profil-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
     }
 
-    .info-label {
+    .profil-stat-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      font-weight: 700;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
     }
 
-    .info-val {
-      color: var(--ink);
+    .profil-stat-val {
+      font-size: 0.92rem;
       font-weight: 800;
-      text-align: right;
       word-break: break-word;
+    }
+
+    .profil-forms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .profil-forms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profil-section-head {
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+    }
+
+    .profil-section-head h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .profil-section-head p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
     }
 
     .form-row-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.8rem;
+      gap: 0.85rem;
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 560px) {
       .form-row-2 {
         grid-template-columns: 1fr;
       }
@@ -129,8 +157,8 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-      margin-bottom: 0.88rem;
+      gap: 0.32rem;
+      margin-bottom: 0.9rem;
     }
 
     .form-group label {
@@ -143,7 +171,7 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 0.65rem 0.8rem;
+      padding: 0.68rem 0.82rem;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface-2);
@@ -153,42 +181,48 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .form-group input.is-gentle-hint,
-    .form-group select.is-gentle-hint,
-    .form-group textarea.is-gentle-hint {
-      border-color: rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.09);
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: rgba(251, 191, 36, 0.55);
     }
 
-    .field-error {
+    .form-group input.is-hint,
+    .form-group select.is-hint,
+    .form-group textarea.is-hint {
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.1);
+    }
+
+    .field-hint {
       display: none;
       font-size: 0.76rem;
-      font-weight: 600;
       color: var(--gold-soft);
+      font-weight: 600;
       padding-left: 0.15rem;
     }
 
-    .field-error.visible {
+    .field-hint.visible {
       display: block;
     }
 
-    .profil-feedback {
-      margin-top: 0.75rem;
+    .profil-msg {
+      margin-top: 0.8rem;
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--gold-soft);
       display: none;
     }
 
-    .profil-feedback.visible {
+    .profil-msg.visible {
       display: block;
     }
 
-    .sec-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0 0 0.9rem;
-      line-height: 1.45;
+    .sec-divider {
+      margin: 1.25rem 0;
+      border: none;
+      border-top: 1px solid rgba(251, 191, 36, 0.14);
     }
   </style>
 </head>
@@ -258,81 +292,65 @@
 
   <div class="page-shell">
     <main class="container">
-      <div class="profil-wrap">
-        <section class="festive-card profil-hero">
-          <div>
-            <span class="ribbon-tag ribbon-gold">Espace Membre</span>
-            <h1>Mon <span style="color: var(--gold);">Profil</span></h1>
-            <p class="muted" style="margin: 0; font-size: 0.9rem;">
-              Personnalise ton profil, ta photo, ton mail et ton mot de passe en toute simplicite.
-            </p>
-          </div>
-          <span class="ribbon-tag ribbon-pine" id="profil-role-badge">Invite</span>
-        </section>
-
-        <div id="not-logged-card" class="festive-card" style="display: none; text-align: center;">
-          <h2 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Tu n'es pas connecte</h2>
-          <p class="muted" style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Connecte-toi pour consulter et modifier ton profil.
+      <div class="profil-page">
+        <div id="not-logged-box" class="festive-card" style="display: none; text-align: center; padding: 2rem;">
+          <span class="ribbon-tag ribbon-gold">Espace Membre</span>
+          <h1 style="margin: 0.6rem 0 0.4rem; font-size: 1.5rem;">Connecte-toi pour acceder a ton profil</h1>
+          <p class="muted" style="margin: 0 auto 1.2rem; max-width: 440px;">
+            Tu pourras modifier tes informations, ta photo, ton adresse mail et ton mot de passe.
           </p>
           <a href="login.html" class="btn btn-small">Se connecter</a>
         </div>
 
-        <div id="profil-content" class="profil-grid" style="display: none;">
-          <section class="festive-card">
-            <div class="avatar-preview-box">
-              <div class="avatar-big" id="preview-avatar">JS</div>
+        <div id="profil-app" style="display: none; flex-direction: column; gap: 1.25rem;">
+          <section class="profil-banner">
+            <div class="profil-identity">
+              <div class="profil-avatar-box" id="banner-avatar">JS</div>
               <div>
-                <strong id="preview-display-name" style="font-size: 1.05rem; display: block;">Membre</strong>
-                <span class="muted" id="preview-parcours" style="font-size: 0.82rem;">Parcours non renseigne</span>
+                <span class="ribbon-tag ribbon-gold" id="banner-role">membre</span>
+                <h1 class="profil-name-title" id="banner-name">Membre</h1>
+                <p class="profil-subline" id="banner-subline">Parcours non renseigne • Section non renseignee</p>
+                <p class="profil-bio-box" id="banner-bio">Aucune bio renseignee pour l'instant.</p>
               </div>
             </div>
-
-            <div class="info-row">
-              <span class="info-label">Identite</span>
-              <span class="info-val" id="info-fullname">-</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Section / Centre</span>
-              <span class="info-val" id="info-section">-</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Ville / Dept</span>
-              <span class="info-val" id="info-city">-</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Discord</span>
-              <span class="info-val" id="info-discord">-</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Email</span>
-              <span class="info-val" id="info-email">-</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">Role</span>
-              <span class="info-val" id="info-role">membre</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">UID</span>
-              <span class="info-val" id="info-uid" style="font-size: 0.75rem; color: var(--muted);">-</span>
-            </div>
-
-            <p class="bio-preview" id="preview-bio">Aucune bio pour le moment.</p>
           </section>
 
-          <div class="profil-col">
+          <section class="profil-meta-strip">
+            <div class="profil-stat">
+              <span class="profil-stat-label">Identite</span>
+              <span class="profil-stat-val" id="stat-fullname">-</span>
+            </div>
+            <div class="profil-stat">
+              <span class="profil-stat-label">Ville / Dept</span>
+              <span class="profil-stat-val" id="stat-city">-</span>
+            </div>
+            <div class="profil-stat">
+              <span class="profil-stat-label">Discord</span>
+              <span class="profil-stat-val" id="stat-discord">-</span>
+            </div>
+            <div class="profil-stat">
+              <span class="profil-stat-label">Email actuel</span>
+              <span class="profil-stat-val" id="stat-email">-</span>
+            </div>
+          </section>
+
+          <div class="profil-forms-grid">
             <section class="festive-card">
-              <h2 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Informations du profil</h2>
-              <form id="profil-form" novalidate>
+              <div class="profil-section-head">
+                <h2>Informations du profil</h2>
+                <p>Mets a jour ton pseudo, ton parcours, ta localisation, ta photo et ta bio.</p>
+              </div>
+
+              <form id="profile-details-form" novalidate>
                 <div class="form-row-2">
                   <div class="form-group">
-                    <label for="prof-pseudo">Pseudo</label>
-                    <input type="text" id="prof-pseudo" placeholder="Ton pseudo">
-                    <div class="field-error" id="err-pseudo">Champ requis</div>
+                    <label for="f-pseudo">Pseudo</label>
+                    <input type="text" id="f-pseudo" placeholder="Ton pseudo">
+                    <span class="field-hint" id="hint-pseudo">Pseudo requis</span>
                   </div>
                   <div class="form-group">
-                    <label for="prof-parcours">Niveau / Parcours JSP</label>
-                    <select id="prof-parcours">
+                    <label for="f-parcours">Parcours / Niveau</label>
+                    <select id="f-parcours">
                       <option value="">Non renseigne</option>
                       <option value="JSP 1">JSP 1</option>
                       <option value="JSP 2">JSP 2</option>
@@ -348,89 +366,83 @@
 
                 <div class="form-row-2">
                   <div class="form-group">
-                    <label for="prof-prenom">Prenom</label>
-                    <input type="text" id="prof-prenom" placeholder="Ton prenom">
+                    <label for="f-prenom">Prenom</label>
+                    <input type="text" id="f-prenom" placeholder="Ton prenom">
                   </div>
                   <div class="form-group">
-                    <label for="prof-nom">Nom</label>
-                    <input type="text" id="prof-nom" placeholder="Ton nom">
-                  </div>
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-group">
-                    <label for="prof-section">Section / Centre de secours</label>
-                    <input type="text" id="prof-section" placeholder="Ex. : Centre d'Arpajon">
-                  </div>
-                  <div class="form-group">
-                    <label for="prof-city">Ville / Departement</label>
-                    <input type="text" id="prof-city" placeholder="Ex. : Bretigny-sur-Orge (91)">
+                    <label for="f-nom">Nom</label>
+                    <input type="text" id="f-nom" placeholder="Ton nom">
                   </div>
                 </div>
 
                 <div class="form-row-2">
                   <div class="form-group">
-                    <label for="prof-discord">Pseudo Discord</label>
-                    <input type="text" id="prof-discord" placeholder="Ex. : pseudo_discord">
+                    <label for="f-section">Section / Centre</label>
+                    <input type="text" id="f-section" placeholder="Ex. : Centre d'Arpajon">
                   </div>
                   <div class="form-group">
-                    <label for="prof-avatar-url">Photo de profil (URL image)</label>
-                    <input type="url" id="prof-avatar-url" placeholder="https://...">
-                    <div class="field-error" id="err-avatar">Lien invalide (http:// ou https://)</div>
+                    <label for="f-city">Ville / Departement</label>
+                    <input type="text" id="f-city" placeholder="Ex. : Bretigny-sur-Orge (91)">
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="f-discord">Discord</label>
+                    <input type="text" id="f-discord" placeholder="Ex. : pseudo_discord">
+                  </div>
+                  <div class="form-group">
+                    <label for="f-avatar">Photo de profil (URL)</label>
+                    <input type="url" id="f-avatar" placeholder="https://...">
+                    <span class="field-hint" id="hint-avatar">URL en http:// ou https:// requise</span>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="prof-bio">Bio / Presentation</label>
-                  <textarea id="prof-bio" rows="3" maxlength="400" placeholder="Parle un peu de toi, de ton parcours ou de tes centres d'interet..."></textarea>
+                  <label for="f-bio">Bio</label>
+                  <textarea id="f-bio" rows="3" maxlength="400" placeholder="Quelques mots sur toi..."></textarea>
                 </div>
 
-                <button type="submit" id="prof-save-btn" class="btn btn-small">Enregistrer le profil</button>
+                <button type="submit" id="save-profile-btn" class="btn btn-small">Enregistrer le profil</button>
               </form>
-              <div id="prof-feedback" class="profil-feedback"></div>
+              <div class="profil-msg" id="profile-msg"></div>
             </section>
 
             <section class="festive-card">
-              <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Adresse mail &amp; Mot de passe</h2>
-              <p class="sec-note">
-                Si Firebase demande une verification de securite, renseigne ton mot de passe actuel.
-              </p>
+              <div class="profil-section-head">
+                <h2>Email &amp; Mot de passe</h2>
+                <p>Change ton adresse de connexion ou ton mot de passe. Si besoin, indique ton mot de passe actuel.</p>
+              </div>
 
-              <form id="email-form" novalidate style="margin-bottom: 1.25rem; padding-bottom: 1.1rem; border-bottom: 1px solid rgba(251, 191, 36, 0.12);">
-                <div class="form-row-2">
-                  <div class="form-group" style="margin-bottom: 0;">
-                    <label for="sec-new-email">Nouvelle adresse mail</label>
-                    <input type="email" id="sec-new-email" placeholder="nouveau@mail.com">
-                    <div class="field-error" id="err-new-email">Adresse mail invalide</div>
-                  </div>
-                  <div class="form-group" style="margin-bottom: 0;">
-                    <label for="sec-email-pass">Mot de passe actuel (si demande)</label>
-                    <input type="password" id="sec-email-pass" placeholder="Ton mot de passe actuel">
-                  </div>
+              <form id="change-email-form" novalidate>
+                <div class="form-group">
+                  <label for="f-new-email">Nouvelle adresse mail</label>
+                  <input type="email" id="f-new-email" placeholder="nouveau@exemple.fr">
+                  <span class="field-hint" id="hint-email">Adresse mail invalide</span>
                 </div>
-                <div style="margin-top: 0.75rem;">
-                  <button type="submit" id="email-save-btn" class="btn btn-secondary btn-small">Modifier l'adresse mail</button>
+                <div class="form-group">
+                  <label for="f-email-pass">Mot de passe actuel (si demande)</label>
+                  <input type="password" id="f-email-pass" placeholder="Mot de passe actuel">
                 </div>
-                <div id="email-feedback" class="profil-feedback"></div>
+                <button type="submit" id="save-email-btn" class="btn btn-secondary btn-small">Mettre a jour l'email</button>
+                <div class="profil-msg" id="email-msg"></div>
               </form>
 
-              <form id="password-form" novalidate>
-                <div class="form-row-2">
-                  <div class="form-group" style="margin-bottom: 0;">
-                    <label for="sec-current-pass">Mot de passe actuel</label>
-                    <input type="password" id="sec-current-pass" placeholder="Mot de passe actuel">
-                    <div class="field-error" id="err-current-pass">Champ requis</div>
-                  </div>
-                  <div class="form-group" style="margin-bottom: 0;">
-                    <label for="sec-new-pass">Nouveau mot de passe (6 car. min)</label>
-                    <input type="password" id="sec-new-pass" placeholder="Nouveau mot de passe">
-                    <div class="field-error" id="err-new-pass">6 caracteres minimum</div>
-                  </div>
+              <hr class="sec-divider">
+
+              <form id="change-password-form" novalidate>
+                <div class="form-group">
+                  <label for="f-cur-pass">Mot de passe actuel</label>
+                  <input type="password" id="f-cur-pass" placeholder="Mot de passe actuel">
+                  <span class="field-hint" id="hint-cur-pass">Mot de passe actuel requis</span>
                 </div>
-                <div style="margin-top: 0.75rem;">
-                  <button type="submit" id="pass-save-btn" class="btn btn-secondary btn-small">Modifier le mot de passe</button>
+                <div class="form-group">
+                  <label for="f-new-pass">Nouveau mot de passe (6 caracteres min.)</label>
+                  <input type="password" id="f-new-pass" placeholder="Nouveau mot de passe">
+                  <span class="field-hint" id="hint-new-pass">6 caracteres minimum</span>
                 </div>
-                <div id="pass-feedback" class="profil-feedback"></div>
+                <button type="submit" id="save-pass-btn" class="btn btn-secondary btn-small">Mettre a jour le mot de passe</button>
+                <div class="profil-msg" id="pass-msg"></div>
               </form>
             </section>
           </div>
@@ -479,178 +491,170 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const notLoggedCard = document.getElementById('not-logged-card');
-    const profilContent = document.getElementById('profil-content');
-    const roleBadge = document.getElementById('profil-role-badge');
+    const notLoggedBox = document.getElementById('not-logged-box');
+    const profilApp = document.getElementById('profil-app');
 
-    const previewAvatar = document.getElementById('preview-avatar');
-    const previewDisplayName = document.getElementById('preview-display-name');
-    const previewParcours = document.getElementById('preview-parcours');
-    const previewBio = document.getElementById('preview-bio');
+    const bannerAvatar = document.getElementById('banner-avatar');
+    const bannerRole = document.getElementById('banner-role');
+    const bannerName = document.getElementById('banner-name');
+    const bannerSubline = document.getElementById('banner-subline');
+    const bannerBio = document.getElementById('banner-bio');
 
-    const infoFullname = document.getElementById('info-fullname');
-    const infoSection = document.getElementById('info-section');
-    const infoCity = document.getElementById('info-city');
-    const infoDiscord = document.getElementById('info-discord');
-    const infoEmail = document.getElementById('info-email');
-    const infoRole = document.getElementById('info-role');
-    const infoUid = document.getElementById('info-uid');
+    const statFullname = document.getElementById('stat-fullname');
+    const statCity = document.getElementById('stat-city');
+    const statDiscord = document.getElementById('stat-discord');
+    const statEmail = document.getElementById('stat-email');
 
-    const form = document.getElementById('profil-form');
-    const pseudoInput = document.getElementById('prof-pseudo');
-    const parcoursInput = document.getElementById('prof-parcours');
-    const prenomInput = document.getElementById('prof-prenom');
-    const nomInput = document.getElementById('prof-nom');
-    const sectionInput = document.getElementById('prof-section');
-    const cityInput = document.getElementById('prof-city');
-    const discordInput = document.getElementById('prof-discord');
-    const avatarUrlInput = document.getElementById('prof-avatar-url');
-    const bioInput = document.getElementById('prof-bio');
+    const profileForm = document.getElementById('profile-details-form');
+    const fPseudo = document.getElementById('f-pseudo');
+    const fParcours = document.getElementById('f-parcours');
+    const fPrenom = document.getElementById('f-prenom');
+    const fNom = document.getElementById('f-nom');
+    const fSection = document.getElementById('f-section');
+    const fCity = document.getElementById('f-city');
+    const fDiscord = document.getElementById('f-discord');
+    const fAvatar = document.getElementById('f-avatar');
+    const fBio = document.getElementById('f-bio');
 
-    const errPseudo = document.getElementById('err-pseudo');
-    const errAvatar = document.getElementById('err-avatar');
-    const saveBtn = document.getElementById('prof-save-btn');
-    const feedback = document.getElementById('prof-feedback');
+    const hintPseudo = document.getElementById('hint-pseudo');
+    const hintAvatar = document.getElementById('hint-avatar');
+    const saveProfileBtn = document.getElementById('save-profile-btn');
+    const profileMsg = document.getElementById('profile-msg');
 
-    const emailForm = document.getElementById('email-form');
-    const newEmailInput = document.getElementById('sec-new-email');
-    const emailPassInput = document.getElementById('sec-email-pass');
-    const errNewEmail = document.getElementById('err-new-email');
-    const emailSaveBtn = document.getElementById('email-save-btn');
-    const emailFeedback = document.getElementById('email-feedback');
+    const emailForm = document.getElementById('change-email-form');
+    const fNewEmail = document.getElementById('f-new-email');
+    const fEmailPass = document.getElementById('f-email-pass');
+    const hintEmail = document.getElementById('hint-email');
+    const saveEmailBtn = document.getElementById('save-email-btn');
+    const emailMsg = document.getElementById('email-msg');
 
-    const passwordForm = document.getElementById('password-form');
-    const currentPassInput = document.getElementById('sec-current-pass');
-    const newPassInput = document.getElementById('sec-new-pass');
-    const errCurrentPass = document.getElementById('err-current-pass');
-    const errNewPass = document.getElementById('err-new-pass');
-    const passSaveBtn = document.getElementById('pass-save-btn');
-    const passFeedback = document.getElementById('pass-feedback');
+    const passForm = document.getElementById('change-password-form');
+    const fCurPass = document.getElementById('f-cur-pass');
+    const fNewPass = document.getElementById('f-new-pass');
+    const hintCurPass = document.getElementById('hint-cur-pass');
+    const hintNewPass = document.getElementById('hint-new-pass');
+    const savePassBtn = document.getElementById('save-pass-btn');
+    const passMsg = document.getElementById('pass-msg');
 
     let currentUser = null;
 
-    function setFeedback(el, msg) {
-      el.textContent = msg;
+    function showMsg(el, text) {
+      el.textContent = text;
       el.classList.add('visible');
     }
 
-    function clearFeedback(el) {
+    function hideMsg(el) {
       el.textContent = '';
       el.classList.remove('visible');
     }
 
-    function getInitials(name) {
-      const clean = String(name || 'JS').trim();
-      const parts = clean.split(/\s+/).filter(Boolean);
+    function getInitials(label) {
+      const parts = String(label || 'JS').trim().split(/\s+/).filter(Boolean);
       if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-      return clean.slice(0, 2).toUpperCase() || 'JS';
+      return String(label || 'JS').trim().slice(0, 2).toUpperCase() || 'JS';
     }
 
-    function isSafeImageUrl(url) {
-      const trimmed = String(url || '').trim();
-      if (!trimmed) return false;
+    function isValidHttpUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return false;
       try {
-        const parsed = new URL(trimmed);
-        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        const u = new URL(val);
+        return u.protocol === 'http:' || u.protocol === 'https:';
       } catch (_) {
         return false;
       }
     }
 
-    function isValidEmail(val) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
+    function isValidEmailAddress(raw) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(raw || '').trim());
     }
 
-    function syncLivePreview() {
-      const pseudo = pseudoInput.value.trim();
-      const prenom = prenomInput.value.trim();
-      const nom = nomInput.value.trim();
-      const parcours = parcoursInput.value.trim();
-      const section = sectionInput.value.trim();
-      const city = cityInput.value.trim();
-      const discord = discordInput.value.trim();
-      const avatarUrl = avatarUrlInput.value.trim();
-      const bio = bioInput.value.trim();
+    function syncPreview() {
+      const pseudo = fPseudo.value.trim();
+      const prenom = fPrenom.value.trim();
+      const nom = fNom.value.trim();
+      const parcours = fParcours.value.trim();
+      const section = fSection.value.trim();
+      const city = fCity.value.trim();
+      const discord = fDiscord.value.trim();
+      const avatar = fAvatar.value.trim();
+      const bio = fBio.value.trim();
 
-      const displayName = pseudo || [prenom, nom].filter(Boolean).join(' ') || 'Membre';
-      previewDisplayName.textContent = displayName;
-      previewParcours.textContent = parcours || 'Parcours non renseigne';
+      const display = pseudo || [prenom, nom].filter(Boolean).join(' ') || 'Membre';
+      bannerName.textContent = display;
+      bannerSubline.textContent = `${parcours || 'Parcours non renseigne'} • ${section || 'Section non renseignee'}`;
+      bannerBio.textContent = bio || "Aucune bio renseignee pour l'instant.";
 
-      if (isSafeImageUrl(avatarUrl)) {
-        previewAvatar.innerHTML = `<img src="${avatarUrl.replace(/"/g, '&quot;')}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">`;
+      if (isValidHttpUrl(avatar)) {
+        bannerAvatar.innerHTML = `<img src="${avatar.replace(/"/g, '&quot;')}" alt="Avatar">`;
       } else {
-        previewAvatar.textContent = getInitials(displayName);
+        bannerAvatar.textContent = getInitials(display);
       }
 
       const full = [prenom, nom].filter(Boolean).join(' ');
-      infoFullname.textContent = full || '-';
-      infoSection.textContent = section || '-';
-      infoCity.textContent = city || '-';
-      infoDiscord.textContent = discord || '-';
-      previewBio.textContent = bio || 'Aucune bio pour le moment.';
+      statFullname.textContent = full || '-';
+      statCity.textContent = city || '-';
+      statDiscord.textContent = discord || '-';
     }
 
-    [
-      pseudoInput, parcoursInput, prenomInput, nomInput,
-      sectionInput, cityInput, discordInput, avatarUrlInput, bioInput
-    ].forEach((el) => {
+    [fPseudo, fParcours, fPrenom, fNom, fSection, fCity, fDiscord, fAvatar, fBio].forEach((el) => {
       const evt = el.tagName === 'SELECT' ? 'change' : 'input';
       el.addEventListener(evt, () => {
-        if (el === pseudoInput) {
-          pseudoInput.classList.remove('is-gentle-hint');
-          errPseudo.classList.remove('visible');
+        if (el === fPseudo) {
+          fPseudo.classList.remove('is-hint');
+          hintPseudo.classList.remove('visible');
         }
-        if (el === avatarUrlInput) {
-          avatarUrlInput.classList.remove('is-gentle-hint');
-          errAvatar.classList.remove('visible');
+        if (el === fAvatar) {
+          fAvatar.classList.remove('is-hint');
+          hintAvatar.classList.remove('visible');
         }
-        syncLivePreview();
+        syncPreview();
       });
     });
 
-    form.addEventListener('submit', async (e) => {
+    profileForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearFeedback(feedback);
-      pseudoInput.classList.remove('is-gentle-hint');
-      avatarUrlInput.classList.remove('is-gentle-hint');
-      errPseudo.classList.remove('visible');
-      errAvatar.classList.remove('visible');
+      hideMsg(profileMsg);
+      fPseudo.classList.remove('is-hint');
+      fAvatar.classList.remove('is-hint');
+      hintPseudo.classList.remove('visible');
+      hintAvatar.classList.remove('visible');
 
       if (!currentUser) return;
 
-      const pseudo = pseudoInput.value.trim();
-      const avatarUrl = avatarUrlInput.value.trim();
-      let hasError = false;
+      const pseudo = fPseudo.value.trim();
+      const avatarUrl = fAvatar.value.trim();
+      let invalid = false;
 
       if (!pseudo) {
-        pseudoInput.classList.add('is-gentle-hint');
-        errPseudo.classList.add('visible');
-        hasError = true;
+        fPseudo.classList.add('is-hint');
+        hintPseudo.classList.add('visible');
+        invalid = true;
       }
 
-      if (avatarUrl && !isSafeImageUrl(avatarUrl)) {
-        avatarUrlInput.classList.add('is-gentle-hint');
-        errAvatar.classList.add('visible');
-        hasError = true;
+      if (avatarUrl && !isValidHttpUrl(avatarUrl)) {
+        fAvatar.classList.add('is-hint');
+        hintAvatar.classList.add('visible');
+        invalid = true;
       }
 
-      if (hasError) {
-        setFeedback(feedback, 'Verifie les champs surlignes.');
+      if (invalid) {
+        showMsg(profileMsg, 'Verifie les champs signales.');
         return;
       }
 
-      saveBtn.disabled = true;
+      saveProfileBtn.disabled = true;
       try {
         await setDoc(doc(db, 'users', currentUser.uid), {
           pseudo,
-          parcours: parcoursInput.value.trim(),
-          prenom: prenomInput.value.trim(),
-          nom: nomInput.value.trim(),
-          section: sectionInput.value.trim(),
-          city: cityInput.value.trim(),
-          discord: discordInput.value.trim(),
+          parcours: fParcours.value.trim(),
+          prenom: fPrenom.value.trim(),
+          nom: fNom.value.trim(),
+          section: fSection.value.trim(),
+          city: fCity.value.trim(),
+          discord: fDiscord.value.trim(),
           avatarUrl,
-          bio: bioInput.value.trim(),
+          bio: fBio.value.trim(),
           email: currentUser.email || '',
           updatedAt: serverTimestamp()
         }, { merge: true });
@@ -659,52 +663,51 @@
           detail: {
             pseudo,
             avatarUrl,
-            prenom: prenomInput.value.trim(),
-            nom: nomInput.value.trim()
+            prenom: fPrenom.value.trim(),
+            nom: fNom.value.trim()
           }
         }));
 
-        syncLivePreview();
-        setFeedback(feedback, 'Profil mis a jour.');
+        syncPreview();
+        showMsg(profileMsg, 'Profil enregistre.');
       } catch (err) {
-        setFeedback(feedback, `Erreur : ${err.message || err}`);
+        showMsg(profileMsg, `Erreur : ${err.message || err}`);
       } finally {
-        saveBtn.disabled = false;
+        saveProfileBtn.disabled = false;
       }
     });
 
-    async function reauthIfNeeded(passwordValue) {
-      if (!passwordValue || !currentUser || !currentUser.email) return;
-      const cred = EmailAuthProvider.credential(currentUser.email, passwordValue);
+    async function reauth(pass) {
+      if (!pass || !currentUser || !currentUser.email) return;
+      const cred = EmailAuthProvider.credential(currentUser.email, pass);
       await reauthenticateWithCredential(currentUser, cred);
     }
 
-    newEmailInput.addEventListener('input', () => {
-      newEmailInput.classList.remove('is-gentle-hint');
-      errNewEmail.classList.remove('visible');
+    fNewEmail.addEventListener('input', () => {
+      fNewEmail.classList.remove('is-hint');
+      hintEmail.classList.remove('visible');
     });
 
     emailForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearFeedback(emailFeedback);
-      newEmailInput.classList.remove('is-gentle-hint');
-      errNewEmail.classList.remove('visible');
+      hideMsg(emailMsg);
+      fNewEmail.classList.remove('is-hint');
+      hintEmail.classList.remove('visible');
 
       if (!currentUser) return;
-      const nextEmail = newEmailInput.value.trim();
-      const passVal = emailPassInput.value;
+      const nextEmail = fNewEmail.value.trim();
 
-      if (!isValidEmail(nextEmail)) {
-        newEmailInput.classList.add('is-gentle-hint');
-        errNewEmail.classList.add('visible');
-        setFeedback(emailFeedback, 'Entre une adresse mail valide.');
+      if (!isValidEmailAddress(nextEmail)) {
+        fNewEmail.classList.add('is-hint');
+        hintEmail.classList.add('visible');
+        showMsg(emailMsg, 'Entre une adresse mail valide.');
         return;
       }
 
-      emailSaveBtn.disabled = true;
+      saveEmailBtn.disabled = true;
       try {
-        if (passVal) {
-          await reauthIfNeeded(passVal);
+        if (fEmailPass.value) {
+          await reauth(fEmailPass.value);
         }
         await updateEmail(currentUser, nextEmail);
         await setDoc(doc(db, 'users', currentUser.uid), {
@@ -712,86 +715,84 @@
           updatedAt: serverTimestamp()
         }, { merge: true });
 
-        infoEmail.textContent = nextEmail;
-        newEmailInput.value = '';
-        emailPassInput.value = '';
-        setFeedback(emailFeedback, 'Adresse mail mise a jour.');
+        statEmail.textContent = nextEmail;
+        fNewEmail.value = '';
+        fEmailPass.value = '';
+        showMsg(emailMsg, 'Adresse mail mise a jour.');
       } catch (err) {
         if (err && err.code === 'auth/requires-recent-login') {
-          setFeedback(emailFeedback, 'Renseigne ton mot de passe actuel puis reessaie.');
+          showMsg(emailMsg, 'Renseigne ton mot de passe actuel puis reessaie.');
         } else {
-          setFeedback(emailFeedback, `Erreur : ${err.message || err}`);
+          showMsg(emailMsg, `Erreur : ${err.message || err}`);
         }
       } finally {
-        emailSaveBtn.disabled = false;
+        saveEmailBtn.disabled = false;
       }
     });
 
-    currentPassInput.addEventListener('input', () => {
-      currentPassInput.classList.remove('is-gentle-hint');
-      errCurrentPass.classList.remove('visible');
-    });
-    newPassInput.addEventListener('input', () => {
-      newPassInput.classList.remove('is-gentle-hint');
-      errNewPass.classList.remove('visible');
+    fCurPass.addEventListener('input', () => {
+      fCurPass.classList.remove('is-hint');
+      hintCurPass.classList.remove('visible');
     });
 
-    passwordForm.addEventListener('submit', async (e) => {
+    fNewPass.addEventListener('input', () => {
+      fNewPass.classList.remove('is-hint');
+      hintNewPass.classList.remove('visible');
+    });
+
+    passForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearFeedback(passFeedback);
-      currentPassInput.classList.remove('is-gentle-hint');
-      newPassInput.classList.remove('is-gentle-hint');
-      errCurrentPass.classList.remove('visible');
-      errNewPass.classList.remove('visible');
+      hideMsg(passMsg);
+      fCurPass.classList.remove('is-hint');
+      fNewPass.classList.remove('is-hint');
+      hintCurPass.classList.remove('visible');
+      hintNewPass.classList.remove('visible');
 
       if (!currentUser) return;
-      const curPass = currentPassInput.value;
-      const nextPass = newPassInput.value;
-      let hasError = false;
+      const cur = fCurPass.value;
+      const next = fNewPass.value;
+      let invalid = false;
 
-      if (!curPass) {
-        currentPassInput.classList.add('is-gentle-hint');
-        errCurrentPass.classList.add('visible');
-        hasError = true;
+      if (!cur) {
+        fCurPass.classList.add('is-hint');
+        hintCurPass.classList.add('visible');
+        invalid = true;
       }
-      if (!nextPass || nextPass.length < 6) {
-        newPassInput.classList.add('is-gentle-hint');
-        errNewPass.classList.add('visible');
-        hasError = true;
+      if (!next || next.length < 6) {
+        fNewPass.classList.add('is-hint');
+        hintNewPass.classList.add('visible');
+        invalid = true;
       }
-      if (hasError) {
-        setFeedback(passFeedback, 'Verifie les champs du mot de passe.');
+      if (invalid) {
+        showMsg(passMsg, 'Verifie les champs du mot de passe.');
         return;
       }
 
-      passSaveBtn.disabled = true;
+      savePassBtn.disabled = true;
       try {
-        await reauthIfNeeded(curPass);
-        await updatePassword(currentUser, nextPass);
-        currentPassInput.value = '';
-        newPassInput.value = '';
-        setFeedback(passFeedback, 'Mot de passe mis a jour.');
+        await reauth(cur);
+        await updatePassword(currentUser, next);
+        fCurPass.value = '';
+        fNewPass.value = '';
+        showMsg(passMsg, 'Mot de passe mis a jour.');
       } catch (err) {
-        setFeedback(passFeedback, `Erreur : ${err.message || err}`);
+        showMsg(passMsg, `Erreur : ${err.message || err}`);
       } finally {
-        passSaveBtn.disabled = false;
+        savePassBtn.disabled = false;
       }
     });
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (!user) {
-        notLoggedCard.style.display = 'block';
-        profilContent.style.display = 'none';
-        roleBadge.textContent = 'Invite';
+        notLoggedBox.style.display = 'block';
+        profilApp.style.display = 'none';
         return;
       }
 
-      notLoggedCard.style.display = 'none';
-      profilContent.style.display = 'grid';
-
-      infoEmail.textContent = user.email || '-';
-      infoUid.textContent = user.uid;
+      notLoggedBox.style.display = 'none';
+      profilApp.style.display = 'flex';
+      statEmail.textContent = user.email || '-';
 
       let data = {};
       try {
@@ -800,20 +801,19 @@
       } catch (_) {}
 
       const role = data.role || data.grade || 'membre';
-      infoRole.textContent = role;
-      roleBadge.textContent = role;
+      bannerRole.textContent = role;
 
-      pseudoInput.value = data.pseudo || user.displayName || '';
-      parcoursInput.value = data.parcours || '';
-      prenomInput.value = data.prenom || '';
-      nomInput.value = data.nom || '';
-      sectionInput.value = data.section || '';
-      cityInput.value = data.city || '';
-      discordInput.value = data.discord || '';
-      avatarUrlInput.value = data.avatarUrl || '';
-      bioInput.value = data.bio || '';
+      fPseudo.value = data.pseudo || user.displayName || '';
+      fParcours.value = data.parcours || '';
+      fPrenom.value = data.prenom || '';
+      fNom.value = data.nom || '';
+      fSection.value = data.section || '';
+      fCity.value = data.city || '';
+      fDiscord.value = data.discord || '';
+      fAvatar.value = data.avatarUrl || '';
+      fBio.value = data.bio || '';
 
-      syncLivePreview();
+      syncPreview();
     });
   </script>
 </body>

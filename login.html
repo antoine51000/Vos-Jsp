@@ -363,6 +363,7 @@
       border-radius: 12px;
       font-size: 0.84rem;
       font-weight: 700;
+      line-height: 1.45;
       display: none;
       color: #ffe2e8;
       background: rgba(225, 29, 72, 0.2);
@@ -624,6 +625,44 @@
       targetContainer.appendChild(bubble);
     }
 
+    function formatAuthError(err, signupMode = false) {
+      const code = String(err && err.code ? err.code : '');
+
+      switch (code) {
+        case 'auth/invalid-credential':
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+          emailInput.classList.add('is-error');
+          passInput.classList.add('is-error');
+          return signupMode
+            ? 'Impossible de créer le compte avec ces identifiants. Vérifie ton adresse e-mail et ton mot de passe.'
+            : 'Adresse e-mail ou mot de passe incorrect. Vérifie ta saisie ou clique sur « Mot de passe oublie ? ».';
+
+        case 'auth/invalid-email':
+          emailInput.classList.add('is-error');
+          return 'Cette adresse e-mail ne semble pas valide.';
+
+        case 'auth/email-already-in-use':
+          emailInput.classList.add('is-error');
+          return 'Un compte existe déjà avec cette adresse e-mail. Passe sur l’onglet Connexion.';
+
+        case 'auth/weak-password':
+          passInput.classList.add('is-error');
+          return 'Mot de passe trop court ou trop faible : utilise au moins 6 caractères.';
+
+        case 'auth/too-many-requests':
+          return 'Trop de tentatives d’affilée. Attends quelques minutes avant de réessayer.';
+
+        case 'auth/network-request-failed':
+          return 'Problème de connexion réseau. Vérifie ta connexion internet et réessaie.';
+
+        default:
+          return signupMode
+            ? 'Impossible de créer le compte pour le moment. Réessaie dans un instant.'
+            : 'Impossible de te connecter pour le moment. Vérifie tes identifiants et réessaie.';
+      }
+    }
+
     function setLegalAccepted(checked) {
       isLegalAccepted = Boolean(checked);
       legalConsentBtn.setAttribute('aria-checked', String(isLegalAccepted));
@@ -725,7 +764,7 @@
         await sendPasswordResetEmail(auth, email);
         showFeedback('E-mail de reinitialisation envoye. Verifie ta boite de reception.', true);
       } catch (err) {
-        showFeedback(err && err.message ? err.message : 'Impossible d\'envoyer l\'e-mail.', false);
+        showFeedback(formatAuthError(err, false), false);
       }
     });
 
@@ -804,7 +843,7 @@
 
         window.location.href = 'profil.html';
       } catch (err) {
-        showFeedback(err && err.message ? err.message : 'Erreur d\'authentification.', false);
+        showFeedback(formatAuthError(err, isSignupMode), false);
       } finally {
         authSubmitBtn.disabled = false;
       }

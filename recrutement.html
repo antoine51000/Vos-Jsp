@@ -85,9 +85,9 @@
     }
 
     .role-card.is-closed {
-      opacity: 0.85;
-      border-color: rgba(244, 63, 94, 0.35);
-      background: rgba(24, 12, 16, 0.65);
+      opacity: 0.8;
+      border-color: rgba(251, 191, 36, 0.18);
+      background: rgba(20, 16, 18, 0.65);
     }
 
     .role-card h3 {
@@ -137,8 +137,8 @@
     }
 
     .role-pick-card.is-closed {
-      opacity: 0.62;
-      border-color: rgba(244, 63, 94, 0.35);
+      opacity: 0.58;
+      border-color: rgba(251, 191, 36, 0.16);
       cursor: not-allowed;
     }
 
@@ -154,16 +154,16 @@
     }
 
     .role-pick-card.is-closed .role-pick-state {
-      color: #fda4af;
+      color: var(--muted);
     }
 
     .closed-notice {
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       border-radius: 12px;
-      background: rgba(225, 29, 72, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #fecdd3;
-      font-size: 0.85rem;
+      background: rgba(21, 128, 61, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--gold-soft);
+      font-size: 0.84rem;
       font-weight: 700;
       margin-bottom: 0.85rem;
       display: none;
@@ -197,24 +197,22 @@
       color: var(--ink);
       font-family: inherit;
       font-size: 0.9rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .form-group input.has-error,
-    .form-group select.has-error,
-    .form-group textarea.has-error {
-      border-color: #fb7185;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+    .form-group input.is-gentle-hint,
+    .form-group select.is-gentle-hint,
+    .form-group textarea.is-gentle-hint {
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
     }
 
     .field-error {
       display: none;
       font-size: 0.78rem;
-      font-weight: 700;
-      color: #fda4af;
-      padding: 0.35rem 0.55rem;
-      border-radius: 8px;
-      background: rgba(225, 29, 72, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.3);
+      font-weight: 600;
+      color: var(--gold-soft);
+      padding-left: 0.25rem;
     }
 
     .field-error.visible {
@@ -263,8 +261,8 @@
     }
 
     .status-badge.refused {
-      background: rgba(225, 29, 72, 0.22);
-      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.18);
+      border-color: rgba(251, 191, 36, 0.3);
       color: #fecdd3;
     }
 
@@ -342,12 +340,12 @@
 
     .rec-feedback {
       margin-top: 0.85rem;
-      padding: 0.7rem 0.85rem;
+      padding: 0.7rem 0.9rem;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--gold-soft);
-      background: rgba(251, 191, 36, 0.12);
+      background: rgba(21, 128, 61, 0.14);
       border: 1px solid rgba(251, 191, 36, 0.35);
       display: none;
     }
@@ -463,20 +461,20 @@
             <div class="form-group">
               <label for="app-name">Prenom / Pseudo</label>
               <input type="text" id="app-name" placeholder="Ton prenom ou pseudo">
-              <div class="field-error" id="err-name">Indique ton prenom ou pseudo.</div>
+              <div class="field-error" id="err-name">Petit rappel doux : ton prenom ou pseudo.</div>
             </div>
 
             <div class="form-group">
               <label for="app-contact">Contact (Email ou Discord)</label>
               <input type="text" id="app-contact" placeholder="ex. : prenom@email.com ou pseudo_discord">
-              <div class="field-error" id="err-contact">Indique un moyen de contact valide.</div>
+              <div class="field-error" id="err-contact">Petit rappel doux : un email ou pseudo Discord pour te repondre.</div>
             </div>
 
             <div class="form-group">
               <label>Poste souhaite</label>
               <div class="role-picker-grid" id="role-picker-grid"></div>
               <input type="hidden" id="app-role">
-              <div class="field-error" id="err-role">Selectionne un poste ouvert.</div>
+              <div class="field-error" id="err-role">Choisis simplement un poste ouvert juste au-dessus.</div>
             </div>
 
             <div class="form-group">
@@ -495,13 +493,13 @@
             <div class="form-group">
               <label for="app-availability">Tes disponibilites hebdomadaires</label>
               <input type="text" id="app-availability" placeholder="Ex. : Mercredi apres-midi et week-end">
-              <div class="field-error" id="err-availability">Precise tes disponibilites.</div>
+              <div class="field-error" id="err-availability">Petit rappel doux : indique tes disponibilites.</div>
             </div>
 
             <div class="form-group">
               <label for="app-motivation">Motivation et experience</label>
               <textarea id="app-motivation" rows="4" placeholder="Explique pourquoi tu veux rejoindre l'equipe et ce que tu peux apporter..."></textarea>
-              <div class="field-error" id="err-motivation">Ecris un petit message de motivation.</div>
+              <div class="field-error" id="err-motivation">Petit rappel doux : quelques mots sur ta motivation.</div>
             </div>
 
             <button type="submit" id="app-submit-btn" class="btn">Envoyer ma candidature</button>
@@ -611,7 +609,7 @@
     });
 
     function clearFieldErrors() {
-      [nameInput, contactInput, availInput, motivInput].forEach((el) => el.classList.remove('has-error'));
+      [nameInput, contactInput, availInput, motivInput].forEach((el) => el.classList.remove('is-gentle-hint'));
       Object.values(errs).forEach((el) => el.classList.remove('visible'));
     }
 
@@ -880,7 +878,7 @@
 
     [nameInput, contactInput, availInput, motivInput].forEach((inp) => {
       inp.addEventListener('input', () => {
-        inp.classList.remove('has-error');
+        inp.classList.remove('is-gentle-hint');
         if (inp === nameInput) errs.name.classList.remove('visible');
         if (inp === contactInput) errs.contact.classList.remove('visible');
         if (inp === availInput) errs.availability.classList.remove('visible');
@@ -908,12 +906,12 @@
 
       let hasError = false;
       if (!applicantName) {
-        nameInput.classList.add('has-error');
+        nameInput.classList.add('is-gentle-hint');
         errs.name.classList.add('visible');
         hasError = true;
       }
       if (!contact) {
-        contactInput.classList.add('has-error');
+        contactInput.classList.add('is-gentle-hint');
         errs.contact.classList.add('visible');
         hasError = true;
       }
@@ -922,18 +920,18 @@
         hasError = true;
       }
       if (!availability) {
-        availInput.classList.add('has-error');
+        availInput.classList.add('is-gentle-hint');
         errs.availability.classList.add('visible');
         hasError = true;
       }
       if (!motivation) {
-        motivInput.classList.add('has-error');
+        motivInput.classList.add('is-gentle-hint');
         errs.motivation.classList.add('visible');
         hasError = true;
       }
 
       if (hasError) {
-        showFeedback('Merci de remplir tous les champs marques en rouge.');
+        showFeedback('Il manque juste quelques petites infos dorées pour envoyer ta candidature.');
         return;
       }
 
@@ -958,9 +956,9 @@
         roleHiddenInput.value = '';
         renderRolePicker();
         syncClosedRoleState();
-        showFeedback('Candidature envoyee avec succes.');
+        showFeedback('Candidature envoyee avec succes, merci !');
       } catch (err) {
-        showFeedback(`Erreur lors de l envoi : ${err.message || err}`);
+        showFeedback(`Petit souci lors de l envoi : ${err.message || err}`);
         syncClosedRoleState();
       }
     });

@@ -49,7 +49,7 @@
       }
     }
 
-    /* Systeme chalet + 24 cases cliquables */
+    /* Chalet + 24 portes pivotantes */
     .chalet-board {
       position: relative;
       width: 100%;
@@ -59,7 +59,7 @@
       overflow: hidden;
       border: 2px solid rgba(251, 191, 36, 0.42);
       background:
-        linear-gradient(180deg, rgba(16, 46, 29, 0.72), rgba(28, 12, 18, 0.88)),
+        linear-gradient(180deg, rgba(16, 46, 29, 0.62), rgba(28, 12, 18, 0.78)),
         url('advent-chalet.jpg') center / cover no-repeat;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
     }
@@ -73,7 +73,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(10, 8, 12, 0.24);
+      background: rgba(10, 8, 12, 0.2);
     }
 
     .facade-grid {
@@ -81,7 +81,7 @@
       max-width: 780px;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(0.42rem, 1.1vw, 0.75rem);
+      gap: clamp(0.45rem, 1.15vw, 0.8rem);
     }
 
     @media (max-width: 640px) {
@@ -94,41 +94,83 @@
       }
     }
 
-    .chalet-door {
-      appearance: none;
+    /* Niche interieure revelee quand la porte s'ouvre */
+    .door-slot {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
+      perspective: 750px;
       border-radius: 13px;
-      border: 1.5px solid rgba(255, 248, 230, 0.55);
-      background: rgba(24, 14, 19, 0.76);
-      backdrop-filter: blur(4px);
+      background: radial-gradient(circle at center, rgba(255, 224, 115, 0.42), rgba(120, 53, 15, 0.88));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: inset 0 0 14px rgba(251, 191, 36, 0.35);
+      overflow: visible;
+    }
+
+    .door-inside {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #fff8dc;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .door-inside-num {
+      font-size: clamp(0.95rem, 1.7vw, 1.2rem);
+      color: var(--gold);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .door-inside-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .door-leaf {
+      appearance: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 248, 230, 0.62);
+      background: linear-gradient(155deg, rgba(185, 28, 28, 0.88), rgba(127, 29, 29, 0.92));
+      backdrop-filter: blur(3px);
       color: var(--ink);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.12rem;
+      gap: 0.1rem;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
-    .chalet-door:hover:not(:disabled) {
-      transform: translateY(-2px) scale(1.03);
+    .door-leaf:hover:not(:disabled) {
       border-color: var(--gold);
-      background: rgba(225, 29, 72, 0.78);
+      filter: brightness(1.1);
     }
 
-    .chalet-door.opened {
-      background: rgba(251, 191, 36, 0.88);
-      border-color: #fff8dc;
-      color: #1f1400;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.55);
+    .door-leaf.swing-open {
+      transform: rotateY(-112deg);
+      box-shadow: 8px 6px 18px rgba(0, 0, 0, 0.55);
+      border-color: var(--gold);
     }
 
-    .chalet-door.locked {
+    .door-leaf.locked {
       opacity: 0.44;
       cursor: not-allowed;
-      background: rgba(12, 10, 14, 0.62);
+      background: rgba(15, 12, 18, 0.72);
     }
 
     .chalet-door-num {
@@ -142,7 +184,7 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      opacity: 0.9;
+      color: #fde68a;
     }
 
     .reward-panel {
@@ -181,7 +223,7 @@
       <div class="splash-kicker">Edition Speciale Noel</div>
       <h2 class="splash-title">Bienvenue sur JSP France</h2>
       <p class="splash-sub">
-        Le chalet de l'Avent est pret. Clique sur les cases de decembre pour debloquer tes recompenses.
+        Le chalet de l'Avent est pret. Clique sur les portes de decembre pour debloquer tes recompenses.
       </p>
       <div class="splash-bar">
         <div class="splash-bar-fill"></div>
@@ -263,7 +305,7 @@
             Jeunes Sapeurs-Pompiers de France
           </h1>
           <p class="muted" style="margin: 0; font-size: 0.92rem;">
-            Selectionne une case sur le chalet de l'Avent pour debloquer tes points, badges et bonus.
+            Pousse une porte du chalet pour decouvrir ta surprise du jour.
           </p>
         </div>
         <div class="hero-pills">
@@ -275,9 +317,9 @@
       <section class="festive-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
           <div>
-            <h2 style="margin: 0;">Calendrier de l'Avent — Chalet de Noel</h2>
+            <h2 style="margin: 0;">Calendrier de l'Avent</h2>
             <p class="muted" style="margin: 0.2rem 0 0; font-size: 0.88rem;">
-              Utilise l'image <code>advent-chalet.jpg</code> a la racine et clique sur les 24 cases.
+              Clique sur la porte du jour pour l'ouvrir.
             </p>
           </div>
           <a href="ressources.html" class="btn btn-secondary btn-small">Ressources JSP</a>
@@ -303,10 +345,10 @@
           <span class="ribbon-tag ribbon-pine">Recompenses</span>
           <h3 style="margin: 0.5rem 0 0.25rem;">Ce que tu as debloque</h3>
           <p class="muted" style="margin: 0; font-size: 0.88rem;">
-            Historique de tes cases ouvertes et gains cumules.
+            Historique de tes portes ouvertes et points cumules.
           </p>
           <ul class="loot-list" id="loot-list">
-            <li class="muted">Aucune case ouverte pour le moment.</li>
+            <li class="muted">Aucune porte ouverte pour le moment.</li>
           </ul>
         </div>
 
@@ -374,30 +416,30 @@
     import { doc, getDoc, setDoc, arrayUnion, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const REWARDS = {
-      1: { title: "Badge Premiers Secours d'Hiver", pts: 50, desc: "Premiere case ouverte : +50 points et badge de saison." },
+      1: { title: "Badge Premiers Secours d'Hiver", pts: 50, desc: "Premiere porte ouverte : +50 points et badge de saison." },
       2: { title: "Bonus Revision Materiel", pts: 40, desc: "+40 points pour bien preparer tes cours JSP." },
       3: { title: "Badge Lutin de Caserne", pts: 75, desc: "Badge festif debloque + 75 points." },
       4: { title: "Defi Photo d'Hiver", pts: 60, desc: "+60 points de saison pour ton profil." },
-      5: { title: "Case Express", pts: 80, desc: "+80 points ajoutes a ton total." },
-      6: { title: "Badge Saint-Nicolas JSP", pts: 100, desc: "Case du 6 decembre : badge special + 100 points." },
+      5: { title: "Surprise Express", pts: 80, desc: "+80 points ajoutes a ton total." },
+      6: { title: "Badge Saint-Nicolas JSP", pts: 100, desc: "Porte du 6 decembre : badge special + 100 points." },
       7: { title: "Pause Dimanche", pts: 50, desc: "+50 points offerts." },
       8: { title: "Titre Etoile du Reseau", pts: 70, desc: "Nouveau titre + 70 points." },
-      9: { title: "Case Rouge", pts: 65, desc: "+65 points ajoutes." },
+      9: { title: "Surprise Rouge", pts: 65, desc: "+65 points ajoutes." },
       10: { title: "Badge Esprit d'Equipe", pts: 90, desc: "Badge d'equipe + 90 points." },
       11: { title: "Bonus Givre", pts: 55, desc: "+55 points de saison." },
       12: { title: "Badge Flash Hiver", pts: 85, desc: "Badge rapide + 85 points." },
-      13: { title: "Case Mi-Decembre", pts: 110, desc: "Mi-parcours de l'Avent : +110 points." },
+      13: { title: "Surprise Mi-Decembre", pts: 110, desc: "Mi-parcours de l'Avent : +110 points." },
       14: { title: "Titre Sentinelle d'Hiver", pts: 75, desc: "Titre hivernal + 75 points." },
-      15: { title: "Case Doree", pts: 95, desc: "+95 points ajoutes." },
+      15: { title: "Surprise Doree", pts: 95, desc: "+95 points ajoutes." },
       16: { title: "Badge Renne de Garde", pts: 80, desc: "Badge de saison + 80 points." },
       17: { title: "Bonus Commu", pts: 70, desc: "+70 points de saison." },
       18: { title: "Badge Flocon Rouge", pts: 90, desc: "Badge rouge et hiver + 90 points." },
-      19: { title: "Case Surprise", pts: 85, desc: "+85 points debloques." },
+      19: { title: "Coffre Surprise", pts: 85, desc: "+85 points debloques." },
       20: { title: "Titre Chef Lutin JSP", pts: 120, desc: "Bonus avant les fetes : +120 points." },
       21: { title: "Defi Entraide Forum", pts: 80, desc: "+80 points pour l'entraide." },
       22: { title: "Badge Etincelle d'Or", pts: 100, desc: "Badge dore + 100 points." },
       23: { title: "Veille de Reveillon", pts: 130, desc: "+130 points avant le 24." },
-      24: { title: "Case Speciale Noel JSP", pts: 250, desc: "Recompense finale : +250 points et badge Noel 2026." }
+      24: { title: "Porte Speciale Noel JSP", pts: 250, desc: "Recompense finale : +250 points et badge Noel 2026." }
     };
 
     const facadeGrid = document.getElementById('facade-grid');
@@ -413,8 +455,8 @@
     const maxDay = now.getMonth() === 11 ? now.getDate() : 24;
 
     let currentUser = null;
-    let openedDays = new Set(JSON.parse(localStorage.getItem('jsp_chalet_days_v1') || '[]'));
-    let pointsTotal = Number(localStorage.getItem('jsp_chalet_pts_v1') || '0');
+    let openedDays = new Set(JSON.parse(localStorage.getItem('jsp_chalet_days_v2') || '[]'));
+    let pointsTotal = Number(localStorage.getItem('jsp_chalet_pts_v2') || '0');
 
     function refreshSummary() {
       statPoints.textContent = `${pointsTotal} pts`;
@@ -423,7 +465,7 @@
       const list = Array.from(openedDays).sort((a, b) => a - b);
       lootList.innerHTML = '';
       if (!list.length) {
-        lootList.innerHTML = '<li class="muted">Aucune case ouverte pour le moment.</li>';
+        lootList.innerHTML = '<li class="muted">Aucune porte ouverte pour le moment.</li>';
         return;
       }
       list.forEach((d) => {
@@ -442,15 +484,19 @@
       rewardPanel.style.display = 'block';
     }
 
-    async function openDoor(day) {
+    async function openDoor(day, leafEl) {
       if (day > maxDay) return;
       const item = REWARDS[day] || { title: `Recompense du ${day}`, pts: 50, desc: "Recompense debloquee." };
+
+      if (leafEl) {
+        leafEl.classList.add('swing-open');
+      }
 
       if (!openedDays.has(day)) {
         openedDays.add(day);
         pointsTotal += item.pts;
-        localStorage.setItem('jsp_chalet_days_v1', JSON.stringify(Array.from(openedDays)));
-        localStorage.setItem('jsp_chalet_pts_v1', String(pointsTotal));
+        localStorage.setItem('jsp_chalet_days_v2', JSON.stringify(Array.from(openedDays)));
+        localStorage.setItem('jsp_chalet_pts_v2', String(pointsTotal));
 
         if (currentUser) {
           const payload = {
@@ -463,7 +509,6 @@
           await setDoc(doc(db, 'users', currentUser.uid), payload, { merge: true }).catch(() => {});
         }
 
-        renderDoors();
         refreshSummary();
       }
 
@@ -475,20 +520,34 @@
       for (let day = 1; day <= 24; day++) {
         const isUnlocked = day <= maxDay;
         const isOpened = openedDays.has(day);
+        const pts = (REWARDS[day] && REWARDS[day].pts) || 50;
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `chalet-door ${isOpened ? 'opened' : ''} ${!isUnlocked ? 'locked' : ''}`;
-        btn.disabled = !isUnlocked;
+        const slot = document.createElement('div');
+        slot.className = 'door-slot';
+
+        const inside = document.createElement('div');
+        inside.className = 'door-inside';
+        inside.innerHTML = `
+          <span class="door-inside-num">+${pts}</span>
+          <span class="door-inside-tag">PTS</span>
+        `;
+
+        const leaf = document.createElement('button');
+        leaf.type = 'button';
+        leaf.className = `door-leaf ${isOpened ? 'swing-open' : ''} ${!isUnlocked ? 'locked' : ''}`;
+        leaf.disabled = !isUnlocked;
 
         const tagText = isOpened ? 'OUVERT' : (isUnlocked ? 'OUVRIR' : `${day} DEC`);
-        btn.innerHTML = `
+        leaf.innerHTML = `
           <span class="chalet-door-num">${day}</span>
           <span class="chalet-door-tag">${tagText}</span>
         `;
 
-        btn.addEventListener('click', () => openDoor(day));
-        facadeGrid.appendChild(btn);
+        leaf.addEventListener('click', () => openDoor(day, leaf));
+
+        slot.appendChild(inside);
+        slot.appendChild(leaf);
+        facadeGrid.appendChild(slot);
       }
     }
 
@@ -503,8 +562,8 @@
           if (Array.isArray(d.adventOpenedDays)) {
             d.adventOpenedDays.forEach((n) => openedDays.add(Number(n)));
           }
-          localStorage.setItem('jsp_chalet_days_v1', JSON.stringify(Array.from(openedDays)));
-          localStorage.setItem('jsp_chalet_pts_v1', String(pointsTotal));
+          localStorage.setItem('jsp_chalet_days_v2', JSON.stringify(Array.from(openedDays)));
+          localStorage.setItem('jsp_chalet_pts_v2', String(pointsTotal));
           renderDoors();
           refreshSummary();
         }

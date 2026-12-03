@@ -31,6 +31,8 @@ const NAV_GROUPS = [
   }
 ];
 
+const ADMIN_ROLE_SET = new Set(['admin', 'superadmin']);
+
 const drawer = document.getElementById('drawer');
 const backdrop = document.getElementById('nav-backdrop');
 const openBtn = document.getElementById('menu-open');
@@ -46,6 +48,10 @@ const drawerMailLink = document.getElementById('drawer-mail-link');
 const drawerAdminLink = document.getElementById('drawer-admin-link');
 
 let currentRole = 'visiteur';
+
+function isAdminRole(roleValue) {
+  return ADMIN_ROLE_SET.has(String(roleValue || '').trim().toLowerCase());
+}
 
 function openDrawer() {
   if (!drawer || !backdrop) return;
@@ -99,12 +105,17 @@ function showNavNotice(message) {
   }, 3400);
 }
 
+function getCurrentPageName() {
+  const raw = window.location.pathname.split('/').pop() || 'index.html';
+  return raw.split('?')[0].split('#')[0].toLowerCase() || 'index.html';
+}
+
 function renderNavLinks(role) {
   const navEl = drawer ? drawer.querySelector('nav') : null;
   if (!navEl) return;
 
-  const isAdmin = role === 'admin';
-  const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const isAdmin = isAdminRole(role);
+  const currentPage = getCurrentPageName();
   navEl.innerHTML = '';
 
   NAV_GROUPS.forEach((group) => {
@@ -120,12 +131,13 @@ function renderNavLinks(role) {
       const lockedForUser = Boolean(item.adminOnly && !isAdmin);
       const link = document.createElement('a');
       link.className = 'nav-item-link';
+
       if (item.href.toLowerCase() === currentPage && !lockedForUser) {
         link.classList.add('is-active');
       }
 
       if (lockedForUser) {
-        link.href = '#nos-reseaux-en-construction';
+        link.href = 'nos-reseaux.html';
         link.classList.add('is-locked');
         link.setAttribute('aria-disabled', 'true');
         link.title = 'Page Nos réseaux en cours de construction';
@@ -139,6 +151,9 @@ function renderNavLinks(role) {
         });
       } else {
         link.href = item.href;
+        if (item.adminOnly) {
+          link.classList.add('is-staff');
+        }
         link.addEventListener('click', () => {
           if (window.innerWidth <= 920) closeDrawer();
         });
@@ -216,7 +231,9 @@ onAuthStateChanged(auth, async (user) => {
     if (snap.exists()) {
       const data = snap.data() || {};
       if (data.pseudo) pseudo = data.pseudo;
-      if (data.role) role = data.role;
+      if (data.role || data.grade) {
+        role = data.role || data.grade;
+      }
     }
   } catch (_) {}
 
@@ -238,7 +255,7 @@ onAuthStateChanged(auth, async (user) => {
     if (drawerProfileName) drawerProfileName.textContent = pseudo;
     if (drawerProfileRole) {
       drawerProfileRole.textContent = role;
-      drawerProfileRole.classList.toggle('admin', role === 'admin');
+      drawerProfileRole.classList.toggle('admin', isAdminRole(role));
     }
   }
 

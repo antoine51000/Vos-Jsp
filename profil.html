@@ -9,7 +9,7 @@
   <script type="module" src="js/nav.js"></script>
   <style>
     .profil-wrap {
-      max-width: 900px;
+      max-width: 980px;
       margin: 1.25rem auto 3rem;
       display: flex;
       flex-direction: column;
@@ -36,24 +36,59 @@
 
     .profil-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: 340px 1fr;
+      gap: 1.15rem;
       align-items: start;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 860px) {
       .profil-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .avatar-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+    }
+
+    .avatar-big {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.85), rgba(251, 191, 36, 0.85));
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .bio-preview {
+      margin: 0.75rem 0 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(251, 191, 36, 0.12);
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      white-space: pre-wrap;
     }
 
     .info-row {
       display: flex;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.12);
-      font-size: 0.88rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+      font-size: 0.86rem;
     }
 
     .info-row:last-child {
@@ -72,6 +107,18 @@
       word-break: break-word;
     }
 
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
@@ -86,7 +133,8 @@
     }
 
     .form-group input,
-    .form-group select {
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       padding: 0.65rem 0.8rem;
       border-radius: 12px;
@@ -99,7 +147,8 @@
     }
 
     .form-group input.is-gentle-hint,
-    .form-group select.is-gentle-hint {
+    .form-group select.is-gentle-hint,
+    .form-group textarea.is-gentle-hint {
       border-color: rgba(251, 191, 36, 0.65);
       box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.09);
     }
@@ -201,7 +250,7 @@
             <span class="ribbon-tag ribbon-gold">Espace Membre</span>
             <h1>Mon <span style="color: var(--gold);">Profil</span></h1>
             <p class="muted" style="margin: 0; font-size: 0.9rem;">
-              Consulte tes informations et mets a jour ton pseudo ou ta section.
+              Personnalise tes infos, ton parcours JSP, ta localisation et ta bio.
             </p>
           </div>
           <span class="ribbon-tag ribbon-pine" id="profil-role-badge">Invite</span>
@@ -210,14 +259,37 @@
         <div id="not-logged-card" class="festive-card" style="display: none; text-align: center;">
           <h2 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Tu n'es pas connecte</h2>
           <p class="muted" style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Connecte-toi pour voir et modifier ton profil.
+            Connecte-toi pour consulter et modifier ton profil.
           </p>
           <a href="login.html" class="btn btn-small">Se connecter</a>
         </div>
 
         <div id="profil-content" class="profil-grid" style="display: none;">
           <section class="festive-card">
-            <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Informations du compte</h2>
+            <div class="avatar-preview-box">
+              <div class="avatar-big" id="preview-avatar">JS</div>
+              <div>
+                <strong id="preview-display-name" style="font-size: 1.05rem; display: block;">Membre</strong>
+                <span class="muted" id="preview-parcours" style="font-size: 0.82rem;">Parcours non renseigne</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">Identite</span>
+              <span class="info-val" id="info-fullname">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Section / Centre</span>
+              <span class="info-val" id="info-section">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Ville / Dept</span>
+              <span class="info-val" id="info-city">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Discord</span>
+              <span class="info-val" id="info-discord">-</span>
+            </div>
             <div class="info-row">
               <span class="info-label">Email</span>
               <span class="info-val" id="info-email">-</span>
@@ -228,35 +300,76 @@
             </div>
             <div class="info-row">
               <span class="info-label">UID</span>
-              <span class="info-val" id="info-uid" style="font-size: 0.78rem; color: var(--muted);">-</span>
+              <span class="info-val" id="info-uid" style="font-size: 0.75rem; color: var(--muted);">-</span>
             </div>
+
+            <p class="bio-preview" id="preview-bio">Aucune bio pour le moment.</p>
           </section>
 
           <section class="festive-card">
-            <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Modifier mon profil</h2>
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Modifier mes informations</h2>
             <form id="profil-form" novalidate>
-              <div class="form-group">
-                <label for="prof-pseudo">Pseudo</label>
-                <input type="text" id="prof-pseudo" placeholder="Ton pseudo">
-                <div class="field-error" id="err-pseudo">Champ requis</div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-pseudo">Pseudo</label>
+                  <input type="text" id="prof-pseudo" placeholder="Ton pseudo">
+                  <div class="field-error" id="err-pseudo">Champ requis</div>
+                </div>
+                <div class="form-group">
+                  <label for="prof-parcours">Niveau / Parcours JSP</label>
+                  <select id="prof-parcours">
+                    <option value="">Non renseigne</option>
+                    <option value="JSP 1">JSP 1</option>
+                    <option value="JSP 2">JSP 2</option>
+                    <option value="JSP 3">JSP 3</option>
+                    <option value="JSP 4">JSP 4</option>
+                    <option value="Ancien JSP">Ancien JSP</option>
+                    <option value="Sapeur-Pompier">Sapeur-Pompier</option>
+                    <option value="PSC1 / Secourisme">PSC1 / Secourisme</option>
+                    <option value="Passionne">Passionne</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-prenom">Prenom</label>
+                  <input type="text" id="prof-prenom" placeholder="Ton prenom">
+                </div>
+                <div class="form-group">
+                  <label for="prof-nom">Nom</label>
+                  <input type="text" id="prof-nom" placeholder="Ton nom">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-section">Section / Centre de secours</label>
+                  <input type="text" id="prof-section" placeholder="Ex. : Centre d'Arpajon">
+                </div>
+                <div class="form-group">
+                  <label for="prof-city">Ville / Departement</label>
+                  <input type="text" id="prof-city" placeholder="Ex. : Bretigny-sur-Orge (91)">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-discord">Pseudo Discord</label>
+                  <input type="text" id="prof-discord" placeholder="Ex. : pseudo_discord">
+                </div>
+                <div class="form-group">
+                  <label for="prof-avatar-url">Photo de profil (URL image)</label>
+                  <input type="url" id="prof-avatar-url" placeholder="https://...">
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="prof-prenom">Prenom</label>
-                <input type="text" id="prof-prenom" placeholder="Ton prenom">
+                <label for="prof-bio">Bio / Presentation</label>
+                <textarea id="prof-bio" rows="4" maxlength="400" placeholder="Parle un peu de toi, de ton parcours ou de tes centres d'interet..."></textarea>
               </div>
 
-              <div class="form-group">
-                <label for="prof-nom">Nom</label>
-                <input type="text" id="prof-nom" placeholder="Ton nom">
-              </div>
-
-              <div class="form-group">
-                <label for="prof-section">Section / Parcours</label>
-                <input type="text" id="prof-section" placeholder="Ex. : JSP 2, Arpajon, Secourisme...">
-              </div>
-
-              <button type="submit" id="prof-save-btn" class="btn btn-small">Enregistrer</button>
+              <button type="submit" id="prof-save-btn" class="btn btn-small">Enregistrer les modifications</button>
             </form>
             <div id="prof-feedback" class="profil-feedback"></div>
           </section>
@@ -303,15 +416,30 @@
     const profilContent = document.getElementById('profil-content');
     const roleBadge = document.getElementById('profil-role-badge');
 
+    const previewAvatar = document.getElementById('preview-avatar');
+    const previewDisplayName = document.getElementById('preview-display-name');
+    const previewParcours = document.getElementById('preview-parcours');
+    const previewBio = document.getElementById('preview-bio');
+
+    const infoFullname = document.getElementById('info-fullname');
+    const infoSection = document.getElementById('info-section');
+    const infoCity = document.getElementById('info-city');
+    const infoDiscord = document.getElementById('info-discord');
     const infoEmail = document.getElementById('info-email');
     const infoRole = document.getElementById('info-role');
     const infoUid = document.getElementById('info-uid');
 
     const form = document.getElementById('profil-form');
     const pseudoInput = document.getElementById('prof-pseudo');
+    const parcoursInput = document.getElementById('prof-parcours');
     const prenomInput = document.getElementById('prof-prenom');
     const nomInput = document.getElementById('prof-nom');
     const sectionInput = document.getElementById('prof-section');
+    const cityInput = document.getElementById('prof-city');
+    const discordInput = document.getElementById('prof-discord');
+    const avatarUrlInput = document.getElementById('prof-avatar-url');
+    const bioInput = document.getElementById('prof-bio');
+
     const errPseudo = document.getElementById('err-pseudo');
     const saveBtn = document.getElementById('prof-save-btn');
     const feedback = document.getElementById('prof-feedback');
@@ -323,9 +451,65 @@
       feedback.classList.add('visible');
     }
 
-    pseudoInput.addEventListener('input', () => {
-      pseudoInput.classList.remove('is-gentle-hint');
-      errPseudo.classList.remove('visible');
+    function getInitials(name) {
+      const clean = String(name || 'JS').trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase() || 'JS';
+    }
+
+    function isSafeImageUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return false;
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function syncLivePreview() {
+      const pseudo = pseudoInput.value.trim();
+      const prenom = prenomInput.value.trim();
+      const nom = nomInput.value.trim();
+      const parcours = parcoursInput.value.trim();
+      const section = sectionInput.value.trim();
+      const city = cityInput.value.trim();
+      const discord = discordInput.value.trim();
+      const avatarUrl = avatarUrlInput.value.trim();
+      const bio = bioInput.value.trim();
+
+      const displayName = pseudo || [prenom, nom].filter(Boolean).join(' ') || 'Membre';
+      previewDisplayName.textContent = displayName;
+      previewParcours.textContent = parcours || 'Parcours non renseigne';
+
+      if (isSafeImageUrl(avatarUrl)) {
+        previewAvatar.innerHTML = `<img src="${avatarUrl.replace(/"/g, '&quot;')}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
+      } else {
+        previewAvatar.textContent = getInitials(displayName);
+      }
+
+      const full = [prenom, nom].filter(Boolean).join(' ');
+      infoFullname.textContent = full || '-';
+      infoSection.textContent = section || '-';
+      infoCity.textContent = city || '-';
+      infoDiscord.textContent = discord || '-';
+      previewBio.textContent = bio || 'Aucune bio pour le moment.';
+    }
+
+    [
+      pseudoInput, parcoursInput, prenomInput, nomInput,
+      sectionInput, cityInput, discordInput, avatarUrlInput, bioInput
+    ].forEach((el) => {
+      const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evt, () => {
+        if (el === pseudoInput) {
+          pseudoInput.classList.remove('is-gentle-hint');
+          errPseudo.classList.remove('visible');
+        }
+        syncLivePreview();
+      });
     });
 
     form.addEventListener('submit', async (e) => {
@@ -344,18 +528,30 @@
         return;
       }
 
+      const avatarUrl = avatarUrlInput.value.trim();
+      if (avatarUrl && !isSafeImageUrl(avatarUrl)) {
+        showFeedback("L'URL de photo doit commencer par http:// ou https://");
+        return;
+      }
+
       saveBtn.disabled = true;
       try {
         await setDoc(doc(db, 'users', currentUser.uid), {
           pseudo,
+          parcours: parcoursInput.value.trim(),
           prenom: prenomInput.value.trim(),
           nom: nomInput.value.trim(),
           section: sectionInput.value.trim(),
+          city: cityInput.value.trim(),
+          discord: discordInput.value.trim(),
+          avatarUrl,
+          bio: bioInput.value.trim(),
           email: currentUser.email || '',
           updatedAt: serverTimestamp()
         }, { merge: true });
 
-        showFeedback('Profil enregistre.');
+        syncLivePreview();
+        showFeedback('Profil mis a jour.');
       } catch (err) {
         showFeedback(`Erreur : ${err.message || err}`);
       } finally {
@@ -389,9 +585,16 @@
       roleBadge.textContent = role;
 
       pseudoInput.value = data.pseudo || user.displayName || '';
+      parcoursInput.value = data.parcours || '';
       prenomInput.value = data.prenom || '';
       nomInput.value = data.nom || '';
       sectionInput.value = data.section || '';
+      cityInput.value = data.city || '';
+      discordInput.value = data.discord || '';
+      avatarUrlInput.value = data.avatarUrl || '';
+      bioInput.value = data.bio || '';
+
+      syncLivePreview();
     });
   </script>
 </body>

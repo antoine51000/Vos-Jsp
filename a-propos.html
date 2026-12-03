@@ -31,6 +31,72 @@
       gap: 0.45rem;
     }
 
+    .faq-section {
+      margin-top: 1.2rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+
+    .faq-item {
+      border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      background: rgba(255, 255, 255, 0.025);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .faq-trigger:hover {
+      background: rgba(251, 191, 36, 0.06);
+      color: #fde68a;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 1rem 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .faq-item.is-open .faq-panel {
+      display: block;
+    }
+
     .field {
       display: flex;
       flex-direction: column;
@@ -139,7 +205,7 @@
   <div class="page-shell">
     <main class="container">
       <section class="festive-card">
-        <span class="ribbon-tag ribbon-gold">Presentation &amp; Contact</span>
+        <span class="ribbon-tag ribbon-gold">Presentation, FAQ &amp; Contact</span>
         <h1 style="margin: 0.5rem 0 0.25rem;">A propos</h1>
         <p class="muted" style="margin: 0; font-size: 0.92rem;">
           Espace communautaire independant dedie aux Jeunes Sapeurs-Pompiers, aux revisions et aux echanges.
@@ -188,6 +254,46 @@
           </form>
         </article>
       </section>
+
+      <section class="festive-card faq-section">
+        <span class="ribbon-tag">Questions frequentes</span>
+        <h2 style="margin: 0.5rem 0 0.25rem; font-size: 1.2rem;">FAQ</h2>
+        <p class="muted" style="margin: 0; font-size: 0.88rem;">
+          Les reponses rapides sur l'organisation du site et son fonctionnement.
+        </p>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Est-ce que vous dependez des Sapeurs-Pompiers de France ou d'un SDIS ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Non, le site est totalement independant. Il n'est rattache ni a une federation officielle, ni a un SDIS, ni a un corps de sapeurs-pompiers. C'est un espace communautaire et de revision cree pour les membres et passionnes.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Comment fonctionnent les points et le calendrier de l'Avent ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Chaque porte disponible peut etre ouverte pour recuperer sa recompense une seule fois, puis refermee en recliquant dessus. Tes points et cases recuperees sont enregistres sur ton compte.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Puis-je proposer une actualite, une ressource ou rejoindre l'equipe ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Oui : tu peux envoyer une proposition d'actualite ou une suggestion sur la page Proposer, publier dans la galerie une fois connecte, ou postuler depuis la page Recrutement.
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -217,6 +323,18 @@
         flake.style.animationDelay = `${(i % 5) * -1.3}s`;
         snowLayer.appendChild(flake);
       }
+    })();
+
+    (function initFaq() {
+      const triggers = document.querySelectorAll('.faq-trigger');
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          if (!item) return;
+          const open = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
     })();
   </script>
 

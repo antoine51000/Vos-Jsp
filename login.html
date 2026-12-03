@@ -199,6 +199,18 @@
       border-color: var(--gold);
     }
 
+    .switch-footer {
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .auth-feedback {
       margin-top: 0.85rem;
       padding: 0.72rem 0.9rem;
@@ -348,6 +360,11 @@
               Se connecter
             </button>
 
+            <div class="switch-footer">
+              <span id="switch-prompt">Pas encore de compte ?</span>
+              <button type="button" class="link-mini" id="switch-mode-link">Creer un compte</button>
+            </div>
+
             <div class="auth-feedback" id="auth-feedback"></div>
           </form>
         </div>
@@ -402,6 +419,8 @@
     const passInput = document.getElementById('auth-password');
     const togglePassBtn = document.getElementById('toggle-pass-btn');
     const resetPassBtn = document.getElementById('reset-pass-btn');
+    const switchPrompt = document.getElementById('switch-prompt');
+    const switchModeLink = document.getElementById('switch-mode-link');
     const formHeading = document.getElementById('form-heading');
     const formSub = document.getElementById('form-sub');
     const welcomeBanner = document.getElementById('welcome-banner');
@@ -417,11 +436,14 @@
       tabSignup.classList.toggle('is-active', signup);
       pseudoField.style.display = signup ? 'flex' : 'none';
       pseudoInput.required = signup;
+      resetPassBtn.style.display = signup ? 'none' : 'inline';
       formHeading.textContent = signup ? 'Creer un compte' : 'Bon retour';
       formSub.textContent = signup
         ? 'Choisis un pseudo et inscris-toi en quelques secondes.'
         : 'Entre tes identifiants pour acceder a ton espace.';
       authSubmitBtn.textContent = signup ? 'Creer mon compte' : 'Se connecter';
+      switchPrompt.textContent = signup ? 'Vous avez deja un compte ?' : 'Pas encore de compte ?';
+      switchModeLink.textContent = signup ? 'Se connecter' : 'Creer un compte';
       authFeedback.style.display = 'none';
       authFeedback.classList.remove('is-ok');
     }
@@ -454,6 +476,7 @@
     });
 
     resetPassBtn.addEventListener('click', async () => {
+      if (isSignupMode) return;
       const email = emailInput.value.trim();
       if (!email) {
         showFeedback('Entre d\'abord ton adresse e-mail pour recevoir le lien de reinitialisation.');
@@ -469,6 +492,7 @@
 
     tabSignin.addEventListener('click', () => setMode(false));
     tabSignup.addEventListener('click', () => setMode(true));
+    switchModeLink.addEventListener('click', () => setMode(!isSignupMode));
 
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();

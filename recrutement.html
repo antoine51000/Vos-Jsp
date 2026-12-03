@@ -10,22 +10,80 @@
   <style>
     .recruit-grid {
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 1.05fr 1.15fr;
       gap: 1.15rem;
       margin-top: 1.2rem;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       .recruit-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .roles-list {
+    .carousel-head {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .roles-carousel {
+      display: flex;
       gap: 0.85rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(251, 191, 36, 0.45) transparent;
+    }
+
+    .role-slide {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .role-slide:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .role-slide.is-selected {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.22);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-dot.is-active {
+      width: 22px;
+      background: var(--gold);
     }
 
     .field {
@@ -140,27 +198,42 @@
         <span class="ribbon-tag ribbon-gold">Equipe &amp; Staff</span>
         <h1 style="margin: 0.5rem 0 0.25rem;">Recrutement</h1>
         <p class="muted" style="margin: 0; font-size: 0.92rem;">
-          Decouvre les roles ouverts sur le portail et envoie ta candidature.
+          Fais defiler les postes disponibles, clique sur celui qui t'interesse et envoie ta candidature.
         </p>
       </section>
 
       <section class="recruit-grid">
-        <div class="roles-list" id="roles-list">
-          <article class="festive-card">
-            <span class="ribbon-tag">Poste ouvert</span>
-            <h2 style="margin: 0.45rem 0 0.25rem; font-size: 1.1rem;">Redacteur Fiches &amp; Cours JSP</h2>
-            <p class="muted" style="margin: 0; font-size: 0.86rem;">
-              Preparation et mise en ligne de fiches de revision, bilans et supports JSP1 a JSP4.
-            </p>
-          </article>
+        <div class="festive-card">
+          <div class="carousel-head">
+            <div>
+              <h2 style="margin: 0; font-size: 1.12rem;">Postes ouverts</h2>
+              <span class="muted" style="font-size: 0.78rem;">Glisse ou utilise les fleches</span>
+            </div>
+            <div class="carousel-controls">
+              <button type="button" class="btn btn-secondary btn-small" id="prev-role-btn" aria-label="Poste precedent">&lsaquo;</button>
+              <button type="button" class="btn btn-secondary btn-small" id="next-role-btn" aria-label="Poste suivant">&rsaquo;</button>
+            </div>
+          </div>
 
-          <article class="festive-card">
-            <span class="ribbon-tag ribbon-pine">Poste ouvert</span>
-            <h2 style="margin: 0.45rem 0 0.25rem; font-size: 1.1rem;">Moderateur Forum &amp; Galerie</h2>
-            <p class="muted" style="margin: 0; font-size: 0.86rem;">
-              Accompagnement des membres, verification des publications et bonne tenue des discussions.
-            </p>
-          </article>
+          <div class="roles-carousel" id="roles-carousel">
+            <article class="festive-card role-slide is-selected" data-role="Redacteur Fiches & Cours JSP">
+              <span class="ribbon-tag">Poste ouvert</span>
+              <h3 style="margin: 0.5rem 0 0.25rem; font-size: 1.05rem;">Redacteur Fiches &amp; Cours JSP</h3>
+              <p class="muted" style="margin: 0; font-size: 0.85rem;">
+                Preparation et mise en ligne de fiches de revision, bilans et supports JSP1 a JSP4.
+              </p>
+            </article>
+
+            <article class="festive-card role-slide" data-role="Moderateur Forum & Galerie">
+              <span class="ribbon-tag ribbon-pine">Poste ouvert</span>
+              <h3 style="margin: 0.5rem 0 0.25rem; font-size: 1.05rem;">Moderateur Forum &amp; Galerie</h3>
+              <p class="muted" style="margin: 0; font-size: 0.85rem;">
+                Accompagnement des membres, verification des publications et bonne tenue des discussions.
+              </p>
+            </article>
+          </div>
+
+          <div class="carousel-dots" id="carousel-dots"></div>
         </div>
 
         <div class="festive-card">
@@ -237,12 +310,72 @@
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const rolesList = document.getElementById('roles-list');
+    const rolesCarousel = document.getElementById('roles-carousel');
+    const carouselDots = document.getElementById('carousel-dots');
+    const prevRoleBtn = document.getElementById('prev-role-btn');
+    const nextRoleBtn = document.getElementById('next-role-btn');
     const appRoleSelect = document.getElementById('app-role');
     const candidatureForm = document.getElementById('candidature-form');
     const appFeedback = document.getElementById('app-feedback');
 
     let currentUser = null;
+    let activeSlideIndex = 0;
+
+    function getSlides() {
+      return Array.from(rolesCarousel.querySelectorAll('.role-slide'));
+    }
+
+    function selectRole(roleTitle, slideEl) {
+      getSlides().forEach((s) => s.classList.remove('is-selected'));
+      if (slideEl) slideEl.classList.add('is-selected');
+      const exists = Array.from(appRoleSelect.options).some((o) => o.value === roleTitle);
+      if (exists) {
+        appRoleSelect.value = roleTitle;
+      }
+    }
+
+    function goToSlide(index) {
+      const slides = getSlides();
+      if (!slides.length) return;
+      activeSlideIndex = Math.max(0, Math.min(index, slides.length - 1));
+      const target = slides[activeSlideIndex];
+      rolesCarousel.scrollTo({ left: target.offsetLeft - rolesCarousel.offsetLeft, behavior: 'smooth' });
+      selectRole(target.dataset.role, target);
+      updateDots();
+    }
+
+    function updateDots() {
+      const slides = getSlides();
+      carouselDots.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `carousel-dot ${idx === activeSlideIndex ? 'is-active' : ''}`;
+        dot.setAttribute('aria-label', `Poste ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        carouselDots.appendChild(dot);
+      });
+    }
+
+    function bindSlideEvents(slideEl) {
+      slideEl.addEventListener('click', () => {
+        const slides = getSlides();
+        const idx = slides.indexOf(slideEl);
+        if (idx >= 0) activeSlideIndex = idx;
+        selectRole(slideEl.dataset.role, slideEl);
+        updateDots();
+      });
+    }
+
+    prevRoleBtn.addEventListener('click', () => goToSlide(activeSlideIndex - 1));
+    nextRoleBtn.addEventListener('click', () => goToSlide(activeSlideIndex + 1));
+    appRoleSelect.addEventListener('change', () => {
+      const match = getSlides().find((s) => s.dataset.role === appRoleSelect.value);
+      selectRole(appRoleSelect.value, match || null);
+    });
+
+    getSlides().forEach(bindSlideEvents);
+    updateDots();
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user || null;
@@ -256,27 +389,29 @@
           if (!d.title) return;
 
           const card = document.createElement('article');
-          card.className = 'festive-card';
+          card.className = 'festive-card role-slide';
+          card.dataset.role = d.title;
 
           const badge = document.createElement('span');
           badge.className = 'ribbon-tag ribbon-gold';
           badge.textContent = 'Poste ouvert';
 
-          const h2 = document.createElement('h2');
-          h2.style.margin = '0.45rem 0 0.25rem';
-          h2.style.fontSize = '1.1rem';
-          h2.textContent = d.title;
+          const h3 = document.createElement('h3');
+          h3.style.margin = '0.5rem 0 0.25rem';
+          h3.style.fontSize = '1.05rem';
+          h3.textContent = d.title;
 
           const p = document.createElement('p');
           p.className = 'muted';
           p.style.margin = '0';
-          p.style.fontSize = '0.86rem';
+          p.style.fontSize = '0.85rem';
           p.textContent = d.description || '';
 
           card.appendChild(badge);
-          card.appendChild(h2);
+          card.appendChild(h3);
           card.appendChild(p);
-          rolesList.appendChild(card);
+          bindSlideEvents(card);
+          rolesCarousel.appendChild(card);
 
           const existsInSelect = Array.from(appRoleSelect.options).some((opt) => opt.value === d.title);
           if (!existsInSelect) {
@@ -286,6 +421,7 @@
             appRoleSelect.appendChild(opt);
           }
         });
+        updateDots();
       } catch (_) {}
     }
 

@@ -12,7 +12,7 @@
   --pine-mid: #166534;
   --gold: #fbbf24;
   --gold-soft: rgba(251, 191, 36, 0.18);
-  --sidebar-w: 266px;
+  --sidebar-w: 274px;
   --radius-xl: 26px;
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -46,7 +46,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Guirlande festive */
 .garland {
   display: flex;
   justify-content: space-around;
@@ -87,7 +86,6 @@ a:hover {
   50% { opacity: 1; transform: scale(1.2); }
 }
 
-/* Intro Bienvenue Noel */
 .welcome-splash {
   position: fixed;
   inset: 0;
@@ -187,7 +185,6 @@ a:hover {
   100% { width: 100%; }
 }
 
-/* Neige */
 .snow-layer {
   position: fixed;
   inset: 0;
@@ -271,6 +268,7 @@ a:hover {
   border: 2px solid var(--gold);
   background: var(--surface);
   flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
 }
 
 .brand span {
@@ -281,7 +279,8 @@ a:hover {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(3px);
   z-index: 55;
 }
 
@@ -295,22 +294,26 @@ a:hover {
   left: 0;
   bottom: 0;
   width: var(--sidebar-w);
-  background: #190c12;
-  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.16), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(251, 191, 36, 0.1), transparent 48%),
+    #180b11;
+  border-right: 1px solid rgba(251, 191, 36, 0.24);
   z-index: 60;
   padding: 1.1rem 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
   overflow-y: auto;
-  transition: transform 0.2s ease;
+  transition: transform 0.22s ease;
+  box-shadow: 18px 0 45px rgba(0, 0, 0, 0.45);
 }
 
 .drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--line);
 }
 
@@ -330,7 +333,7 @@ a:hover {
   font-size: 0.7rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--muted);
   padding: 0 0.45rem;
 }
@@ -338,46 +341,93 @@ a:hover {
 .drawer nav {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.95rem;
+  margin-top: 0.15rem;
 }
 
-.drawer nav a {
-  padding: 0.55rem 0.75rem;
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.nav-group-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  padding: 0 0.55rem 0.22rem;
+}
+
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.58rem 0.75rem;
   border-radius: var(--radius-md);
   color: var(--ink);
   font-weight: 700;
   font-size: 0.9rem;
-  text-decoration: none;
-  border-left: 3px solid transparent;
+  text-decoration: none !important;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
 }
 
-.drawer nav a:hover {
-  background: var(--surface-2);
+.nav-item-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
   color: var(--gold);
+  transform: translateX(2px);
 }
 
+.nav-item-link.is-active,
 .drawer nav a.active {
-  background: rgba(225, 29, 72, 0.2);
-  color: #ff8fa3;
-  border-left-color: var(--gold);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(225, 29, 72, 0.14));
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #ffe28a;
+}
+
+.nav-item-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-item-link:hover .nav-item-dot {
+  background: rgba(251, 191, 36, 0.65);
+}
+
+.nav-item-link.is-active .nav-item-dot {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+.nav-item-link.is-staff {
+  border-color: rgba(225, 29, 72, 0.28);
+  background: rgba(225, 29, 72, 0.08);
 }
 
 .profile-widget {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.7rem;
+  gap: 0.7rem;
+  padding: 0.72rem;
   border-radius: var(--radius-lg);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+  background: rgba(12, 10, 15, 0.75);
+  border: 1px solid rgba(251, 191, 36, 0.28);
   margin-top: auto;
 }
 
 .profile-avatar {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
-  background: var(--pine-mid);
+  background: linear-gradient(135deg, var(--pine-mid), var(--crimson-deep));
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
   color: #fff;
   font-weight: 900;
   font-size: 0.85rem;
@@ -405,7 +455,7 @@ a:hover {
   display: inline-block;
   width: fit-content;
   margin-top: 0.18rem;
-  padding: 0.1rem 0.5rem;
+  padding: 0.1rem 0.52rem;
   border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 800;

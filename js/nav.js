@@ -4,28 +4,29 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 
 const NAV_GROUPS = [
   {
-    label: 'Explorer',
+    title: 'Navigation',
     items: [
-      { href: 'index.html', text: 'Calendrier & Accueil' },
-      { href: 'actus.html', text: 'Actualités' },
-      { href: 'ressources.html', text: 'Ressources' },
-      { href: 'galerie.html', text: 'Galerie' }
+      { href: 'index.html', label: 'Calendrier & Accueil' },
+      { href: 'actus.html', label: 'Actualites' },
+      { href: 'ressources.html', label: 'Ressources' },
+      { href: 'galerie.html', label: 'Galerie' },
+      { href: 'nos-reseaux.html', label: 'Nos réseaux', adminOnly: true }
     ]
   },
   {
-    label: 'Communauté',
+    title: 'Communaute',
     items: [
-      { href: 'forum.html', text: 'Forum' },
-      { href: 'proposer.html', text: 'Proposer' },
-      { href: 'recrutement.html', text: 'Recrutement' },
-      { href: 'a-propos.html', text: 'À propos' }
+      { href: 'forum.html', label: 'Forum' },
+      { href: 'proposer.html', label: 'Proposer' },
+      { href: 'recrutement.html', label: 'Recrutement' },
+      { href: 'a-propos.html', label: 'A propos' }
     ]
   },
   {
-    label: 'Espace membre',
+    title: 'Espace membre',
     items: [
-      { href: 'profil.html', text: 'Profil' },
-      { href: 'contester.html', text: 'Contester' }
+      { href: 'profil.html', label: 'Profil' },
+      { href: 'contester.html', label: 'Contester' }
     ]
   }
 ];
@@ -34,41 +35,76 @@ const drawer = document.getElementById('drawer');
 const backdrop = document.getElementById('nav-backdrop');
 const openBtn = document.getElementById('menu-open');
 const closeBtn = document.getElementById('menu-close');
-
 const topAuthBtn = document.getElementById('top-auth-btn');
 const drawerAuthBtn = document.getElementById('drawer-auth-btn');
 const drawerLogoutBtn = document.getElementById('drawer-logout-btn');
+const drawerProfileBox = document.getElementById('drawer-profile-box');
+const drawerProfileAvatar = document.getElementById('drawer-profile-avatar');
+const drawerProfileName = document.getElementById('drawer-profile-name');
+const drawerProfileRole = document.getElementById('drawer-profile-role');
+const drawerMailLink = document.getElementById('drawer-mail-link');
+const drawerAdminLink = document.getElementById('drawer-admin-link');
 
-const profileBox = document.getElementById('drawer-profile-box');
-const profileAvatar = document.getElementById('drawer-profile-avatar');
-const profileName = document.getElementById('drawer-profile-name');
-const profileRole = document.getElementById('drawer-profile-role');
+let currentRole = 'visiteur';
 
-const adminLink = document.getElementById('drawer-admin-link');
-const mailLink = document.getElementById('drawer-mail-link');
+function openDrawer() {
+  if (!drawer || !backdrop) return;
+  drawer.classList.add('open');
+  backdrop.classList.add('open');
+}
 
-function currentPageFile() {
-  const scriptEl = document.querySelector('script[src*="nav.js"][data-active]');
-  if (scriptEl && scriptEl.dataset.active) {
-    return scriptEl.dataset.active.split('/').pop().toLowerCase();
+function closeDrawer() {
+  if (!drawer || !backdrop) return;
+  drawer.classList.remove('open');
+  backdrop.classList.remove('open');
+}
+
+function showNavNotice(message) {
+  let toast = document.getElementById('nav-wip-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'nav-wip-toast';
+    toast.style.cssText = [
+      'position:fixed',
+      'bottom:1.25rem',
+      'right:1.25rem',
+      'z-index:120',
+      'max-width:340px',
+      'padding:0.85rem 1rem',
+      'border-radius:14px',
+      'background:rgba(24,14,19,0.96)',
+      'border:1px solid rgba(251,191,36,0.55)',
+      'box-shadow:0 16px 38px rgba(0,0,0,0.55)',
+      'color:#fff9f2',
+      'font-size:0.84rem',
+      'font-weight:700',
+      'line-height:1.45',
+      'opacity:0',
+      'transform:translateY(8px)',
+      'transition:opacity 0.2s ease,transform 0.2s ease'
+    ].join(';');
+    document.body.appendChild(toast);
   }
-  const part = window.location.pathname.split('/').pop() || 'index.html';
-  return part.toLowerCase();
+
+  toast.textContent = message;
+  requestAnimationFrame(() => {
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+  });
+
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+  }, 3400);
 }
 
-function setDrawerOpen(open) {
-  if (!drawer) return;
-  drawer.classList.toggle('open', open);
-  if (backdrop) backdrop.classList.toggle('open', open);
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-
-function buildGroupedNav() {
-  if (!drawer) return;
-  const navEl = drawer.querySelector('nav');
+function renderNavLinks(role) {
+  const navEl = drawer ? drawer.querySelector('nav') : null;
   if (!navEl) return;
 
-  const activeFile = currentPageFile();
+  const isAdmin = role === 'admin';
+  const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   navEl.innerHTML = '';
 
   NAV_GROUPS.forEach((group) => {
@@ -77,99 +113,117 @@ function buildGroupedNav() {
 
     const titleEl = document.createElement('div');
     titleEl.className = 'nav-group-title';
-    titleEl.textContent = group.label;
+    titleEl.textContent = group.title;
     groupWrap.appendChild(titleEl);
 
     group.items.forEach((item) => {
-      const a = document.createElement('a');
-      a.href = item.href;
-      a.className = 'nav-item-link';
-      if (item.href.toLowerCase() === activeFile) {
-        a.classList.add('is-active');
-        a.setAttribute('aria-current', 'page');
+      const lockedForUser = Boolean(item.adminOnly && !isAdmin);
+      const link = document.createElement('a');
+      link.className = 'nav-item-link';
+      if (item.href.toLowerCase() === currentPage && !lockedForUser) {
+        link.classList.add('is-active');
+      }
+
+      if (lockedForUser) {
+        link.href = '#nos-reseaux-en-construction';
+        link.classList.add('is-locked');
+        link.setAttribute('aria-disabled', 'true');
+        link.title = 'Page Nos réseaux en cours de construction';
+        link.style.opacity = '0.45';
+        link.style.filter = 'grayscale(0.75)';
+        link.style.cursor = 'not-allowed';
+
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showNavNotice('La page « Nos réseaux » est en cours de construction.');
+        });
+      } else {
+        link.href = item.href;
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 920) closeDrawer();
+        });
       }
 
       const dot = document.createElement('span');
       dot.className = 'nav-item-dot';
-      dot.setAttribute('aria-hidden', 'true');
 
       const label = document.createElement('span');
-      label.textContent = item.text;
+      label.textContent = lockedForUser ? `${item.label} • WIP` : item.label;
 
-      a.append(dot, label);
-      a.addEventListener('click', () => setDrawerOpen(false));
-      groupWrap.appendChild(a);
+      link.append(dot, label);
+      groupWrap.appendChild(link);
     });
 
     navEl.appendChild(groupWrap);
   });
 
-  if (adminLink || mailLink) {
-    const staffGroup = document.createElement('div');
-    staffGroup.className = 'nav-group';
-    staffGroup.id = 'drawer-staff-group';
-    staffGroup.style.display = 'none';
-
-    const staffTitle = document.createElement('div');
-    staffTitle.className = 'nav-group-title';
-    staffTitle.textContent = 'Administration';
-    staffGroup.appendChild(staffTitle);
-
-    [adminLink, mailLink].forEach((el) => {
-      if (!el) return;
-      el.classList.add('nav-item-link', 'is-staff');
-      const hrefFile = (el.getAttribute('href') || '').split('/').pop().toLowerCase();
-      if (hrefFile === activeFile) {
-        el.classList.add('is-active');
-      }
-      el.addEventListener('click', () => setDrawerOpen(false));
-      staffGroup.appendChild(el);
-    });
-
-    navEl.appendChild(staffGroup);
+  if (drawerMailLink) {
+    drawerMailLink.style.display = isAdmin ? 'flex' : 'none';
+    drawerMailLink.classList.toggle('is-active', currentPage === 'mail.html');
+  }
+  if (drawerAdminLink) {
+    drawerAdminLink.style.display = isAdmin ? 'flex' : 'none';
+    drawerAdminLink.classList.toggle('is-active', currentPage === 'admin.html');
   }
 }
 
-function getInitials(name = '') {
-  const clean = String(name).trim();
-  if (!clean) return 'JS';
-  const parts = clean.split(/\s+/);
-  if (parts.length >= 2) {
-    return (parts[0][0] + parts[1][0]).toUpperCase();
-  }
-  return clean.slice(0, 2).toUpperCase();
+function getInitials(name) {
+  const parts = String(name || 'JS').trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
-function syncStaffVisibility(show) {
-  const staffGroup = document.getElementById('drawer-staff-group');
-  if (staffGroup) {
-    staffGroup.style.display = show ? 'flex' : 'none';
-  }
-  if (adminLink) adminLink.style.display = show ? 'flex' : 'none';
-  if (mailLink) mailLink.style.display = show ? 'flex' : 'none';
-}
+openBtn?.addEventListener('click', openDrawer);
+closeBtn?.addEventListener('click', closeDrawer);
+backdrop?.addEventListener('click', closeDrawer);
 
-function setLoggedOutUi() {
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+drawerLogoutBtn?.addEventListener('click', async () => {
+  try {
+    await signOut(auth);
+    window.location.href = 'index.html';
+  } catch (_) {}
+});
+
+renderNavLinks(currentRole);
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    currentRole = 'visiteur';
+    if (topAuthBtn) {
+      topAuthBtn.textContent = 'Connexion';
+      topAuthBtn.href = 'login.html';
+    }
+    if (drawerAuthBtn) {
+      drawerAuthBtn.style.display = 'inline-flex';
+      drawerAuthBtn.textContent = 'Connexion';
+      drawerAuthBtn.href = 'login.html';
+    }
+    if (drawerLogoutBtn) drawerLogoutBtn.style.display = 'none';
+    if (drawerProfileBox) drawerProfileBox.style.display = 'none';
+    renderNavLinks(currentRole);
+    return;
+  }
+
+  let pseudo = user.displayName || user.email?.split('@')[0] || 'Membre';
+  let role = 'membre';
+
+  try {
+    const snap = await getDoc(doc(db, 'users', user.uid));
+    if (snap.exists()) {
+      const data = snap.data() || {};
+      if (data.pseudo) pseudo = data.pseudo;
+      if (data.role) role = data.role;
+    }
+  } catch (_) {}
+
+  currentRole = role;
+
   if (topAuthBtn) {
-    topAuthBtn.textContent = 'Connexion';
-    topAuthBtn.href = 'login.html';
-  }
-  if (drawerAuthBtn) {
-    drawerAuthBtn.style.display = 'inline-flex';
-    drawerAuthBtn.href = 'login.html';
-  }
-  if (drawerLogoutBtn) {
-    drawerLogoutBtn.style.display = 'none';
-  }
-  if (profileBox) {
-    profileBox.style.display = 'none';
-  }
-  syncStaffVisibility(false);
-}
-
-function setLoggedInUi(displayName, roleBadge) {
-  if (topAuthBtn) {
-    topAuthBtn.textContent = 'Profil';
+    topAuthBtn.textContent = pseudo;
     topAuthBtn.href = 'profil.html';
   }
   if (drawerAuthBtn) {
@@ -178,77 +232,15 @@ function setLoggedInUi(displayName, roleBadge) {
   if (drawerLogoutBtn) {
     drawerLogoutBtn.style.display = 'inline-flex';
   }
-  if (profileBox) {
-    profileBox.style.display = 'flex';
-  }
-  if (profileAvatar) {
-    profileAvatar.textContent = getInitials(displayName);
-  }
-  if (profileName) {
-    profileName.textContent = displayName;
-  }
-  if (profileRole) {
-    profileRole.textContent = roleBadge;
-  }
-}
-
-buildGroupedNav();
-
-if (openBtn) {
-  openBtn.addEventListener('click', () => setDrawerOpen(true));
-}
-if (closeBtn) {
-  closeBtn.addEventListener('click', () => setDrawerOpen(false));
-}
-if (backdrop) {
-  backdrop.addEventListener('click', () => setDrawerOpen(false));
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
-    setDrawerOpen(false);
-  }
-});
-
-if (drawerLogoutBtn) {
-  drawerLogoutBtn.addEventListener('click', async () => {
-    const scriptEl = document.querySelector('script[src*="nav.js"][data-logout-redirect]');
-    const redirectTarget = scriptEl?.dataset?.logoutRedirect || 'index.html';
-    try {
-      await signOut(auth);
-    } finally {
-      setDrawerOpen(false);
-      window.location.replace(redirectTarget);
+  if (drawerProfileBox) {
+    drawerProfileBox.style.display = 'flex';
+    if (drawerProfileAvatar) drawerProfileAvatar.textContent = getInitials(pseudo);
+    if (drawerProfileName) drawerProfileName.textContent = pseudo;
+    if (drawerProfileRole) {
+      drawerProfileRole.textContent = role;
+      drawerProfileRole.classList.toggle('admin', role === 'admin');
     }
-  });
-}
-
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    setLoggedOutUi();
-    return;
   }
 
-  let pseudo = user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
-  let role = 'membre';
-  let xp = null;
-  let isBanned = false;
-
-  try {
-    const snap = await getDoc(doc(db, 'users', user.uid));
-    if (snap.exists()) {
-      const data = snap.data() || {};
-      pseudo = data.pseudo || data.prenom || pseudo;
-      role = String(data.role || data.grade || 'membre').toLowerCase();
-      if (typeof data.xp === 'number') xp = data.xp;
-      else if (typeof data.points === 'number') xp = data.points;
-      isBanned = data.banned === true;
-    }
-  } catch (_) {}
-
-  const isStaff = !isBanned && (role === 'admin' || role === 'superadmin');
-  const badgeText = xp !== null ? `${role} • ${xp} XP` : role;
-
-  setLoggedInUi(pseudo, badgeText);
-  syncStaffVisibility(isStaff);
+  renderNavLinks(currentRole);
 });

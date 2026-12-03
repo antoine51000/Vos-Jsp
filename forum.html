@@ -394,8 +394,6 @@
       addDoc,
       deleteDoc,
       onSnapshot,
-      query,
-      orderBy,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -419,6 +417,7 @@
     let openThreads = new Set();
     let repliesSubs = {};
     let repliesByThread = {};
+    let threadsUnsub = null;
 
     function showFeedback(msg) {
       tFeedback.textContent = msg;
@@ -442,9 +441,10 @@
 
     function ensureRepliesListener(threadId) {
       if (repliesSubs[threadId]) return;
-      const qRep = query(collection(db, 'forum', threadId, 'replies'), orderBy('createdAt', 'asc'));
-      repliesSubs[threadId] = onSnapshot(qRep, (snap) => {
-        repliesByThread[threadId] = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      repliesSubs[threadId] = onSnapshot(collection(db, 'forum', threadId, 'replies'), (snap) => {
+        repliesByThread[threadId] = snap.docs
+          .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+          .sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
         renderThreads();
       });
     }
@@ -658,12 +658,21 @@
       }
     });
 
-    onSnapshot(collection(db, 'forum'), (snap) => {
-      threads = snap.docs
-        .map((d) => ({ id: d.id, ...(d.data() || {}) }))
-        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      renderThreads();
-    });
+    function startThreadsListener() {
+      if (threadsUnsub) threadsUnsub();
+      threadsUnsub = onSnapshot(
+        collection(db, 'forum'),
+        (snap) => {
+          threads = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+            .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          renderThreads();
+        },
+        () => {
+          threadsListEl.innerHTML = '<div class="forum-empty">Connecte-toi pour voir les discussions du forum.</div>';
+        }
+      );
+    }
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
@@ -671,7 +680,9 @@
       currentPseudo = 'Membre';
 
       if (!user) {
+        threads = [];
         renderThreads();
+        startThreadsListener();
         return;
       }
 
@@ -686,7 +697,7 @@
         }
       } catch (_) {}
 
-      renderThreads();
+      startThreadsListener();
     });
   </script>
 </body>

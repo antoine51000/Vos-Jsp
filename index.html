@@ -322,7 +322,10 @@
               Clique sur la porte du jour pour l'ouvrir.
             </p>
           </div>
-          <a href="ressources.html" class="btn btn-secondary btn-small">Ressources JSP</a>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" id="reset-doors-btn" class="btn btn-secondary btn-small">Refermer les cases</button>
+            <a href="ressources.html" class="btn btn-secondary btn-small">Ressources JSP</a>
+          </div>
         </div>
 
         <div class="chalet-board">
@@ -442,6 +445,9 @@
       24: { title: "Porte Speciale Noel JSP", pts: 250, desc: "Recompense finale : +250 points et badge Noel 2026." }
     };
 
+    const STORAGE_DAYS_KEY = 'jsp_chalet_days_v3';
+    const STORAGE_PTS_KEY = 'jsp_chalet_pts_v3';
+
     const facadeGrid = document.getElementById('facade-grid');
     const statPoints = document.getElementById('stat-points');
     const statOpened = document.getElementById('stat-opened');
@@ -450,13 +456,14 @@
     const rewardPts = document.getElementById('reward-pts');
     const rewardDesc = document.getElementById('reward-desc');
     const lootList = document.getElementById('loot-list');
+    const resetDoorsBtn = document.getElementById('reset-doors-btn');
 
     const now = new Date();
     const maxDay = now.getMonth() === 11 ? now.getDate() : 24;
 
     let currentUser = null;
-    let openedDays = new Set(JSON.parse(localStorage.getItem('jsp_chalet_days_v2') || '[]'));
-    let pointsTotal = Number(localStorage.getItem('jsp_chalet_pts_v2') || '0');
+    let openedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_DAYS_KEY) || '[]'));
+    let pointsTotal = Number(localStorage.getItem(STORAGE_PTS_KEY) || '0');
 
     function refreshSummary() {
       statPoints.textContent = `${pointsTotal} pts`;
@@ -490,13 +497,15 @@
 
       if (leafEl) {
         leafEl.classList.add('swing-open');
+        const tagEl = leafEl.querySelector('.chalet-door-tag');
+        if (tagEl) tagEl.textContent = 'OUVERT';
       }
 
       if (!openedDays.has(day)) {
         openedDays.add(day);
         pointsTotal += item.pts;
-        localStorage.setItem('jsp_chalet_days_v2', JSON.stringify(Array.from(openedDays)));
-        localStorage.setItem('jsp_chalet_pts_v2', String(pointsTotal));
+        localStorage.setItem(STORAGE_DAYS_KEY, JSON.stringify(Array.from(openedDays)));
+        localStorage.setItem(STORAGE_PTS_KEY, String(pointsTotal));
 
         if (currentUser) {
           const payload = {
@@ -513,6 +522,25 @@
       }
 
       displayReward(day);
+    }
+
+    async function closeAllDoors() {
+      openedDays.clear();
+      pointsTotal = 0;
+      localStorage.setItem(STORAGE_DAYS_KEY, '[]');
+      localStorage.setItem(STORAGE_PTS_KEY, '0');
+      rewardPanel.style.display = 'none';
+
+      if (currentUser) {
+        await setDoc(doc(db, 'users', currentUser.uid), {
+          adventPoints: 0,
+          adventOpenedDays: [],
+          adventBadges: []
+        }, { merge: true }).catch(() => {});
+      }
+
+      renderDoors();
+      refreshSummary();
     }
 
     function renderDoors() {
@@ -551,6 +579,10 @@
       }
     }
 
+    if (resetDoorsBtn) {
+      resetDoorsBtn.addEventListener('click', closeAllDoors);
+    }
+
     onAuthStateChanged(auth, async (user) => {
       currentUser = user || null;
       if (!user) return;
@@ -560,10 +592,10 @@
           const d = snap.data() || {};
           if (typeof d.adventPoints === 'number') pointsTotal = d.adventPoints;
           if (Array.isArray(d.adventOpenedDays)) {
-            d.adventOpenedDays.forEach((n) => openedDays.add(Number(n)));
+            openedDays = new Set(d.adventOpenedDays.map(Number));
           }
-          localStorage.setItem('jsp_chalet_days_v2', JSON.stringify(Array.from(openedDays)));
-          localStorage.setItem('jsp_chalet_pts_v2', String(pointsTotal));
+          localStorage.setItem(STORAGE_DAYS_KEY, JSON.stringify(Array.from(openedDays)));
+          localStorage.setItem(STORAGE_PTS_KEY, String(pointsTotal));
           renderDoors();
           refreshSummary();
         }

@@ -20,9 +20,9 @@
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.18);
-      --radius-lg: 22px;
+      --radius-lg: 20px;
       --radius-md: 13px;
-      --shadow: 0 22px 55px rgba(0, 0, 0, 0.56);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -34,8 +34,7 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 50% 28%, rgba(225, 29, 72, 0.22), transparent 46%),
-        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 18%, rgba(225, 29, 72, 0.24), transparent 44%),
         radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.36), transparent 46%),
         linear-gradient(155deg, var(--bg), var(--bg-2));
       color: var(--ink);
@@ -269,15 +268,55 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.4rem;
+      gap: 1.35rem;
     }
 
     .festive-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: 1.45rem;
       box-shadow: var(--shadow);
+    }
+
+    .logo-header-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0 0.25rem;
+    }
+
+    .hero-emblem-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson), #166534);
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.24), 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-emblem-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #160a10;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 900;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 540px;
     }
 
     .btn {
@@ -314,241 +353,117 @@
       border-radius: 10px;
     }
 
-    /* Hub Logo Central */
-    .hub-stage {
+    .socials-grid {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 1.6rem;
-      align-items: center;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1rem;
     }
 
-    @media (max-width: 860px) {
-      .hub-stage {
-        grid-template-columns: 1fr;
-        justify-items: center;
-      }
-    }
-
-    .emblem-orbit-zone {
-      position: relative;
-      width: 300px;
-      height: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .orbit-ring {
-      position: absolute;
-      inset: 14px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(251, 191, 36, 0.42);
-      animation: spinSlow 28s linear infinite;
-      pointer-events: none;
-    }
-
-    .orbit-ring-glow {
-      position: absolute;
-      inset: 42px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(225, 29, 72, 0.25), rgba(251, 191, 36, 0.08) 65%, transparent 75%);
-      pointer-events: none;
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .emblem-core {
-      position: relative;
-      z-index: 2;
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      padding: 5px;
-      background: linear-gradient(135deg, var(--gold), var(--crimson), #166534);
-      box-shadow: 0 0 42px rgba(225, 29, 72, 0.36), 0 16px 34px rgba(0, 0, 0, 0.65);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .emblem-core:hover {
-      transform: scale(1.04);
-    }
-
-    .emblem-core img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #160a10;
-    }
-
-    .satellite-node {
-      position: absolute;
-      z-index: 3;
-      width: 44px;
-      height: 44px;
-      margin-left: -22px;
-      margin-top: -22px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      background: rgba(24, 13, 19, 0.95);
-      color: var(--sat-color, var(--gold));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .satellite-node svg {
-      width: 20px !important;
-      height: 20px !important;
-    }
-
-    .satellite-node:hover,
-    .satellite-node.is-selected {
-      transform: scale(1.16);
-      border-color: var(--sat-color, var(--gold));
-      box-shadow: 0 0 18px color-mix(in srgb, var(--sat-color, var(--gold)) 55%, transparent);
-    }
-
-    .spotlight-panel {
-      --spot: #fbbf24;
-      width: 100%;
-      background: linear-gradient(145deg, rgba(40, 20, 29, 0.96), rgba(19, 11, 16, 0.98));
-      border: 1.5px solid color-mix(in srgb, var(--spot) 45%, rgba(255, 255, 255, 0.12));
+    .social-card {
+      --accent: #fbbf24;
+      background: var(--surface-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-lg);
-      padding: 1.35rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-      transition: border-color 0.2s ease;
-    }
-
-    .spotlight-top {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
+      gap: 0.95rem;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .spotlight-badge-row {
+    .social-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .social-top {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.8rem;
     }
 
-    .spotlight-icon-box {
-      width: 48px;
-      height: 48px;
+    .social-icon-badge {
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
-      background: color-mix(in srgb, var(--spot) 16%, rgba(12, 9, 13, 0.85));
-      border: 1px solid color-mix(in srgb, var(--spot) 48%, transparent);
-      color: var(--spot);
+      background: color-mix(in srgb, var(--accent) 16%, rgba(12, 9, 13, 0.85));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .spotlight-icon-box svg {
+    .social-icon-badge svg {
       width: 24px !important;
       height: 24px !important;
     }
 
-    .spotlight-tag {
-      display: inline-block;
-      padding: 0.18rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
+    .social-title {
+      margin: 0;
+      font-size: 1rem;
       font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--spot);
-      background: color-mix(in srgb, var(--spot) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--spot) 35%, transparent);
+      color: var(--ink);
     }
 
-    .spotlight-title {
-      margin: 0.2rem 0 0;
-      font-size: 1.35rem;
-      font-weight: 900;
+    .social-platform {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 0.12rem;
     }
 
-    .spotlight-meta {
-      padding: 0.7rem 0.85rem;
-      border-radius: 12px;
-      background: rgba(12, 9, 13, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.84rem;
+    .social-handle {
+      font-size: 0.82rem;
       color: var(--muted);
       word-break: break-all;
     }
 
-    .spotlight-actions {
+    .social-actions {
       display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
-    .dock-strip {
-      margin-top: 1.35rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .dock-pill {
-      --pill: #fbbf24;
-      appearance: none;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      padding: 0.48rem 0.9rem;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
+    .social-go {
+      flex: 1;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      justify-content: center;
+      padding: 0.55rem 0.85rem;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff !important;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none !important;
     }
 
-    .dock-pill svg {
-      width: 16px !important;
-      height: 16px !important;
-      color: var(--pill);
+    .social-go:hover {
+      filter: brightness(1.12);
     }
 
-    .dock-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--pill);
+    .social-copy {
+      padding: 0.55rem 0.72rem;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(12, 9, 13, 0.72);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 750;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
 
-    .dock-pill.is-selected {
-      background: color-mix(in srgb, var(--pill) 18%, rgba(24, 14, 19, 0.96));
-      border-color: var(--pill);
-      color: #fff;
-    }
-
-    .empty-hub {
+    .empty-box {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 1.5rem 1rem;
+      padding: 2rem 1rem;
       color: var(--muted);
       border: 1px dashed rgba(255, 255, 255, 0.16);
       border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      width: 100%;
+      font-size: 0.9rem;
     }
 
     footer {
@@ -622,39 +537,17 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card">
-        <div class="hub-stage">
-          <div class="emblem-orbit-zone" id="orbit-zone">
-            <div class="orbit-ring-glow"></div>
-            <div class="orbit-ring"></div>
-            <div class="emblem-core" id="emblem-core">
-              <img src="logo-jspdefrance.jpg" alt="Emblème JSP de France">
-            </div>
-          </div>
-
-          <div class="spotlight-panel" id="spotlight-panel">
-            <div class="spotlight-top">
-              <div class="spotlight-badge-row">
-                <div class="spotlight-icon-box" id="spotlight-icon"></div>
-                <div>
-                  <span class="spotlight-tag" id="spotlight-platform">RÉSEAU OFFICIEL</span>
-                  <h1 class="spotlight-title" id="spotlight-title">Chargement...</h1>
-                </div>
-              </div>
-              <img src="logo-jspdefrance.jpg" alt="JSP de France" class="brand-logo">
-            </div>
-
-            <div class="spotlight-meta" id="spotlight-meta">Sélectionne un réseau autour du logo pour voir les détails.</div>
-
-            <div class="spotlight-actions">
-              <a href="#" target="_blank" rel="noopener noreferrer" class="btn" id="spotlight-open">Ouvrir le réseau</a>
-              <button type="button" class="btn btn-secondary" id="spotlight-copy">Copier le lien</button>
-            </div>
-          </div>
+      <section class="festive-card logo-header-box">
+        <div class="hero-emblem-wrap">
+          <img src="logo-jspdefrance.jpg" alt="Logo JSP de France">
         </div>
+        <h1 class="hero-title">Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
+        <p class="hero-sub">Clique simplement sur le réseau de ton choix ci-dessous pour nous suivre.</p>
+      </section>
 
-        <div class="dock-strip" id="dock-strip">
-          <div class="empty-hub">Chargement des réseaux...</div>
+      <section class="festive-card">
+        <div id="socials-grid" class="socials-grid">
+          <div class="empty-box">Chargement des réseaux...</div>
         </div>
       </section>
     </main>
@@ -728,19 +621,7 @@
       }
     };
 
-    const orbitZone = document.getElementById('orbit-zone');
-    const emblemCore = document.getElementById('emblem-core');
-    const spotlightPanel = document.getElementById('spotlight-panel');
-    const spotlightIcon = document.getElementById('spotlight-icon');
-    const spotlightPlatform = document.getElementById('spotlight-platform');
-    const spotlightTitle = document.getElementById('spotlight-title');
-    const spotlightMeta = document.getElementById('spotlight-meta');
-    const spotlightOpen = document.getElementById('spotlight-open');
-    const spotlightCopy = document.getElementById('spotlight-copy');
-    const dockStrip = document.getElementById('dock-strip');
-
-    let items = [];
-    let selectedId = null;
+    const gridEl = document.getElementById('socials-grid');
 
     function safeUrl(raw) {
       const val = String(raw || '').trim();
@@ -758,100 +639,77 @@
       return SOCIAL_PRESETS.link;
     }
 
-    function renderSpotlight() {
-      const current = items.find((x) => x.id === selectedId) || items[0];
-      if (!current) {
-        spotlightPanel.style.setProperty('--spot', '#fbbf24');
-        spotlightIcon.innerHTML = SOCIAL_PRESETS.link.svg;
-        spotlightPlatform.textContent = 'AUCUN RÉSEAU';
-        spotlightTitle.textContent = 'Aucun réseau configuré';
-        spotlightMeta.textContent = 'Ajoute des réseaux sociaux depuis le panneau Admin pour les faire graviter autour du logo.';
-        spotlightOpen.href = '#';
-        return;
-      }
-
-      const preset = getPreset(current);
-      const href = safeUrl(current.url);
-
-      spotlightPanel.style.setProperty('--spot', preset.color);
-      emblemCore.style.boxShadow = `0 0 44px color-mix(in srgb, ${preset.color} 45%, transparent), 0 16px 34px rgba(0, 0, 0, 0.65)`;
-      spotlightIcon.innerHTML = preset.svg;
-      spotlightPlatform.textContent = current.platform || preset.label;
-      spotlightTitle.textContent = current.title || preset.label;
-      spotlightMeta.textContent = current.handle ? `${current.handle} — ${href}` : href;
-      spotlightOpen.href = href;
-
-      spotlightCopy.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(href);
-          spotlightCopy.textContent = 'Copié !';
-          setTimeout(() => { spotlightCopy.textContent = 'Copier le lien'; }, 1500);
-        } catch (_) {
-          spotlightCopy.textContent = 'Erreur';
-        }
-      };
-    }
-
-    function renderOrbitAndDock() {
-      orbitZone.querySelectorAll('.satellite-node').forEach((n) => n.remove());
-      dockStrip.innerHTML = '';
-
-      if (!items.length) {
-        dockStrip.innerHTML = '<div class="empty-hub">Aucun réseau social ajouté pour le moment.</div>';
-        renderSpotlight();
-        return;
-      }
-
-      if (!items.some((x) => x.id === selectedId)) {
-        selectedId = items[0].id;
-      }
-
-      const radius = 116;
-      const center = 150;
-
-      items.forEach((item, idx) => {
-        const preset = getPreset(item);
-        const angle = (idx / items.length) * Math.PI * 2 - Math.PI / 2;
-        const x = center + radius * Math.cos(angle);
-        const y = center + radius * Math.sin(angle);
-        const isSel = item.id === selectedId;
-
-        const sat = document.createElement('button');
-        sat.type = 'button';
-        sat.className = `satellite-node ${isSel ? 'is-selected' : ''}`;
-        sat.style.setProperty('--sat-color', preset.color);
-        sat.style.left = `${x}px`;
-        sat.style.top = `${y}px`;
-        sat.title = item.title || preset.label;
-        sat.setAttribute('aria-label', item.title || preset.label);
-        sat.innerHTML = preset.svg;
-        sat.addEventListener('click', () => {
-          selectedId = item.id;
-          renderOrbitAndDock();
-        });
-        orbitZone.appendChild(sat);
-
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = `dock-pill ${isSel ? 'is-selected' : ''}`;
-        pill.style.setProperty('--pill', preset.color);
-        pill.innerHTML = `${preset.svg}<span>${item.title || preset.label}</span>`;
-        pill.addEventListener('click', () => {
-          selectedId = item.id;
-          renderOrbitAndDock();
-        });
-        dockStrip.appendChild(pill);
-      });
-
-      renderSpotlight();
-    }
-
     onSnapshot(collection(db, 'social_links'), (snap) => {
-      items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
       items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-      renderOrbitAndDock();
+
+      gridEl.innerHTML = '';
+      if (!items.length) {
+        gridEl.innerHTML = '<div class="empty-box">Aucun réseau social ajouté pour le moment.</div>';
+        return;
+      }
+
+      items.forEach((item) => {
+        const preset = getPreset(item);
+        const href = safeUrl(item.url);
+
+        const card = document.createElement('article');
+        card.className = 'social-card';
+        card.style.setProperty('--accent', preset.color);
+
+        const top = document.createElement('div');
+        top.className = 'social-top';
+
+        const badge = document.createElement('div');
+        badge.className = 'social-icon-badge';
+        badge.innerHTML = preset.svg;
+
+        const meta = document.createElement('div');
+        const h2 = document.createElement('h2');
+        h2.className = 'social-title';
+        h2.textContent = item.title || preset.label;
+
+        const plat = document.createElement('div');
+        plat.className = 'social-platform';
+        plat.textContent = item.platform || preset.label;
+
+        meta.append(h2, plat);
+        top.append(badge, meta);
+
+        const handle = document.createElement('div');
+        handle.className = 'social-handle';
+        handle.textContent = item.handle || href;
+
+        const actions = document.createElement('div');
+        actions.className = 'social-actions';
+
+        const go = document.createElement('a');
+        go.className = 'social-go';
+        go.href = href;
+        go.target = '_blank';
+        go.rel = 'noopener noreferrer';
+        go.textContent = 'Ouvrir';
+
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'social-copy';
+        copy.textContent = 'Copier';
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(href);
+            copy.textContent = 'Copié !';
+            setTimeout(() => { copy.textContent = 'Copier'; }, 1500);
+          } catch (_) {
+            copy.textContent = 'Erreur';
+          }
+        });
+
+        actions.append(go, copy);
+        card.append(top, handle, actions);
+        gridEl.appendChild(card);
+      });
     }, () => {
-      dockStrip.innerHTML = '<div class="empty-hub">Impossible de charger les réseaux pour le moment.</div>';
+      gridEl.innerHTML = '<div class="empty-box">Impossible de charger les réseaux pour le moment.</div>';
     });
   </script>
 </body>

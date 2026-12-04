@@ -13,14 +13,25 @@ const SVG_ICONS = {
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9.5 12 1.7 1.7 3.3-3.4"/></svg>`,
   info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`,
   user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`,
-  appeal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m6 8 6-3 6 3"/><path d="m4 14 2-6 2 6a3 3 0 0 1-4 0Z"/><path d="m16 14 2-6 2 6a3 3 0 0 1-4 0Z"/></svg>`,
-  wrench: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.6-2.6Z"/></svg>`,
   clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2H9V4Z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>`
 };
 
+const EXCLUDED_SLUGS = new Set([
+  'maintenance',
+  'maintenance.html',
+  'ban',
+  'ban.html',
+  'banni',
+  'banni.html',
+  'contester',
+  'contester.html',
+  'appel',
+  'appel.html'
+]);
+
 const NAV_SECTIONS = {
   main: [
-    { label: 'Calendrier & Accueil', href: 'index.html', icon: 'home', badge: 'NOËL' },
+    { label: 'Calendrier & Accueil', href: 'index.html', icon: 'home', badge: 'NOEL' },
     { label: 'Actualites', href: 'actus.html', icon: 'news' },
     { label: 'Ressources', href: 'ressources.html', icon: 'folder' },
     { label: 'Galerie', href: 'galerie.html', icon: 'gallery' },
@@ -33,12 +44,10 @@ const NAV_SECTIONS = {
     { label: 'A propos', href: 'a-propos.html', icon: 'info' }
   ],
   member: [
-    { label: 'Mon profil', href: 'profil.html', icon: 'user', requiresAuth: true },
-    { label: 'Contester', href: 'contester.html', icon: 'appeal' }
+    { label: 'Mon profil', href: 'profil.html', icon: 'user', requiresAuth: true }
   ],
   admin: [
     { label: 'Tableau de bord Admin', href: 'admin.html', icon: 'shield', badge: 'ADMIN' },
-    { label: 'Gestion Maintenance', href: 'maintenance.html', icon: 'wrench' },
     { label: 'Moderation & Candidatures', href: 'admin-moderation.html', icon: 'clipboard' }
   ]
 };
@@ -57,11 +66,21 @@ const ADMIN_ROLES = new Set([
 
 const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
+function isAllowedHref(href) {
+  const clean = String(href || '').split('?')[0].split('#')[0].trim().toLowerCase();
+  if (!clean) return false;
+  if (EXCLUDED_SLUGS.has(clean)) return false;
+  if (clean.includes('maintenance') || clean.includes('ban') || clean.includes('contester')) {
+    return false;
+  }
+  return true;
+}
+
 function injectNavStyles() {
-  if (document.getElementById('jsp-nav-v3-styles')) return;
+  if (document.getElementById('jsp-nav-v4-styles')) return;
 
   const style = document.createElement('style');
-  style.id = 'jsp-nav-v3-styles';
+  style.id = 'jsp-nav-v4-styles';
   style.textContent = `
     .drawer {
       display: flex;
@@ -293,17 +312,19 @@ function renderNavigation({ isLoggedIn, isAdmin }) {
   const groups = [
     {
       title: 'Navigation',
-      items: NAV_SECTIONS.main,
+      items: NAV_SECTIONS.main.filter((entry) => isAllowedHref(entry.href)),
       adminGroup: false
     },
     {
       title: 'Communaute',
-      items: NAV_SECTIONS.community,
+      items: NAV_SECTIONS.community.filter((entry) => isAllowedHref(entry.href)),
       adminGroup: false
     },
     {
       title: 'Espace Membre',
-      items: NAV_SECTIONS.member.filter((entry) => !entry.requiresAuth || isLoggedIn),
+      items: NAV_SECTIONS.member.filter(
+        (entry) => isAllowedHref(entry.href) && (!entry.requiresAuth || isLoggedIn)
+      ),
       adminGroup: false
     }
   ];
@@ -311,7 +332,7 @@ function renderNavigation({ isLoggedIn, isAdmin }) {
   if (isAdmin) {
     groups.push({
       title: 'Administration',
-      items: NAV_SECTIONS.admin,
+      items: NAV_SECTIONS.admin.filter((entry) => isAllowedHref(entry.href)),
       adminGroup: true
     });
   }
@@ -393,7 +414,7 @@ function syncSessionUi(profile, isLoggedIn) {
   if (profileBox) {
     profileBox.style.display = 'flex';
     if (profileName) profileName.textContent = pseudo;
-    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} • ADMIN` : roleLabel;
+    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} - ADMIN` : roleLabel;
     if (profileAvatar) {
       profileAvatar.textContent = pseudo.slice(0, 2).toUpperCase();
     }

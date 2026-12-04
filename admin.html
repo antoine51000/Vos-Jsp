@@ -20,6 +20,7 @@
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.18);
+      --ok: #4ade80;
       --radius-lg: 18px;
       --radius-md: 12px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -262,7 +263,7 @@
 
     .container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 1.35rem auto 2.2rem;
       padding: 0 1.25rem;
       flex: 1;
@@ -307,16 +308,17 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.6rem 1rem;
+      padding: 0.58rem 0.96rem;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-decoration: none !important;
+      white-space: nowrap;
     }
 
     .btn:hover {
@@ -330,8 +332,8 @@
     }
 
     .btn-small {
-      padding: 0.42rem 0.78rem;
-      font-size: 0.78rem;
+      padding: 0.4rem 0.74rem;
+      font-size: 0.76rem;
       border-radius: 10px;
     }
 
@@ -382,7 +384,7 @@
     }
 
     .role-ok-banner {
-      padding: 0.8rem 0.95rem;
+      padding: 0.82rem 0.95rem;
       border-radius: var(--radius-md);
       background: rgba(22, 101, 52, 0.28);
       border: 1px solid rgba(74, 222, 128, 0.55);
@@ -535,7 +537,15 @@
       align-items: start;
     }
 
-    @media (max-width: 820px) {
+    .adm-grid-access {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .adm-grid-access,
       .adm-grid-2 {
         grid-template-columns: 1fr;
       }
@@ -557,6 +567,104 @@
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
+    }
+
+    /* Cartes Membres propres & alignées */
+    .member-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 0.78rem 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .member-card-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .member-badge-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-card-identity {
+      min-width: 0;
+    }
+
+    .member-card-name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .member-card-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .role-pill.is-admin {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .role-pill.is-superadmin {
+      background: rgba(225, 29, 72, 0.22);
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+
+    .role-pill.is-banned {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .member-card-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.16rem;
+      word-break: break-word;
+    }
+
+    .member-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .adm-item {
@@ -824,7 +932,7 @@
     }
 
     .footer-container {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -887,7 +995,7 @@
       <div class="adm-shell">
         <div id="adm-alert" class="adm-banner-alert"></div>
 
-        <!-- Cas 1 : Pas connecté ou pas admin/superadmin -->
+        <!-- Cas 1 : Non connecte ou pas admin/superadmin -->
         <section class="festive-card adm-sec" id="adm-denied" style="display: none; text-align: center;">
           <span class="ribbon-tag">Acces restreint</span>
           <h1>Acces admin uniquement</h1>
@@ -895,7 +1003,7 @@
           <div><a href="login.html" class="btn btn-small">Connexion</a></div>
         </section>
 
-        <!-- Cas 2 : Rôle admin détecté -> Sas de connexion OTP (uniquement pour admin, jamais pour superadmin) -->
+        <!-- Cas 2 : Role admin detecte -> Sas OTP (uniquement pour admin, jamais pour superadmin) -->
         <section class="festive-card otp-gate-card" id="adm-otp-gate" style="display: none;">
           <div>
             <span class="ribbon-tag ribbon-gold">role admin detecte</span>
@@ -919,13 +1027,13 @@
           </form>
         </section>
 
-        <!-- Cas 3 : SuperAdmin direct ou Admin OTP validé -->
+        <!-- Cas 3 : SuperAdmin direct ou Admin OTP valide -->
         <div id="adm-content" style="display: none; flex-direction: column; gap: 1.2rem;">
           <header class="festive-card adm-top">
             <div>
               <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
               <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
-              <p class="adm-sub">Gestion des membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
+              <p class="adm-sub">Gestion des acces &amp; OTP, membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
             </div>
             <div class="adm-btns">
               <button type="button" id="adm-lock-otp-btn" class="btn btn-secondary btn-small" style="display: none;">Verrouiller OTP</button>
@@ -937,7 +1045,11 @@
 
           <div class="adm-layout">
             <aside class="adm-left-menu" aria-label="Sections administration">
-              <button type="button" class="adm-tab active" data-sec="membres">
+              <button type="button" class="adm-tab active" data-sec="acces" id="nav-btn-acces" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Acces &amp; OTP</span>
+              </button>
+              <button type="button" class="adm-tab" data-sec="membres">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>Membres &amp; Mails</span>
               </button>
@@ -963,12 +1075,53 @@
               </button>
               <button type="button" class="adm-tab" data-sec="maint" id="nav-btn-maint" style="display: none;">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                <span>Maintenance &amp; OTP</span>
+                <span>Maintenance</span>
               </button>
             </aside>
 
             <div class="adm-right-pane">
-              <section class="festive-card adm-sec" id="sec-membres">
+              <!-- Gestion des Acces & OTP (SuperAdmin) -->
+              <section class="festive-card adm-sec" id="sec-acces" style="display: none;">
+                <div class="adm-sec-head">
+                  <div>
+                    <span class="ribbon-tag ribbon-pine">SuperAdmin</span>
+                    <h2 style="margin-top: 0.35rem;">Gestion des acces &amp; mots de passe OTP</h2>
+                    <p class="adm-sub">Visualise les membres proprement, ajuste leurs roles et genere un mot de passe OTP a usage unique en 1 clic.</p>
+                  </div>
+                </div>
+
+                <div class="adm-grid-access">
+                  <div class="adm-box">
+                    <h3>Generer un OTP d'acces</h3>
+                    <form id="otp-create-form">
+                      <div class="form-group">
+                        <label for="otp-target-login">Membre / Identifiant concerne</label>
+                        <input type="text" id="otp-target-login" required placeholder="Ex. : leo ou pseudo">
+                      </div>
+                      <div class="form-group">
+                        <label for="otp-target-uid">UID Firebase (optionnel)</label>
+                        <input type="text" id="otp-target-uid" placeholder="Rempli auto si tu cliques sur un membre">
+                      </div>
+                      <button type="submit" class="btn btn-small">Generer le code OTP</button>
+                    </form>
+
+                    <div class="adm-status-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
+
+                    <h3 style="margin-top: 1.15rem;">Codes OTP generes</h3>
+                    <div class="adm-list" id="otp-list"></div>
+                  </div>
+
+                  <div class="adm-box">
+                    <div class="adm-sec-head" style="margin-bottom: 0.75rem; padding-bottom: 0.55rem;">
+                      <h3 style="margin: 0;">Membres &amp; niveaux d'acces</h3>
+                      <input type="search" id="access-member-search" placeholder="Filtrer un membre ou role..." style="max-width: 240px;">
+                    </div>
+                    <div class="adm-list" id="access-members-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="festive-card adm-sec" id="sec-membres" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
                     <h2>Membres &amp; adresses mail admin</h2>
@@ -1218,59 +1371,40 @@
                 <div class="adm-sec-head">
                   <div>
                     <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
-                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale) &amp; Generateurs OTP</h2>
-                    <p class="adm-sub">Genere des mots de passe d'acces OTP a usage unique pour la connexion des admins et gere la maintenance.</p>
+                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale)</h2>
+                    <p class="adm-sub">Active ou desactive la maintenance sur tout le site ou sur des pages choisies.</p>
                   </div>
                 </div>
 
-                <div class="adm-grid-2">
-                  <div class="adm-box">
-                    <h3>Generer un mot de passe d'acces OTP</h3>
-                    <form id="otp-create-form">
-                      <div class="form-group">
-                        <label for="otp-target-login">Identifiant / Pseudo admin concerne</label>
-                        <input type="text" id="otp-target-login" required placeholder="Ex. : modo ou admin.jsp">
-                      </div>
-                      <div class="form-group">
-                        <label for="otp-target-uid">UID Firebase concerne (optionnel)</label>
-                        <input type="text" id="otp-target-uid" placeholder="Laisse vide si pour n'importe quel admin">
-                      </div>
-                      <button type="submit" class="btn btn-small">Generer un mot de passe OTP</button>
-                    </form>
-                    <div class="adm-status-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
-                    <div class="adm-list" id="otp-list" style="margin-top: 0.9rem;"></div>
+                <div class="adm-box" style="max-width: 680px;">
+                  <h3>Etat de la maintenance</h3>
+                  <div class="form-group">
+                    <label for="mnt-scope">Portee du blocage</label>
+                    <select id="mnt-scope">
+                      <option value="pages">Pages selectionnees uniquement</option>
+                      <option value="all">Tout le site (globale)</option>
+                    </select>
                   </div>
 
-                  <div class="adm-box">
-                    <h3>Etat de la maintenance</h3>
-                    <div class="form-group">
-                      <label for="mnt-scope">Portee du blocage</label>
-                      <select id="mnt-scope">
-                        <option value="pages">Pages selectionnees uniquement</option>
-                        <option value="all">Tout le site (globale)</option>
-                      </select>
+                  <div class="form-group" id="mnt-pages-group">
+                    <label>Pages a mettre en maintenance</label>
+                    <div class="pages-pick-grid" id="mnt-pages-list"></div>
+                    <div class="adm-btns" style="margin-top: 0.5rem;">
+                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
+                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
                     </div>
-
-                    <div class="form-group" id="mnt-pages-group">
-                      <label>Pages a mettre en maintenance</label>
-                      <div class="pages-pick-grid" id="mnt-pages-list"></div>
-                      <div class="adm-btns" style="margin-top: 0.5rem;">
-                        <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
-                        <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
-                      </div>
-                    </div>
-
-                    <div class="form-group">
-                      <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
-                      <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
-                    </div>
-
-                    <div class="adm-btns">
-                      <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
-                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
-                    </div>
-                    <div class="adm-status-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
                   </div>
+
+                  <div class="form-group">
+                    <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
+                    <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
+                  </div>
+
+                  <div class="adm-btns">
+                    <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
+                  </div>
+                  <div class="adm-status-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
                 </div>
               </section>
             </div>
@@ -1310,8 +1444,10 @@
     const roleBadge = document.getElementById('adm-role-badge');
 
     const navBtns = Array.from(document.querySelectorAll('.adm-tab'));
+    const navBtnAcces = document.getElementById('nav-btn-acces');
     const navBtnMaint = document.getElementById('nav-btn-maint');
     const secs = {
+      acces: document.getElementById('sec-acces'),
       membres: document.getElementById('sec-membres'),
       actus: document.getElementById('sec-actus'),
       mod: document.getElementById('sec-mod'),
@@ -1320,6 +1456,13 @@
       compte: document.getElementById('sec-compte'),
       maint: document.getElementById('sec-maint')
     };
+
+    const accessMembersListEl = document.getElementById('access-members-list');
+    const accessMemberSearchEl = document.getElementById('access-member-search');
+    const otpTargetLoginEl = document.getElementById('otp-target-login');
+    const otpTargetUidEl = document.getElementById('otp-target-uid');
+    const otpGeneratedBox = document.getElementById('otp-generated-box');
+    const otpListEl = document.getElementById('otp-list');
 
     const rolesSimpleBox = document.getElementById('roles-simple-box');
     const rolesBtnList = document.getElementById('roles-btn-list');
@@ -1336,8 +1479,6 @@
     const mntPagesListEl = document.getElementById('mnt-pages-list');
     const mntAdminMsg = document.getElementById('mnt-admin-msg');
     const mntAdminStatus = document.getElementById('mnt-admin-status');
-    const otpGeneratedBox = document.getElementById('otp-generated-box');
-    const otpListEl = document.getElementById('otp-list');
 
     const adminForumListEl = document.getElementById('admin-forum-list');
     const afFilterChannelEl = document.getElementById('af-filter-channel');
@@ -1398,6 +1539,24 @@
       return `[ ADMIN ] ${first}`;
     }
 
+    function getInitials(label) {
+      const clean = String(label || 'JS').replace(/^\s*\[[^\]]+\]\s*/g, '').trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'JS';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function activateTab(key) {
+      if ((key === 'acces' || key === 'maint') && !isSuperAdmin) {
+        key = 'membres';
+      }
+      navBtns.forEach((b) => b.classList.toggle('active', b.dataset.sec === key));
+      Object.entries(secs).forEach(([k, el]) => {
+        el.style.display = k === key ? 'flex' : 'none';
+      });
+    }
+
     function canEnterAdminPanel() {
       if (!currentUser || !isAdminUser) return false;
       if (isSuperAdmin) return true;
@@ -1423,11 +1582,16 @@
 
       otpGateEl.style.display = 'none';
       contentEl.style.display = 'flex';
-      lockOtpBtn.style.display = isSuperAdmin ? 'none' : 'inline-flex';
+      lockOtpBtn.style.display = 'none';
+      navBtnAcces.style.display = isSuperAdmin ? 'inline-flex' : 'none';
       navBtnMaint.style.display = isSuperAdmin ? 'inline-flex' : 'none';
 
-      if (!isSuperAdmin && secs.maint.style.display !== 'none') {
-        navBtns[0].click();
+      const activeBtn = navBtns.find((b) => b.classList.contains('active'));
+      const currentKey = activeBtn ? activeBtn.dataset.sec : (isSuperAdmin ? 'acces' : 'membres');
+      if (isSuperAdmin && currentKey === 'membres' && !activeBtn) {
+        activateTab('acces');
+      } else {
+        activateTab(currentKey);
       }
     }
 
@@ -1482,28 +1646,174 @@
       }
     });
 
-    lockOtpBtn.addEventListener('click', () => {
-      if (isSuperAdmin) return;
-      if (currentUser) {
-        try {
-          sessionStorage.removeItem(getOtpSessionKey(currentUser.uid));
-        } catch (_) {}
-      }
-      otpVerified = false;
-      clearListeners();
-      syncAdminViewState();
+    navBtns.forEach((b) => {
+      b.addEventListener('click', () => activateTab(b.dataset.sec));
     });
 
-    navBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const key = b.dataset.sec;
-        if (key === 'maint' && !isSuperAdmin) return;
-        navBtns.forEach((x) => x.classList.toggle('active', x === b));
-        Object.entries(secs).forEach(([k, el]) => {
-          el.style.display = k === key ? 'flex' : 'none';
-        });
+    function generateOneTimeOtpCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let a = '';
+      let b = '';
+      for (let i = 0; i < 4; i++) a += chars[Math.floor(Math.random() * chars.length)];
+      for (let i = 0; i < 4; i++) b += chars[Math.floor(Math.random() * chars.length)];
+      return `JSP-${a}-${b}`;
+    }
+
+    async function createOtpForTarget(loginIdRaw, targetUidRaw) {
+      if (!isSuperAdmin) return;
+      const loginId = String(loginIdRaw || '').trim().toLowerCase();
+      const targetUid = String(targetUidRaw || '').trim();
+      if (!loginId) {
+        notify('Indique un membre ou identifiant avant de generer un OTP.');
+        return;
+      }
+      const otpCode = generateOneTimeOtpCode();
+
+      await addDoc(collection(db, 'maintenance_otps'), {
+        loginId,
+        otpCode,
+        targetUid,
+        used: false,
+        createdBy: currentUser.uid,
+        createdAt: serverTimestamp()
       });
+
+      otpGeneratedBox.style.display = 'block';
+      otpGeneratedBox.innerHTML = `
+        <strong>Mot de passe OTP d'acces cree (usage unique) :</strong><br>
+        Membre / Identifiant : <code>${loginId}</code><br>
+        Code OTP : <code>${otpCode}</code>
+      `;
+      notify(`OTP ${otpCode} genere pour ${loginId}.`);
+    }
+
+    function renderAccessMembers() {
+      if (!accessMembersListEl) return;
+      const q = (accessMemberSearchEl ? accessMemberSearchEl.value : '').trim().toLowerCase();
+      const filtered = users.filter((u) => {
+        if (!q) return true;
+        const role = String(u.role || u.grade || 'membre').toLowerCase();
+        return `${u.pseudo || ''} ${u.email || ''} ${u.id || ''} ${role}`.toLowerCase().includes(q);
+      });
+
+      accessMembersListEl.innerHTML = '';
+      if (!filtered.length) {
+        accessMembersListEl.innerHTML = '<div class="adm-empty">Aucun membre trouve.</div>';
+        return;
+      }
+
+      filtered.forEach((u) => {
+        const role = String(u.role || u.grade || 'membre').toLowerCase();
+        const banned = u.banned === true;
+        const displayName = u.pseudo || u.email || 'Membre';
+        const isSelf = u.id === (currentUser && currentUser.uid);
+
+        const card = document.createElement('div');
+        card.className = 'member-card';
+
+        const left = document.createElement('div');
+        left.className = 'member-card-left';
+
+        const av = document.createElement('div');
+        av.className = 'member-badge-avatar';
+        av.textContent = getInitials(displayName);
+
+        const idBox = document.createElement('div');
+        idBox.className = 'member-card-identity';
+
+        const nameRow = document.createElement('div');
+        nameRow.className = 'member-card-name-row';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'member-card-name';
+        nameSpan.textContent = displayName;
+
+        const pill = document.createElement('span');
+        pill.className = `role-pill ${banned ? 'is-banned' : (role === 'superadmin' ? 'is-superadmin' : (role === 'admin' ? 'is-admin' : ''))}`;
+        pill.textContent = banned ? 'banni' : role;
+
+        nameRow.append(nameSpan, pill);
+
+        const sub = document.createElement('div');
+        sub.className = 'member-card-sub';
+        sub.textContent = `${u.email || 'Pas d\'email'} • UID : ${u.id}`;
+
+        idBox.append(nameRow, sub);
+        left.append(av, idBox);
+
+        const actions = document.createElement('div');
+        actions.className = 'member-card-actions';
+
+        const quickOtpBtn = document.createElement('button');
+        quickOtpBtn.type = 'button';
+        quickOtpBtn.className = 'btn btn-small';
+        quickOtpBtn.textContent = 'Generer OTP';
+        quickOtpBtn.addEventListener('click', async () => {
+          const idForOtp = (u.pseudo || (u.email ? u.email.split('@')[0] : u.id)).toLowerCase();
+          otpTargetLoginEl.value = idForOtp;
+          otpTargetUidEl.value = u.id;
+          await createOtpForTarget(idForOtp, u.id);
+        });
+        actions.appendChild(quickOtpBtn);
+
+        if (!isSelf && role !== 'superadmin') {
+          const toggleRoleBtn = document.createElement('button');
+          toggleRoleBtn.type = 'button';
+          toggleRoleBtn.className = 'btn btn-secondary btn-small';
+          toggleRoleBtn.textContent = role === 'admin' ? 'Retirer Admin' : 'Passer Admin';
+          toggleRoleBtn.addEventListener('click', async () => {
+            const nextRole = role === 'admin' ? 'membre' : 'admin';
+            await updateDoc(doc(db, 'users', u.id), { role: nextRole, grade: nextRole });
+            notify(`Role de ${displayName} : ${nextRole}`);
+          });
+          actions.appendChild(toggleRoleBtn);
+        }
+
+        card.append(left, actions);
+        accessMembersListEl.appendChild(card);
+      });
+    }
+
+    if (accessMemberSearchEl) {
+      accessMemberSearchEl.addEventListener('input', renderAccessMembers);
+    }
+
+    document.getElementById('otp-create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await createOtpForTarget(otpTargetLoginEl.value, otpTargetUidEl.value);
+      otpTargetLoginEl.value = '';
+      otpTargetUidEl.value = '';
     });
+
+    function renderOtpsList() {
+      otpListEl.innerHTML = '';
+      if (!otps.length) {
+        otpListEl.innerHTML = '<div class="adm-empty">Aucun code OTP genere.</div>';
+        return;
+      }
+      otps.forEach((o) => {
+        const row = document.createElement('div');
+        row.className = 'adm-item';
+        const top = document.createElement('div');
+        top.className = 'adm-item-head';
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <span class="adm-item-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
+          <span class="adm-item-sub">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}${o.targetUid ? ` • UID : ${o.targetUid}` : ''}</span>
+        `;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-secondary btn-small';
+        del.textContent = 'Suppr.';
+        del.addEventListener('click', async () => {
+          await deleteDoc(doc(db, 'maintenance_otps', o.id));
+          notify('Code OTP supprime.');
+        });
+        top.append(info, del);
+        row.appendChild(top);
+        otpListEl.appendChild(row);
+      });
+    }
 
     function sanitizeIp(ip) {
       return String(ip || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -1592,24 +1902,42 @@
         const ip = u.lastIp || u.ip || '';
         const teamRoles = Array.isArray(u.staffRoles) ? u.staffRoles : [];
         const row = document.createElement('div');
-        row.className = 'adm-item';
+        row.className = 'member-card';
 
-        const top = document.createElement('div');
-        top.className = 'adm-item-head';
+        const left = document.createElement('div');
+        left.className = 'member-card-left';
 
-        const info = document.createElement('div');
+        const av = document.createElement('div');
+        av.className = 'member-badge-avatar';
+        av.textContent = getInitials(u.pseudo || u.email);
+
+        const idBox = document.createElement('div');
+        idBox.className = 'member-card-identity';
+
+        const nameRow = document.createElement('div');
+        nameRow.className = 'member-card-name-row';
+
         const t = document.createElement('span');
-        t.className = 'adm-item-title';
-        t.textContent = `${u.pseudo || 'Membre'} (${u.email || '—'})`;
-        const s = document.createElement('span');
-        s.className = 'adm-item-sub';
-        s.textContent = `Role : ${role}${teamRoles.length ? ` • ${teamRoles.join(', ')}` : ''}${banned ? ' • BANNI' : ''}${ip ? ` • IP : ${ip}` : ''}`;
-        info.append(t, s);
+        t.className = 'member-card-name';
+        t.textContent = u.pseudo || 'Membre';
+
+        const rPill = document.createElement('span');
+        rPill.className = `role-pill ${banned ? 'is-banned' : (role === 'superadmin' ? 'is-superadmin' : (role === 'admin' ? 'is-admin' : ''))}`;
+        rPill.textContent = banned ? 'banni' : role;
+
+        nameRow.append(t, rPill);
+
+        const s = document.createElement('div');
+        s.className = 'member-card-sub';
+        s.textContent = `${u.email || '—'}${teamRoles.length ? ` • ${teamRoles.join(', ')}` : ''}${ip ? ` • IP : ${ip}` : ''}`;
+
+        idBox.append(nameRow, s);
+        left.append(av, idBox);
 
         const acts = document.createElement('div');
-        acts.className = 'adm-btns';
+        acts.className = 'member-card-actions';
 
-        if (isSuperAdmin && u.id !== (currentUser && currentUser.uid)) {
+        if (isSuperAdmin && u.id !== (currentUser && currentUser.uid) && role !== 'superadmin') {
           const roleBtn = document.createElement('button');
           roleBtn.type = 'button';
           roleBtn.className = 'btn btn-secondary btn-small';
@@ -1626,13 +1954,13 @@
           const reasonIn = document.createElement('input');
           reasonIn.type = 'text';
           reasonIn.placeholder = 'Raison du ban';
-          reasonIn.style.width = '155px';
+          reasonIn.style.width = '145px';
 
           const ipChk = document.createElement('input');
           ipChk.type = 'checkbox';
           const ipLbl = document.createElement('label');
           ipLbl.className = 'adm-check';
-          ipLbl.append(ipChk, document.createTextNode('Ban IP'));
+          ipLbl.append(ipChk, document.createTextNode('IP'));
 
           const banBtn = document.createElement('button');
           banBtn.type = 'button';
@@ -1669,7 +1997,7 @@
           acts.appendChild(unbanBtn);
         }
 
-        if (isSuperAdmin && u.id !== (currentUser && currentUser.uid)) {
+        if (isSuperAdmin && u.id !== (currentUser && currentUser.uid) && role !== 'superadmin') {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'btn btn-secondary btn-small';
@@ -1682,8 +2010,7 @@
           acts.appendChild(delBtn);
         }
 
-        top.append(info, acts);
-        row.appendChild(top);
+        row.append(left, acts);
         box.appendChild(row);
       });
     }
@@ -2385,15 +2712,6 @@
       renderPageCheckboxes();
     });
 
-    function generateOneTimeOtpCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let a = '';
-      let b = '';
-      for (let i = 0; i < 4; i++) a += chars[Math.floor(Math.random() * chars.length)];
-      for (let i = 0; i < 4; i++) b += chars[Math.floor(Math.random() * chars.length)];
-      return `JSP-${a}-${b}`;
-    }
-
     function renderMaintenanceAdmin(data) {
       const d = data || {};
       const enabled = d.enabled === true;
@@ -2449,63 +2767,6 @@
       notify('Maintenance DESACTIVEE.');
     });
 
-    function renderOtpsList() {
-      otpListEl.innerHTML = '';
-      if (!otps.length) {
-        otpListEl.innerHTML = '<div class="adm-empty">Aucun code OTP genere.</div>';
-        return;
-      }
-      otps.forEach((o) => {
-        const row = document.createElement('div');
-        row.className = 'adm-item';
-        const top = document.createElement('div');
-        top.className = 'adm-item-head';
-        const info = document.createElement('div');
-        info.innerHTML = `
-          <span class="adm-item-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
-          <span class="adm-item-sub">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}${o.targetUid ? ` • UID : ${o.targetUid}` : ''}</span>
-        `;
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-secondary btn-small';
-        del.textContent = 'Suppr.';
-        del.addEventListener('click', async () => {
-          await deleteDoc(doc(db, 'maintenance_otps', o.id));
-          notify('Code OTP supprime.');
-        });
-        top.append(info, del);
-        row.appendChild(top);
-        otpListEl.appendChild(row);
-      });
-    }
-
-    document.getElementById('otp-create-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isSuperAdmin) return;
-      const loginId = document.getElementById('otp-target-login').value.trim().toLowerCase();
-      const targetUid = document.getElementById('otp-target-uid').value.trim();
-      const otpCode = generateOneTimeOtpCode();
-
-      await addDoc(collection(db, 'maintenance_otps'), {
-        loginId,
-        otpCode,
-        targetUid,
-        used: false,
-        createdBy: currentUser.uid,
-        createdAt: serverTimestamp()
-      });
-
-      otpGeneratedBox.style.display = 'block';
-      otpGeneratedBox.innerHTML = `
-        <strong>Mot de passe OTP a usage unique cree :</strong><br>
-        Compte / Identifiant : <code>${loginId}</code><br>
-        Mot de passe OTP : <code>${otpCode}</code><br>
-        <small>Usage unique : des qu'il est utilise sur l'ecran de connexion Admin, il devient inutilisable.</small>
-      `;
-      e.target.reset();
-      notify(`OTP genere pour ${loginId}.`);
-    });
-
     function clearListeners() {
       dataSubs.forEach((fn) => { try { fn(); } catch (_) {} });
       dataSubs = [];
@@ -2523,6 +2784,7 @@
       dataSubs.push(onSnapshot(collection(db, 'users'), (s) => {
         users = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderUsers();
+        if (isSuperAdmin) renderAccessMembers();
         if (rolesSimpleBox.classList.contains('open')) renderRolesSimple();
       }));
       dataSubs.push(onSnapshot(collection(db, 'admin_mailboxes'), (s) => {
@@ -2610,6 +2872,7 @@
         isAdminUser = false;
         isSuperAdmin = false;
         otpVerified = false;
+        navBtnAcces.style.display = 'none';
         navBtnMaint.style.display = 'none';
         syncAdminViewState();
         return;

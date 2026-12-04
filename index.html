@@ -12,21 +12,21 @@
       --bg: #08120e;
       --bg-2: #16070c;
       --surface: rgba(21, 12, 17, 0.94);
-      --surface-2: rgba(32, 18, 25, 0.96);
+      --surface-2: rgba(31, 18, 25, 0.96);
       --surface-3: rgba(13, 8, 12, 0.85);
       --ink: #fffaf4;
       --muted: #d8c3b8;
-      --line: rgba(251, 191, 36, 0.25);
+      --line: rgba(251, 191, 36, 0.24);
       --line-soft: rgba(255, 255, 255, 0.09);
       --crimson: #e11d48;
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.16);
+      --gold-soft: rgba(251, 191, 36, 0.15);
       --pine: #16a34a;
       --pine-soft: rgba(22, 163, 74, 0.2);
-      --radius-lg: 20px;
-      --radius-md: 13px;
-      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -38,8 +38,8 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 85% 8%, rgba(225, 29, 72, 0.24), transparent 42%),
-        radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.32), transparent 48%),
+        radial-gradient(circle at 85% 8%, rgba(225, 29, 72, 0.22), transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.3), transparent 48%),
         linear-gradient(155deg, var(--bg), var(--bg-2));
       color: var(--ink);
       font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -50,12 +50,6 @@
     img {
       max-width: 100%;
       height: auto;
-      display: block;
-    }
-
-    svg {
-      max-width: 100%;
-      max-height: 100%;
       display: block;
     }
 
@@ -104,17 +98,10 @@
       gap: 0.75rem;
     }
 
-    .topbar-left {
+    .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -289,6 +276,7 @@
       color: var(--muted);
     }
 
+    /* Layout principal */
     .page-shell {
       min-height: 100vh;
       display: flex;
@@ -297,13 +285,13 @@
 
     .container {
       width: 100%;
-      max-width: 1260px;
-      margin: 1.4rem auto 2.5rem;
-      padding: 0 1.25rem;
+      max-width: 1220px;
+      margin: 1.35rem auto 2.4rem;
+      padding: 0 1.2rem;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
     .festive-card {
@@ -312,7 +300,7 @@
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 1.45rem;
+      padding: 1.35rem 1.45rem;
       box-shadow: var(--shadow);
     }
 
@@ -322,17 +310,17 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
+      height: 3px;
       background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson), var(--gold), #16a34a);
     }
 
     .ribbon-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.24rem 0.74rem;
+      gap: 0.32rem;
+      padding: 0.22rem 0.7rem;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -344,36 +332,36 @@
     .ribbon-gold {
       background: var(--gold-soft);
       color: var(--gold);
-      border-color: rgba(251, 191, 36, 0.45);
+      border-color: rgba(251, 191, 36, 0.42);
     }
 
     .ribbon-pine {
       background: var(--pine-soft);
       color: #86efac;
-      border-color: rgba(74, 222, 128, 0.38);
+      border-color: rgba(74, 222, 128, 0.35);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      padding: 0.62rem 1.02rem;
+      gap: 0.38rem;
+      padding: 0.58rem 0.96rem;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
-      transition: transform 0.14s ease, filter 0.16s ease;
+      transition: filter 0.15s ease, transform 0.14s ease;
     }
 
     .btn:hover {
-      filter: brightness(1.1);
+      filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
@@ -390,8 +378,8 @@
     }
 
     .btn-small {
-      padding: 0.42rem 0.78rem;
-      font-size: 0.77rem;
+      padding: 0.4rem 0.76rem;
+      font-size: 0.76rem;
       border-radius: 10px;
     }
 
@@ -402,7 +390,7 @@
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      padding: 1rem 1.25rem;
+      padding: 0.95rem 1.2rem;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(251, 191, 36, 0.14));
       border: 1.5px solid var(--gold);
@@ -414,14 +402,14 @@
 
     .cd-digits {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
     .cd-box {
-      min-width: 64px;
-      padding: 0.45rem 0.65rem;
-      border-radius: 12px;
+      min-width: 60px;
+      padding: 0.42rem 0.58rem;
+      border-radius: 11px;
       background: rgba(12, 8, 12, 0.82);
       border: 1px solid rgba(251, 191, 36, 0.35);
       text-align: center;
@@ -429,13 +417,13 @@
 
     .cd-box strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--gold);
       line-height: 1.1;
     }
 
     .cd-box span {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 800;
@@ -444,8 +432,8 @@
     /* Hero */
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 1.35rem;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 1.25rem;
       align-items: center;
     }
 
@@ -456,9 +444,9 @@
     }
 
     .hero-title {
-      margin: 0.5rem 0 0.55rem;
-      font-size: clamp(1.65rem, 3.4vw, 2.55rem);
-      line-height: 1.12;
+      margin: 0.45rem 0 0.5rem;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.14;
       letter-spacing: -0.025em;
     }
 
@@ -467,50 +455,50 @@
     }
 
     .hero-sub {
-      margin: 0 0 1.05rem;
+      margin: 0 0 1rem;
       color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 62ch;
+      font-size: 0.92rem;
+      max-width: 60ch;
     }
 
     .hero-actions {
       display: flex;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    .hero-highlight-card {
+    .hero-summary-box {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      padding: 1.05rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
-    .hero-stat-row {
+    .kpi-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
-    .hero-stat {
+    .kpi-box {
       background: var(--surface-3);
       border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 0.7rem;
+      border-radius: 11px;
+      padding: 0.65rem;
       text-align: center;
     }
 
-    .hero-stat strong {
+    .kpi-box strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--gold);
     }
 
-    .hero-stat span {
-      font-size: 0.72rem;
+    .kpi-box span {
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 700;
     }
@@ -520,45 +508,39 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 0.9rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
 
     .sec-head h2 {
-      margin: 0.32rem 0 0.15rem;
-      font-size: 1.32rem;
+      margin: 0.28rem 0 0.12rem;
+      font-size: 1.24rem;
       letter-spacing: -0.015em;
     }
 
     .sec-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
-    /* Recrutement & Postes a promouvoir */
-    .recruit-grid {
+    /* Recrutement & Postes */
+    .roles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 0.75rem;
     }
 
     .role-card {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
-      padding: 1rem;
+      padding: 0.9rem 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .role-card:hover {
-      border-color: rgba(251, 191, 36, 0.5);
-      transform: translateY(-2px);
+      gap: 0.65rem;
     }
 
     .role-card-top {
@@ -568,10 +550,10 @@
       gap: 0.5rem;
     }
 
-    .role-status-open {
-      padding: 0.16rem 0.58rem;
+    .badge-open {
+      padding: 0.14rem 0.55rem;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
       text-transform: uppercase;
       background: var(--pine-soft);
@@ -579,10 +561,10 @@
       border: 1px solid rgba(74, 222, 128, 0.35);
     }
 
-    .role-status-closed {
-      padding: 0.16rem 0.58rem;
+    .badge-closed {
+      padding: 0.14rem 0.55rem;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 900;
       text-transform: uppercase;
       background: rgba(255, 255, 255, 0.08);
@@ -591,235 +573,218 @@
     }
 
     .role-card h3 {
-      margin: 0.35rem 0 0.25rem;
-      font-size: 0.98rem;
-      color: var(--ink);
+      margin: 0.3rem 0 0.22rem;
+      font-size: 0.94rem;
     }
 
     .role-card p {
       margin: 0;
-      font-size: 0.81rem;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
-    /* XP Box + Calendar Grid */
-    .mid-two-col {
+    /* Deux colonnes : Avent + XP */
+    .split-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
-      gap: 1.35rem;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+      gap: 1.25rem;
       align-items: start;
     }
 
     @media (max-width: 980px) {
-      .mid-two-col {
+      .split-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .xp-banner-box {
+    /* Calendrier de l'Avent */
+    .avent-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 640px) {
+      .avent-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .avent-door {
+      appearance: none;
+      min-height: 74px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      background: linear-gradient(145deg, rgba(159, 18, 57, 0.52), rgba(22, 101, 52, 0.42));
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0.5rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .avent-door:hover:not(.is-locked) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .avent-door.is-locked {
+      opacity: 0.48;
+      background: rgba(15, 10, 14, 0.85);
+      border-color: rgba(255, 255, 255, 0.12);
+      cursor: not-allowed;
+    }
+
+    .avent-door.is-opened {
+      background: linear-gradient(145deg, rgba(22, 163, 74, 0.34), rgba(31, 18, 25, 0.96));
+      border-color: #4ade80;
+    }
+
+    .avent-num {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .avent-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .avent-door.is-opened .avent-tag {
+      background: rgba(74, 222, 128, 0.22);
+      color: #86efac;
+    }
+
+    .avent-stage {
+      margin-top: 0.85rem;
       background: var(--surface-2);
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 0.95rem 1rem;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+    }
+
+    .avent-quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Case XP */
+    .xp-top-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.95rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.7rem;
     }
 
-    .xp-big-num {
-      font-size: 1.65rem;
+    .xp-val {
+      font-size: 1.55rem;
       font-weight: 900;
       color: var(--gold);
       line-height: 1.1;
     }
 
-    .xp-bar-track {
+    .xp-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      margin-bottom: 0.95rem;
+      margin-bottom: 0.8rem;
     }
 
-    .xp-bar-fill {
+    .xp-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson));
       transition: width 0.25s ease;
     }
 
-    .xp-ways-list {
+    .xp-list {
       display: flex;
       flex-direction: column;
-      gap: 0.52rem;
+      gap: 0.48rem;
     }
 
-    .xp-way-item {
+    .xp-row {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 0.68rem 0.8rem;
+      border-radius: 11px;
+      padding: 0.62rem 0.78rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
-    .xp-way-title {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--ink);
+    .xp-row strong {
       display: block;
+      font-size: 0.82rem;
     }
 
-    .xp-way-desc {
-      font-size: 0.74rem;
+    .xp-row small {
+      display: block;
+      font-size: 0.72rem;
       color: var(--muted);
-      display: block;
     }
 
-    .xp-reward-badge {
-      padding: 0.22rem 0.58rem;
+    .xp-gain {
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
       background: var(--gold-soft);
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: var(--gold);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       white-space: nowrap;
     }
 
-    /* Calendrier */
-    .cal-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .cal-month-title {
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: var(--gold);
-      text-transform: capitalize;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.32rem;
-      margin-bottom: 0.35rem;
-      text-align: center;
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .cal-days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.35rem;
-    }
-
-    .cal-day-btn {
-      appearance: none;
-      min-height: 52px;
-      border-radius: 10px;
-      border: 1px solid var(--line-soft);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
-      padding: 0.25rem;
-    }
-
-    .cal-day-btn:hover:not(:disabled) {
-      border-color: var(--gold);
-    }
-
-    .cal-day-btn:disabled {
-      opacity: 0.25;
-      cursor: default;
-    }
-
-    .cal-day-btn.is-selected {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(159, 18, 57, 0.35));
-    }
-
-    .cal-day-btn.has-event::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--gold);
-    }
-
-    .cal-detail-box {
-      margin-top: 0.85rem;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 0.8rem 0.9rem;
-      font-size: 0.82rem;
-    }
-
-    .cal-add-row {
-      display: flex;
-      gap: 0.45rem;
-      margin-top: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .cal-add-row input {
-      flex: 1 1 180px;
-      padding: 0.46rem 0.7rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(12, 9, 13, 0.78);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.82rem;
-    }
-
-    .status-toast {
-      margin-top: 0.65rem;
-      font-size: 0.8rem;
+    .toast {
+      margin-top: 0.55rem;
+      font-size: 0.79rem;
       font-weight: 750;
       color: #86efac;
-      min-height: 1.1rem;
+      min-height: 1rem;
     }
 
-    .status-toast.is-error {
+    .toast.is-error {
       color: #fda4af;
     }
 
     footer {
-      margin: 0 1.25rem 1.5rem;
-      padding: 1rem 1.25rem;
+      margin: 0 1.2rem 1.5rem;
+      padding: 1rem 1.2rem;
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .footer-container {
-      max-width: 1260px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -882,13 +847,13 @@
 
   <div class="page-shell">
     <main class="container">
-      <!-- Compte a rebours si actif -->
+      <!-- Compte a rebours -->
       <section class="countdown-banner" id="home-countdown-banner">
         <div>
           <span class="ribbon-tag ribbon-gold" id="home-cd-status-badge">Compte à rebours</span>
-          <div style="font-weight: 800; font-size: 0.95rem; margin-top: 0.3rem;" id="home-cd-message"></div>
+          <div style="font-weight:800;font-size:0.92rem;margin-top:0.25rem;" id="home-cd-message"></div>
         </div>
-        <div class="cd-digits" id="home-cd-digits">
+        <div class="cd-digits">
           <div class="cd-box"><strong id="cd-days">00</strong><span>Jours</span></div>
           <div class="cd-box"><strong id="cd-hours">00</strong><span>Heures</span></div>
           <div class="cd-box"><strong id="cd-mins">00</strong><span>Min</span></div>
@@ -896,122 +861,111 @@
         </div>
       </section>
 
-      <!-- Hero Recrutement & Promotions -->
+      <!-- Hero -->
       <section class="festive-card">
         <div class="hero-grid">
           <div>
-            <span class="ribbon-tag ribbon-gold">Recrutement &amp; Promotions Ouverts</span>
+            <span class="ribbon-tag ribbon-gold">Recrutement &amp; Promotions</span>
             <h1 class="hero-title">On recrute du monde &amp; on fait <span>monter en grade</span></h1>
             <p class="hero-sub">
-              Rejoins l'équipe <strong>Jeunes Sapeurs-Pompiers de France</strong> : cours &amp; fiches JSP, modération, actualités,
-              réseaux sociaux, communauté ou technique. Les membres actifs gagnent de l'XP et peuvent être promus vers des postes clés.
+              Rejoins <strong>Jeunes Sapeurs-Pompiers de France</strong> : fiches &amp; cours JSP, modération, actualités,
+              réseaux sociaux, communauté ou technique. Gagne de l'XP et vise une promotion dans les pôles.
             </p>
             <div class="hero-actions">
               <a href="recrutement.html" class="btn">Postuler maintenant</a>
-              <a href="#sec-recrutement-home" class="btn btn-secondary">Voir les postes ouverts</a>
+              <a href="#sec-recrutement-home" class="btn btn-secondary">Postes ouverts</a>
               <a href="#sec-xp-home" class="btn btn-gold">Gagner de l'XP</a>
             </div>
           </div>
 
-          <div class="hero-highlight-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
-              <strong style="font-size: 0.95rem;">Progression &amp; Accès Ressources</strong>
-              <span class="ribbon-tag ribbon-pine" id="home-ressource-unlock">300 XP = Rédacteur</span>
+          <div class="hero-summary-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <strong style="font-size:0.92rem;">Ta progression</strong>
+              <span class="ribbon-tag ribbon-pine" id="home-ressource-unlock">300 XP = Cours</span>
             </div>
-            <p style="margin: 0; font-size: 0.8rem; color: var(--muted);">
-              Atteins <code>300 XP</code> (ou valide ton statut JSP confirmé) pour débloquer la publication de fiches &amp; dossiers de cours.
+            <p style="margin:0;font-size:0.79rem;color:var(--muted);">
+              Atteins <code>300 XP</code> (ou confirme ton statut JSP) pour publier directement des ressources.
             </p>
-            <div class="hero-stat-row">
-              <div class="hero-stat">
+            <div class="kpi-row">
+              <div class="kpi-box">
                 <strong id="home-stat-xp">0</strong>
-                <span>Ton XP</span>
+                <span>XP</span>
               </div>
-              <div class="hero-stat">
+              <div class="kpi-box">
                 <strong id="home-stat-roles">15</strong>
-                <span>Postes ouverts</span>
+                <span>Postes</span>
               </div>
-              <div class="hero-stat">
+              <div class="kpi-box">
                 <strong id="home-stat-level">JSP</strong>
-                <span>Niveau</span>
+                <span>Grade</span>
               </div>
             </div>
-            <a href="profil.html" class="btn btn-secondary btn-small">Voir mon XP sur mon profil</a>
+            <a href="profil.html" class="btn btn-secondary btn-small">Voir mon profil</a>
           </div>
         </div>
       </section>
 
-      <!-- Postes a pourvoir & promouvoir -->
+      <!-- Postes a pourvoir -->
       <section class="festive-card" id="sec-recrutement-home">
         <div class="sec-head">
           <div>
-            <span class="ribbon-tag">On recherche du monde</span>
-            <h2>Postes ouverts &amp; opportunités de promotion</h2>
-            <p class="sec-sub">Choisis ton pôle d'action et postule directement : les membres actifs sont promus en priorité.</p>
+            <span class="ribbon-tag">Équipe &amp; Promotions</span>
+            <h2>Postes ouverts à pourvoir</h2>
+            <p class="sec-sub">Les membres réguliers et actifs sont promus vers les postes clés.</p>
           </div>
-          <a href="recrutement.html" class="btn btn-small">Toutes les candidatures</a>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Voir les 15 postes</button>
+            <a href="recrutement.html" class="btn btn-small">Candidater</a>
+          </div>
         </div>
-        <div class="recruit-grid" id="home-roles-grid"></div>
+        <div class="roles-grid" id="home-roles-grid"></div>
       </section>
 
-      <!-- Case XP + Calendrier -->
-      <div class="mid-two-col">
-        <!-- Case XP -->
+      <!-- Avent + XP -->
+      <div class="split-grid">
+        <section class="festive-card" id="sec-avent-home">
+          <div class="sec-head">
+            <div>
+              <span class="ribbon-tag ribbon-gold">Décembre</span>
+              <h2>Calendrier de l'Avent</h2>
+              <p class="sec-sub">24 cases : gagne de l'XP et tente les mini-défis JSP.</p>
+            </div>
+            <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+              <span class="ribbon-tag ribbon-pine" id="avent-progress-pill">0 / 24</span>
+              <button type="button" class="btn btn-secondary btn-small" id="avent-preview-toggle">Mode Aperçu</button>
+            </div>
+          </div>
+
+          <div class="avent-grid" id="avent-grid"></div>
+          <div class="avent-stage" id="avent-stage">
+            <span style="color:var(--muted);">Clique sur une case du calendrier pour découvrir sa récompense.</span>
+          </div>
+        </section>
+
         <section class="festive-card" id="sec-xp-home">
           <div class="sec-head">
             <div>
-              <span class="ribbon-tag ribbon-gold">Système d'XP</span>
+              <span class="ribbon-tag ribbon-gold">Progression</span>
               <h2>Gagner de l'XP</h2>
-              <p class="sec-sub">Cumule de l'XP pour monter de niveau, débloquer des droits et viser une promotion.</p>
+              <p class="sec-sub">Cumule de l'XP pour débloquer des droits et monter en grade.</p>
             </div>
           </div>
 
-          <div class="xp-banner-box">
+          <div class="xp-top-box">
             <div>
-              <span style="font-size: 0.74rem; color: var(--muted); font-weight: 800; text-transform: uppercase;">Ton compteur actuel</span>
-              <div class="xp-big-num" id="xp-card-value">0 XP</div>
-              <span style="font-size: 0.76rem; color: var(--muted);" id="xp-card-next">Encore 300 XP pour le palier 300 XP</span>
+              <span style="font-size:0.7rem;color:var(--muted);font-weight:800;text-transform:uppercase;">Total actuel</span>
+              <div class="xp-val" id="xp-card-value">0 XP</div>
+              <small style="color:var(--muted);" id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
             </div>
-            <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP Bonus du jour</button>
+            <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
           </div>
 
-          <div class="xp-bar-track">
-            <div class="xp-bar-fill" id="xp-progress-fill"></div>
+          <div class="xp-track">
+            <div class="xp-fill" id="xp-progress-fill"></div>
           </div>
 
-          <div class="xp-ways-list" id="xp-ways-container"></div>
-          <div class="status-toast" id="xp-status-msg"></div>
-        </section>
-
-        <!-- Calendrier -->
-        <section class="festive-card" id="sec-calendrier-home">
-          <div class="sec-head">
-            <div>
-              <span class="ribbon-tag ribbon-pine">Planning</span>
-              <h2>Calendrier de la communauté</h2>
-              <p class="sec-sub">Clique sur un jour pour voir les événements, sessions JSP et temps forts.</p>
-            </div>
-          </div>
-
-          <div class="cal-toolbar">
-            <button type="button" class="btn btn-secondary btn-small" id="cal-prev-month">&lsaquo; Mois préc.</button>
-            <div class="cal-month-title" id="cal-month-label">Décembre 2026</div>
-            <button type="button" class="btn btn-secondary btn-small" id="cal-next-month">Mois suiv. &rsaquo;</button>
-          </div>
-
-          <div class="cal-weekdays">
-            <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
-          </div>
-          <div class="cal-days-grid" id="cal-days-grid"></div>
-
-          <div class="cal-detail-box" id="cal-selected-detail">
-            Sélectionne un jour sur le calendrier.
-          </div>
-
-          <form class="cal-add-row" id="cal-add-event-form">
-            <input type="text" id="cal-new-event-title" placeholder="Ajouter un événement sur ce jour (ex. : Manœuvre JSP)...">
-            <button type="submit" class="btn btn-small">Ajouter</button>
-          </form>
-          <div class="status-toast" id="cal-status-msg"></div>
+          <div class="xp-list" id="xp-ways-container"></div>
+          <div class="toast" id="xp-status-msg"></div>
         </section>
       </div>
     </main>
@@ -1032,7 +986,7 @@
     import { auth, db } from './js/firebase-config.js';
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      collection, doc, getDoc, setDoc, updateDoc, addDoc, onSnapshot, increment, serverTimestamp
+      collection, doc, getDoc, setDoc, onSnapshot, increment, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const DEFAULT_RECRUIT_ROLES = [
@@ -1054,29 +1008,48 @@
     ];
 
     const XP_WAYS = [
-      { id: 'daily_bonus', title: 'Bonus de présence quotidien', desc: 'Récupère ton bonus d\'XP chaque jour sur l\'accueil.', xp: 25, actionLabel: 'Réclamer', actionType: 'daily' },
-      { id: 'forum_post', title: 'Participer au Forum & entraide JSP', desc: 'Pose des questions, aide d\'autres JSP et anime les discussions.', xp: 30, href: 'forum.html', actionLabel: 'Aller au Forum' },
-      { id: 'propose_idea', title: 'Proposer une idée ou une fiche', desc: 'Envoie une proposition utile sur le portail pour faire évoluer le site.', xp: 45, href: 'proposer.html', actionLabel: 'Proposer' },
-      { id: 'gallery_share', title: 'Partager des photos dans la Galerie', desc: 'Ajoute des visuels propres et respectueux du règlement.', xp: 40, href: 'galerie.html', actionLabel: 'Ouvrir Galerie' },
-      { id: 'apply_role', title: 'Candidater à un poste ouvert', desc: 'Rejoins un pôle actif pour gagner de l\'XP et viser une promotion.', xp: 80, href: 'recrutement.html', actionLabel: 'Postuler' },
-      { id: 'courses_300', title: 'Palier 300 XP — Publication de cours', desc: 'Débloque la publication directe de fiches & dossiers de cours JSP.', xp: 300, href: 'ressources.html', actionLabel: 'Voir Ressources' }
+      { title: 'Bonus quotidien accueil', desc: 'Réclamable 1 fois par jour ici.', badge: '+25 XP', href: null },
+      { title: 'Entraide & Forum', desc: 'Participer aux sujets et aider les JSP.', badge: '+30 XP', href: 'forum.html' },
+      { title: 'Galerie photo', desc: 'Publier des photos conformes.', badge: '+40 XP', href: 'galerie.html' },
+      { title: 'Propositions utiles', desc: 'Soumettre une idée ou fiche.', badge: '+45 XP', href: 'proposer.html' },
+      { title: 'Candidature & Pôle', desc: 'Postuler à un poste ouvert.', badge: '+80 XP', href: 'recrutement.html' },
+      { title: 'Publication de cours', desc: 'Débloqué à 300 XP ou JSP confirmé.', badge: '300 XP', href: 'ressources.html' }
     ];
 
-    const DEFAULT_CALENDAR_EVENTS = {
-      '2026-12-05': ['Entraînement JSP & manœuvre hebdomadaire', 'Vague de candidatures ouverte'],
-      '2026-12-12': ['Session de révision fiches & cours JSP', 'Point d\'avancement des pôles'],
-      '2026-12-19': ['Événement & quiz communautaire', 'Revue des propositions membres'],
-      '2026-12-24': ['Veille & permanences de Noël de l\'équipe'],
-      '2026-12-25': ['Joyeux Noël à tous les JSP & membres de la communauté !']
-    };
+    const AVENT_DAYS = [
+      { day: 1, title: 'Coup d\'envoi', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP ! Chaque case te fait gagner de l\'XP.' },
+      { day: 2, title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : toujours sécuriser avant d\'agir.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
+      { day: 3, title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle a son rôle pour faire tourner le portail.' },
+      { day: 4, title: 'Cursus JSP', xp: 25, reward: '+25 XP', text: 'JSP1 à JSP4 : rigueur, cohésion et progression.' },
+      { day: 5, title: 'Urgence Europe', xp: 20, reward: 'Étoile', text: 'Un réflexe simple qui compte dans toute l\'Union européenne.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
+      { day: 6, title: 'Coffre d\'XP', xp: 35, reward: '+35 XP', text: 'Un bon coup de boost vers le palier des 300 XP.' },
+      { day: 7, title: 'Cohésion', xp: 25, reward: 'Badge Équipe', text: 'L\'entraide fait la force d\'une équipe.' },
+      { day: 8, title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien est essentiel.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
+      { day: 9, title: 'Recrutement', xp: 25, reward: 'Cap Promo', text: 'Les membres actifs sont promus en priorité.' },
+      { day: 10, title: 'Cap des 10', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases ! Continue sur ta lancée.' },
+      { day: 11, title: 'Rédaction', xp: 25, reward: 'Plume', text: 'Des fiches claires aident toute la communauté.' },
+      { day: 12, title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros utiles, c\'est être prêt.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
+      { day: 13, title: 'Coffre Rouge & Or', xp: 35, reward: '+35 XP', text: 'Encore de l\'XP ajouté à ton profil.' },
+      { day: 14, title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'Déjà la moitié du calendrier parcourue !' },
+      { day: 15, title: 'Entraide', xp: 25, reward: 'Badge Entraide', text: 'Aider les autres fait progresser tout le monde.' },
+      { day: 16, title: 'Hémorragie', xp: 25, reward: 'Écrou d\'Or', text: 'Réflexe secourisme de base.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
+      { day: 17, title: 'Promotion', xp: 35, reward: '+35 XP', text: 'Régularité et sérieux ouvrent les portes du staff.' },
+      { day: 18, title: 'Fair-Play', xp: 25, reward: 'Bouclier', text: 'Garder les espaces propres et respectueux.' },
+      { day: 19, title: 'Surprise Hiver', xp: 40, reward: '+40 XP', text: 'Bientôt le réveillon, garde le rythme !' },
+      { day: 20, title: 'SAMU', xp: 25, reward: 'Expert', text: 'Dernière ligne droite avant les fêtes.', quiz: { q: 'Quel est le numéro du SAMU ?', choices: ['15', '18', '112'], answer: '15', bonusXp: 25 } },
+      { day: 21, title: 'Esprit de Corps', xp: 35, reward: '+35 XP', text: 'Respect, discipline et solidarité.' },
+      { day: 22, title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence sur le site !' },
+      { day: 23, title: 'Avant Réveillon', xp: 45, reward: '+45 XP', text: 'Plus qu\'une case avant le 24 !' },
+      { day: 24, title: 'Grande Case', xp: 75, reward: '🏆 +75 XP', text: 'Bravo ! Joyeux Noël à toi et merci pour ton implication.' }
+    ];
 
     let currentUser = null;
     let currentUserXp = 0;
     let firestoreRoles = [];
-    let customCalendarEvents = {};
-    let calYear = 2026;
-    let calMonth = 11; // 11 = Décembre (0-indexed)
-    let selectedDateKey = '2026-12-05';
+    let showAllRoles = false;
+    let openedDaysSet = new Set();
+    let solvedQuizSet = new Set();
+    let previewAllUnlocked = false;
     let cdInterval = null;
 
     const topXpBadge = document.getElementById('top-xp-badge');
@@ -1099,7 +1072,6 @@
     function updateXpUI(xpVal) {
       const safeXp = Math.max(0, Number(xpVal) || 0);
       currentUserXp = safeXp;
-
       if (topXpBadge) topXpBadge.textContent = `⚡ ${safeXp} XP`;
       if (homeStatXp) homeStatXp.textContent = `${safeXp}`;
       if (xpCardValue) xpCardValue.textContent = `${safeXp} XP`;
@@ -1108,9 +1080,9 @@
       if (xpProgressFill) xpProgressFill.style.width = `${pct}%`;
 
       if (safeXp >= 300) {
-        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint : publication de cours débloquée !';
+        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint : publication débloquée !';
         if (homeStatLevel) homeStatLevel.textContent = 'Confirmé';
-        if (homeUnlockTag) homeUnlockTag.textContent = '✓ 300 XP débloqué';
+        if (homeUnlockTag) homeUnlockTag.textContent = '✓ 300 XP';
       } else {
         const rest = 300 - safeXp;
         if (xpCardNext) xpCardNext.textContent = `Encore ${rest} XP pour atteindre 300 XP (${pct}%)`;
@@ -1121,65 +1093,45 @@
 
     function renderXpWays() {
       if (!xpWaysContainer) return;
-      xpWaysContainer.innerHTML = '';
-      XP_WAYS.forEach((w) => {
-        const row = document.createElement('div');
-        row.className = 'xp-way-item';
-
-        const left = document.createElement('div');
-        left.innerHTML = `<span class="xp-way-title">${w.title}</span><span class="xp-way-desc">${w.desc}</span>`;
-
-        const right = document.createElement('div');
-        right.style.display = 'flex';
-        right.style.alignItems = 'center';
-        right.style.gap = '0.45rem';
-
-        const badge = document.createElement('span');
-        badge.className = 'xp-reward-badge';
-        badge.textContent = w.id === 'courses_300' ? '300 XP' : `+${w.xp} XP`;
-
-        right.appendChild(badge);
-
-        if (w.href) {
-          const link = document.createElement('a');
-          link.href = w.href;
-          link.className = 'btn btn-secondary btn-small';
-          link.textContent = w.actionLabel;
-          right.appendChild(link);
-        }
-
-        row.append(left, right);
-        xpWaysContainer.appendChild(row);
-      });
+      xpWaysContainer.innerHTML = XP_WAYS.map((w) => `
+        <div class="xp-row">
+          <div>
+            <strong>${w.title}</strong>
+            <small>${w.desc}</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            <span class="xp-gain">${w.badge}</span>
+            ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Aller</a>` : ''}
+          </div>
+        </div>
+      `).join('');
     }
 
     async function grantXp(amount, reasonLabel) {
       if (!currentUser) {
-        setToast(xpStatusMsg, 'Connecte-toi d\'abord pour enregistrer ton XP sur ton profil.', true);
+        setToast(xpStatusMsg, 'Connecte-toi pour enregistrer ton XP sur ton profil.', true);
         return;
       }
-
       const nextXp = (Number(currentUserXp) || 0) + amount;
       await setDoc(doc(db, 'users', currentUser.uid), {
         xp: increment(amount),
         points: increment(amount),
         lastXpGainAt: serverTimestamp()
       }, { merge: true });
-
       updateXpUI(nextXp);
-      setToast(xpStatusMsg, `+${amount} XP ajoutés à ton profil (${reasonLabel}) !`);
+      setToast(xpStatusMsg, `+${amount} XP ajoutés (${reasonLabel}) !`);
     }
 
     document.getElementById('btn-claim-daily-xp').addEventListener('click', async () => {
       if (!currentUser) {
-        setToast(xpStatusMsg, 'Connecte-toi pour réclamer ton bonus quotidien d\'XP.', true);
+        setToast(xpStatusMsg, 'Connecte-toi pour réclamer ton bonus quotidien.', true);
         return;
       }
       const todayKey = new Date().toISOString().slice(0, 10);
-      const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
-      const userData = userSnap.exists() ? (userSnap.data() || {}) : {};
-      if (userData.lastDailyXpDate === todayKey) {
-        setToast(xpStatusMsg, 'Tu as déjà récupéré ton bonus +25 XP aujourd\'hui. Reviens demain !', true);
+      const snap = await getDoc(doc(db, 'users', currentUser.uid));
+      const d = snap.exists() ? (snap.data() || {}) : {};
+      if (d.lastDailyXpDate === todayKey) {
+        setToast(xpStatusMsg, 'Bonus +25 XP déjà pris aujourd\'hui. Reviens demain !', true);
         return;
       }
       await setDoc(doc(db, 'users', currentUser.uid), { lastDailyXpDate: todayKey }, { merge: true });
@@ -1188,152 +1140,157 @@
 
     function renderHomeRoles() {
       const grid = document.getElementById('home-roles-grid');
+      const toggleBtn = document.getElementById('btn-toggle-all-roles');
       if (!grid) return;
+
       const list = firestoreRoles.length ? firestoreRoles : DEFAULT_RECRUIT_ROLES;
       const openCount = list.filter((r) => r.closed !== true).length;
       if (homeStatRoles) homeStatRoles.textContent = String(openCount);
 
-      grid.innerHTML = '';
-      list.slice(0, 8).forEach((r) => {
+      const visible = showAllRoles ? list : list.slice(0, 6);
+      if (toggleBtn) {
+        toggleBtn.textContent = showAllRoles ? 'Réduire (6 postes)' : `Voir les ${list.length} postes`;
+      }
+
+      grid.innerHTML = visible.map((r) => {
         const isClosed = r.closed === true;
-        const card = document.createElement('div');
-        card.className = 'role-card';
-
-        const top = document.createElement('div');
-        top.className = 'role-card-top';
-        top.innerHTML = `
-          <span class="ribbon-tag ribbon-gold">Promotion &amp; Staff</span>
-          <span class="${isClosed ? 'role-status-closed' : 'role-status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
+        return `
+          <div class="role-card">
+            <div>
+              <div class="role-card-top">
+                <span class="ribbon-tag ribbon-gold">Promotion</span>
+                <span class="${isClosed ? 'badge-closed' : 'badge-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
+              </div>
+              <h3>${r.title || 'Poste'}</h3>
+              <p>${r.description || ''}</p>
+            </div>
+            <div>
+              <a href="recrutement.html?poste=${encodeURIComponent(r.title || '')}" class="${isClosed ? 'btn btn-secondary btn-small' : 'btn btn-small'}">
+                ${isClosed ? 'Voir' : 'Postuler'}
+              </a>
+            </div>
+          </div>
         `;
-
-        const mid = document.createElement('div');
-        mid.innerHTML = `<h3>${r.title || 'Poste'}</h3><p>${r.description || ''}</p>`;
-
-        const bottom = document.createElement('div');
-        const link = document.createElement('a');
-        link.href = `recrutement.html?poste=${encodeURIComponent(r.title || '')}`;
-        link.className = isClosed ? 'btn btn-secondary btn-small' : 'btn btn-small';
-        link.textContent = isClosed ? 'Voir les postes' : 'Postuler';
-        bottom.appendChild(link);
-
-        card.append(top, mid, bottom);
-        grid.appendChild(card);
-      });
+      }).join('');
     }
 
-    /* Calendrier */
-    function formatDateKey(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    document.getElementById('btn-toggle-all-roles').addEventListener('click', () => {
+      showAllRoles = !showAllRoles;
+      renderHomeRoles();
+    });
+
+    function getMaxUnlockedDay() {
+      if (previewAllUnlocked) return 24;
+      const now = new Date();
+      if (now.getMonth() === 11) return Math.min(24, Math.max(1, now.getDate()));
+      return 4;
     }
 
-    function getEventsForDate(key) {
-      const base = DEFAULT_CALENDAR_EVENTS[key] || [];
-      const extra = Array.isArray(customCalendarEvents[key]) ? customCalendarEvents[key] : [];
-      return [...base, ...extra];
-    }
+    function renderAventStage(item) {
+      const stage = document.getElementById('avent-stage');
+      if (!stage || !item) return;
+      const solved = solvedQuizSet.has(item.day);
 
-    function renderCalendarDayDetail() {
-      const detailEl = document.getElementById('cal-selected-detail');
-      if (!detailEl) return;
-      const items = getEventsForDate(selectedDateKey);
-      const niceDate = new Date(`${selectedDateKey}T12:00:00`).toLocaleDateString('fr-FR', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
+      const quizBlock = item.quiz ? `
+        <div style="padding-top:0.55rem;border-top:1px solid rgba(255,255,255,0.1);">
+          <strong>Mini-Défi (+${item.quiz.bonusXp} XP) :</strong> ${item.quiz.q}
+          <div class="avent-quiz-options">
+            ${item.quiz.choices.map((c) => `<button type="button" class="btn btn-secondary btn-small avent-q-btn" data-c="${c.replace(/"/g, '&quot;')}">${c}</button>`).join('')}
+          </div>
+          <div id="avent-q-msg" style="margin-top:0.4rem;font-size:0.78rem;font-weight:800;color:${solved ? '#86efac' : '#fde68a'};">
+            ${solved ? `✓ Défi réussi (+${item.quiz.bonusXp} XP)` : ''}
+          </div>
+        </div>
+      ` : '';
 
-      if (!items.length) {
-        detailEl.innerHTML = `<strong>${niceDate}</strong><br><span style="color:var(--muted);">Aucun événement prévu ce jour. Tu peux en ajouter un ci-dessous.</span>`;
-      } else {
-        const listHtml = items.map((it) => `<li>${it}</li>`).join('');
-        detailEl.innerHTML = `<strong>${niceDate}</strong><ul style="margin:0.4rem 0 0;padding-left:1.15rem;">${listHtml}</ul>`;
-      }
-    }
+      stage.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <strong style="color:var(--gold);">Case #${item.day} — ${item.title}</strong>
+          <span class="ribbon-tag ribbon-gold">+${item.xp} XP • ${item.reward}</span>
+        </div>
+        <p style="margin:0;color:var(--muted);">${item.text}</p>
+        ${quizBlock}
+      `;
 
-    function renderCalendarGrid() {
-      const labelEl = document.getElementById('cal-month-label');
-      const gridEl = document.getElementById('cal-days-grid');
-      if (!labelEl || !gridEl) return;
-
-      const firstDayObj = new Date(calYear, calMonth, 1);
-      labelEl.textContent = firstDayObj.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-
-      // Lundi = 0 ... Dimanche = 6
-      const startOffset = (firstDayObj.getDay() + 6) % 7;
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-
-      gridEl.innerHTML = '';
-      for (let i = 0; i < startOffset; i++) {
-        const emptyBtn = document.createElement('button');
-        emptyBtn.type = 'button';
-        emptyBtn.className = 'cal-day-btn';
-        emptyBtn.disabled = true;
-        gridEl.appendChild(emptyBtn);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const key = formatDateKey(calYear, calMonth, day);
-        const hasEv = getEventsForDate(key).length > 0;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `cal-day-btn ${key === selectedDateKey ? 'is-selected' : ''} ${hasEv ? 'has-event' : ''}`;
-        btn.textContent = String(day);
-        btn.addEventListener('click', () => {
-          selectedDateKey = key;
-          renderCalendarGrid();
-          renderCalendarDayDetail();
+      if (item.quiz && !solved) {
+        stage.querySelectorAll('.avent-q-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const picked = btn.dataset.c;
+            const msgEl = document.getElementById('avent-q-msg');
+            if (picked === item.quiz.answer) {
+              solvedQuizSet.add(item.day);
+              if (msgEl) {
+                msgEl.style.color = '#86efac';
+                msgEl.textContent = `✓ Bonne réponse : ${item.quiz.answer} (+${item.quiz.bonusXp} XP)`;
+              }
+              if (currentAventUser) {
+                await setDoc(doc(db, 'users', currentAventUser.uid), {
+                  xp: increment(item.quiz.bonusXp),
+                  points: increment(item.quiz.bonusXp),
+                  aventSolvedQuizzes: Array.from(solvedQuizSet)
+                }, { merge: true });
+              }
+            } else if (msgEl) {
+              msgEl.style.color = '#fda4af';
+              msgEl.textContent = `✗ Pas tout à fait (« ${picked} »). Réessaie !`;
+            }
+          });
         });
-        gridEl.appendChild(btn);
       }
-
-      renderCalendarDayDetail();
     }
 
-    document.getElementById('cal-prev-month').addEventListener('click', () => {
-      calMonth -= 1;
-      if (calMonth < 0) {
-        calMonth = 11;
-        calYear -= 1;
-      }
-      selectedDateKey = formatDateKey(calYear, calMonth, 1);
-      renderCalendarGrid();
-    });
+    function renderAventGrid() {
+      const grid = document.getElementById('avent-grid');
+      const pill = document.getElementById('avent-progress-pill');
+      if (!grid) return;
+      const maxDay = getMaxUnlockedDay();
+      if (pill) pill.textContent = `${openedDaysSet.size} / 24`;
 
-    document.getElementById('cal-next-month').addEventListener('click', () => {
-      calMonth += 1;
-      if (calMonth > 11) {
-        calMonth = 0;
-        calYear += 1;
-      }
-      selectedDateKey = formatDateKey(calYear, calMonth, 1);
-      renderCalendarGrid();
-    });
-
-    document.getElementById('cal-add-event-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const input = document.getElementById('cal-new-event-title');
-      const title = (input.value || '').trim();
-      if (!title) return;
-      if (!currentUser) {
-        setToast(document.getElementById('cal-status-msg'), 'Connecte-toi pour ajouter un événement au calendrier.', true);
-        return;
-      }
-
-      await addDoc(collection(db, 'calendar_events'), {
-        dateKey: selectedDateKey,
-        title,
-        authorUid: currentUser.uid,
-        createdAt: serverTimestamp()
+      grid.innerHTML = '';
+      AVENT_DAYS.forEach((item) => {
+        const opened = openedDaysSet.has(item.day);
+        const locked = item.day > maxDay && !opened;
+        const door = document.createElement('button');
+        door.type = 'button';
+        door.className = `avent-door ${locked ? 'is-locked' : ''} ${opened ? 'is-opened' : ''}`;
+        door.innerHTML = `
+          <span class="avent-num">${item.day}</span>
+          <span class="avent-tag">${opened ? 'Ouverte' : (locked ? 'Bientôt' : `+${item.xp} XP`)}</span>
+        `;
+        door.addEventListener('click', async () => {
+          const stage = document.getElementById('avent-stage');
+          if (locked) {
+            if (stage) stage.innerHTML = `<strong style="color:#fda4af;">Case #${item.day} verrouillée</strong><span style="color:var(--muted);">Disponible le ${item.day} décembre (ou via Mode Aperçu).</span>`;
+            return;
+          }
+          if (!opened) {
+            openedDaysSet.add(item.day);
+            if (currentAventUser) {
+              await setDoc(doc(db, 'users', currentAventUser.uid), {
+                xp: increment(item.xp),
+                points: increment(item.xp),
+                aventOpenedDays: Array.from(openedDaysSet),
+                lastAventOpenAt: serverTimestamp()
+              }, { merge: true });
+            }
+          }
+          renderAventGrid();
+          renderAventStage(item);
+        });
+        grid.appendChild(door);
       });
+    }
 
-      input.value = '';
-      setToast(document.getElementById('cal-status-msg'), `Événement ajouté le ${selectedDateKey}.`);
+    document.getElementById('avent-preview-toggle').addEventListener('click', (e) => {
+      previewAllUnlocked = !previewAllUnlocked;
+      e.currentTarget.textContent = previewAllUnlocked ? 'Mode Normal' : 'Mode Aperçu';
+      renderAventGrid();
     });
 
-    /* Compte a rebours accueil */
     function startCountdownLoop(data) {
       if (cdInterval) clearInterval(cdInterval);
       const banner = document.getElementById('home-countdown-banner');
       if (!banner) return;
-
       const d = data || {};
       const status = d.status || 'stopped';
       const targetMs = Number(d.targetAtMs) || 0;
@@ -1341,50 +1298,30 @@
         banner.classList.remove('visible');
         return;
       }
-
       banner.classList.add('visible');
       document.getElementById('home-cd-status-badge').textContent = status === 'delayed' ? 'Retardé' : 'En cours';
-      document.getElementById('home-cd-message').textContent = d.message || (status === 'delayed' ? 'Ouverture retardée, nouvelle heure en cours.' : 'Prochaine ouverture / événement en approche !');
+      document.getElementById('home-cd-message').textContent = d.message || (status === 'delayed' ? 'Ouverture retardée.' : 'Compte à rebours en cours.');
 
       const tick = () => {
         const diff = Math.max(0, targetMs - Date.now());
-        const totalSec = Math.floor(diff / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-
-        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        const s = Math.floor(diff / 1000);
+        document.getElementById('cd-days').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(s % 60).padStart(2, '0');
       };
-
       tick();
       cdInterval = setInterval(tick, 1000);
     }
 
     renderXpWays();
     renderHomeRoles();
-    renderCalendarGrid();
+    renderAventGrid();
 
     onSnapshot(collection(db, 'recrutement_postes'), (snap) => {
       firestoreRoles = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
       renderHomeRoles();
     }, () => renderHomeRoles());
-
-    onSnapshot(collection(db, 'calendar_events'), (snap) => {
-      const map = {};
-      snap.docs.forEach((docSnap) => {
-        const data = docSnap.data() || {};
-        if (data.dateKey && data.title) {
-          if (!map[data.dateKey]) map[data.dateKey] = [];
-          map[data.dateKey].push(data.title);
-        }
-      });
-      customCalendarEvents = map;
-      renderCalendarGrid();
-    }, () => renderCalendarGrid());
 
     onSnapshot(doc(db, 'site_config', 'countdown'), (snap) => {
       startCountdownLoop(snap.exists() ? (snap.data() || {}) : {});
@@ -1394,12 +1331,18 @@
       currentUser = user || null;
       if (!user) {
         updateXpUI(0);
+        openedDaysSet = new Set();
+        solvedQuizSet = new Set();
+        renderAventGrid();
         return;
       }
       onSnapshot(doc(db, 'users', user.uid), (snap) => {
         const d = snap.exists() ? (snap.data() || {}) : {};
         const xpVal = typeof d.xp === 'number' ? d.xp : (typeof d.points === 'number' ? d.points : 0);
         updateXpUI(xpVal);
+        openedDaysSet = new Set(Array.isArray(d.aventOpenedDays) ? d.aventOpenedDays : []);
+        solvedQuizSet = new Set(Array.isArray(d.aventSolvedQuizzes) ? d.aventSolvedQuizzes : []);
+        renderAventGrid();
       });
     });
   </script>

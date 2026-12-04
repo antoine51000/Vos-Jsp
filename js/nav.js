@@ -2,28 +2,44 @@ import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+const SVG_ICONS = {
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`,
+  news: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>`,
+  folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>`,
+  gallery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>`,
+  globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg>`,
+  forum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8Z"/></svg>`,
+  idea: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1.3 1.3 1.5 2.3h5c.2-1 .8-1.8 1.5-2.3A7 7 0 0 0 12 2Z"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9.5 12 1.7 1.7 3.3-3.4"/></svg>`,
+  info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`,
+  appeal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m6 8 6-3 6 3"/><path d="m4 14 2-6 2 6a3 3 0 0 1-4 0Z"/><path d="m16 14 2-6 2 6a3 3 0 0 1-4 0Z"/></svg>`,
+  wrench: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.6-2.6Z"/></svg>`,
+  clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2H9V4Z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>`
+};
+
 const NAV_SECTIONS = {
   main: [
-    { label: 'Calendrier & Accueil', href: 'index.html', icon: '🎄' },
-    { label: 'Actualites', href: 'actus.html', icon: '📰' },
-    { label: 'Ressources', href: 'ressources.html', icon: '📁' },
-    { label: 'Galerie', href: 'galerie.html', icon: '📸' },
-    { label: 'Nos reseaux', href: 'reseaux.html', icon: '🌐' }
+    { label: 'Calendrier & Accueil', href: 'index.html', icon: 'home', badge: 'NOËL' },
+    { label: 'Actualites', href: 'actus.html', icon: 'news' },
+    { label: 'Ressources', href: 'ressources.html', icon: 'folder' },
+    { label: 'Galerie', href: 'galerie.html', icon: 'gallery' },
+    { label: 'Nos reseaux', href: 'reseaux.html', icon: 'globe', badge: 'SOON' }
   ],
   community: [
-    { label: 'Forum', href: 'forum.html', icon: '💬' },
-    { label: 'Proposer une idee', href: 'proposer.html', icon: '💡' },
-    { label: 'Recrutement', href: 'recrutement.html', icon: '🚒' },
-    { label: 'A propos', href: 'a-propos.html', icon: 'ℹ️' }
+    { label: 'Forum', href: 'forum.html', icon: 'forum' },
+    { label: 'Proposer une idee', href: 'proposer.html', icon: 'idea' },
+    { label: 'Recrutement', href: 'recrutement.html', icon: 'shield' },
+    { label: 'A propos', href: 'a-propos.html', icon: 'info' }
   ],
   member: [
-    { label: 'Mon profil', href: 'profil.html', icon: '👤', requiresAuth: true },
-    { label: 'Contester', href: 'contester.html', icon: '⚖️' }
+    { label: 'Mon profil', href: 'profil.html', icon: 'user', requiresAuth: true },
+    { label: 'Contester', href: 'contester.html', icon: 'appeal' }
   ],
   admin: [
-    { label: 'Tableau de bord Admin', href: 'admin.html', icon: '🛡️' },
-    { label: 'Gestion Maintenance', href: 'maintenance.html', icon: '🛠️' },
-    { label: 'Moderation & Candidatures', href: 'admin-moderation.html', icon: '📋' }
+    { label: 'Tableau de bord Admin', href: 'admin.html', icon: 'shield', badge: 'ADMIN' },
+    { label: 'Gestion Maintenance', href: 'maintenance.html', icon: 'wrench' },
+    { label: 'Moderation & Candidatures', href: 'admin-moderation.html', icon: 'clipboard' }
   ]
 };
 
@@ -42,22 +58,22 @@ const ADMIN_ROLES = new Set([
 const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
 function injectNavStyles() {
-  if (document.getElementById('jsp-nav-v2-styles')) return;
+  if (document.getElementById('jsp-nav-v3-styles')) return;
 
   const style = document.createElement('style');
-  style.id = 'jsp-nav-v2-styles';
+  style.id = 'jsp-nav-v3-styles';
   style.textContent = `
     .drawer {
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
       background:
-        radial-gradient(circle at 85% 8%, rgba(251, 191, 36, 0.16), transparent 45%),
-        radial-gradient(circle at 15% 92%, rgba(225, 29, 72, 0.14), transparent 50%),
-        linear-gradient(180deg, rgba(22, 11, 17, 0.97), rgba(10, 22, 16, 0.98)) !important;
-      border-right: 1px solid rgba(251, 191, 36, 0.35) !important;
-      box-shadow: 16px 0 42px rgba(0, 0, 0, 0.55) !important;
-      backdrop-filter: blur(12px);
+        radial-gradient(circle at 90% 6%, rgba(251, 191, 36, 0.18), transparent 46%),
+        radial-gradient(circle at 10% 95%, rgba(225, 29, 72, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(20, 10, 16, 0.98), rgba(9, 20, 15, 0.99)) !important;
+      border-right: 1px solid rgba(251, 191, 36, 0.36) !important;
+      box-shadow: 18px 0 46px rgba(0, 0, 0, 0.62) !important;
+      backdrop-filter: blur(14px);
     }
 
     .drawer-header {
@@ -67,15 +83,15 @@ function injectNavStyles() {
     }
 
     .drawer-label {
-      margin-top: 0.85rem !important;
-      margin-bottom: 0.35rem !important;
+      margin-top: 0.9rem !important;
+      margin-bottom: 0.38rem !important;
       padding: 0 0.55rem !important;
-      font-size: 0.68rem !important;
+      font-size: 0.66rem !important;
       font-weight: 900 !important;
-      letter-spacing: 0.1em !important;
+      letter-spacing: 0.12em !important;
       text-transform: uppercase !important;
       color: var(--gold-soft) !important;
-      opacity: 0.88;
+      opacity: 0.85;
     }
 
     .drawer-label.is-admin-label {
@@ -86,66 +102,103 @@ function injectNavStyles() {
     .drawer nav {
       display: flex;
       flex-direction: column;
-      gap: 0.24rem;
+      gap: 0.25rem;
     }
 
     .jsp-nav-link {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.62rem 0.78rem;
+      gap: 0.7rem;
+      padding: 0.64rem 0.78rem;
       border-radius: 12px;
       color: var(--ink);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 700;
       border: 1px solid transparent;
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .jsp-nav-link:hover {
-      transform: translateX(3px);
+      transform: translateX(4px);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(251, 191, 36, 0.28);
+      border-color: rgba(251, 191, 36, 0.32);
       color: #fff;
     }
 
     .jsp-nav-link.is-active {
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.36), rgba(251, 191, 36, 0.18));
-      border-color: rgba(251, 191, 36, 0.72);
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.38), rgba(251, 191, 36, 0.18));
+      border-color: rgba(251, 191, 36, 0.78);
       color: var(--gold);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 3px 0 0 var(--gold);
     }
 
     .jsp-nav-link.is-admin {
-      background: rgba(251, 191, 36, 0.08);
-      border-color: rgba(251, 191, 36, 0.26);
+      background: rgba(251, 191, 36, 0.07);
+      border-color: rgba(251, 191, 36, 0.24);
     }
 
     .jsp-nav-link.is-admin:hover {
-      background: rgba(251, 191, 36, 0.15);
-      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.58);
     }
 
     .jsp-nav-link.is-admin.is-active {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.28), rgba(225, 29, 72, 0.26));
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.28), rgba(225, 29, 72, 0.25));
       border-color: var(--gold);
       color: var(--gold);
     }
 
     .jsp-nav-icon {
-      font-size: 1rem;
-      width: 1.25rem;
-      text-align: center;
+      width: 1.15rem;
+      height: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold-soft);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .jsp-nav-link:hover .jsp-nav-icon,
+    .jsp-nav-link.is-active .jsp-nav-icon {
+      color: var(--gold);
+      transform: scale(1.06);
+    }
+
+    .jsp-nav-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .jsp-nav-text {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .jsp-nav-badge {
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
       flex-shrink: 0;
     }
 
     .profile-widget {
       margin-top: 0.9rem;
-      padding: 0.7rem 0.78rem !important;
+      padding: 0.72rem 0.8rem !important;
       border-radius: 14px !important;
-      border: 1px solid rgba(251, 191, 36, 0.36) !important;
-      background: rgba(10, 16, 13, 0.72) !important;
+      border: 1px solid rgba(251, 191, 36, 0.38) !important;
+      background: rgba(10, 16, 13, 0.76) !important;
     }
   `;
 
@@ -191,12 +244,21 @@ function createNavAnchor(item, currentPage, isAdminSection = false) {
   const iconEl = document.createElement('span');
   iconEl.className = 'jsp-nav-icon';
   iconEl.setAttribute('aria-hidden', 'true');
-  iconEl.textContent = item.icon || '•';
+  iconEl.innerHTML = SVG_ICONS[item.icon] || SVG_ICONS.info;
 
   const textEl = document.createElement('span');
+  textEl.className = 'jsp-nav-text';
   textEl.textContent = item.label;
 
   link.append(iconEl, textEl);
+
+  if (item.badge) {
+    const badgeEl = document.createElement('span');
+    badgeEl.className = 'jsp-nav-badge';
+    badgeEl.textContent = item.badge;
+    link.appendChild(badgeEl);
+  }
+
   return link;
 }
 
@@ -331,7 +393,7 @@ function syncSessionUi(profile, isLoggedIn) {
   if (profileBox) {
     profileBox.style.display = 'flex';
     if (profileName) profileName.textContent = pseudo;
-    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} • Admin` : roleLabel;
+    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} • ADMIN` : roleLabel;
     if (profileAvatar) {
       profileAvatar.textContent = pseudo.slice(0, 2).toUpperCase();
     }
@@ -378,7 +440,6 @@ function bindEvents() {
 injectNavStyles();
 bindEvents();
 
-// Rendu instantane depuis le cache local avant la reponse Auth/Firestore
 try {
   const rawCache = localStorage.getItem(CACHE_KEY);
   const cached = rawCache ? JSON.parse(rawCache) : null;

@@ -9,74 +9,107 @@
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
+    /* Fond bien visible et lumineux juste ce qu'il faut */
     body {
       background:
-        linear-gradient(180deg, rgba(8, 16, 12, 0.72) 0%, rgba(16, 10, 14, 0.82) 100%),
+        linear-gradient(180deg, rgba(8, 16, 12, 0.36) 0%, rgba(16, 10, 14, 0.48) 100%),
         url("fondn1-jspfrance.jpg") center / cover fixed no-repeat;
     }
 
-    /* Animation d'arrivee Noel */
-    .xmas-intro {
+    /* Carte d'arrivee Noel legere qui laisse voir le fond */
+    .xmas-toast-banner {
       position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      text-align: center;
-      padding: 1.5rem;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 950;
+      max-width: min(430px, calc(100vw - 2rem));
+      padding: 0.95rem 1.15rem;
+      border-radius: 18px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.24), transparent 55%),
-        radial-gradient(circle at 20% 80%, rgba(225, 29, 72, 0.24), transparent 50%),
-        linear-gradient(145deg, rgba(13, 28, 20, 0.98), rgba(28, 11, 18, 0.98));
-      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+        radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.24), transparent 55%),
+        linear-gradient(135deg, rgba(24, 12, 18, 0.86), rgba(12, 28, 20, 0.86));
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      transform: translateY(-14px) scale(0.96);
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .xmas-intro.is-done {
+    .xmas-toast-banner.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .xmas-toast-banner.is-hiding {
       opacity: 0;
-      visibility: hidden;
-      transform: scale(1.04);
+      transform: translateY(-10px) scale(0.97);
       pointer-events: none;
     }
 
-    .xmas-intro-emoji {
-      font-size: 3rem;
-      animation: xmasPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .xmas-toast-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
     }
 
-    .xmas-intro-title {
-      margin: 0;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    .xmas-toast-title {
+      margin: 0 0 0.25rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: #fff;
-      animation: xmasRise 0.85s ease 0.12s both;
     }
 
-    .xmas-intro-title span {
-      color: var(--gold);
-    }
-
-    .xmas-intro-sub {
+    .xmas-toast-text {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       color: var(--gold-soft);
-      animation: xmasRise 0.85s ease 0.24s both;
+      line-height: 1.38;
     }
 
-    @keyframes xmasPop {
-      0% { opacity: 0; transform: scale(0.5) rotate(-12deg); }
-      70% { transform: scale(1.12) rotate(4deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    .xmas-toast-close {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-radius: 999px;
+      width: 22px;
+      height: 22px;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
     }
 
-    @keyframes xmasRise {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Logo propre sans gros bloc blanc */
+    .hero-logo-wrap,
+    .brand-logo {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
     }
 
-    /* Bouton ambiance musique Noel doux */
+    .hero-logo {
+      border-radius: 999px;
+      object-fit: cover;
+      mix-blend-mode: normal;
+    }
+
+    /* Cartes semi-transparentes pour laisser ressortir le fond */
+    .festive-card,
+    .upcoming-page-card,
+    .av-bilan {
+      background:
+        linear-gradient(145deg, rgba(20, 12, 17, 0.74), rgba(11, 24, 18, 0.74)) !important;
+      backdrop-filter: blur(5px);
+    }
+
     .music-pill {
       appearance: none;
       -webkit-appearance: none;
@@ -86,13 +119,13 @@
       padding: 0.42rem 0.8rem;
       border-radius: 999px;
       border: 1px solid rgba(251, 191, 36, 0.45);
-      background: rgba(20, 14, 18, 0.82);
+      background: rgba(20, 14, 18, 0.75);
       color: var(--gold-soft);
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .music-pill:hover {
@@ -115,9 +148,6 @@
       overflow: hidden;
       border-radius: var(--radius-xl);
       padding: 1.45rem;
-      background:
-        radial-gradient(circle at 88% 20%, rgba(251, 191, 36, 0.18), transparent 45%),
-        linear-gradient(135deg, rgba(24, 12, 18, 0.92), rgba(12, 26, 19, 0.92));
       border: 1.5px solid rgba(251, 191, 36, 0.52);
       animation: pulseBorder 3.6s ease-in-out infinite;
     }
@@ -155,7 +185,6 @@
       color: var(--gold);
     }
 
-    /* Section Calendrier de l'Avent (.av-racine / .av-planche / .av-grille / .av-bilan) */
     .av-racine {
       margin-top: 0.25rem;
     }
@@ -164,10 +193,10 @@
       padding: 1.15rem;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.15), transparent 55%),
-        linear-gradient(155deg, rgba(28, 12, 19, 0.94), rgba(13, 30, 21, 0.94));
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 55%),
+        linear-gradient(155deg, rgba(28, 12, 19, 0.78), rgba(13, 30, 21, 0.78));
       border: 1.5px solid rgba(251, 191, 36, 0.44);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
     }
 
     .av-grille {
@@ -196,7 +225,7 @@
       min-height: 98px;
       border-radius: 16px;
       border: 1.5px solid rgba(251, 191, 36, 0.4);
-      background: linear-gradient(150deg, rgba(159, 18, 57, 0.36), rgba(20, 83, 45, 0.38));
+      background: linear-gradient(150deg, rgba(159, 18, 57, 0.38), rgba(20, 83, 45, 0.4));
       color: var(--ink);
       font-family: inherit;
       cursor: pointer;
@@ -216,15 +245,15 @@
     }
 
     .av-case.is-locked {
-      opacity: 0.48;
+      opacity: 0.52;
       cursor: not-allowed;
       border-style: dashed;
-      background: rgba(15, 13, 18, 0.68);
+      background: rgba(15, 13, 18, 0.65);
     }
 
     .av-case.is-opened {
       border-color: rgba(74, 222, 128, 0.78);
-      background: linear-gradient(150deg, rgba(22, 101, 52, 0.58), rgba(159, 18, 57, 0.24));
+      background: linear-gradient(150deg, rgba(22, 101, 52, 0.62), rgba(159, 18, 57, 0.26));
     }
 
     .av-case.is-selected {
@@ -255,7 +284,6 @@
       margin-top: 1rem;
       padding: 1.05rem 1.25rem;
       border-radius: 18px;
-      background: rgba(12, 16, 14, 0.88);
       border: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -320,11 +348,16 @@
   </style>
 </head>
 <body>
-  <!-- Animation d'arrivee Noel -->
-  <div class="xmas-intro" id="xmas-intro" aria-hidden="true">
-    <div class="xmas-intro-emoji">🎄✨</div>
-    <h2 class="xmas-intro-title">Edition Noel <span>JSP France</span></h2>
-    <p class="xmas-intro-sub">Preparation du portail et du calendrier de l'Avent...</p>
+  <!-- Banniere d'arrivee legere (laisse le fond visible) -->
+  <div class="xmas-toast-banner" id="xmas-toast" role="status" aria-live="polite">
+    <div class="xmas-toast-top">
+      <span>🎄 Edition Noel &amp; Nouveautes</span>
+      <button type="button" class="xmas-toast-close" id="xmas-toast-close" aria-label="Fermer">&times;</button>
+    </div>
+    <p class="xmas-toast-title">Nouveau logo, nouvelle banniere, nouveau nom ✨</p>
+    <p class="xmas-toast-text">
+      Bienvenue sur <strong>JSP France</strong> avec une ambiance de Noel et une petite musique douce en fond.
+    </p>
   </div>
 
   <!-- Musique de Noel douce en fond -->
@@ -396,7 +429,7 @@
             </div>
 
             <div>
-              <span class="ribbon-tag ribbon-gold">Portail Communautaire JSP • Edition Noel</span>
+              <span class="ribbon-tag ribbon-gold">Nouveau logo • Nouvelle banniere • Nouveau nom</span>
               <h1 class="hero-title">Bienvenue sur <span>JSP France</span></h1>
               <p class="hero-sub">
                 Retrouve les fiches et ressources JSP, suis les prochaines nouveautes de la plateforme, echange sur le forum et ouvre les cases du calendrier de l'Avent.
@@ -553,15 +586,33 @@
       }
     })();
 
-    (function initIntroAndMusic() {
-      const intro = document.getElementById('xmas-intro');
+    (function initToastAndMusic() {
+      const toast = document.getElementById('xmas-toast');
+      const closeToast = document.getElementById('xmas-toast-close');
       const audio = document.getElementById('xmas-music');
       const btn = document.getElementById('music-toggle');
       const icon = document.getElementById('music-icon');
       const label = document.getElementById('music-label');
 
       if (audio) {
-        audio.volume = 0.14; // Doux pour l'ambiance
+        audio.volume = 0.14;
+      }
+
+      function hideToast() {
+        if (!toast) return;
+        toast.classList.remove('is-visible');
+        toast.classList.add('is-hiding');
+      }
+
+      if (toast) {
+        requestAnimationFrame(() => {
+          setTimeout(() => toast.classList.add('is-visible'), 120);
+        });
+        setTimeout(hideToast, 5500);
+      }
+
+      if (closeToast) {
+        closeToast.addEventListener('click', hideToast);
       }
 
       function syncMusicUi(playing) {
@@ -592,7 +643,6 @@
         });
       }
 
-      // Demarrage auto si autorise, sinon au premier clic/touche de l'utilisateur
       tryPlayMusic();
       const unlockAudio = () => {
         if (audio && audio.paused) {
@@ -603,12 +653,6 @@
       };
       window.addEventListener('pointerdown', unlockAudio, { passive: true });
       window.addEventListener('keydown', unlockAudio, { passive: true });
-
-      if (intro) {
-        setTimeout(() => {
-          intro.classList.add('is-done');
-        }, 1250);
-      }
     })();
   </script>
 

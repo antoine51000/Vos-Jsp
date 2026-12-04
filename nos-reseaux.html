@@ -9,20 +9,18 @@
   <script type="module" src="js/ban-guard.js"></script>
   <style>
     :root {
-      --bg: #08120d;
-      --bg-2: #14060a;
-      --surface: rgba(25, 13, 19, 0.86);
-      --surface-2: rgba(41, 20, 30, 0.9);
+      --bg: #07110c;
+      --bg-2: #120408;
+      --surface: rgba(22, 11, 17, 0.92);
+      --surface-2: rgba(34, 17, 26, 0.95);
       --ink: #fffaf4;
-      --muted: #dec8be;
-      --line: rgba(251, 191, 36, 0.28);
-      --crimson: #ff1e56;
-      --crimson-deep: #9f1239;
+      --muted: #d8c2b7;
+      --line: rgba(251, 191, 36, 0.26);
+      --crimson: #e11d48;
+      --crimson-deep: #881337;
       --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.16);
-      --radius-lg: 24px;
-      --radius-md: 15px;
-      --shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
+      --emerald: #16a34a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -34,10 +32,9 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 50% 10%, rgba(255, 30, 86, 0.28), transparent 45%),
-        radial-gradient(circle at 88% 22%, rgba(251, 191, 36, 0.14), transparent 40%),
-        radial-gradient(circle at 12% 88%, rgba(22, 163, 74, 0.28), transparent 48%),
-        linear-gradient(155deg, var(--bg), var(--bg-2));
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(225, 29, 72, 0.24), transparent 70%),
+        radial-gradient(circle at 85% 75%, rgba(22, 163, 74, 0.2), transparent 48%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
       color: var(--ink);
       font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
@@ -82,8 +79,8 @@
       z-index: 980;
       height: 62px;
       padding: 0 1rem;
-      background: rgba(18, 9, 14, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(16, 8, 13, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -101,7 +98,7 @@
     .menu-btn {
       width: 40px;
       height: 40px;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface);
       display: inline-flex;
@@ -208,7 +205,7 @@
       align-items: center;
       gap: 0.7rem;
       padding: 0.75rem;
-      border-radius: var(--radius-lg);
+      border-radius: 16px;
       background: rgba(12, 10, 15, 0.78);
       border: 1px solid var(--line);
       margin-top: auto;
@@ -255,320 +252,19 @@
       color: var(--muted);
     }
 
-    .page-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 1.5rem auto 2.5rem;
-      padding: 0 1.25rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-
-    .festive-card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 1.55rem;
-      box-shadow: var(--shadow);
-    }
-
-    /* Stage Hero Boosté */
-    .boost-hero {
-      --neon: #fbbf24;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(255, 30, 86, 0.2), rgba(22, 11, 17, 0.92) 50%, rgba(22, 163, 74, 0.2));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.9rem;
-      padding: 2.2rem 1.4rem;
-    }
-
-    .boost-hero::before {
-      content: "";
-      position: absolute;
-      top: -90px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--neon) 34%, transparent), transparent 68%);
-      pointer-events: none;
-      transition: background 0.25s ease;
-    }
-
-    .boost-hero > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .gyro-stage {
-      position: relative;
-      width: 146px;
-      height: 146px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gyro-pulse {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2px solid color-mix(in srgb, var(--neon) 65%, transparent);
-      animation: gyroWave 2.4s ease-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes gyroWave {
-      0% { transform: scale(0.92); opacity: 0.85; }
-      100% { transform: scale(1.28); opacity: 0; }
-    }
-
-    .gyro-ring {
-      position: relative;
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      padding: 4px;
-      background: conic-gradient(from 0deg, var(--neon), var(--crimson), #22c55e, var(--gold), var(--neon));
-      box-shadow: 0 0 42px color-mix(in srgb, var(--neon) 52%, transparent), 0 16px 36px rgba(0, 0, 0, 0.65);
-      transition: box-shadow 0.25s ease, transform 0.25s ease;
-    }
-
-    .gyro-ring:hover {
-      transform: scale(1.05) rotate(2deg);
-    }
-
-    .gyro-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #14080e;
-    }
-
-    .boost-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.25rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(14, 8, 12, 0.75);
-      color: var(--neon);
-      border: 1px solid color-mix(in srgb, var(--neon) 50%, transparent);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--neon) 24%, transparent);
-    }
-
-    .boost-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--neon);
-      box-shadow: 0 0 10px var(--neon);
-    }
-
-    .boost-title {
-      margin: 0;
-      font-size: clamp(1.7rem, 3.6vw, 2.45rem);
-      font-weight: 950;
-      letter-spacing: -0.03em;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-    }
-
-    .boost-title .accent-word {
-      background: linear-gradient(90deg, var(--gold), #ff4d6d, var(--gold));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .boost-sub {
-      margin: 0;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Grille Cartes Boostées */
-    .socials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.15rem;
-    }
-
-    .boost-card {
-      --accent: #fbbf24;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(160deg, rgba(48, 22, 35, 0.92), rgba(18, 10, 15, 0.97));
-      border: 1.5px solid rgba(255, 255, 255, 0.11);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.05rem;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .boost-card::after {
-      content: "";
-      position: absolute;
-      top: -45px;
-      right: -45px;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
-      pointer-events: none;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .boost-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: var(--accent);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 28px color-mix(in srgb, var(--accent) 32%, transparent);
-    }
-
-    .boost-card:hover::after {
-      transform: scale(1.25);
-    }
-
-    .boost-card > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .card-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: color-mix(in srgb, var(--accent) 18%, rgba(12, 8, 12, 0.9));
-      border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 24%, transparent);
-      flex-shrink: 0;
-    }
-
-    .card-icon svg {
-      width: 26px !important;
-      height: 26px !important;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .card-platform {
-      display: inline-block;
-      margin-top: 0.2rem;
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 850;
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    }
-
-    .card-handle {
-      padding: 0.62rem 0.8rem;
-      border-radius: 12px;
-      background: rgba(10, 7, 10, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.81rem;
-      color: var(--muted);
-      word-break: break-all;
-    }
-
-    .card-btns {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .go-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.62rem 0.95rem;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
-      color: #fff !important;
-      font-weight: 850;
-      font-size: 0.84rem;
-      text-decoration: none !important;
-      box-shadow: 0 6px 18px rgba(255, 30, 86, 0.32);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .go-btn:hover {
-      filter: brightness(1.14);
-      transform: translateY(-1px);
-    }
-
-    .copy-btn {
-      padding: 0.62rem 0.82rem;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(14, 9, 13, 0.78);
-      color: var(--ink);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
-    }
-
-    .copy-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.6rem 1rem;
-      border-radius: var(--radius-md);
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
@@ -581,9 +277,197 @@
     }
 
     .btn-small {
-      padding: 0.45rem 0.82rem;
-      font-size: 0.78rem;
-      border-radius: 10px;
+      padding: 0.44rem 0.8rem;
+      font-size: 0.76rem;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    /* Insigne Central + Bandeau Ruban */
+    .insignia-banner {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 2rem 1.5rem 1.85rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.8rem;
+    }
+
+    .ribbon-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, var(--emerald), var(--gold), var(--crimson), var(--gold), var(--emerald));
+    }
+
+    .medal-frame {
+      width: 128px;
+      height: 128px;
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+      background: linear-gradient(145deg, var(--gold), var(--crimson));
+      padding: 5px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+      transition: transform 0.2s ease;
+    }
+
+    .medal-frame:hover {
+      transform: scale(1.05);
+    }
+
+    .medal-inner {
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+      background: #14080e;
+    }
+
+    .medal-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      font-weight: 950;
+      letter-spacing: -0.025em;
+    }
+
+    .banner-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 520px;
+    }
+
+    /* Cartouches à coin biseauté */
+    .cut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .cut-badge {
+      --tone: #fbbf24;
+      position: relative;
+      background: var(--surface-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cut-badge:hover {
+      transform: translateY(-4px);
+      border-color: var(--tone);
+    }
+
+    .cut-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .cut-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--tone) 16%, rgba(10, 7, 10, 0.9));
+      border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+      color: var(--tone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cut-icon svg {
+      width: 22px !important;
+      height: 22px !important;
+    }
+
+    .cut-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .cut-platform {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--tone);
+      letter-spacing: 0.03em;
+    }
+
+    .cut-handle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-top: 0.65rem;
+      word-break: break-all;
+    }
+
+    .cut-foot {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .cut-go {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.56rem 0.85rem;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff !important;
+      font-weight: 850;
+      font-size: 0.82rem;
+      text-decoration: none !important;
+    }
+
+    .cut-go:hover {
+      filter: brightness(1.12);
+    }
+
+    .cut-copy {
+      padding: 0.56rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(12, 8, 12, 0.75);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
     }
 
     .empty-box {
@@ -592,14 +476,14 @@
       padding: 2rem 1rem;
       color: var(--muted);
       border: 1px dashed rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
+      border-radius: 14px;
       font-size: 0.9rem;
     }
 
     footer {
       margin: 0 1.25rem 1.5rem;
       padding: 1rem 1.25rem;
-      border-radius: var(--radius-lg);
+      border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--muted);
@@ -607,7 +491,7 @@
     }
 
     .footer-container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -667,25 +551,19 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card boost-hero" id="boost-hero">
-        <div class="gyro-stage">
-          <div class="gyro-pulse"></div>
-          <div class="gyro-ring">
+      <section class="insignia-banner">
+        <div class="ribbon-strip"></div>
+        <div class="medal-frame">
+          <div class="medal-inner">
             <img src="logo-jspdefrance.jpg" alt="Logo JSP de France">
           </div>
         </div>
-        <span class="boost-pill" id="boost-status">
-          <span class="boost-dot"></span>
-          <span id="boost-count">ESPACE COMMUNAUTAIRE JSP</span>
-        </span>
-        <h1 class="boost-title">Nos <span class="accent-word">réseaux sociaux</span></h1>
-        <p class="boost-sub">Rejoins la commu sur toutes nos plateformes pour rien louper des actus, annonces et échanges.</p>
+        <h1 class="banner-title">Nos <span style="color: var(--gold);">réseaux</span></h1>
+        <p class="banner-sub">Retrouve nos liens officiels pour suivre la communauté.</p>
       </section>
 
-      <section class="festive-card">
-        <div id="socials-grid" class="socials-grid">
-          <div class="empty-box">Chargement des réseaux...</div>
-        </div>
+      <section id="cut-grid" class="cut-grid">
+        <div class="empty-box">Chargement des réseaux...</div>
       </section>
     </main>
 
@@ -758,9 +636,7 @@
       }
     };
 
-    const boostHero = document.getElementById('boost-hero');
-    const boostCount = document.getElementById('boost-count');
-    const gridEl = document.getElementById('socials-grid');
+    const gridEl = document.getElementById('cut-grid');
 
     function safeUrl(raw) {
       const val = String(raw || '').trim();
@@ -782,9 +658,7 @@
       const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
       items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
 
-      boostCount.textContent = items.length === 1 ? '1 RÉSEAU EN LIGNE' : `${items.length} RÉSEAUX EN LIGNE`;
       gridEl.innerHTML = '';
-
       if (!items.length) {
         gridEl.innerHTML = '<div class="empty-box">Aucun réseau social ajouté pour le moment.</div>';
         return;
@@ -795,62 +669,58 @@
         const href = safeUrl(item.url);
 
         const card = document.createElement('article');
-        card.className = 'boost-card';
-        card.style.setProperty('--accent', preset.color);
-
-        card.addEventListener('mouseenter', () => {
-          boostHero.style.setProperty('--neon', preset.color);
-        });
+        card.className = 'cut-badge';
+        card.style.setProperty('--tone', preset.color);
 
         const head = document.createElement('div');
-        head.className = 'card-head';
+        head.className = 'cut-header';
 
         const iconBox = document.createElement('div');
-        iconBox.className = 'card-icon';
+        iconBox.className = 'cut-icon';
         iconBox.innerHTML = preset.svg;
 
-        const info = document.createElement('div');
+        const meta = document.createElement('div');
         const h2 = document.createElement('h2');
-        h2.className = 'card-title';
+        h2.className = 'cut-title';
         h2.textContent = item.title || preset.label;
 
-        const plat = document.createElement('span');
-        plat.className = 'card-platform';
+        const plat = document.createElement('div');
+        plat.className = 'cut-platform';
         plat.textContent = item.platform || preset.label;
 
-        info.append(h2, plat);
-        head.append(iconBox, info);
+        meta.append(h2, plat);
+        head.append(iconBox, meta);
 
         const handle = document.createElement('div');
-        handle.className = 'card-handle';
+        handle.className = 'cut-handle';
         handle.textContent = item.handle || href;
 
-        const btns = document.createElement('div');
-        btns.className = 'card-btns';
+        const foot = document.createElement('div');
+        foot.className = 'cut-foot';
 
-        const goBtn = document.createElement('a');
-        goBtn.className = 'go-btn';
-        goBtn.href = href;
-        goBtn.target = '_blank';
-        goBtn.rel = 'noopener noreferrer';
-        goBtn.textContent = 'Rejoindre';
+        const go = document.createElement('a');
+        go.className = 'cut-go';
+        go.href = href;
+        go.target = '_blank';
+        go.rel = 'noopener noreferrer';
+        go.textContent = 'Ouvrir';
 
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = 'Copier';
-        copyBtn.addEventListener('click', async () => {
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'cut-copy';
+        copy.textContent = 'Copier';
+        copy.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(href);
-            copyBtn.textContent = 'Copié !';
-            setTimeout(() => { copyBtn.textContent = 'Copier'; }, 1500);
+            copy.textContent = 'Copié !';
+            setTimeout(() => { copy.textContent = 'Copier'; }, 1500);
           } catch (_) {
-            copyBtn.textContent = 'Erreur';
+            copy.textContent = 'Erreur';
           }
         });
 
-        btns.append(goBtn, copyBtn);
-        card.append(head, handle, btns);
+        foot.append(go, copy);
+        card.append(head, handle, foot);
         gridEl.appendChild(card);
       });
     }, () => {

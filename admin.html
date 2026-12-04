@@ -9,21 +9,23 @@
   <script type="module" src="js/ban-guard.js"></script>
   <style>
     :root {
-      --bg: #0c1812;
-      --bg-2: #19090d;
-      --surface: rgba(24, 14, 19, 0.94);
-      --surface-2: rgba(36, 20, 27, 0.96);
-      --ink: #fff9f2;
-      --muted: #d8c3b8;
-      --line: rgba(255, 204, 102, 0.25);
+      --bg: #08120e;
+      --bg-2: #16070c;
+      --surface: rgba(21, 12, 17, 0.94);
+      --surface-2: rgba(32, 18, 25, 0.96);
+      --surface-3: rgba(14, 9, 13, 0.78);
+      --ink: #fffaf4;
+      --muted: #d6c1b7;
+      --line: rgba(251, 191, 36, 0.24);
+      --line-soft: rgba(255, 255, 255, 0.09);
       --crimson: #e11d48;
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.18);
-      --ok: #4ade80;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --emerald: #22c55e;
       --radius-lg: 18px;
       --radius-md: 12px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -35,8 +37,8 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 80% 10%, rgba(225, 29, 72, 0.24), transparent 38%),
-        radial-gradient(circle at 22% 85%, rgba(22, 101, 52, 0.34), transparent 45%),
+        radial-gradient(circle at 82% 8%, rgba(225, 29, 72, 0.22), transparent 40%),
+        radial-gradient(circle at 18% 88%, rgba(22, 101, 52, 0.3), transparent 46%),
         linear-gradient(155deg, var(--bg), var(--bg-2));
       color: var(--ink);
       font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -76,13 +78,22 @@
       text-decoration: underline;
     }
 
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.82em;
+      color: #fde68a;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
       z-index: 980;
       height: 62px;
       padding: 0 1rem;
-      background: rgba(22, 11, 16, 0.96);
+      background: rgba(18, 9, 14, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       display: flex;
@@ -263,8 +274,8 @@
 
     .container {
       width: 100%;
-      max-width: 1240px;
-      margin: 1.35rem auto 2.2rem;
+      max-width: 1320px;
+      margin: 1.35rem auto 2.4rem;
       padding: 0 1.25rem;
       flex: 1;
     }
@@ -280,9 +291,9 @@
     .ribbon-tag {
       display: inline-flex;
       align-items: center;
-      padding: 0.25rem 0.72rem;
+      padding: 0.24rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -319,6 +330,7 @@
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
+      transition: filter 0.16s ease, transform 0.14s ease;
     }
 
     .btn:hover {
@@ -329,6 +341,12 @@
       background: var(--surface-2);
       color: var(--ink);
       border-color: var(--line);
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.26);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.4);
     }
 
     .btn-small {
@@ -345,8 +363,8 @@
     }
 
     .form-group label {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.79rem;
+      font-weight: 750;
       color: var(--muted);
     }
 
@@ -363,7 +381,7 @@
       padding: 0.56rem 0.75rem;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(12, 9, 13, 0.75);
+      background: rgba(12, 9, 13, 0.78);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.85rem;
@@ -408,6 +426,8 @@
     }
 
     .adm-top {
+      position: relative;
+      overflow: hidden;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -415,25 +435,36 @@
       flex-wrap: wrap;
     }
 
+    .adm-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson), var(--gold), #16a34a);
+    }
+
     .adm-top h1 {
       margin: 0.35rem 0 0.2rem;
-      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+      letter-spacing: -0.02em;
     }
 
     .adm-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .adm-layout {
       display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
+      grid-template-columns: 255px minmax(0, 1fr);
       gap: 1.2rem;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .adm-layout {
         grid-template-columns: 1fr;
       }
@@ -443,16 +474,16 @@
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 0.65rem;
+      padding: 0.68rem;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.32rem;
       box-shadow: var(--shadow);
       position: sticky;
       top: 4.8rem;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .adm-left-menu {
         position: static;
         flex-direction: row;
@@ -474,15 +505,22 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.55rem;
       text-align: left;
       white-space: nowrap;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .adm-tab {
         width: auto;
       }
+    }
+
+    .adm-tab-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
     }
 
     .adm-tab svg {
@@ -501,6 +539,27 @@
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       border-color: var(--gold);
       color: #fff;
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .adm-tab.active .tab-badge {
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .adm-right-pane {
@@ -538,6 +597,13 @@
       align-items: start;
     }
 
+    .adm-grid-roles {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
+    }
+
     .adm-grid-access {
       display: grid;
       grid-template-columns: 360px minmax(0, 1fr);
@@ -545,7 +611,8 @@
       align-items: start;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
+      .adm-grid-roles,
       .adm-grid-access,
       .adm-grid-2 {
         grid-template-columns: 1fr;
@@ -553,8 +620,8 @@
     }
 
     .adm-box {
-      background: rgba(12, 9, 13, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(12, 9, 13, 0.58);
+      border: 1px solid var(--line-soft);
       border-radius: var(--radius-lg);
       padding: 1.1rem 1.2rem;
     }
@@ -568,6 +635,189 @@
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
+    }
+
+    /* Systeme de Roles & Permissions */
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.16);
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .role-card-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 0.72rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .role-card-item:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .role-card-item.active {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .role-card-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .role-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .role-card-name {
+      font-weight: 850;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .role-card-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .perm-toggle-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.68rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      cursor: pointer;
+    }
+
+    .perm-toggle-card:hover {
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .perm-toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .perm-toggle-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .perm-toggle-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .perm-toggle-card input {
+      width: 17px;
+      height: 17px;
+      margin: 0.12rem 0 0;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .custom-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      border: 1px solid currentColor;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .member-roles-modal {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-3);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .member-roles-modal.open {
+      display: flex;
+    }
+
+    .roles-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .role-assign-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.36rem 0.68rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .role-assign-chip.assigned {
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--ink);
+      border-color: var(--gold);
     }
 
     .icon-picker-grid {
@@ -613,7 +863,7 @@
 
     .social-adm-row {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
       padding: 0.75rem 0.9rem;
       display: flex;
@@ -650,7 +900,7 @@
 
     .member-card {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
       padding: 0.78rem 0.92rem;
       display: flex;
@@ -690,7 +940,7 @@
     .member-card-name-row {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
 
@@ -747,7 +997,7 @@
 
     .adm-item {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
       padding: 0.8rem 0.92rem;
       display: flex;
@@ -813,56 +1063,17 @@
       accent-color: var(--gold);
     }
 
-    .roles-drawer-box {
-      display: none;
-      flex-direction: column;
-      gap: 0.85rem;
-      background: rgba(12, 9, 13, 0.68);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      border-radius: var(--radius-lg);
-      padding: 1rem;
-    }
-
-    .roles-drawer-box.open {
-      display: flex;
-    }
-
-    .roles-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .role-chip-btn {
-      appearance: none;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--ink);
-      font-family: inherit;
-      font-weight: 750;
-      font-size: 0.8rem;
-      padding: 0.45rem 0.8rem;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .role-chip-btn.active {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: var(--gold);
-      color: #ffe07d;
-    }
-
     .member-toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.6rem 0.8rem;
+      padding: 0.58rem 0.78rem;
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-soft);
       border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
     }
 
     .member-toggle-row input {
@@ -875,7 +1086,7 @@
 
     .adm-note-box {
       background: rgba(12, 9, 13, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 0.65rem 0.8rem;
       font-size: 0.8rem;
@@ -906,7 +1117,7 @@
       flex-direction: column;
       gap: 0.5rem;
       background: rgba(12, 9, 13, 0.66);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 0.65rem;
     }
@@ -928,7 +1139,7 @@
       border-radius: 9px;
       font-size: 0.8rem;
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-soft);
     }
 
     .thread-msg.mine {
@@ -954,7 +1165,7 @@
 
     .adm-status-box {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-soft);
       border-left: 3px solid var(--gold);
       border-radius: 10px;
       padding: 0.8rem 0.9rem;
@@ -1010,7 +1221,7 @@
     }
 
     .footer-container {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -1073,23 +1284,23 @@
       <div class="adm-shell">
         <div id="adm-alert" class="adm-banner-alert"></div>
 
-        <!-- Cas 1 : Non connecte ou pas admin/superadmin -->
+        <!-- Cas 1 : Non connecte ou aucune permission admin -->
         <section class="festive-card adm-sec" id="adm-denied" style="display: none; text-align: center;">
           <span class="ribbon-tag">Acces restreint</span>
-          <h1>Acces admin uniquement</h1>
-          <p class="adm-sub">Connecte-toi avec un compte admin ou superadmin pour acceder au panneau.</p>
+          <h1>Acces administration uniquement</h1>
+          <p class="adm-sub">Connecte-toi avec un compte disposant des permissions staff pour acceder au panneau.</p>
           <div><a href="login.html" class="btn btn-small">Connexion</a></div>
         </section>
 
-        <!-- Cas 2 : Role admin detecte -> Sas OTP (uniquement pour admin, jamais pour superadmin) -->
+        <!-- Cas 2 : Sas OTP (uniquement pour admin sans superadmin) -->
         <section class="festive-card otp-gate-card" id="adm-otp-gate" style="display: none;">
           <div>
-            <span class="ribbon-tag ribbon-gold">role admin detecte</span>
+            <span class="ribbon-tag ribbon-gold">verification staff</span>
             <h1 style="margin: 0.45rem 0 0.25rem; font-size: 1.45rem;">Connexion Admin — Verification OTP</h1>
           </div>
 
           <div class="role-ok-banner">
-            Vous avez bien le role Admin. Pour plus de securite, veuillez rentrer le mot de passe d'acces OTP genere par le SuperAdmin.
+            Ton compte est autorise dans l'equipe. Pour plus de securite, saisis le code d'acces OTP genere par le SuperAdmin.
           </div>
 
           <form id="admin-otp-login-form">
@@ -1099,23 +1310,22 @@
             </div>
             <div class="otp-error-msg" id="admin-otp-error"></div>
             <div class="adm-btns">
-              <button type="submit" class="btn">Valider mon acces Admin</button>
+              <button type="submit" class="btn">Valider mon acces</button>
               <a href="index.html" class="btn btn-secondary btn-small">Retour accueil</a>
             </div>
           </form>
         </section>
 
-        <!-- Cas 3 : SuperAdmin direct ou Admin OTP valide -->
+        <!-- Cas 3 : Panneau d'administration -->
         <div id="adm-content" style="display: none; flex-direction: column; gap: 1.2rem;">
           <header class="festive-card adm-top">
             <div>
               <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
               <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
-              <p class="adm-sub">Gestion des acces &amp; OTP, membres, contenus, reseaux sociaux, forum staff, compte a rebours et maintenance.</p>
+              <p class="adm-sub">Gestion des rôles &amp; permissions, membres, OTP, actualités, réseaux sociaux, recrutement et maintenance.</p>
             </div>
             <div class="adm-btns">
-              <button type="button" id="adm-lock-otp-btn" class="btn btn-secondary btn-small" style="display: none;">Verrouiller OTP</button>
-              <a href="nos-reseaux.html" class="btn btn-secondary btn-small">Voir Nos Réseaux</a>
+              <a href="nos-reseaux.html" class="btn btn-secondary btn-small">Nos Réseaux</a>
               <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
               <a href="mail.html" class="btn btn-small">Messagerie</a>
               <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
@@ -1124,118 +1334,233 @@
 
           <div class="adm-layout">
             <aside class="adm-left-menu" aria-label="Sections administration">
-              <button type="button" class="adm-tab active" data-sec="acces" id="nav-btn-acces" style="display: none;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span>Acces &amp; OTP</span>
+              <button type="button" class="adm-tab" data-sec="rolesperms" id="nav-btn-rolesperms">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <span>Rôles &amp; Permissions</span>
+                </span>
+                <span class="tab-badge" id="badge-roles-count">0</span>
               </button>
-              <button type="button" class="adm-tab" data-sec="membres">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                <span>Membres &amp; Mails</span>
+
+              <button type="button" class="adm-tab" data-sec="acces" id="nav-btn-acces" style="display: none;">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>Accès &amp; OTP</span>
+                </span>
               </button>
-              <button type="button" class="adm-tab" data-sec="actus">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-                <span>Actus &amp; Propositions</span>
+
+              <button type="button" class="adm-tab" data-sec="membres" id="nav-btn-membres">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Membres &amp; Mails</span>
+                </span>
+                <span class="tab-badge" id="badge-members-count">0</span>
               </button>
-              <button type="button" class="adm-tab" data-sec="reseaux">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                <span>Réseaux sociaux</span>
+
+              <button type="button" class="adm-tab" data-sec="actus" id="nav-btn-actus">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                  <span>Actus &amp; Propositions</span>
+                </span>
+                <span class="tab-badge" id="badge-props-count">0</span>
               </button>
-              <button type="button" class="adm-tab" data-sec="mod">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-                <span>Forum &amp; Galerie</span>
+
+              <button type="button" class="adm-tab" data-sec="reseaux" id="nav-btn-reseaux">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span>Réseaux sociaux</span>
+                </span>
               </button>
-              <button type="button" class="adm-tab" data-sec="recrut">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                <span>Recrutement</span>
+
+              <button type="button" class="adm-tab" data-sec="mod" id="nav-btn-mod">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                  <span>Forum &amp; Galerie</span>
+                </span>
               </button>
-              <button type="button" class="adm-tab" data-sec="forumadmin">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Forum Admin</span>
+
+              <button type="button" class="adm-tab" data-sec="recrut" id="nav-btn-recrut">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  <span>Recrutement</span>
+                </span>
+                <span class="tab-badge" id="badge-apps-count">0</span>
               </button>
-              <button type="button" class="adm-tab" data-sec="compte">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>Compte a rebours</span>
+
+              <button type="button" class="adm-tab" data-sec="forumadmin" id="nav-btn-forumadmin">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>Forum Admin</span>
+                </span>
               </button>
+
+              <button type="button" class="adm-tab" data-sec="compte" id="nav-btn-compte">
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Compte à rebours</span>
+                </span>
+              </button>
+
               <button type="button" class="adm-tab" data-sec="maint" id="nav-btn-maint" style="display: none;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                <span>Maintenance</span>
+                <span class="adm-tab-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                  <span>Maintenance</span>
+                </span>
               </button>
             </aside>
 
             <div class="adm-right-pane">
+              <!-- SECTION ROLES & PERMISSIONS -->
+              <section class="festive-card adm-sec" id="sec-rolesperms" style="display: none;">
+                <div class="adm-sec-head">
+                  <div>
+                    <span class="ribbon-tag ribbon-gold">Gestion des grades &amp; droits</span>
+                    <h2 style="margin-top: 0.35rem;">Rôles &amp; Permissions</h2>
+                    <p class="adm-sub">Crée des rôles sur mesure, renomme-les, choisis leur couleur, configure leurs permissions et attribue-les aux membres.</p>
+                  </div>
+                </div>
+
+                <div class="adm-grid-roles">
+                  <!-- Colonne gauche : Creation + Liste des roles -->
+                  <div class="adm-box">
+                    <h3>Créer un nouveau rôle</h3>
+                    <form id="create-role-form">
+                      <div class="form-group">
+                        <label for="new-role-name">Nom du rôle</label>
+                        <input type="text" id="new-role-name" required placeholder="Ex. : Responsable Actus, Modérateur...">
+                      </div>
+                      <div class="form-group">
+                        <label>Couleur du badge</label>
+                        <div class="color-swatches" id="new-role-swatches"></div>
+                      </div>
+                      <button type="submit" class="btn btn-small" style="width: 100%;">Créer le rôle</button>
+                    </form>
+
+                    <h3 style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.08);">Rôles existants</h3>
+                    <div class="adm-list" id="custom-roles-list"></div>
+                  </div>
+
+                  <!-- Colonne droite : Edition du role selectionne (Renommer, Permissions, Attribution) -->
+                  <div class="adm-box" id="role-editor-box">
+                    <div class="adm-empty" id="role-editor-empty">
+                      Crée un rôle à gauche ou clique sur un rôle existant pour le renommer, gérer ses permissions et l'attribuer aux membres.
+                    </div>
+
+                    <div id="role-editor-content" style="display: none; flex-direction: column; gap: 1.15rem;">
+                      <div class="adm-sec-head" style="padding-bottom: 0.65rem;">
+                        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                          <span class="custom-role-pill" id="edit-role-preview">Rôle</span>
+                          <span class="adm-item-sub" id="edit-role-stats" style="margin: 0;">0 membre(s)</span>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-small" id="btn-delete-selected-role">Supprimer ce rôle</button>
+                      </div>
+
+                      <!-- Renommer + Couleur -->
+                      <div class="adm-grid-2">
+                        <div class="form-group" style="margin-bottom: 0;">
+                          <label for="edit-role-name">Renommer le rôle</label>
+                          <div style="display: flex; gap: 0.45rem;">
+                            <input type="text" id="edit-role-name" placeholder="Nom du rôle">
+                            <button type="button" class="btn btn-small" id="btn-save-role-meta">Enregistrer</button>
+                          </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                          <label>Couleur du rôle</label>
+                          <div class="color-swatches" id="edit-role-swatches"></div>
+                        </div>
+                      </div>
+
+                      <!-- Permissions du role -->
+                      <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
+                          <h3 style="margin: 0;">Permissions accordées à ce rôle</h3>
+                          <div class="adm-btns">
+                            <button type="button" class="btn btn-secondary btn-small" id="btn-perm-all">Tout activer</button>
+                            <button type="button" class="btn btn-secondary btn-small" id="btn-perm-none">Tout retirer</button>
+                          </div>
+                        </div>
+                        <div class="perm-grid" id="role-permissions-grid"></div>
+                      </div>
+
+                      <!-- Attribution aux membres -->
+                      <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.65rem; flex-wrap: wrap;">
+                          <h3 style="margin: 0;">Membres ayant ce rôle</h3>
+                          <input type="search" id="role-member-filter" placeholder="Rechercher un membre..." style="max-width: 240px;">
+                        </div>
+                        <div class="adm-list" id="role-members-assign-list" style="max-height: 290px; overflow-y: auto;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
               <!-- Gestion des Acces & OTP (SuperAdmin) -->
               <section class="festive-card adm-sec" id="sec-acces" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
                     <span class="ribbon-tag ribbon-pine">SuperAdmin</span>
-                    <h2 style="margin-top: 0.35rem;">Gestion des acces &amp; mots de passe OTP</h2>
-                    <p class="adm-sub">Visualise les membres proprement, ajuste leurs roles et genere un mot de passe OTP a usage unique en 1 clic.</p>
+                    <h2 style="margin-top: 0.35rem;">Gestion des accès &amp; mots de passe OTP</h2>
+                    <p class="adm-sub">Visualise les membres proprement, ajuste leurs grades et génère un mot de passe OTP à usage unique en 1 clic.</p>
                   </div>
                 </div>
 
                 <div class="adm-grid-access">
                   <div class="adm-box">
-                    <h3>Generer un OTP d'acces</h3>
+                    <h3>Générer un OTP d'accès</h3>
                     <form id="otp-create-form">
                       <div class="form-group">
-                        <label for="otp-target-login">Membre / Identifiant concerne</label>
+                        <label for="otp-target-login">Membre / Identifiant concerné</label>
                         <input type="text" id="otp-target-login" required placeholder="Ex. : leo ou pseudo">
                       </div>
                       <div class="form-group">
                         <label for="otp-target-uid">UID Firebase (optionnel)</label>
                         <input type="text" id="otp-target-uid" placeholder="Rempli auto si tu cliques sur un membre">
                       </div>
-                      <button type="submit" class="btn btn-small">Generer le code OTP</button>
+                      <button type="submit" class="btn btn-small">Générer le code OTP</button>
                     </form>
 
                     <div class="adm-status-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
 
-                    <h3 style="margin-top: 1.15rem;">Codes OTP generes</h3>
+                    <h3 style="margin-top: 1.15rem;">Codes OTP générés</h3>
                     <div class="adm-list" id="otp-list"></div>
                   </div>
 
                   <div class="adm-box">
                     <div class="adm-sec-head" style="margin-bottom: 0.75rem; padding-bottom: 0.55rem;">
-                      <h3 style="margin: 0;">Membres &amp; niveaux d'acces</h3>
-                      <input type="search" id="access-member-search" placeholder="Filtrer un membre ou role..." style="max-width: 240px;">
+                      <h3 style="margin: 0;">Membres &amp; niveaux d'accès</h3>
+                      <input type="search" id="access-member-search" placeholder="Filtrer un membre ou rôle..." style="max-width: 240px;">
                     </div>
                     <div class="adm-list" id="access-members-list"></div>
                   </div>
                 </div>
               </section>
 
+              <!-- Membres & Mails -->
               <section class="festive-card adm-sec" id="sec-membres" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
                     <h2>Membres &amp; adresses mail admin</h2>
-                    <p class="adm-sub">Gere les comptes, les roles et les adresses de l'equipe.</p>
+                    <p class="adm-sub">Gère les comptes, attribue leurs rôles personnalisés, modère et gère les adresses mail de l'équipe.</p>
                   </div>
-                  <button type="button" id="btn-voir-roles" class="btn btn-small">Voir les roles</button>
-                </div>
-
-                <div id="roles-simple-box" class="roles-drawer-box">
-                  <strong>Choisis un role :</strong>
-                  <div class="roles-chips" id="roles-btn-list"></div>
-                  <div id="role-people-box" style="display: none; flex-direction: column; gap: 0.6rem;">
-                    <strong id="role-people-title">Attribuer le role a :</strong>
-                    <div class="adm-list" id="role-people-list"></div>
-                  </div>
+                  <button type="button" id="btn-jump-roles" class="btn btn-small">Gérer les rôles</button>
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-box">
-                    <h3>Creer une adresse mail admin</h3>
+                    <h3>Créer une adresse mail admin</h3>
                     <form id="mail-form">
                       <div class="form-group">
                         <label for="mail-addr">Adresse ou pseudo mail</label>
                         <input type="text" id="mail-addr" required placeholder="Ex. : leo ou leo@vos-jsp.com">
                       </div>
                       <div class="form-group">
-                        <label for="mail-holder">Nom affiche</label>
+                        <label for="mail-holder">Nom affiché</label>
                         <input type="text" id="mail-holder" required placeholder="Ex. : [ ADMIN ] Leo">
                       </div>
                       <div class="form-group">
-                        <label for="mail-uid">UID lie (optionnel)</label>
+                        <label for="mail-uid">UID lié (optionnel)</label>
                         <input type="text" id="mail-uid" placeholder="UID Firebase">
                       </div>
                       <button type="submit" class="btn btn-small">Ajouter</button>
@@ -1246,31 +1571,32 @@
                   <div class="adm-box">
                     <h3>Liste des membres</h3>
                     <div class="form-group">
-                      <input type="search" id="user-search" placeholder="Chercher un membre...">
+                      <input type="search" id="user-search" placeholder="Chercher un membre par pseudo, email, rôle ou IP...">
                     </div>
                     <div class="adm-list" id="users-list"></div>
                   </div>
                 </div>
               </section>
 
+              <!-- Actus & Propositions -->
               <section class="festive-card adm-sec" id="sec-actus" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
-                    <h2>Actualites &amp; Propositions</h2>
-                    <p class="adm-sub">Publie une actualite ou valide les propositions envoyees par les membres.</p>
+                    <h2>Actualités &amp; Propositions</h2>
+                    <p class="adm-sub">Publie une actualité ou valide les propositions envoyées par les membres.</p>
                   </div>
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-box">
-                    <h3>Nouvelle actualite</h3>
+                    <h3>Nouvelle actualité</h3>
                     <form id="actu-form">
                       <div class="form-group">
                         <label for="actu-title">Titre</label>
                         <input type="text" id="actu-title" required>
                       </div>
                       <div class="form-group">
-                        <label for="actu-cat">Categorie</label>
+                        <label for="actu-cat">Catégorie</label>
                         <select id="actu-cat">
                           <option value="Cursus JSP">Cursus JSP</option>
                           <option value="Secourisme">Secourisme</option>
@@ -1279,7 +1605,7 @@
                         </select>
                       </div>
                       <div class="form-group">
-                        <label for="actu-summary">Resume</label>
+                        <label for="actu-summary">Résumé</label>
                         <textarea id="actu-summary" rows="2" required></textarea>
                       </div>
                       <div class="form-group">
@@ -1299,7 +1625,7 @@
                 </div>
               </section>
 
-              <!-- Reseaux sociaux avec logos predefinis -->
+              <!-- Reseaux sociaux -->
               <section class="festive-card adm-sec" id="sec-reseaux" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
@@ -1345,11 +1671,12 @@
                 </div>
               </section>
 
+              <!-- Moderation Forum & Galerie -->
               <section class="festive-card adm-sec" id="sec-mod" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
                     <h2>Forum &amp; Galerie</h2>
-                    <p class="adm-sub">Modere et supprime les publications inappropriees.</p>
+                    <p class="adm-sub">Modère et supprime les publications inappropriées.</p>
                   </div>
                 </div>
 
@@ -1365,21 +1692,22 @@
                 </div>
               </section>
 
+              <!-- Recrutement -->
               <section class="festive-card adm-sec" id="sec-recrut" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
                     <h2>Recrutement &amp; Candidatures</h2>
-                    <p class="adm-sub">Ajoute un poste, ferme un poste quand il est complet et gere les candidatures.</p>
+                    <p class="adm-sub">Ajoute un poste à pourvoir, ferme un poste quand il est complet et gère les candidatures.</p>
                   </div>
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-box">
-                    <h3>Ajouter un poste</h3>
+                    <h3>Ajouter un poste de recrutement</h3>
                     <form id="role-form">
                       <div class="form-group">
                         <label for="role-title">Titre du poste</label>
-                        <input type="text" id="role-title" required placeholder="Ex. : Moderateur">
+                        <input type="text" id="role-title" required placeholder="Ex. : Modérateur">
                       </div>
                       <div class="form-group">
                         <label for="role-desc">Description</label>
@@ -1391,18 +1719,19 @@
                   </div>
 
                   <div class="adm-box">
-                    <h3>Candidatures recues</h3>
+                    <h3>Candidatures reçues</h3>
                     <div class="adm-list" id="apps-list"></div>
                   </div>
                 </div>
               </section>
 
+              <!-- Forum Admin -->
               <section class="festive-card adm-sec" id="sec-forumadmin" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
-                    <span class="ribbon-tag ribbon-gold">Espace prive staff</span>
-                    <h2 style="margin-top: 0.35rem;">Forum special Admin</h2>
-                    <p class="adm-sub">Fils de discussion prives entre admins &amp; superadmins, epinglage, statuts et bloc-notes equipe.</p>
+                    <span class="ribbon-tag ribbon-gold">Espace privé staff</span>
+                    <h2 style="margin-top: 0.35rem;">Forum spécial Admin</h2>
+                    <p class="adm-sub">Fils de discussion privés entre membres du staff, épinglage, statuts et bloc-notes équipe.</p>
                   </div>
                 </div>
 
@@ -1415,7 +1744,7 @@
                         <input type="text" id="af-title" required placeholder="Ex. : Organisation maj / Blocage page">
                       </div>
                       <div class="form-group">
-                        <label for="af-channel">Canal / Categorie</label>
+                        <label for="af-channel">Canal / Catégorie</label>
                         <select id="af-channel">
                           <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
                           <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
@@ -1424,7 +1753,7 @@
                         </select>
                       </div>
                       <div class="form-group">
-                        <label for="af-priority">Priorite / Statut</label>
+                        <label for="af-priority">Priorité / Statut</label>
                         <select id="af-priority">
                           <option value="En cours">En cours</option>
                           <option value="Urgent">Urgent</option>
@@ -1433,7 +1762,7 @@
                       </div>
                       <div class="form-group">
                         <label for="af-body">Message d'ouverture</label>
-                        <textarea id="af-body" rows="4" required placeholder="Detaille le sujet pour l'equipe..."></textarea>
+                        <textarea id="af-body" rows="4" required placeholder="Détaille le sujet pour l'équipe..."></textarea>
                       </div>
                       <button type="submit" class="btn btn-small">Publier le fil</button>
                     </form>
@@ -1441,7 +1770,7 @@
                     <div style="margin-top: 1.15rem; padding-top: 0.95rem; border-top: 1px solid rgba(255,255,255,0.08);">
                       <h3>Bloc-notes rapide staff</h3>
                       <div class="form-group">
-                        <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagees entre admins..."></textarea>
+                        <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagées entre admins..."></textarea>
                       </div>
                       <button type="button" class="btn btn-secondary btn-small" id="btn-save-admin-notes">Enregistrer les notes</button>
                     </div>
@@ -1463,75 +1792,77 @@
                 </div>
               </section>
 
+              <!-- Compte a rebours -->
               <section class="festive-card adm-sec" id="sec-compte" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
-                    <h2>Compte a rebours d'ouverture</h2>
-                    <p class="adm-sub">Lance, retarde ou stoppe le compte a rebours affiche sur l'accueil.</p>
+                    <h2>Compte à rebours d'ouverture</h2>
+                    <p class="adm-sub">Lance, retarde ou stoppe le compte à rebours affiché sur l'accueil.</p>
                   </div>
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-box">
-                    <h3>Parametres &amp; message</h3>
+                    <h3>Paramètres &amp; message</h3>
                     <div class="form-group">
                       <label for="cd-admin-datetime">Date et heure d'ouverture cible</label>
                       <input type="datetime-local" id="cd-admin-datetime">
                     </div>
                     <div class="form-group">
                       <label for="cd-admin-message">Message d'annonce (optionnel)</label>
-                      <textarea id="cd-admin-message" rows="3" placeholder="Ex. : Ouverture reportee a 19h."></textarea>
+                      <textarea id="cd-admin-message" rows="3" placeholder="Ex. : Ouverture reportée à 19h."></textarea>
                     </div>
                     <div class="adm-btns">
-                      <button type="button" class="btn btn-small" id="cd-btn-start">Lancer / Mettre a jour</button>
+                      <button type="button" class="btn btn-small" id="cd-btn-start">Lancer / Mettre à jour</button>
                       <button type="button" class="btn btn-secondary btn-small" id="cd-btn-delay">Retarder</button>
                       <button type="button" class="btn btn-secondary btn-small" id="cd-btn-stop">Stopper</button>
                     </div>
                   </div>
 
                   <div class="adm-box">
-                    <h3>Etat actuel sur l'accueil</h3>
+                    <h3>État actuel sur l'accueil</h3>
                     <div class="adm-status-box" id="cd-admin-current">Chargement...</div>
                   </div>
                 </div>
               </section>
 
+              <!-- Maintenance -->
               <section class="festive-card adm-sec" id="sec-maint" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
-                    <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
-                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale)</h2>
-                    <p class="adm-sub">Active ou desactive la maintenance sur tout le site ou sur des pages choisies.</p>
+                    <span class="ribbon-tag ribbon-pine">Maintenance</span>
+                    <h2 style="margin-top: 0.35rem;">Maintenance ciblée (par page ou globale)</h2>
+                    <p class="adm-sub">Active ou désactive la maintenance sur tout le site ou sur des pages choisies.</p>
                   </div>
                 </div>
 
                 <div class="adm-box" style="max-width: 680px;">
-                  <h3>Etat de la maintenance</h3>
+                  <h3>État de la maintenance</h3>
                   <div class="form-group">
-                    <label for="mnt-scope">Portee du blocage</label>
+                    <label for="mnt-scope">Portée du blocage</label>
                     <select id="mnt-scope">
-                      <option value="pages">Pages selectionnees uniquement</option>
+                      <option value="pages">Pages sélectionnées uniquement</option>
                       <option value="all">Tout le site (globale)</option>
                     </select>
                   </div>
 
                   <div class="form-group" id="mnt-pages-group">
-                    <label>Pages a mettre en maintenance</label>
+                    <label>Pages à mettre en maintenance</label>
                     <div class="pages-pick-grid" id="mnt-pages-list"></div>
                     <div class="adm-btns" style="margin-top: 0.5rem;">
-                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
-                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
+                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout décocher</button>
+                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochées</button>
                     </div>
                   </div>
 
                   <div class="form-group">
-                    <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
+                    <label for="mnt-admin-msg">Message affiché sur la page / maintenance</label>
                     <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
                   </div>
 
                   <div class="adm-btns">
                     <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
-                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Désactiver la maintenance</button>
                   </div>
                   <div class="adm-status-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
                 </div>
@@ -1544,10 +1875,10 @@
 
     <footer>
       <div class="footer-container">
-        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire indépendant.</div>
         <div class="footer-links">
-          <a href="mentions-legales.html">Mentions legales</a>
-          <a href="confidentialite.html">Confidentialite</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
           <a href="a-propos.html">Contact</a>
         </div>
       </div>
@@ -1558,8 +1889,34 @@
     import { auth, db } from './js/firebase-config.js';
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, serverTimestamp
+      collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, serverTimestamp, arrayUnion, arrayRemove
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ROLE_COLORS = [
+      '#fbbf24', // Or JSP
+      '#e11d48', // Rouge JSP
+      '#22c55e', // Vert Emeraude
+      '#3b82f6', // Bleu
+      '#a855f7', // Violet
+      '#06b6d4', // Cyan
+      '#f97316', // Orange
+      '#ec4899', // Rose
+      '#e5e7eb'  // Argent
+    ];
+
+    const PERMISSION_DEFS = [
+      { key: 'admin.panel', label: 'Accès panneau Admin', desc: 'Permet d\'ouvrir la page admin.html (avec code OTP).' },
+      { key: 'roles.manage', label: 'Gérer les rôles & permissions', desc: 'Créer, renommer, supprimer des rôles et modifier leurs droits.' },
+      { key: 'members.manage', label: 'Gérer membres & bans', desc: 'Attribuer des rôles aux membres, bannir ou débannir.' },
+      { key: 'mails.manage', label: 'Gérer les mails admin', desc: 'Créer ou supprimer des adresses @vos-jsp.com.' },
+      { key: 'actus.manage', label: 'Actualités & propositions', desc: 'Publier des actus et valider/refuser les propositions.' },
+      { key: 'socials.manage', label: 'Réseaux sociaux', desc: 'Ajouter ou supprimer des liens sur nos-reseaux.html.' },
+      { key: 'mod.manage', label: 'Modérer Forum & Galerie', desc: 'Supprimer des sujets du forum ou des photos.' },
+      { key: 'recrut.manage', label: 'Recrutement & candidatures', desc: 'Ouvrir/fermer des postes et répondre aux candidats.' },
+      { key: 'forumadmin.access', label: 'Forum privé Admin', desc: 'Lire, poster et épingler dans l\'espace privé du staff.' },
+      { key: 'countdown.manage', label: 'Compte à rebours', desc: 'Lancer, retarder ou stopper le compteur de l\'accueil.' },
+      { key: 'maint.manage', label: 'Maintenance du site', desc: 'Activer ou désactiver la maintenance globale ou par page.' }
+    ];
 
     const SOCIAL_PRESETS = {
       discord: {
@@ -1620,15 +1977,13 @@
     const adminOtpLoginForm = document.getElementById('admin-otp-login-form');
     const adminOtpInput = document.getElementById('admin-otp-input');
     const adminOtpError = document.getElementById('admin-otp-error');
-    const lockOtpBtn = document.getElementById('adm-lock-otp-btn');
 
     const contentEl = document.getElementById('adm-content');
     const roleBadge = document.getElementById('adm-role-badge');
 
     const navBtns = Array.from(document.querySelectorAll('.adm-tab'));
-    const navBtnAcces = document.getElementById('nav-btn-acces');
-    const navBtnMaint = document.getElementById('nav-btn-maint');
     const secs = {
+      rolesperms: document.getElementById('sec-rolesperms'),
       acces: document.getElementById('sec-acces'),
       membres: document.getElementById('sec-membres'),
       actus: document.getElementById('sec-actus'),
@@ -1639,6 +1994,31 @@
       compte: document.getElementById('sec-compte'),
       maint: document.getElementById('sec-maint')
     };
+
+    const TAB_PERM_MAP = {
+      rolesperms: 'roles.manage',
+      acces: 'superadmin_only',
+      membres: 'members.manage',
+      actus: 'actus.manage',
+      reseaux: 'socials.manage',
+      mod: 'mod.manage',
+      recrut: 'recrut.manage',
+      forumadmin: 'forumadmin.access',
+      compte: 'countdown.manage',
+      maint: 'maint.manage'
+    };
+
+    const newRoleSwatchesEl = document.getElementById('new-role-swatches');
+    const customRolesListEl = document.getElementById('custom-roles-list');
+    const roleEditorEmptyEl = document.getElementById('role-editor-empty');
+    const roleEditorContentEl = document.getElementById('role-editor-content');
+    const editRolePreviewEl = document.getElementById('edit-role-preview');
+    const editRoleStatsEl = document.getElementById('edit-role-stats');
+    const editRoleNameInput = document.getElementById('edit-role-name');
+    const editRoleSwatchesEl = document.getElementById('edit-role-swatches');
+    const rolePermissionsGridEl = document.getElementById('role-permissions-grid');
+    const roleMemberFilterEl = document.getElementById('role-member-filter');
+    const roleMembersAssignListEl = document.getElementById('role-members-assign-list');
 
     const accessMembersListEl = document.getElementById('access-members-list');
     const accessMemberSearchEl = document.getElementById('access-member-search');
@@ -1654,12 +2034,6 @@
     const socialUrlEl = document.getElementById('social-url');
     const socialOrderEl = document.getElementById('social-order');
     const socialsAdminListEl = document.getElementById('socials-admin-list');
-
-    const rolesSimpleBox = document.getElementById('roles-simple-box');
-    const rolesBtnList = document.getElementById('roles-btn-list');
-    const rolePeopleBox = document.getElementById('role-people-box');
-    const rolePeopleTitle = document.getElementById('role-people-title');
-    const rolePeopleList = document.getElementById('role-people-list');
 
     const cdDatetimeInput = document.getElementById('cd-admin-datetime');
     const cdMessageInput = document.getElementById('cd-admin-message');
@@ -1677,44 +2051,43 @@
 
     const SITE_PAGES = [
       { file: 'index.html', label: 'Accueil & Avent' },
-      { file: 'actus.html', label: 'Actualites' },
+      { file: 'actus.html', label: 'Actualités' },
       { file: 'ressources.html', label: 'Ressources' },
       { file: 'galerie.html', label: 'Galerie' },
       { file: 'forum.html', label: 'Forum' },
-      { file: 'proposer.html', label: 'Proposer une idee' },
+      { file: 'proposer.html', label: 'Proposer une idée' },
       { file: 'recrutement.html', label: 'Recrutement' },
       { file: 'nos-reseaux.html', label: 'Nos réseaux' },
-      { file: 'a-propos.html', label: 'A propos' },
+      { file: 'a-propos.html', label: 'À propos' },
       { file: 'profil.html', label: 'Profil' },
       { file: 'login.html', label: 'Connexion' }
     ];
 
-    const DEFAULT_ROLES = [
-      'Moderateur / Moderatrice',
-      'Redacteur / Redactrice Actus',
-      'Redacteur Fiches & Cours JSP',
-      'Animateur / Staff Discord'
-    ];
-
     let currentUser = null;
-    let isAdminUser = false;
+    let currentUserDoc = {};
+    let isBaseAdmin = false;
     let isSuperAdmin = false;
     let otpVerified = false;
     let adminLabel = 'Admin';
     let authSub = null;
+    let rolesBootstrapSub = null;
     let dataSubs = [];
     let chatSubs = {};
     let adminThreadSubs = {};
     let openAppChats = new Set();
     let openAdminThreads = new Set();
+    let openMemberRoleDrawers = new Set();
     let appMessagesMap = {};
     let adminThreadRepliesMap = {};
-    let activeRole = null;
+
+    let selectedNewRoleColor = ROLE_COLORS[0];
+    let selectedEditRoleId = null;
     let selectedSocialIconKey = 'discord';
     let selectedMaintPages = new Set();
     let currentMaintScope = 'pages';
     let currentMaintEnabled = false;
 
+    let customRoles = [];
     let users = [], mails = [], props = [], actus = [], socials = [], forum = [], galerie = [], roles = [], apps = [], otps = [], adminThreads = [];
 
     function getOtpSessionKey(uid) {
@@ -1740,6 +2113,366 @@
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
 
+    function getUserAssignedRoleDocs(userObj) {
+      const ids = Array.isArray(userObj.customRoleIds) ? userObj.customRoleIds : [];
+      const legacyNames = Array.isArray(userObj.staffRoles) ? userObj.staffRoles : [];
+      return customRoles.filter((r) => ids.includes(r.id) || legacyNames.includes(r.name));
+    }
+
+    function getEffectivePermissions() {
+      if (isSuperAdmin || isBaseAdmin) {
+        return new Set(PERMISSION_DEFS.map((p) => p.key));
+      }
+      const perms = new Set();
+      const assigned = getUserAssignedRoleDocs(currentUserDoc);
+      assigned.forEach((r) => {
+        if (r && r.permissions && typeof r.permissions === 'object') {
+          Object.entries(r.permissions).forEach(([k, v]) => {
+            if (v === true) perms.add(k);
+          });
+        }
+      });
+      return perms;
+    }
+
+    function hasPermission(permKey) {
+      if (isSuperAdmin) return true;
+      if (permKey === 'superadmin_only') return false;
+      if (isBaseAdmin) return true;
+      return getEffectivePermissions().has(permKey);
+    }
+
+    function canAccessAdminGate() {
+      if (!currentUser) return false;
+      if (isSuperAdmin || isBaseAdmin) return true;
+      return hasPermission('admin.panel');
+    }
+
+    function canEnterAdminPanel() {
+      if (!canAccessAdminGate()) return false;
+      if (isSuperAdmin) return true;
+      return otpVerified;
+    }
+
+    function updateNavBadges() {
+      const rCount = document.getElementById('badge-roles-count');
+      const mCount = document.getElementById('badge-members-count');
+      const pCount = document.getElementById('badge-props-count');
+      const aCount = document.getElementById('badge-apps-count');
+      if (rCount) rCount.textContent = String(customRoles.length);
+      if (mCount) mCount.textContent = String(users.length);
+      if (pCount) pCount.textContent = String(props.length);
+      if (aCount) aCount.textContent = String(apps.length);
+    }
+
+    function activateTab(key) {
+      const visibleTabs = navBtns.filter((b) => b.style.display !== 'none');
+      const targetBtn = visibleTabs.find((b) => b.dataset.sec === key) || visibleTabs[0];
+      const chosenKey = targetBtn ? targetBtn.dataset.sec : 'rolesperms';
+
+      navBtns.forEach((b) => b.classList.toggle('active', b.dataset.sec === chosenKey));
+      Object.entries(secs).forEach(([k, el]) => {
+        el.style.display = k === chosenKey ? 'flex' : 'none';
+      });
+    }
+
+    function syncAdminViewState() {
+      if (!canAccessAdminGate()) {
+        deniedEl.style.display = 'flex';
+        otpGateEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      deniedEl.style.display = 'none';
+      if (isSuperAdmin) {
+        roleBadge.textContent = 'superadmin';
+      } else if (isBaseAdmin) {
+        roleBadge.textContent = 'admin';
+      } else {
+        const myCustom = getUserAssignedRoleDocs(currentUserDoc);
+        roleBadge.textContent = myCustom.length ? myCustom[0].name : 'staff';
+      }
+
+      if (!isSuperAdmin && !otpVerified) {
+        otpGateEl.style.display = 'flex';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      otpGateEl.style.display = 'none';
+      contentEl.style.display = 'flex';
+
+      navBtns.forEach((btn) => {
+        const secKey = btn.dataset.sec;
+        const reqPerm = TAB_PERM_MAP[secKey];
+        const allowed = hasPermission(reqPerm);
+        btn.style.display = allowed ? 'inline-flex' : 'none';
+      });
+
+      const activeBtn = navBtns.find((b) => b.classList.contains('active') && b.style.display !== 'none');
+      if (activeBtn) {
+        activateTab(activeBtn.dataset.sec);
+      } else {
+        activateTab(isSuperAdmin ? 'rolesperms' : 'membres');
+      }
+    }
+
+    /* ==================== GESTION DES ROLES & PERMISSIONS ==================== */
+    function renderColorSwatches(containerEl, activeColor, onSelect) {
+      if (!containerEl) return;
+      containerEl.innerHTML = '';
+      ROLE_COLORS.forEach((hex) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `swatch-btn ${activeColor === hex ? 'active' : ''}`;
+        btn.style.background = hex;
+        btn.title = hex;
+        btn.addEventListener('click', () => onSelect(hex));
+        containerEl.appendChild(btn);
+      });
+    }
+
+    function renderNewRoleSwatches() {
+      renderColorSwatches(newRoleSwatchesEl, selectedNewRoleColor, (hex) => {
+        selectedNewRoleColor = hex;
+        renderNewRoleSwatches();
+      });
+    }
+
+    document.getElementById('create-role-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!hasPermission('roles.manage')) return;
+      const nameInput = document.getElementById('new-role-name');
+      const name = (nameInput.value || '').trim();
+      if (!name) return;
+
+      const defaultPerms = {};
+      PERMISSION_DEFS.forEach((p) => { defaultPerms[p.key] = false; });
+
+      const ref = await addDoc(collection(db, 'staff_roles'), {
+        name,
+        color: selectedNewRoleColor,
+        permissions: defaultPerms,
+        createdBy: currentUser.uid,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      nameInput.value = '';
+      selectedEditRoleId = ref.id;
+      notify(`Rôle « ${name} » créé. Configure maintenant ses permissions et attribue-le !`);
+    });
+
+    function renderCustomRolesList() {
+      if (!customRolesListEl) return;
+      const sorted = [...customRoles].sort((a, b) => (Number(a.createdAtMs) || 0) - (Number(b.createdAtMs) || 0));
+      customRolesListEl.innerHTML = '';
+
+      if (!sorted.length) {
+        customRolesListEl.innerHTML = '<div class="adm-empty">Aucun rôle créé pour le moment.</div>';
+        renderRoleEditor();
+        return;
+      }
+
+      if (!selectedEditRoleId || !sorted.some((r) => r.id === selectedEditRoleId)) {
+        selectedEditRoleId = sorted[0].id;
+      }
+
+      sorted.forEach((r) => {
+        const membersCount = users.filter((u) => {
+          const ids = Array.isArray(u.customRoleIds) ? u.customRoleIds : [];
+          return ids.includes(r.id);
+        }).length;
+
+        const item = document.createElement('div');
+        item.className = `role-card-item ${selectedEditRoleId === r.id ? 'active' : ''}`;
+        item.addEventListener('click', () => {
+          selectedEditRoleId = r.id;
+          renderCustomRolesList();
+          renderRoleEditor();
+        });
+
+        const left = document.createElement('div');
+        left.className = 'role-card-left';
+
+        const dot = document.createElement('span');
+        dot.className = 'role-dot';
+        dot.style.background = r.color || '#fbbf24';
+
+        const name = document.createElement('span');
+        name.className = 'role-card-name';
+        name.textContent = r.name || 'Rôle';
+
+        left.append(dot, name);
+
+        const count = document.createElement('span');
+        count.className = 'role-card-count';
+        count.textContent = `${membersCount} membre(s)`;
+
+        item.append(left, count);
+        customRolesListEl.appendChild(item);
+      });
+
+      renderRoleEditor();
+    }
+
+    function renderRoleEditor() {
+      const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+      if (!roleObj) {
+        roleEditorEmptyEl.style.display = 'block';
+        roleEditorContentEl.style.display = 'none';
+        return;
+      }
+
+      roleEditorEmptyEl.style.display = 'none';
+      roleEditorContentEl.style.display = 'flex';
+
+      const color = roleObj.color || '#fbbf24';
+      editRolePreviewEl.textContent = roleObj.name || 'Rôle';
+      editRolePreviewEl.style.color = color;
+      editRolePreviewEl.style.borderColor = color;
+
+      if (document.activeElement !== editRoleNameInput) {
+        editRoleNameInput.value = roleObj.name || '';
+      }
+
+      renderColorSwatches(editRoleSwatchesEl, color, async (newHex) => {
+        await updateDoc(doc(db, 'staff_roles', roleObj.id), { color: newHex });
+        notify('Couleur du rôle mise à jour.');
+      });
+
+      const perms = (roleObj.permissions && typeof roleObj.permissions === 'object') ? roleObj.permissions : {};
+      const activePermCount = PERMISSION_DEFS.filter((p) => perms[p.key] === true).length;
+      const assignedUsers = users.filter((u) => Array.isArray(u.customRoleIds) && u.customRoleIds.includes(roleObj.id));
+      editRoleStatsEl.textContent = `${assignedUsers.length} membre(s) • ${activePermCount}/${PERMISSION_DEFS.length} permission(s)`;
+
+      rolePermissionsGridEl.innerHTML = '';
+      PERMISSION_DEFS.forEach((pDef) => {
+        const card = document.createElement('label');
+        card.className = 'perm-toggle-card';
+
+        const info = document.createElement('div');
+        info.className = 'perm-toggle-info';
+
+        const title = document.createElement('span');
+        title.className = 'perm-toggle-title';
+        title.textContent = pDef.label;
+
+        const desc = document.createElement('span');
+        desc.className = 'perm-toggle-desc';
+        desc.textContent = pDef.desc;
+
+        info.append(title, desc);
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = perms[pDef.key] === true;
+        chk.addEventListener('change', async () => {
+          const nextPerms = { ...perms, [pDef.key]: chk.checked };
+          await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: nextPerms });
+        });
+
+        card.append(info, chk);
+        rolePermissionsGridEl.appendChild(card);
+      });
+
+      renderRoleMembersAssign(roleObj);
+    }
+
+    function renderRoleMembersAssign(roleObj) {
+      if (!roleMembersAssignListEl || !roleObj) return;
+      const q = (roleMemberFilterEl ? roleMemberFilterEl.value : '').trim().toLowerCase();
+      const filtered = users.filter((u) => {
+        if (!q) return true;
+        return `${u.pseudo || ''} ${u.email || ''} ${u.id || ''}`.toLowerCase().includes(q);
+      });
+
+      roleMembersAssignListEl.innerHTML = '';
+      if (!filtered.length) {
+        roleMembersAssignListEl.innerHTML = '<div class="adm-empty">Aucun membre trouvé.</div>';
+        return;
+      }
+
+      filtered.forEach((u) => {
+        const currentIds = Array.isArray(u.customRoleIds) ? u.customRoleIds : [];
+        const hasRole = currentIds.includes(roleObj.id);
+
+        const row = document.createElement('label');
+        row.className = 'member-toggle-row';
+
+        const left = document.createElement('div');
+        left.innerHTML = `<span>${u.pseudo || 'Membre'}</span> <span style="color:var(--muted);font-size:0.74rem;font-weight:500;">(${u.email || u.id})</span>`;
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = hasRole;
+        chk.addEventListener('change', async () => {
+          await updateDoc(doc(db, 'users', u.id), {
+            customRoleIds: chk.checked ? arrayUnion(roleObj.id) : arrayRemove(roleObj.id)
+          });
+          notify(chk.checked
+            ? `Rôle « ${roleObj.name} » attribué à ${u.pseudo || 'ce membre'}.`
+            : `Rôle « ${roleObj.name} » retiré à ${u.pseudo || 'ce membre'}.`
+          );
+        });
+
+        row.append(left, chk);
+        roleMembersAssignListEl.appendChild(row);
+      });
+    }
+
+    if (roleMemberFilterEl) {
+      roleMemberFilterEl.addEventListener('input', () => {
+        const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+        if (roleObj) renderRoleMembersAssign(roleObj);
+      });
+    }
+
+    document.getElementById('btn-save-role-meta').addEventListener('click', async () => {
+      const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+      if (!roleObj) return;
+      const nextName = (editRoleNameInput.value || '').trim();
+      if (!nextName) return;
+      await updateDoc(doc(db, 'staff_roles', roleObj.id), { name: nextName });
+      notify(`Rôle renommé en « ${nextName} ».`);
+    });
+
+    document.getElementById('btn-perm-all').addEventListener('click', async () => {
+      const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+      if (!roleObj) return;
+      const allTrue = {};
+      PERMISSION_DEFS.forEach((p) => { allTrue[p.key] = true; });
+      await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: allTrue });
+      notify(`Toutes les permissions activées pour « ${roleObj.name} ».`);
+    });
+
+    document.getElementById('btn-perm-none').addEventListener('click', async () => {
+      const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+      if (!roleObj) return;
+      const allFalse = {};
+      PERMISSION_DEFS.forEach((p) => { allFalse[p.key] = false; });
+      await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: allFalse });
+      notify(`Toutes les permissions retirées pour « ${roleObj.name} ».`);
+    });
+
+    document.getElementById('btn-delete-selected-role').addEventListener('click', async () => {
+      const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+      if (!roleObj) return;
+      if (!confirm(`Supprimer définitivement le rôle « ${roleObj.name} » ?`)) return;
+
+      const holders = users.filter((u) => Array.isArray(u.customRoleIds) && u.customRoleIds.includes(roleObj.id));
+      for (const u of holders) {
+        await updateDoc(doc(db, 'users', u.id), { customRoleIds: arrayRemove(roleObj.id) });
+      }
+      await deleteDoc(doc(db, 'staff_roles', roleObj.id));
+      selectedEditRoleId = null;
+      notify(`Rôle « ${roleObj.name} » supprimé.`);
+    });
+
+    document.getElementById('btn-jump-roles').addEventListener('click', () => activateTab('rolesperms'));
+
+    /* ==================== RESEAUX SOCIAUX ==================== */
     function getSocialPreset(keyOrPlatform) {
       const k = String(keyOrPlatform || '').trim().toLowerCase();
       if (SOCIAL_PRESETS[k]) return SOCIAL_PRESETS[k];
@@ -1838,60 +2571,13 @@
       notify(`Réseau « ${title} » ajouté sur Nos réseaux.`);
     });
 
-    function activateTab(key) {
-      if ((key === 'acces' || key === 'maint') && !isSuperAdmin) {
-        key = 'membres';
-      }
-      navBtns.forEach((b) => b.classList.toggle('active', b.dataset.sec === key));
-      Object.entries(secs).forEach(([k, el]) => {
-        el.style.display = k === key ? 'flex' : 'none';
-      });
-    }
-
-    function canEnterAdminPanel() {
-      if (!currentUser || !isAdminUser) return false;
-      if (isSuperAdmin) return true;
-      return otpVerified;
-    }
-
-    function syncAdminViewState() {
-      if (!currentUser || !isAdminUser) {
-        deniedEl.style.display = 'flex';
-        otpGateEl.style.display = 'none';
-        contentEl.style.display = 'none';
-        return;
-      }
-
-      deniedEl.style.display = 'none';
-      roleBadge.textContent = isSuperAdmin ? 'superadmin' : 'admin';
-
-      if (!isSuperAdmin && !otpVerified) {
-        otpGateEl.style.display = 'flex';
-        contentEl.style.display = 'none';
-        return;
-      }
-
-      otpGateEl.style.display = 'none';
-      contentEl.style.display = 'flex';
-      lockOtpBtn.style.display = 'none';
-      navBtnAcces.style.display = isSuperAdmin ? 'inline-flex' : 'none';
-      navBtnMaint.style.display = isSuperAdmin ? 'inline-flex' : 'none';
-
-      const activeBtn = navBtns.find((b) => b.classList.contains('active'));
-      const currentKey = activeBtn ? activeBtn.dataset.sec : (isSuperAdmin ? 'acces' : 'membres');
-      if (isSuperAdmin && currentKey === 'membres' && !activeBtn) {
-        activateTab('acces');
-      } else {
-        activateTab(currentKey);
-      }
-    }
-
+    /* ==================== OTP & VERIFICATION ==================== */
     adminOtpLoginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       adminOtpError.textContent = '';
 
-      if (!currentUser || !isAdminUser || isSuperAdmin) {
-        adminOtpError.textContent = 'Verification OTP reservee aux comptes Admin.';
+      if (!currentUser || !canAccessAdminGate() || isSuperAdmin) {
+        adminOtpError.textContent = 'Vérification OTP réservée aux comptes staff.';
         return;
       }
 
@@ -1912,7 +2598,7 @@
         });
 
         if (!matchedDoc) {
-          adminOtpError.textContent = 'Mot de passe OTP invalide, deja utilise ou non autorise pour ce compte.';
+          adminOtpError.textContent = 'Mot de passe OTP invalide, déjà utilisé ou non autorisé pour ce compte.';
           return;
         }
 
@@ -1931,9 +2617,9 @@
         adminOtpError.textContent = '';
         syncAdminViewState();
         startListeners();
-        notify('Mot de passe OTP valide. Bienvenue dans le panneau Admin.');
+        notify('Mot de passe OTP validé. Bienvenue dans le panneau Admin.');
       } catch (err) {
-        adminOtpError.textContent = 'Erreur de verification OTP. Verifie tes droits Firestore.';
+        adminOtpError.textContent = 'Erreur de vérification OTP. Vérifie tes droits Firestore.';
       }
     });
 
@@ -1955,7 +2641,7 @@
       const loginId = String(loginIdRaw || '').trim().toLowerCase();
       const targetUid = String(targetUidRaw || '').trim();
       if (!loginId) {
-        notify('Indique un membre ou identifiant avant de generer un OTP.');
+        notify('Indique un membre ou identifiant avant de générer un OTP.');
         return;
       }
       const otpCode = generateOneTimeOtpCode();
@@ -1971,11 +2657,11 @@
 
       otpGeneratedBox.style.display = 'block';
       otpGeneratedBox.innerHTML = `
-        <strong>Mot de passe OTP d'acces cree (usage unique) :</strong><br>
+        <strong>Mot de passe OTP d'accès créé (usage unique) :</strong><br>
         Membre / Identifiant : <code>${loginId}</code><br>
         Code OTP : <code>${otpCode}</code>
       `;
-      notify(`OTP ${otpCode} genere pour ${loginId}.`);
+      notify(`OTP ${otpCode} généré pour ${loginId}.`);
     }
 
     function renderAccessMembers() {
@@ -1984,12 +2670,13 @@
       const filtered = users.filter((u) => {
         if (!q) return true;
         const role = String(u.role || u.grade || 'membre').toLowerCase();
-        return `${u.pseudo || ''} ${u.email || ''} ${u.id || ''} ${role}`.toLowerCase().includes(q);
+        const cNames = getUserAssignedRoleDocs(u).map((r) => r.name).join(' ');
+        return `${u.pseudo || ''} ${u.email || ''} ${u.id || ''} ${role} ${cNames}`.toLowerCase().includes(q);
       });
 
       accessMembersListEl.innerHTML = '';
       if (!filtered.length) {
-        accessMembersListEl.innerHTML = '<div class="adm-empty">Aucun membre trouve.</div>';
+        accessMembersListEl.innerHTML = '<div class="adm-empty">Aucun membre trouvé.</div>';
         return;
       }
 
@@ -1998,6 +2685,7 @@
         const banned = u.banned === true;
         const displayName = u.pseudo || u.email || 'Membre';
         const isSelf = u.id === (currentUser && currentUser.uid);
+        const assignedDocs = getUserAssignedRoleDocs(u);
 
         const card = document.createElement('div');
         card.className = 'member-card';
@@ -2025,6 +2713,14 @@
 
         nameRow.append(nameSpan, pill);
 
+        assignedDocs.forEach((rd) => {
+          const cp = document.createElement('span');
+          cp.className = 'custom-role-pill';
+          cp.style.color = rd.color || '#fbbf24';
+          cp.textContent = rd.name;
+          nameRow.appendChild(cp);
+        });
+
         const sub = document.createElement('div');
         sub.className = 'member-card-sub';
         sub.textContent = `${u.email || 'Pas d\'email'} • UID : ${u.id}`;
@@ -2038,7 +2734,7 @@
         const quickOtpBtn = document.createElement('button');
         quickOtpBtn.type = 'button';
         quickOtpBtn.className = 'btn btn-small';
-        quickOtpBtn.textContent = 'Generer OTP';
+        quickOtpBtn.textContent = 'Générer OTP';
         quickOtpBtn.addEventListener('click', async () => {
           const idForOtp = (u.pseudo || (u.email ? u.email.split('@')[0] : u.id)).toLowerCase();
           otpTargetLoginEl.value = idForOtp;
@@ -2055,7 +2751,7 @@
           toggleRoleBtn.addEventListener('click', async () => {
             const nextRole = role === 'admin' ? 'membre' : 'admin';
             await updateDoc(doc(db, 'users', u.id), { role: nextRole, grade: nextRole });
-            notify(`Role de ${displayName} : ${nextRole}`);
+            notify(`Grade de ${displayName} : ${nextRole}`);
           });
           actions.appendChild(toggleRoleBtn);
         }
@@ -2079,7 +2775,7 @@
     function renderOtpsList() {
       otpListEl.innerHTML = '';
       if (!otps.length) {
-        otpListEl.innerHTML = '<div class="adm-empty">Aucun code OTP genere.</div>';
+        otpListEl.innerHTML = '<div class="adm-empty">Aucun code OTP généré.</div>';
         return;
       }
       otps.forEach((o) => {
@@ -2090,7 +2786,7 @@
         const info = document.createElement('div');
         info.innerHTML = `
           <span class="adm-item-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
-          <span class="adm-item-sub">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}${o.targetUid ? ` • UID : ${o.targetUid}` : ''}</span>
+          <span class="adm-item-sub">${o.used ? 'Déjà utilisé' : 'Valide (1 usage)'}${o.targetUid ? ` • UID : ${o.targetUid}` : ''}</span>
         `;
         const del = document.createElement('button');
         del.type = 'button';
@@ -2098,7 +2794,7 @@
         del.textContent = 'Suppr.';
         del.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'maintenance_otps', o.id));
-          notify('Code OTP supprime.');
+          notify('Code OTP supprimé.');
         });
         top.append(info, del);
         row.appendChild(top);
@@ -2110,77 +2806,14 @@
       return String(ip || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
     }
 
-    function getAllRoles() {
-      const s = new Set(DEFAULT_ROLES);
-      roles.forEach((r) => { if (r && r.title) s.add(String(r.title).trim()); });
-      users.forEach((u) => {
-        if (Array.isArray(u.staffRoles)) u.staffRoles.forEach((x) => { if (x) s.add(String(x).trim()); });
-      });
-      return Array.from(s);
-    }
-
-    function renderRolesSimple() {
-      const allRoles = getAllRoles();
-      rolesBtnList.innerHTML = '';
-
-      allRoles.forEach((rName) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `role-chip-btn ${activeRole === rName ? 'active' : ''}`;
-        b.textContent = rName;
-        b.addEventListener('click', () => {
-          activeRole = rName;
-          renderRolesSimple();
-        });
-        rolesBtnList.appendChild(b);
-      });
-
-      if (!activeRole || !allRoles.includes(activeRole)) {
-        rolePeopleBox.style.display = 'none';
-        return;
-      }
-
-      rolePeopleBox.style.display = 'flex';
-      rolePeopleTitle.textContent = `Attribuer le role « ${activeRole} » a :`;
-      rolePeopleList.innerHTML = '';
-
-      users.forEach((u) => {
-        const current = Array.isArray(u.staffRoles) ? u.staffRoles : [];
-        const hasIt = current.includes(activeRole);
-
-        const row = document.createElement('label');
-        row.className = 'member-toggle-row';
-
-        const nameSpan = document.createElement('span');
-        nameSpan.textContent = u.pseudo || u.email || 'Membre';
-
-        const chk = document.createElement('input');
-        chk.type = 'checkbox';
-        chk.checked = hasIt;
-        chk.addEventListener('change', async () => {
-          const next = chk.checked
-            ? Array.from(new Set([...current, activeRole]))
-            : current.filter((x) => x !== activeRole);
-          await updateDoc(doc(db, 'users', u.id), { staffRoles: next });
-        });
-
-        row.append(nameSpan, chk);
-        rolePeopleList.appendChild(row);
-      });
-    }
-
-    document.getElementById('btn-voir-roles').addEventListener('click', () => {
-      const open = rolesSimpleBox.classList.toggle('open');
-      if (open) renderRolesSimple();
-    });
-
+    /* ==================== MEMBRES ==================== */
     function renderUsers() {
       const box = document.getElementById('users-list');
       const q = (document.getElementById('user-search').value || '').trim().toLowerCase();
       const list = users.filter((u) => {
         if (!q) return true;
-        const rTxt = Array.isArray(u.staffRoles) ? u.staffRoles.join(' ') : '';
-        return `${u.pseudo || ''} ${u.email || ''} ${u.id || ''} ${u.lastIp || ''} ${u.ip || ''} ${rTxt}`.toLowerCase().includes(q);
+        const cNames = getUserAssignedRoleDocs(u).map((r) => r.name).join(' ');
+        return `${u.pseudo || ''} ${u.email || ''} ${u.id || ''} ${u.lastIp || ''} ${u.ip || ''} ${cNames}`.toLowerCase().includes(q);
       });
       box.innerHTML = '';
       if (!list.length) {
@@ -2191,7 +2824,9 @@
         const role = String(u.role || u.grade || 'membre').toLowerCase();
         const banned = u.banned === true;
         const ip = u.lastIp || u.ip || '';
-        const teamRoles = Array.isArray(u.staffRoles) ? u.staffRoles : [];
+        const assignedDocs = getUserAssignedRoleDocs(u);
+        const currentRoleIds = Array.isArray(u.customRoleIds) ? u.customRoleIds : [];
+
         const row = document.createElement('div');
         row.className = 'member-card';
 
@@ -2218,9 +2853,17 @@
 
         nameRow.append(t, rPill);
 
+        assignedDocs.forEach((rd) => {
+          const cp = document.createElement('span');
+          cp.className = 'custom-role-pill';
+          cp.style.color = rd.color || '#fbbf24';
+          cp.textContent = rd.name;
+          nameRow.appendChild(cp);
+        });
+
         const s = document.createElement('div');
         s.className = 'member-card-sub';
-        s.textContent = `${u.email || '—'}${teamRoles.length ? ` • ${teamRoles.join(', ')}` : ''}${ip ? ` • IP : ${ip}` : ''}`;
+        s.textContent = `${u.email || '—'}${ip ? ` • IP : ${ip}` : ''}`;
 
         idBox.append(nameRow, s);
         left.append(av, idBox);
@@ -2228,15 +2871,28 @@
         const acts = document.createElement('div');
         acts.className = 'member-card-actions';
 
+        if (hasPermission('roles.manage') && customRoles.length > 0) {
+          const rolesDrawerBtn = document.createElement('button');
+          rolesDrawerBtn.type = 'button';
+          rolesDrawerBtn.className = 'btn btn-secondary btn-small';
+          rolesDrawerBtn.textContent = `+ Rôles (${assignedDocs.length})`;
+          rolesDrawerBtn.addEventListener('click', () => {
+            if (openMemberRoleDrawers.has(u.id)) openMemberRoleDrawers.delete(u.id);
+            else openMemberRoleDrawers.add(u.id);
+            renderUsers();
+          });
+          acts.appendChild(rolesDrawerBtn);
+        }
+
         if (isSuperAdmin && u.id !== (currentUser && currentUser.uid) && role !== 'superadmin') {
           const roleBtn = document.createElement('button');
           roleBtn.type = 'button';
           roleBtn.className = 'btn btn-secondary btn-small';
-          roleBtn.textContent = role === 'admin' ? 'Retrograder' : 'Passer admin';
+          roleBtn.textContent = role === 'admin' ? 'Rétrograder' : 'Passer admin';
           roleBtn.addEventListener('click', async () => {
             const next = role === 'admin' ? 'membre' : 'admin';
             await updateDoc(doc(db, 'users', u.id), { role: next, grade: next });
-            notify(`Role change : ${next}`);
+            notify(`Rôle changé : ${next}`);
           });
           acts.appendChild(roleBtn);
         }
@@ -2245,7 +2901,7 @@
           const reasonIn = document.createElement('input');
           reasonIn.type = 'text';
           reasonIn.placeholder = 'Raison du ban';
-          reasonIn.style.width = '145px';
+          reasonIn.style.width = '135px';
 
           const ipChk = document.createElement('input');
           ipChk.type = 'checkbox';
@@ -2260,10 +2916,10 @@
           banBtn.addEventListener('click', async () => {
             const reason = reasonIn.value.trim();
             if (!reason) {
-              notify('Ecris une raison avant de bannir.');
+              notify('Écris une raison avant de bannir.');
               return;
             }
-            const msg = `Madame, Monsieur,\n\nA la suite d'un manquement aux regles du portail (${reason}), votre compte a ete suspendu.\n\nVous pouvez faire une demande via la page Contester si besoin.\n\nCordialement,\nL'equipe.`;
+            const msg = `Madame, Monsieur,\n\nÀ la suite d'un manquement aux règles du portail (${reason}), votre compte a été suspendu.\n\nVous pouvez faire une demande via la page Contester si besoin.\n\nCordialement,\nL'équipe.`;
             await updateDoc(doc(db, 'users', u.id), {
               banned: true, banReason: reason, banMessage: msg, bannedAt: serverTimestamp()
             });
@@ -2279,11 +2935,11 @@
           const unbanBtn = document.createElement('button');
           unbanBtn.type = 'button';
           unbanBtn.className = 'btn btn-secondary btn-small';
-          unbanBtn.textContent = 'Debannir';
+          unbanBtn.textContent = 'Débannir';
           unbanBtn.addEventListener('click', async () => {
             await updateDoc(doc(db, 'users', u.id), { banned: false, banReason: '', banMessage: '' });
             if (ip) { try { await deleteDoc(doc(db, 'banned_ips', sanitizeIp(ip))); } catch (_) {} }
-            notify('Ban retire.');
+            notify('Ban retiré.');
           });
           acts.appendChild(unbanBtn);
         }
@@ -2291,17 +2947,47 @@
         if (isSuperAdmin && u.id !== (currentUser && currentUser.uid) && role !== 'superadmin') {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'btn btn-secondary btn-small';
+          delBtn.className = 'btn btn-danger btn-small';
           delBtn.textContent = 'Suppr.';
           delBtn.addEventListener('click', async () => {
             if (!confirm(`Supprimer le profil Firestore de ${u.pseudo || u.email} ?`)) return;
             await deleteDoc(doc(db, 'users', u.id));
-            notify('Profil supprime.');
+            notify('Profil supprimé.');
           });
           acts.appendChild(delBtn);
         }
 
         row.append(left, acts);
+
+        if (hasPermission('roles.manage') && customRoles.length > 0) {
+          const drawerDiv = document.createElement('div');
+          drawerDiv.className = `member-roles-modal ${openMemberRoleDrawers.has(u.id) ? 'open' : ''}`;
+
+          const lbl = document.createElement('strong');
+          lbl.style.fontSize = '0.78rem';
+          lbl.textContent = `Cliquer pour attribuer ou retirer un rôle à ${u.pseudo || 'ce membre'} :`;
+
+          const chipsWrap = document.createElement('div');
+          chipsWrap.className = 'roles-chips-wrap';
+
+          customRoles.forEach((cr) => {
+            const isAssigned = currentRoleIds.includes(cr.id);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `role-assign-chip ${isAssigned ? 'assigned' : ''}`;
+            chip.innerHTML = `<span class="role-dot" style="width:9px;height:9px;background:${cr.color || '#fbbf24'}"></span><span>${cr.name}</span>`;
+            chip.addEventListener('click', async () => {
+              await updateDoc(doc(db, 'users', u.id), {
+                customRoleIds: isAssigned ? arrayRemove(cr.id) : arrayUnion(cr.id)
+              });
+            });
+            chipsWrap.appendChild(chip);
+          });
+
+          drawerDiv.append(lbl, chipsWrap);
+          row.appendChild(drawerDiv);
+        }
+
         box.appendChild(row);
       });
     }
@@ -2321,14 +3007,14 @@
         const top = document.createElement('div');
         top.className = 'adm-item-head';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-item-title">${m.address || m.email || m.id} — ${m.holderName || m.pseudo || ''}</span><span class="adm-item-sub">${m.uid ? `UID : ${m.uid}` : 'Non lie'}</span>`;
+        info.innerHTML = `<span class="adm-item-title">${m.address || m.email || m.id} — ${m.holderName || m.pseudo || ''}</span><span class="adm-item-sub">${m.uid ? `UID : ${m.uid}` : 'Non lié'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-secondary btn-small';
         del.textContent = 'Suppr.';
         del.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'admin_mailboxes', m.id));
-          notify('Adresse supprimee.');
+          notify('Adresse supprimée.');
         });
         top.append(info, del);
         row.appendChild(top);
@@ -2346,7 +3032,7 @@
         address: addr, email: addr, holderName, pseudo: holderName, uid, active: true, createdAt: serverTimestamp()
       });
       e.target.reset();
-      notify('Adresse mail admin ajoutee.');
+      notify('Adresse mail admin ajoutée.');
     });
 
     function renderProps() {
@@ -2372,7 +3058,7 @@
         okBtn.textContent = 'Publier';
         okBtn.addEventListener('click', async () => {
           await addDoc(collection(db, 'actus'), {
-            title: p.title || 'Actualite',
+            title: p.title || 'Actualité',
             category: p.category || 'Cursus JSP',
             summary: p.summary || (p.body || '').slice(0, 140),
             body: p.body || p.summary || '',
@@ -2380,7 +3066,7 @@
             createdAt: serverTimestamp()
           });
           await deleteDoc(doc(db, 'propositions', p.id));
-          notify('Proposition publiee.');
+          notify('Proposition publiée.');
         });
 
         const noBtn = document.createElement('button');
@@ -2389,7 +3075,7 @@
         noBtn.textContent = 'Refuser';
         noBtn.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'propositions', p.id));
-          notify('Proposition refusee.');
+          notify('Proposition refusée.');
         });
 
         acts.append(okBtn, noBtn);
@@ -2419,7 +3105,7 @@
         del.textContent = 'Suppr.';
         del.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'actus', a.id));
-          notify('Actu supprimee.');
+          notify('Actu supprimée.');
         });
         top.append(info, del);
         row.appendChild(top);
@@ -2438,7 +3124,7 @@
         createdAt: serverTimestamp()
       });
       e.target.reset();
-      notify('Actualite publiee.');
+      notify('Actualité publiée.');
     });
 
     function renderMod() {
@@ -2458,7 +3144,7 @@
         del.textContent = 'Suppr.';
         del.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'forum', f.id));
-          notify('Sujet supprime.');
+          notify('Sujet supprimé.');
         });
         top.append(info, del);
         row.appendChild(top);
@@ -2481,7 +3167,7 @@
         del.textContent = 'Suppr.';
         del.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'galerie', g.id));
-          notify('Photo supprimee.');
+          notify('Photo supprimée.');
         });
         top.append(info, del);
         row.appendChild(top);
@@ -2504,7 +3190,7 @@
         top.className = 'adm-item-head';
         const info = document.createElement('div');
         info.innerHTML = `
-          <span class="adm-item-title">${r.title || 'Poste'} • ${isClosed ? 'FERME' : 'OUVERT'}</span>
+          <span class="adm-item-title">${r.title || 'Poste'} • ${isClosed ? 'FERMÉ' : 'OUVERT'}</span>
           <span class="adm-item-sub">${r.description || ''}</span>
         `;
         const acts = document.createElement('div');
@@ -2513,11 +3199,11 @@
         const toggleCloseBtn = document.createElement('button');
         toggleCloseBtn.type = 'button';
         toggleCloseBtn.className = isClosed ? 'btn btn-small' : 'btn btn-secondary btn-small';
-        toggleCloseBtn.textContent = isClosed ? 'Reouvrir' : 'Fermer';
+        toggleCloseBtn.textContent = isClosed ? 'Réouvrir' : 'Fermer';
         toggleCloseBtn.addEventListener('click', async () => {
           const nextClosed = !isClosed;
           await updateDoc(doc(db, 'recrutement_postes', r.id), { closed: nextClosed });
-          notify(nextClosed ? `Poste « ${r.title || 'Poste'} » ferme.` : `Poste « ${r.title || 'Poste'} » reouvert.`);
+          notify(nextClosed ? `Poste « ${r.title || 'Poste'} » fermé.` : `Poste « ${r.title || 'Poste'} » réouvert.`);
         });
 
         const del = document.createElement('button');
@@ -2526,7 +3212,7 @@
         del.textContent = 'Suppr.';
         del.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'recrutement_postes', r.id));
-          notify('Poste supprime.');
+          notify('Poste supprimé.');
         });
 
         acts.append(toggleCloseBtn, del);
@@ -2534,7 +3220,6 @@
         row.appendChild(top);
         box.appendChild(row);
       });
-      if (rolesSimpleBox.classList.contains('open')) renderRolesSimple();
     }
 
     document.getElementById('role-form').addEventListener('submit', async (e) => {
@@ -2546,7 +3231,7 @@
         createdAt: serverTimestamp()
       });
       e.target.reset();
-      notify('Poste ajoute.');
+      notify('Poste ajouté.');
     });
 
     function ensureAppChatListener(appId) {
@@ -2571,8 +3256,8 @@
         const unread = Number(a.unreadForAdmin) || 0;
         const isChatOpen = openAppChats.has(a.id);
         const candidateName = a.applicantName || a.name || a.pseudo || 'Candidat';
-        const roleLabel = a.roleTitle || a.role || 'Poste non precise';
-        const jspLabel = a.jspLevel || 'Non precise';
+        const roleLabel = a.roleTitle || a.role || 'Poste non précisé';
+        const jspLabel = a.jspLevel || 'Non précisé';
 
         const row = document.createElement('div');
         row.className = 'adm-item';
@@ -2595,7 +3280,7 @@
         accBtn.textContent = 'Accepter';
         accBtn.addEventListener('click', async () => {
           await updateDoc(doc(db, 'candidatures', a.id), { status: 'acceptee' });
-          notify('Candidature acceptee.');
+          notify('Candidature acceptée.');
         });
 
         const refBtn = document.createElement('button');
@@ -2604,7 +3289,7 @@
         refBtn.textContent = 'Refuser';
         refBtn.addEventListener('click', async () => {
           await updateDoc(doc(db, 'candidatures', a.id), { status: 'refusee' });
-          notify('Candidature refusee.');
+          notify('Candidature refusée.');
         });
 
         const msgBtn = document.createElement('button');
@@ -2628,14 +3313,14 @@
         delAppBtn.className = 'btn btn-secondary btn-small';
         delAppBtn.textContent = 'Suppr.';
         delAppBtn.addEventListener('click', async () => {
-          if (!confirm(`Supprimer definitivement la candidature de ${candidateName} ?`)) return;
+          if (!confirm(`Supprimer définitivement la candidature de ${candidateName} ?`)) return;
           if (chatSubs[a.id]) {
             chatSubs[a.id]();
             delete chatSubs[a.id];
           }
           openAppChats.delete(a.id);
           await deleteDoc(doc(db, 'candidatures', a.id));
-          notify('Candidature supprimee.');
+          notify('Candidature supprimée.');
         });
 
         acts.append(accBtn, refBtn, msgBtn, delAppBtn);
@@ -2646,8 +3331,8 @@
         details.innerHTML = `
           <p><strong>Poste :</strong> ${roleLabel}</p>
           <p><strong>Niveau JSP :</strong> ${jspLabel}</p>
-          <p><strong>Disponibilites :</strong> ${a.availability || 'Non precise'}</p>
-          <p><strong>Motivation :</strong> ${a.motivation || 'Non precise'}</p>
+          <p><strong>Disponibilités :</strong> ${a.availability || 'Non précisé'}</p>
+          <p><strong>Motivation :</strong> ${a.motivation || 'Non précisé'}</p>
         `;
 
         row.append(top, details);
@@ -2678,7 +3363,7 @@
         const chatInput = document.createElement('input');
         chatInput.type = 'text';
         chatInput.required = true;
-        chatInput.placeholder = `Repondre a ${candidateName}...`;
+        chatInput.placeholder = `Répondre à ${candidateName}...`;
         const sendBtn = document.createElement('button');
         sendBtn.type = 'submit';
         sendBtn.className = 'btn btn-small';
@@ -2751,11 +3436,11 @@
         const info = document.createElement('div');
         const title = document.createElement('span');
         title.className = 'adm-item-title';
-        title.textContent = `${t.pinned ? '[EPINGLE] ' : ''}${t.title || 'Sujet staff'}`;
+        title.textContent = `${t.pinned ? '[ÉPINGLÉ] ' : ''}${t.title || 'Sujet staff'}`;
 
         const meta = document.createElement('span');
         meta.className = 'adm-item-sub';
-        meta.textContent = `${t.channel || 'Decisions & Reunions'} • Statut : ${t.priority || 'En cours'} • Par ${t.authorName || adminLabel} • ${replies.length} reponse(s)`;
+        meta.textContent = `${t.channel || 'Decisions & Reunions'} • Statut : ${t.priority || 'En cours'} • Par ${t.authorName || adminLabel} • ${replies.length} réponse(s)`;
 
         info.append(title, meta);
 
@@ -2765,7 +3450,7 @@
         const pinBtn = document.createElement('button');
         pinBtn.type = 'button';
         pinBtn.className = 'btn btn-secondary btn-small';
-        pinBtn.textContent = t.pinned ? 'Desepingler' : 'Epingler';
+        pinBtn.textContent = t.pinned ? 'Désépingler' : 'Épingler';
         pinBtn.addEventListener('click', async () => {
           await updateDoc(doc(db, 'admin_forum', t.id), { pinned: !t.pinned });
         });
@@ -2773,7 +3458,7 @@
         const statusBtn = document.createElement('button');
         statusBtn.type = 'button';
         statusBtn.className = 'btn btn-secondary btn-small';
-        statusBtn.textContent = t.priority === 'Resolu' ? 'Rouvrir' : 'Marquer resolu';
+        statusBtn.textContent = t.priority === 'Resolu' ? 'Rouvrir' : 'Marquer résolu';
         statusBtn.addEventListener('click', async () => {
           const nextP = t.priority === 'Resolu' ? 'En cours' : 'Resolu';
           await updateDoc(doc(db, 'admin_forum', t.id), { priority: nextP });
@@ -2782,7 +3467,7 @@
         const openBtn = document.createElement('button');
         openBtn.type = 'button';
         openBtn.className = 'btn btn-small';
-        openBtn.textContent = isOpen ? 'Fermer fil' : `Repondre (${replies.length})`;
+        openBtn.textContent = isOpen ? 'Fermer fil' : `Répondre (${replies.length})`;
         openBtn.addEventListener('click', () => {
           if (openAdminThreads.has(t.id)) openAdminThreads.delete(t.id);
           else openAdminThreads.add(t.id);
@@ -2801,7 +3486,7 @@
           }
           openAdminThreads.delete(t.id);
           await deleteDoc(doc(db, 'admin_forum', t.id));
-          notify('Fil admin supprime.');
+          notify('Fil admin supprimé.');
         });
 
         acts.append(pinBtn, statusBtn, openBtn, delBtn);
@@ -2819,7 +3504,7 @@
         const listEl = document.createElement('div');
         listEl.className = 'thread-feed';
         if (!replies.length) {
-          listEl.innerHTML = '<div class="adm-empty">Aucune reponse pour le moment.</div>';
+          listEl.innerHTML = '<div class="adm-empty">Aucune réponse pour le moment.</div>';
         } else {
           replies.forEach((r) => {
             const bubble = document.createElement('div');
@@ -2839,7 +3524,7 @@
         const repInput = document.createElement('input');
         repInput.type = 'text';
         repInput.required = true;
-        repInput.placeholder = 'Ecrire une reponse interne au staff...';
+        repInput.placeholder = 'Écrire une réponse interne au staff...';
         const repSend = document.createElement('button');
         repSend.type = 'submit';
         repSend.className = 'btn btn-small';
@@ -2888,7 +3573,7 @@
       });
 
       e.target.reset();
-      notify('Nouveau fil publie dans le Forum Admin.');
+      notify('Nouveau fil publié dans le Forum Admin.');
     });
 
     if (afFilterChannelEl) {
@@ -2902,7 +3587,7 @@
         updatedBy: adminLabel,
         updatedAt: serverTimestamp()
       }, { merge: true });
-      notify('Bloc-notes staff enregistre.');
+      notify('Bloc-notes staff enregistré.');
     });
 
     function toDatetimeLocalValue(ms) {
@@ -2918,15 +3603,15 @@
       const status = d.status || 'stopped';
       const targetMs = Number(d.targetAtMs) || 0;
       const msg = d.message || '';
-      const statusLabel = status === 'running' ? 'En cours' : (status === 'delayed' ? 'Retarde' : 'Stoppe');
+      const statusLabel = status === 'running' ? 'En cours' : (status === 'delayed' ? 'Retardé' : 'Stoppé');
       const dateStr = targetMs
         ? new Date(targetMs).toLocaleString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-        : 'Aucune date definie';
+        : 'Aucune date définie';
 
       cdCurrentBox.innerHTML = `
         <strong>Statut :</strong> ${statusLabel}<br>
-        <strong>Echeance cible :</strong> ${dateStr}<br>
-        <strong>Message actif :</strong> ${msg ? msg : 'Message par defaut selon le statut'}
+        <strong>Échéance cible :</strong> ${dateStr}<br>
+        <strong>Message actif :</strong> ${msg ? msg : 'Message par défaut selon le statut'}
       `;
     }
 
@@ -2936,7 +3621,7 @@
       const customMsg = cdMessageInput.value.trim();
 
       if ((nextStatus === 'running' || nextStatus === 'delayed') && (!parsedMs || Number.isNaN(parsedMs))) {
-        notify('Choisis une date et heure valide pour lancer ou retarder le compte a rebours.');
+        notify('Choisis une date et heure valide pour lancer ou retarder le compte à rebours.');
         return;
       }
 
@@ -2951,11 +3636,11 @@
 
       await setDoc(doc(db, 'site_config', 'countdown'), payload, { merge: true });
       const labelMap = {
-        running: 'Compte a rebours lance / mis a jour.',
-        delayed: 'Compte a rebours marque comme retarde.',
-        stopped: 'Compte a rebours stoppe.'
+        running: 'Compte à rebours lancé / mis à jour.',
+        delayed: 'Compte à rebours marqué comme retardé.',
+        stopped: 'Compte à rebours stoppé.'
       };
-      notify(labelMap[nextStatus] || 'Compte a rebours mis a jour.');
+      notify(labelMap[nextStatus] || 'Compte à rebours mis à jour.');
     }
 
     document.getElementById('cd-btn-start').addEventListener('click', () => saveCountdownState('running'));
@@ -3017,17 +3702,17 @@
       syncScopeVisibility();
       renderPageCheckboxes();
 
-      const pagesLabel = lockedPages.length ? lockedPages.join(', ') : 'Aucune page selectionnee';
+      const pagesLabel = lockedPages.length ? lockedPages.join(', ') : 'Aucune page sélectionnée';
       mntAdminStatus.innerHTML = `
-        <strong>Etat :</strong> ${enabled ? 'MAINTENANCE ACTIVEE' : 'SITE / PAGES ACCESSIBLES'}<br>
+        <strong>État :</strong> ${enabled ? 'MAINTENANCE ACTIVÉE' : 'SITE / PAGES ACCESSIBLES'}<br>
         <strong>Mode :</strong> ${scope === 'all' ? 'Tout le site (globale)' : 'Par page'}<br>
-        <strong>Pages bloquees :</strong> ${scope === 'all' ? 'Toutes les pages' : pagesLabel}<br>
-        <strong>Message :</strong> ${d.message || 'Message par defaut'}
+        <strong>Pages bloquées :</strong> ${scope === 'all' ? 'Toutes les pages' : pagesLabel}<br>
+        <strong>Message :</strong> ${d.message || 'Message par défaut'}
       `;
     }
 
     async function persistMaintenanceConfig(forceEnabled) {
-      if (!isSuperAdmin) return;
+      if (!hasPermission('maint.manage')) return;
       const nextEnabled = typeof forceEnabled === 'boolean' ? forceEnabled : currentMaintEnabled;
       const scope = mntScopeSelect ? mntScopeSelect.value : 'pages';
       const pagesArr = Array.from(selectedMaintPages);
@@ -3045,17 +3730,17 @@
 
     document.getElementById('btn-mnt-save-pages').addEventListener('click', async () => {
       await persistMaintenanceConfig(true);
-      notify('Liste des pages en maintenance mise a jour.');
+      notify('Liste des pages en maintenance mise à jour.');
     });
 
     document.getElementById('btn-mnt-on').addEventListener('click', async () => {
       await persistMaintenanceConfig(true);
-      notify('Maintenance ACTIVEE.');
+      notify('Maintenance ACTIVÉE.');
     });
 
     document.getElementById('btn-mnt-off').addEventListener('click', async () => {
       await persistMaintenanceConfig(false);
-      notify('Maintenance DESACTIVEE.');
+      notify('Maintenance DÉSACTIVÉE.');
     });
 
     function clearListeners() {
@@ -3072,55 +3757,78 @@
     function startListeners() {
       if (!canEnterAdminPanel()) return;
       clearListeners();
+      renderNewRoleSwatches();
       renderSocialIconPicker();
+
+      dataSubs.push(onSnapshot(collection(db, 'staff_roles'), (s) => {
+        customRoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderCustomRolesList();
+        renderUsers();
+        if (isSuperAdmin) renderAccessMembers();
+        updateNavBadges();
+      }));
 
       dataSubs.push(onSnapshot(collection(db, 'users'), (s) => {
         users = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderUsers();
+        renderCustomRolesList();
         if (isSuperAdmin) renderAccessMembers();
-        if (rolesSimpleBox.classList.contains('open')) renderRolesSimple();
+        updateNavBadges();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'admin_mailboxes'), (s) => {
         mails = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderMails();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'propositions'), (s) => {
         props = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderProps();
+        updateNavBadges();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'actus'), (s) => {
         actus = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderActus();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'social_links'), (s) => {
         socials = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderSocialsAdmin();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'forum'), (s) => {
         forum = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderMod();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'galerie'), (s) => {
         galerie = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderMod();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'recrutement_postes'), (s) => {
         roles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderRoles();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'candidatures'), (s) => {
         apps = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderApps();
+        updateNavBadges();
       }));
+
       dataSubs.push(onSnapshot(collection(db, 'admin_forum'), (s) => {
         adminThreads = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderAdminForum();
       }));
+
       dataSubs.push(onSnapshot(doc(db, 'site_config', 'admin_notes'), (snap) => {
         if (snap.exists() && adminNotesInput && document.activeElement !== adminNotesInput) {
           adminNotesInput.value = (snap.data() || {}).text || '';
         }
       }));
+
       dataSubs.push(onSnapshot(doc(db, 'site_config', 'countdown'), (snap) => {
         const d = snap.exists() ? (snap.data() || {}) : {};
         if (d.targetAtMs && !cdDatetimeInput.value) {
@@ -3132,7 +3840,7 @@
         renderCountdownAdmin(d);
       }));
 
-      if (isSuperAdmin) {
+      if (hasPermission('maint.manage')) {
         dataSubs.push(onSnapshot(doc(db, 'site_config', 'maintenance'), (snap) => {
           const d = snap.exists() ? (snap.data() || {}) : {};
           if (typeof d.message === 'string' && !mntAdminMsg.value && d.message) {
@@ -3140,6 +3848,9 @@
           }
           renderMaintenanceAdmin(d);
         }));
+      }
+
+      if (isSuperAdmin) {
         dataSubs.push(onSnapshot(collection(db, 'maintenance_otps'), (s) => {
           otps = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
           renderOtpsList();
@@ -3162,15 +3873,15 @@
 
     onAuthStateChanged(auth, (user) => {
       if (authSub) { authSub(); authSub = null; }
+      if (rolesBootstrapSub) { rolesBootstrapSub(); rolesBootstrapSub = null; }
       clearListeners();
 
       if (!user) {
         currentUser = null;
-        isAdminUser = false;
+        currentUserDoc = {};
+        isBaseAdmin = false;
         isSuperAdmin = false;
         otpVerified = false;
-        navBtnAcces.style.display = 'none';
-        navBtnMaint.style.display = 'none';
         syncAdminViewState();
         return;
       }
@@ -3184,19 +3895,28 @@
 
       const fallback = user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
 
+      rolesBootstrapSub = onSnapshot(collection(db, 'staff_roles'), (s) => {
+        customRoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        syncAdminViewState();
+        if (canEnterAdminPanel() && dataSubs.length === 0) {
+          startListeners();
+        }
+      });
+
       authSub = onSnapshot(doc(db, 'users', user.uid), (snap) => {
         const d = snap.exists() ? (snap.data() || {}) : {};
         if (d.banned === true) {
           window.location.replace('ban.html');
           return;
         }
+        currentUserDoc = d;
         const r = String(d.role || d.grade || 'membre').toLowerCase();
         isSuperAdmin = r === 'superadmin' || d.superadmin === true;
-        isAdminUser = isSuperAdmin || r === 'admin' || d.admin === true;
-        adminLabel = isAdminUser ? formatAdminPseudo(d, fallback) : (d.pseudo || fallback);
+        isBaseAdmin = isSuperAdmin || r === 'admin' || d.admin === true;
+        adminLabel = canAccessAdminGate() ? formatAdminPseudo(d, fallback) : (d.pseudo || fallback);
 
         syncAdminViewState();
-        if (canEnterAdminPanel()) {
+        if (canEnterAdminPanel() && dataSubs.length === 0) {
           startListeners();
         }
       });

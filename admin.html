@@ -22,7 +22,6 @@
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.16);
-      --emerald: #22c55e;
       --radius-lg: 18px;
       --radius-md: 12px;
       --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
@@ -331,7 +330,7 @@
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
-      transition: filter 0.16s ease, transform 0.14s ease;
+      transition: filter 0.16s ease;
     }
 
     .btn:hover {
@@ -638,7 +637,6 @@
       gap: 0.55rem;
     }
 
-    /* Selecteur d'icones SVG style nav.js */
     .svg-picker-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -668,7 +666,6 @@
       align-items: center;
       justify-content: center;
       gap: 0.25rem;
-      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
     }
 
     .svg-choice-btn svg {
@@ -687,7 +684,6 @@
       color: var(--gold);
     }
 
-    /* Arborescence Poles -> Roles */
     .pole-tree-block {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
@@ -777,7 +773,6 @@
       justify-content: space-between;
       gap: 0.55rem;
       text-align: left;
-      transition: border-color 0.14s ease, background 0.14s ease;
     }
 
     .role-node-btn:hover {
@@ -848,10 +843,6 @@
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
       cursor: pointer;
-    }
-
-    .perm-toggle-card:hover {
-      border-color: rgba(251, 191, 36, 0.35);
     }
 
     .perm-toggle-info {
@@ -1340,6 +1331,12 @@
       color: #ffe07d;
     }
 
+    .adm-banner-alert.is-error {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: #fb7185;
+      color: #fecdd3;
+    }
+
     footer {
       margin: 0 1.25rem 1.5rem;
       padding: 1rem 1.25rem;
@@ -1546,12 +1543,11 @@
                   <div>
                     <span class="ribbon-tag ribbon-gold">Organisation Staff</span>
                     <h2 style="margin-top: 0.35rem;">Pôles, Rôles &amp; Permissions</h2>
-                    <p class="adm-sub">Crée des pôles avec leur icône vectorielle, ajoute des rôles dans chaque pôle, configure leurs permissions et attribue-les aux membres.</p>
+                    <p class="adm-sub">Crée des pôles avec leur icône SVG, ajoute des rôles dedans, configure leurs permissions et attribue-les aux membres.</p>
                   </div>
                 </div>
 
                 <div class="adm-grid-poles">
-                  <!-- Colonne gauche : Creer un Pole, Creer un Role dans un Pole, Arborescence -->
                   <div style="display: flex; flex-direction: column; gap: 1rem;">
                     <div class="adm-box">
                       <h3>1. Créer un Pôle</h3>
@@ -1593,7 +1589,6 @@
                     </div>
                   </div>
 
-                  <!-- Colonne droite : Edition du role selectionne -->
                   <div class="adm-box" id="role-editor-box">
                     <div class="adm-empty" id="role-editor-empty">
                       Crée un pôle puis un rôle à gauche, ou clique sur un rôle existant pour le renommer, changer son pôle ou son icône, régler ses permissions et l'attribuer aux membres.
@@ -1608,7 +1603,6 @@
                         <button type="button" class="btn btn-danger btn-small" id="btn-delete-selected-role">Supprimer ce rôle</button>
                       </div>
 
-                      <!-- Renommer + Changer de pole -->
                       <div class="adm-grid-2">
                         <div class="form-group" style="margin-bottom: 0;">
                           <label for="edit-role-name">Renommer le rôle</label>
@@ -1624,13 +1618,11 @@
                         </div>
                       </div>
 
-                      <!-- Modifier l'icone SVG du role -->
                       <div class="form-group" style="margin-bottom: 0;">
                         <label>Icône du rôle</label>
                         <div class="svg-picker-grid" id="edit-role-icon-picker" style="grid-template-columns: repeat(8, minmax(0, 1fr));"></div>
                       </div>
 
-                      <!-- Permissions du role -->
                       <div>
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
                           <h3 style="margin: 0;">Permissions accordées à ce rôle</h3>
@@ -1642,7 +1634,6 @@
                         <div class="perm-grid" id="role-permissions-grid"></div>
                       </div>
 
-                      <!-- Attribution aux membres -->
                       <div>
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.65rem; flex-wrap: wrap;">
                           <h3 style="margin: 0;">Membres ayant ce rôle</h3>
@@ -2310,9 +2301,21 @@
       return `jsp_admin_otp_verified_${uid}`;
     }
 
-    function notify(msg) {
+    function notify(msg, isError = false) {
       alertEl.style.display = 'block';
+      alertEl.classList.toggle('is-error', Boolean(isError));
       alertEl.textContent = msg;
+    }
+
+    async function runSafe(actionName, fn) {
+      try {
+        return await fn();
+      } catch (err) {
+        console.error(`[Admin:${actionName}]`, err);
+        const code = err && err.code ? ` (${err.code})` : '';
+        notify(`Erreur lors de « ${actionName} »${code} : ${err && err.message ? err.message : 'Vérifie tes rules Firestore.'}`, true);
+        return null;
+      }
     }
 
     function getStaffIcon(key) {
@@ -2502,52 +2505,53 @@
 
     document.getElementById('create-pole-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!hasPermission('roles.manage')) return;
       const input = document.getElementById('new-pole-name');
       const name = (input.value || '').trim();
       if (!name) return;
 
-      const ref = await addDoc(collection(db, 'staff_poles'), {
-        name,
-        iconKey: selectedNewPoleIcon,
-        createdBy: currentUser.uid,
-        createdAtMs: Date.now(),
-        createdAt: serverTimestamp()
+      await runSafe('créer le pôle', async () => {
+        const ref = await addDoc(collection(db, 'staff_poles'), {
+          name,
+          iconKey: selectedNewPoleIcon,
+          createdBy: currentUser.uid,
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp()
+        });
+        input.value = '';
+        if (newRolePoleSelect) newRolePoleSelect.value = ref.id;
+        notify(`Pôle « ${name} » créé. Tu peux maintenant y ajouter des rôles !`);
       });
-
-      input.value = '';
-      if (newRolePoleSelect) newRolePoleSelect.value = ref.id;
-      notify(`Pôle « ${name} » créé. Tu peux maintenant y ajouter des rôles !`);
     });
 
     document.getElementById('create-role-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!hasPermission('roles.manage')) return;
       const poleId = newRolePoleSelect ? newRolePoleSelect.value : '';
       if (!poleId) {
-        notify('Crée d\'abord un pôle avant d\'ajouter un rôle.');
+        notify('Crée d\'abord un pôle avant d\'ajouter un rôle.', true);
         return;
       }
       const nameInput = document.getElementById('new-role-name');
       const name = (nameInput.value || '').trim();
       if (!name) return;
 
-      const defaultPerms = {};
-      PERMISSION_DEFS.forEach((p) => { defaultPerms[p.key] = false; });
+      await runSafe('créer le rôle', async () => {
+        const defaultPerms = {};
+        PERMISSION_DEFS.forEach((p) => { defaultPerms[p.key] = false; });
 
-      const ref = await addDoc(collection(db, 'staff_roles'), {
-        name,
-        poleId,
-        iconKey: selectedNewRoleIcon,
-        permissions: defaultPerms,
-        createdBy: currentUser.uid,
-        createdAtMs: Date.now(),
-        createdAt: serverTimestamp()
+        const ref = await addDoc(collection(db, 'staff_roles'), {
+          name,
+          poleId,
+          iconKey: selectedNewRoleIcon,
+          permissions: defaultPerms,
+          createdBy: currentUser.uid,
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp()
+        });
+
+        nameInput.value = '';
+        selectedEditRoleId = ref.id;
+        notify(`Rôle « ${name} » ajouté dans le pôle.`);
       });
-
-      nameInput.value = '';
-      selectedEditRoleId = ref.id;
-      notify(`Rôle « ${name} » ajouté dans le pôle.`);
     });
 
     function buildRoleNodeButton(r) {
@@ -2627,8 +2631,10 @@
         renamePoleBtn.addEventListener('click', async () => {
           const nextName = prompt('Nouveau nom du pôle :', pole.name);
           if (!nextName || !nextName.trim()) return;
-          await updateDoc(doc(db, 'staff_poles', pole.id), { name: nextName.trim() });
-          notify(`Pôle renommé en « ${nextName.trim()} ».`);
+          await runSafe('renommer le pôle', async () => {
+            await updateDoc(doc(db, 'staff_poles', pole.id), { name: nextName.trim() });
+            notify(`Pôle renommé en « ${nextName.trim()} ».`);
+          });
         });
 
         const delPoleBtn = document.createElement('button');
@@ -2638,11 +2644,13 @@
         delPoleBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
         delPoleBtn.addEventListener('click', async () => {
           if (!confirm(`Supprimer le pôle « ${pole.name} » ? Ses rôles passeront en "Sans pôle".`)) return;
-          for (const r of poleRoles) {
-            await updateDoc(doc(db, 'staff_roles', r.id), { poleId: '' });
-          }
-          await deleteDoc(doc(db, 'staff_poles', pole.id));
-          notify(`Pôle « ${pole.name} » supprimé.`);
+          await runSafe('supprimer le pôle', async () => {
+            for (const r of poleRoles) {
+              await updateDoc(doc(db, 'staff_roles', r.id), { poleId: '' });
+            }
+            await deleteDoc(doc(db, 'staff_poles', pole.id));
+            notify(`Pôle « ${pole.name} » supprimé.`);
+          });
         });
 
         acts.append(renamePoleBtn, delPoleBtn);
@@ -2703,8 +2711,10 @@
       }
 
       renderStaffIconPicker(editRoleIconPickerEl, roleObj.iconKey || 'shield', async (newIconKey) => {
-        await updateDoc(doc(db, 'staff_roles', roleObj.id), { iconKey: newIconKey });
-        notify('Icône du rôle mise à jour.');
+        await runSafe('changer l\'icône du rôle', async () => {
+          await updateDoc(doc(db, 'staff_roles', roleObj.id), { iconKey: newIconKey });
+          notify('Icône du rôle mise à jour.');
+        });
       });
 
       const perms = (roleObj.permissions && typeof roleObj.permissions === 'object') ? roleObj.permissions : {};
@@ -2734,8 +2744,10 @@
         chk.type = 'checkbox';
         chk.checked = perms[pDef.key] === true;
         chk.addEventListener('change', async () => {
-          const nextPerms = { ...perms, [pDef.key]: chk.checked };
-          await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: nextPerms });
+          await runSafe('mettre à jour la permission', async () => {
+            const nextPerms = { ...perms, [pDef.key]: chk.checked };
+            await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: nextPerms });
+          });
         });
 
         card.append(info, chk);
@@ -2773,13 +2785,15 @@
         chk.type = 'checkbox';
         chk.checked = hasRole;
         chk.addEventListener('change', async () => {
-          await updateDoc(doc(db, 'users', u.id), {
-            customRoleIds: chk.checked ? arrayUnion(roleObj.id) : arrayRemove(roleObj.id)
+          await runSafe('attribuer le rôle au membre', async () => {
+            await updateDoc(doc(db, 'users', u.id), {
+              customRoleIds: chk.checked ? arrayUnion(roleObj.id) : arrayRemove(roleObj.id)
+            });
+            notify(chk.checked
+              ? `Rôle « ${roleObj.name} » attribué à ${u.pseudo || 'ce membre'}.`
+              : `Rôle « ${roleObj.name} » retiré à ${u.pseudo || 'ce membre'}.`
+            );
           });
-          notify(chk.checked
-            ? `Rôle « ${roleObj.name} » attribué à ${u.pseudo || 'ce membre'}.`
-            : `Rôle « ${roleObj.name} » retiré à ${u.pseudo || 'ce membre'}.`
-          );
         });
 
         row.append(left, chk);
@@ -2798,8 +2812,10 @@
       editRolePoleSelect.addEventListener('change', async () => {
         const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
         if (!roleObj) return;
-        await updateDoc(doc(db, 'staff_roles', roleObj.id), { poleId: editRolePoleSelect.value });
-        notify('Pôle du rôle mis à jour.');
+        await runSafe('changer le pôle du rôle', async () => {
+          await updateDoc(doc(db, 'staff_roles', roleObj.id), { poleId: editRolePoleSelect.value });
+          notify('Pôle du rôle mis à jour.');
+        });
       });
     }
 
@@ -2808,40 +2824,47 @@
       if (!roleObj) return;
       const nextName = (editRoleNameInput.value || '').trim();
       if (!nextName) return;
-      await updateDoc(doc(db, 'staff_roles', roleObj.id), { name: nextName });
-      notify(`Rôle renommé en « ${nextName} ».`);
+      await runSafe('renommer le rôle', async () => {
+        await updateDoc(doc(db, 'staff_roles', roleObj.id), { name: nextName });
+        notify(`Rôle renommé en « ${nextName} ».`);
+      });
     });
 
     document.getElementById('btn-perm-all').addEventListener('click', async () => {
       const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
       if (!roleObj) return;
-      const allTrue = {};
-      PERMISSION_DEFS.forEach((p) => { allTrue[p.key] = true; });
-      await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: allTrue });
-      notify(`Toutes les permissions activées pour « ${roleObj.name} ».`);
+      await runSafe('activer toutes les permissions', async () => {
+        const allTrue = {};
+        PERMISSION_DEFS.forEach((p) => { allTrue[p.key] = true; });
+        await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: allTrue });
+        notify(`Toutes les permissions activées pour « ${roleObj.name} ».`);
+      });
     });
 
     document.getElementById('btn-perm-none').addEventListener('click', async () => {
       const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
       if (!roleObj) return;
-      const allFalse = {};
-      PERMISSION_DEFS.forEach((p) => { allFalse[p.key] = false; });
-      await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: allFalse });
-      notify(`Toutes les permissions retirées pour « ${roleObj.name} ».`);
+      await runSafe('retirer toutes les permissions', async () => {
+        const allFalse = {};
+        PERMISSION_DEFS.forEach((p) => { allFalse[p.key] = false; });
+        await updateDoc(doc(db, 'staff_roles', roleObj.id), { permissions: allFalse });
+        notify(`Toutes les permissions retirées pour « ${roleObj.name} ».`);
+      });
     });
 
     document.getElementById('btn-delete-selected-role').addEventListener('click', async () => {
       const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
       if (!roleObj) return;
       if (!confirm(`Supprimer définitivement le rôle « ${roleObj.name} » ?`)) return;
-
-      const holders = users.filter((u) => Array.isArray(u.customRoleIds) && u.customRoleIds.includes(roleObj.id));
-      for (const u of holders) {
-        await updateDoc(doc(db, 'users', u.id), { customRoleIds: arrayRemove(roleObj.id) });
-      }
-      await deleteDoc(doc(db, 'staff_roles', roleObj.id));
-      selectedEditRoleId = null;
-      notify(`Rôle « ${roleObj.name} » supprimé.`);
+      await runSafe('supprimer le rôle', async () => {
+        const holders = users.filter((u) => Array.isArray(u.customRoleIds) && u.customRoleIds.includes(roleObj.id));
+        for (const u of holders) {
+          await updateDoc(doc(db, 'users', u.id), { customRoleIds: arrayRemove(roleObj.id) });
+        }
+        await deleteDoc(doc(db, 'staff_roles', roleObj.id));
+        selectedEditRoleId = null;
+        notify(`Rôle « ${roleObj.name} » supprimé.`);
+      });
     });
 
     document.getElementById('btn-jump-roles').addEventListener('click', () => activateTab('rolesperms'));
@@ -3015,7 +3038,7 @@
       const loginId = String(loginIdRaw || '').trim().toLowerCase();
       const targetUid = String(targetUidRaw || '').trim();
       if (!loginId) {
-        notify('Indique un membre ou identifiant avant de générer un OTP.');
+        notify('Indique un membre ou identifiant avant de générer un OTP.', true);
         return;
       }
       const otpCode = generateOneTimeOtpCode();
@@ -3180,7 +3203,6 @@
       return String(ip || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
     }
 
-    /* ==================== MEMBRES ==================== */
     function renderUsers() {
       const box = document.getElementById('users-list');
       const q = (document.getElementById('user-search').value || '').trim().toLowerCase();
@@ -3290,7 +3312,7 @@
           banBtn.addEventListener('click', async () => {
             const reason = reasonIn.value.trim();
             if (!reason) {
-              notify('Écris une raison avant de bannir.');
+              notify('Écris une raison avant de bannir.', true);
               return;
             }
             const msg = `Madame, Monsieur,\n\nÀ la suite d'un manquement aux règles du portail (${reason}), votre compte a été suspendu.\n\nVous pouvez faire une demande via la page Contester si besoin.\n\nCordialement,\nL'équipe.`;
@@ -3353,8 +3375,10 @@
             chip.className = `role-assign-chip ${isAssigned ? 'assigned' : ''}`;
             chip.innerHTML = `${ic.svg}<span>${cr.name}${poleObj ? ` (${poleObj.name})` : ''}</span>`;
             chip.addEventListener('click', async () => {
-              await updateDoc(doc(db, 'users', u.id), {
-                customRoleIds: isAssigned ? arrayRemove(cr.id) : arrayUnion(cr.id)
+              await runSafe('mettre à jour le rôle du membre', async () => {
+                await updateDoc(doc(db, 'users', u.id), {
+                  customRoleIds: isAssigned ? arrayRemove(cr.id) : arrayUnion(cr.id)
+                });
               });
             });
             chipsWrap.appendChild(chip);
@@ -3997,7 +4021,7 @@
       const customMsg = cdMessageInput.value.trim();
 
       if ((nextStatus === 'running' || nextStatus === 'delayed') && (!parsedMs || Number.isNaN(parsedMs))) {
-        notify('Choisis une date et heure valide pour lancer ou retarder le compte à rebours.');
+        notify('Choisis une date et heure valide pour lancer ou retarder le compte à rebours.', true);
         return;
       }
 
@@ -4140,7 +4164,7 @@
         staffPoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderPolesTree();
         renderUsers();
-      }));
+      }, (err) => console.error('[staff_poles]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'staff_roles'), (s) => {
         customRoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
@@ -4148,7 +4172,7 @@
         renderUsers();
         if (isSuperAdmin) renderAccessMembers();
         updateNavBadges();
-      }));
+      }, (err) => console.error('[staff_roles]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'users'), (s) => {
         users = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
@@ -4156,54 +4180,54 @@
         renderPolesTree();
         if (isSuperAdmin) renderAccessMembers();
         updateNavBadges();
-      }));
+      }, (err) => console.error('[users]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'admin_mailboxes'), (s) => {
         mails = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderMails();
-      }));
+      }, (err) => console.error('[admin_mailboxes]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'propositions'), (s) => {
         props = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderProps();
         updateNavBadges();
-      }));
+      }, (err) => console.error('[propositions]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'actus'), (s) => {
         actus = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderActus();
-      }));
+      }, (err) => console.error('[actus]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'social_links'), (s) => {
         socials = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderSocialsAdmin();
-      }));
+      }, (err) => console.error('[social_links]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'forum'), (s) => {
         forum = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderMod();
-      }));
+      }, (err) => console.error('[forum]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'galerie'), (s) => {
         galerie = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderMod();
-      }));
+      }, (err) => console.error('[galerie]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'recrutement_postes'), (s) => {
         roles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderRoles();
-      }));
+      }, (err) => console.error('[recrutement_postes]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'candidatures'), (s) => {
         apps = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderApps();
         updateNavBadges();
-      }));
+      }, (err) => console.error('[candidatures]', err)));
 
       dataSubs.push(onSnapshot(collection(db, 'admin_forum'), (s) => {
         adminThreads = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderAdminForum();
-      }));
+      }, (err) => console.error('[admin_forum]', err)));
 
       dataSubs.push(onSnapshot(doc(db, 'site_config', 'admin_notes'), (snap) => {
         if (snap.exists() && adminNotesInput && document.activeElement !== adminNotesInput) {
@@ -4283,6 +4307,8 @@
         if (canEnterAdminPanel() && dataSubs.length === 0) {
           startListeners();
         }
+      }, () => {
+        syncAdminViewState();
       });
 
       authSub = onSnapshot(doc(db, 'users', user.uid), (snap) => {
@@ -4301,6 +4327,8 @@
         if (canEnterAdminPanel() && dataSubs.length === 0) {
           startListeners();
         }
+      }, () => {
+        syncAdminViewState();
       });
     });
   </script>

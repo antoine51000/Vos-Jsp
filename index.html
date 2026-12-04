@@ -15,6 +15,129 @@
         url("fondn1-jspfrance.jpg") center / cover fixed no-repeat;
     }
 
+    /* Animation d'arrivée sur le site */
+    .welcome-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(225, 29, 72, 0.34), transparent 48%),
+        radial-gradient(circle at 80% 25%, rgba(22, 101, 52, 0.42), transparent 50%),
+        rgba(8, 12, 11, 0.94);
+      backdrop-filter: blur(14px);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .welcome-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-box {
+      width: min(680px, 100%);
+      border-radius: 26px;
+      padding: 1.65rem;
+      background: linear-gradient(150deg, rgba(28, 13, 21, 0.96), rgba(12, 26, 19, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.72), 0 0 40px rgba(251, 191, 36, 0.18);
+    }
+
+    .splash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .splash-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .splash-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .splash-stage {
+      min-height: 158px;
+      padding: 1.25rem;
+      border-radius: 18px;
+      background: rgba(9, 13, 12, 0.68);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.45rem;
+      animation: splashSlide 0.35s ease;
+    }
+
+    @keyframes splashSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-step-title {
+      margin: 0.35rem 0 0;
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 900;
+      color: #fff9f2;
+    }
+
+    .splash-step-title span {
+      color: var(--gold);
+    }
+
+    .splash-step-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .splash-dots {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .splash-dot {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .splash-dot > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transition: width 0.25s linear;
+    }
+
+    .splash-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+    }
+
     @keyframes pulseBorder {
       0%, 100% { box-shadow: 0 0 22px rgba(251, 191, 36, 0.22); }
       50% { box-shadow: 0 0 36px rgba(251, 191, 36, 0.45); }
@@ -70,6 +193,7 @@
       color: var(--gold);
     }
 
+    /* Calendrier de l'Avent : zones cliquables propres sans doublon de chiffres */
     .advent-map-wrap {
       position: relative;
       width: 100%;
@@ -93,59 +217,108 @@
     .advent-hotspot {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 5.4%;
+      width: 4.8%;
       aspect-ratio: 1 / 1;
-      min-width: 28px;
-      min-height: 28px;
+      min-width: 24px;
+      min-height: 24px;
       padding: 0;
-      border-radius: 10px;
-      border: 1.5px solid rgba(255, 248, 220, 0.78);
-      background: rgba(20, 12, 16, 0.22);
-      color: #fff9f2;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: clamp(0.62rem, 1.15vw, 0.92rem);
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 248, 220, 0.72);
+      background: rgba(251, 191, 36, 0.16);
+      color: transparent;
+      font-size: 0;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.25);
-      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+      transition: transform 0.15s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .advent-hotspot::after {
+      content: "";
+      display: block;
+      width: 7px;
+      height: 7px;
+      margin: auto;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 8px var(--gold);
     }
 
     .advent-hotspot:hover:not(.is-locked) {
-      transform: translate(-50%, -50%) scale(1.13);
-      background: rgba(225, 29, 72, 0.72);
+      transform: translate(-50%, -50%) scale(1.18);
+      background: rgba(225, 29, 72, 0.65);
       border-color: var(--gold);
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.75);
     }
 
     .advent-hotspot.is-locked {
-      background: rgba(15, 13, 18, 0.34);
-      border-color: rgba(255, 255, 255, 0.32);
-      color: rgba(255, 255, 255, 0.65);
+      background: rgba(12, 12, 16, 0.25);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: none;
       cursor: not-allowed;
     }
 
+    .advent-hotspot.is-locked::after {
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: none;
+    }
+
     .advent-hotspot.is-opened {
-      background: rgba(22, 101, 52, 0.76);
+      background: rgba(22, 101, 52, 0.72);
       border-color: #86efac;
-      color: #ffffff;
+    }
+
+    .advent-hotspot.is-opened::after {
+      background: #86efac;
+      box-shadow: 0 0 8px #4ade80;
     }
 
     .advent-hotspot.is-selected {
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.85), 0 0 20px rgba(251, 191, 36, 0.7);
+      transform: translate(-50%, -50%) scale(1.2);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.8), 0 0 22px rgba(251, 191, 36, 0.8);
       border-color: #ffffff;
-    }
-
-    .advent-day-num {
-      pointer-events: none;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
   </style>
 </head>
 <body>
+  <!-- Splash d'animation à l'arrivée sur le site -->
+  <div class="welcome-splash" id="welcome-splash" role="dialog" aria-modal="true" aria-label="Nouveautés JSP France">
+    <div class="splash-box">
+      <div class="splash-top">
+        <div class="splash-brand">
+          <img src="logo-jspdefrance.jpg" alt="Logo JSP de France">
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">JSP FRANCE</strong>
+            <span class="muted" style="font-size: 0.76rem;">Edition Noel • Nouveautes</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-small" id="splash-skip-btn">Passer</button>
+      </div>
+
+      <div class="splash-stage" id="splash-stage">
+        <span class="ribbon-tag ribbon-gold" id="splash-tag" style="width: fit-content;">Nouveaute 1 / 4</span>
+        <h2 class="splash-step-title" id="splash-title">Edition Noel activee sur <span>JSP France</span></h2>
+        <p class="splash-step-desc" id="splash-desc">
+          Nouveau fond festif, guirlandes, flocons et calendrier de l'Avent pour accompagner le mois de decembre.
+        </p>
+      </div>
+
+      <div class="splash-dots" id="splash-dots">
+        <span class="splash-dot"><i id="sdot-0"></i></span>
+        <span class="splash-dot"><i id="sdot-1"></i></span>
+        <span class="splash-dot"><i id="sdot-2"></i></span>
+        <span class="splash-dot"><i id="sdot-3"></i></span>
+      </div>
+
+      <div class="splash-actions">
+        <button type="button" class="btn btn-secondary btn-small" id="splash-prev-btn">Precedent</button>
+        <div style="display: flex; gap: 0.55rem;">
+          <button type="button" class="btn btn-secondary btn-small" id="splash-next-btn">Suivant</button>
+          <button type="button" class="btn btn-small" id="splash-enter-btn">Entrer sur le site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="garland" aria-hidden="true">
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -215,7 +388,7 @@
               <div class="hero-actions">
                 <a href="ressources.html" class="btn btn-small">Explorer les ressources</a>
                 <a href="forum.html" class="btn btn-secondary btn-small">Rejoindre le forum</a>
-                <a href="proposer.html" class="btn btn-secondary btn-small">Proposer une idee</a>
+                <button type="button" class="btn btn-secondary btn-small" id="replay-intro-btn">Revoir l'intro nouveautes</button>
               </div>
 
               <div class="hero-stats">
@@ -229,7 +402,7 @@
                 </div>
                 <div class="stat-chip">
                   <strong>Bientot</strong>
-                  <span>Nouvelle page</span>
+                  <span>Nos reseaux</span>
                 </div>
               </div>
             </div>
@@ -263,7 +436,7 @@
           <div class="roadmap-grid">
             <article class="roadmap-card">
               <span class="ribbon-tag ribbon-gold" style="width: fit-content;">Nouvelle page</span>
-              <h3>Arrivée de « Nos réseaux »</h3>
+              <h3>Arrivee de « Nos réseaux »</h3>
               <p>
                 Un nouvel onglet arrive bientot sur le site pour retrouver tous les liens et comptes communautaires JSP France.
               </p>
@@ -303,7 +476,7 @@
           <div class="advent-preview" id="advent-preview">
             <div>
               <span class="ribbon-tag ribbon-pine" id="advent-preview-tag">Calendrier de l'Avent</span>
-              <h3 id="advent-preview-title">Clique sur une case de 1 a 24</h3>
+              <h3 id="advent-preview-title">Clique sur une pastille de 1 a 24</h3>
               <p id="advent-preview-desc">Les cases se debloquent jour apres jour jusqu'au 24 decembre.</p>
             </div>
             <a href="profil.html" class="btn btn-secondary btn-small">Mon profil</a>
@@ -381,6 +554,111 @@
         snowLayer.appendChild(flake);
       }
     })();
+
+    (function initWelcomeSplash() {
+      const STEPS = [
+        {
+          tag: 'Nouveaute 1 / 4 • Ambiance',
+          title: 'Edition Noel activee sur <span>JSP France</span>',
+          desc: 'Nouveau fond de site aux couleurs de Noel, guirlande lumineuse, flocons et calendrier de l\'Avent pour tout le mois de decembre.'
+        },
+        {
+          tag: 'Nouveaute 2 / 4 • Bientot',
+          title: 'Une nouvelle page arrive : <span>Nos réseaux</span>',
+          desc: 'Un nouvel espace arrive bientot sur le portail pour retrouver nos reseaux communautaires et suivre les annonces.'
+        },
+        {
+          tag: 'Nouveaute 3 / 4 • Fiches & Cours',
+          title: 'Ressources &amp; dossiers <span>JSP1 a JSP4</span>',
+          desc: 'Retrouve et organise les fiches par niveau et sous-dossiers pour faciliter les revisions et l\'entraide.'
+        },
+        {
+          tag: 'Nouveaute 4 / 4 • Communaute',
+          title: 'Forum, Galerie &amp; <span>Propositions</span>',
+          desc: 'Echange avec les autres membres, partage des photos et propose tes idees pour faire evoluer le portail.'
+        }
+      ];
+
+      const splash = document.getElementById('welcome-splash');
+      const stage = document.getElementById('splash-stage');
+      const tagEl = document.getElementById('splash-tag');
+      const titleEl = document.getElementById('splash-title');
+      const descEl = document.getElementById('splash-desc');
+      const prevBtn = document.getElementById('splash-prev-btn');
+      const nextBtn = document.getElementById('splash-next-btn');
+      const skipBtn = document.getElementById('splash-skip-btn');
+      const enterBtn = document.getElementById('splash-enter-btn');
+      const replayBtn = document.getElementById('replay-intro-btn');
+
+      let stepIndex = 0;
+      let autoTimer = null;
+
+      function renderStep(idx) {
+        stepIndex = ((idx % STEPS.length) + STEPS.length) % STEPS.length;
+        const s = STEPS[stepIndex];
+        tagEl.textContent = s.tag;
+        titleEl.innerHTML = s.title;
+        descEl.textContent = s.desc;
+
+        stage.style.animation = 'none';
+        void stage.offsetWidth;
+        stage.style.animation = 'splashSlide 0.35s ease';
+
+        for (let i = 0; i < STEPS.length; i++) {
+          const bar = document.getElementById(`sdot-${i}`);
+          if (!bar) continue;
+          if (i < stepIndex) bar.style.width = '100%';
+          else if (i === stepIndex) bar.style.width = '100%';
+          else bar.style.width = '0%';
+        }
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          if (stepIndex < STEPS.length - 1) {
+            renderStep(stepIndex + 1);
+          } else {
+            stopAuto();
+          }
+        }, 2800);
+      }
+
+      function openSplash() {
+        renderStep(0);
+        splash.classList.remove('is-hidden');
+        startAuto();
+      }
+
+      function closeSplash() {
+        stopAuto();
+        splash.classList.add('is-hidden');
+      }
+
+      prevBtn?.addEventListener('click', () => {
+        stopAuto();
+        renderStep(stepIndex - 1);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        stopAuto();
+        renderStep(stepIndex + 1);
+      });
+
+      skipBtn?.addEventListener('click', closeSplash);
+      enterBtn?.addEventListener('click', closeSplash);
+      replayBtn?.addEventListener('click', openSplash);
+
+      renderStep(0);
+      startAuto();
+    })();
   </script>
 
   <script type="module">
@@ -388,30 +666,30 @@
     import { collection, getDocs, limit, query } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const ADVENT_COORDS = {
-      1:  { x: 16.5, y: 84.0 },
-      2:  { x: 25.0, y: 86.5 },
-      3:  { x: 35.5, y: 82.5 },
-      4:  { x: 46.5, y: 85.0 },
-      5:  { x: 58.0, y: 82.0 },
-      6:  { x: 69.5, y: 85.5 },
-      7:  { x: 78.5, y: 78.0 },
-      8:  { x: 71.0, y: 71.5 },
-      9:  { x: 60.5, y: 73.5 },
-      10: { x: 48.0, y: 71.0 },
-      11: { x: 36.5, y: 73.0 },
-      12: { x: 25.5, y: 69.5 },
-      13: { x: 21.0, y: 61.0 },
-      14: { x: 31.5, y: 58.5 },
-      15: { x: 43.0, y: 60.5 },
-      16: { x: 55.0, y: 58.0 },
-      17: { x: 66.5, y: 61.0 },
-      18: { x: 75.0, y: 53.5 },
-      19: { x: 65.5, y: 47.0 },
-      20: { x: 53.5, y: 46.5 },
-      21: { x: 41.5, y: 45.0 },
-      22: { x: 31.0, y: 41.0 },
-      23: { x: 42.5, y: 33.5 },
-      24: { x: 54.5, y: 26.5 }
+      1:  { x: 35.5, y: 50.5 },
+      2:  { x: 40.5, y: 50.5 },
+      3:  { x: 45.5, y: 50.5 },
+      4:  { x: 50.5, y: 50.5 },
+      5:  { x: 55.5, y: 50.5 },
+      6:  { x: 60.5, y: 50.5 },
+      7:  { x: 35.5, y: 56.5 },
+      8:  { x: 40.5, y: 56.5 },
+      9:  { x: 45.5, y: 56.5 },
+      10: { x: 50.5, y: 56.5 },
+      11: { x: 55.5, y: 56.5 },
+      12: { x: 60.5, y: 56.5 },
+      13: { x: 35.5, y: 62.5 },
+      14: { x: 40.5, y: 62.5 },
+      15: { x: 45.5, y: 62.5 },
+      16: { x: 50.5, y: 62.5 },
+      17: { x: 55.5, y: 62.5 },
+      18: { x: 60.5, y: 62.5 },
+      19: { x: 35.5, y: 68.5 },
+      20: { x: 40.5, y: 68.5 },
+      21: { x: 45.5, y: 68.5 },
+      22: { x: 50.5, y: 68.5 },
+      23: { x: 55.5, y: 68.5 },
+      24: { x: 60.5, y: 68.5 }
     };
 
     const ADVENT_MESSAGES = {
@@ -485,6 +763,7 @@
         btn.className = 'advent-hotspot';
         btn.style.left = `${coords.x}%`;
         btn.style.top = `${coords.y}%`;
+        btn.title = `Case ${day}`;
         btn.setAttribute('aria-label', `Case ${day}`);
 
         const unlocked = day <= maxDay;
@@ -493,11 +772,6 @@
         if (!unlocked) btn.classList.add('is-locked');
         if (isOpen) btn.classList.add('is-opened');
         if (selectedDay === day) btn.classList.add('is-selected');
-
-        const numSpan = document.createElement('span');
-        numSpan.className = 'advent-day-num';
-        numSpan.textContent = String(day);
-        btn.appendChild(numSpan);
 
         btn.addEventListener('click', () => {
           selectedDay = day;

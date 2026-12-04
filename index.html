@@ -11,12 +11,12 @@
     :root {
       --bg: #08120e;
       --bg-2: #16070c;
-      --surface: rgba(21, 12, 17, 0.94);
-      --surface-2: rgba(31, 18, 25, 0.96);
-      --surface-3: rgba(13, 8, 12, 0.85);
+      --surface: rgba(21, 12, 17, 0.95);
+      --surface-2: rgba(31, 18, 25, 0.97);
+      --surface-3: rgba(13, 8, 12, 0.88);
       --ink: #fffaf4;
       --muted: #d8c3b8;
-      --line: rgba(251, 191, 36, 0.24);
+      --line: rgba(251, 191, 36, 0.25);
       --line-soft: rgba(255, 255, 255, 0.09);
       --crimson: #e11d48;
       --crimson-deep: #9f1239;
@@ -24,9 +24,10 @@
       --gold-soft: rgba(251, 191, 36, 0.15);
       --pine: #16a34a;
       --pine-soft: rgba(22, 163, 74, 0.2);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.52);
     }
 
     * {
@@ -76,7 +77,7 @@
     code {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 0.1rem 0.4rem;
+      padding: 0.1rem 0.42rem;
       border-radius: 6px;
       color: #fde68a;
       font-size: 0.84em;
@@ -88,7 +89,7 @@
       top: 0;
       z-index: 980;
       height: 62px;
-      padding: 0 1rem;
+      padding: 0 1.1rem;
       background: rgba(18, 9, 14, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
@@ -109,12 +110,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.32rem 0.72rem;
+      padding: 0.34rem 0.78rem;
       border-radius: 999px;
       background: var(--gold-soft);
       border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--gold);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -276,7 +277,7 @@
       color: var(--muted);
     }
 
-    /* Layout principal */
+    /* Structure générale */
     .page-shell {
       min-height: 100vh;
       display: flex;
@@ -285,26 +286,26 @@
 
     .container {
       width: 100%;
-      max-width: 1220px;
-      margin: 1.35rem auto 2.4rem;
-      padding: 0 1.2rem;
+      max-width: 1200px;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1.25rem;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
-    .festive-card {
+    .section-card {
       position: relative;
       overflow: hidden;
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 1.35rem 1.45rem;
+      padding: 1.5rem;
       box-shadow: var(--shadow);
     }
 
-    .festive-card::before {
+    .section-card::before {
       content: "";
       position: absolute;
       top: 0;
@@ -314,11 +315,11 @@
       background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson), var(--gold), #16a34a);
     }
 
-    .ribbon-tag {
+    .tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
-      padding: 0.22rem 0.7rem;
+      gap: 0.35rem;
+      padding: 0.24rem 0.72rem;
       border-radius: 999px;
       font-size: 0.68rem;
       font-weight: 900;
@@ -329,13 +330,13 @@
       border: 1px solid rgba(255, 77, 109, 0.35);
     }
 
-    .ribbon-gold {
+    .tag-gold {
       background: var(--gold-soft);
       color: var(--gold);
       border-color: rgba(251, 191, 36, 0.42);
     }
 
-    .ribbon-pine {
+    .tag-pine {
       background: var(--pine-soft);
       color: #86efac;
       border-color: rgba(74, 222, 128, 0.35);
@@ -345,8 +346,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      padding: 0.58rem 0.96rem;
+      gap: 0.4rem;
+      padding: 0.62rem 1rem;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
@@ -378,19 +379,19 @@
     }
 
     .btn-small {
-      padding: 0.4rem 0.76rem;
-      font-size: 0.76rem;
-      border-radius: 10px;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.77rem;
+      border-radius: var(--radius-sm);
     }
 
-    /* Countdown banner */
+    /* Compte a rebours */
     .countdown-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      padding: 0.95rem 1.2rem;
+      padding: 1rem 1.25rem;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(251, 191, 36, 0.14));
       border: 1.5px solid var(--gold);
@@ -402,22 +403,22 @@
 
     .cd-digits {
       display: flex;
-      gap: 0.45rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
     .cd-box {
-      min-width: 60px;
-      padding: 0.42rem 0.58rem;
+      min-width: 62px;
+      padding: 0.44rem 0.6rem;
       border-radius: 11px;
-      background: rgba(12, 8, 12, 0.82);
+      background: rgba(12, 8, 12, 0.84);
       border: 1px solid rgba(251, 191, 36, 0.35);
       text-align: center;
     }
 
     .cd-box strong {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--gold);
       line-height: 1.1;
     }
@@ -433,7 +434,7 @@
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      gap: 1.25rem;
+      gap: 1.4rem;
       align-items: center;
     }
 
@@ -444,8 +445,8 @@
     }
 
     .hero-title {
-      margin: 0.45rem 0 0.5rem;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      margin: 0.5rem 0 0.55rem;
+      font-size: clamp(1.65rem, 3.3vw, 2.4rem);
       line-height: 1.14;
       letter-spacing: -0.025em;
     }
@@ -455,103 +456,117 @@
     }
 
     .hero-sub {
-      margin: 0 0 1rem;
+      margin: 0 0 1.1rem;
       color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 60ch;
+      font-size: 0.93rem;
+      max-width: 58ch;
     }
 
     .hero-actions {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .hero-summary-box {
+    .hero-panel {
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 1.05rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.8rem;
     }
 
-    .kpi-row {
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
-    .kpi-box {
+    .kpi-item {
       background: var(--surface-3);
       border: 1px solid var(--line-soft);
-      border-radius: 11px;
-      padding: 0.65rem;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.5rem;
       text-align: center;
     }
 
-    .kpi-box strong {
+    .kpi-item strong {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--gold);
     }
 
-    .kpi-box span {
+    .kpi-item span {
       font-size: 0.7rem;
       color: var(--muted);
       font-weight: 700;
     }
 
-    /* Section headers */
-    .sec-head {
+    /* En-tetes de section */
+    .sec-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 0.85rem;
+      gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 0.95rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line-soft);
     }
 
-    .sec-head h2 {
-      margin: 0.28rem 0 0.12rem;
-      font-size: 1.24rem;
+    .sec-header h2 {
+      margin: 0.3rem 0 0.15rem;
+      font-size: 1.28rem;
       letter-spacing: -0.015em;
     }
 
-    .sec-sub {
+    .sec-desc {
       margin: 0;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
     }
 
-    /* Recrutement & Postes */
+    /* Postes & Promotions */
     .roles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .roles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .roles-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .role-card {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
+      padding: 1rem 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.85rem;
     }
 
-    .role-card-top {
+    .role-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .badge-open {
-      padding: 0.14rem 0.55rem;
+    .status-open {
+      padding: 0.16rem 0.58rem;
       border-radius: 999px;
       font-size: 0.66rem;
       font-weight: 900;
@@ -561,8 +576,8 @@
       border: 1px solid rgba(74, 222, 128, 0.35);
     }
 
-    .badge-closed {
-      padding: 0.14rem 0.55rem;
+    .status-closed {
+      padding: 0.16rem 0.58rem;
       border-radius: 999px;
       font-size: 0.66rem;
       font-weight: 900;
@@ -573,209 +588,229 @@
     }
 
     .role-card h3 {
-      margin: 0.3rem 0 0.22rem;
-      font-size: 0.94rem;
+      margin: 0.38rem 0 0.25rem;
+      font-size: 0.96rem;
     }
 
     .role-card p {
       margin: 0;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    /* Deux colonnes : Avent + XP */
-    .split-grid {
+    /* Bloc principal Avent + XP */
+    .main-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
-      gap: 1.25rem;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 1.5rem;
       align-items: start;
     }
 
     @media (max-width: 980px) {
-      .split-grid {
+      .main-split {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Calendrier de l'Avent */
+    /* Calendrier de l'Avent bien aligne */
     .avent-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .avent-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    .avent-door {
+    @media (max-width: 440px) {
+      .avent-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .avent-case {
       appearance: none;
-      min-height: 74px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(251, 191, 36, 0.35);
-      background: linear-gradient(145deg, rgba(159, 18, 57, 0.52), rgba(22, 101, 52, 0.42));
+      min-height: 82px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(251, 191, 36, 0.34);
+      background: linear-gradient(150deg, rgba(159, 18, 57, 0.52), rgba(22, 101, 52, 0.42));
       color: var(--ink);
       font-family: inherit;
       cursor: pointer;
-      padding: 0.5rem 0.35rem;
+      padding: 0.6rem 0.4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.2rem;
+      gap: 0.28rem;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .avent-door:hover:not(.is-locked) {
+    .avent-case:hover:not(.is-locked) {
       transform: translateY(-2px);
       border-color: var(--gold);
     }
 
-    .avent-door.is-locked {
-      opacity: 0.48;
+    .avent-case.is-locked {
+      opacity: 0.46;
       background: rgba(15, 10, 14, 0.85);
       border-color: rgba(255, 255, 255, 0.12);
       cursor: not-allowed;
     }
 
-    .avent-door.is-opened {
-      background: linear-gradient(145deg, rgba(22, 163, 74, 0.34), rgba(31, 18, 25, 0.96));
+    .avent-case.is-opened {
+      background: linear-gradient(150deg, rgba(22, 163, 74, 0.34), rgba(31, 18, 25, 0.97));
       border-color: #4ade80;
     }
 
-    .avent-num {
-      font-size: 1.2rem;
+    .avent-case.is-selected {
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .avent-day {
+      font-size: 1.25rem;
       font-weight: 900;
       color: var(--gold);
       line-height: 1;
     }
 
-    .avent-tag {
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 0.1rem 0.42rem;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
+    .avent-mini-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .avent-door.is-opened .avent-tag {
+    .avent-badge {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.36);
+    }
+
+    .avent-case.is-opened .avent-badge {
       background: rgba(74, 222, 128, 0.22);
       color: #86efac;
     }
 
-    .avent-stage {
-      margin-top: 0.85rem;
+    .avent-reward-box {
+      margin-top: 1rem;
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
+      padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      font-size: 0.84rem;
+      gap: 0.6rem;
+      font-size: 0.85rem;
     }
 
-    .avent-quiz-options {
+    .avent-choices {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.42rem;
+      gap: 0.45rem;
       margin-top: 0.4rem;
     }
 
-    /* Case XP */
-    .xp-top-box {
+    /* Case XP bien rangée */
+    .xp-summary-card {
       background: var(--surface-2);
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: var(--radius-md);
-      padding: 0.85rem 0.95rem;
+      padding: 0.95rem 1.05rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.75rem;
     }
 
-    .xp-val {
-      font-size: 1.55rem;
+    .xp-number {
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--gold);
       line-height: 1.1;
     }
 
-    .xp-track {
+    .xp-bar {
       width: 100%;
       height: 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.9rem;
     }
 
-    .xp-fill {
+    .xp-bar-inner {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson));
       transition: width 0.25s ease;
     }
 
-    .xp-list {
+    .xp-ways {
       display: flex;
       flex-direction: column;
-      gap: 0.48rem;
+      gap: 0.55rem;
     }
 
-    .xp-row {
+    .xp-way {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
-      border-radius: 11px;
-      padding: 0.62rem 0.78rem;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
+      gap: 0.65rem;
     }
 
-    .xp-row strong {
+    .xp-way strong {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
 
-    .xp-row small {
+    .xp-way small {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
-    .xp-gain {
-      padding: 0.2rem 0.55rem;
+    .xp-pill {
+      padding: 0.2rem 0.58rem;
       border-radius: 999px;
       background: var(--gold-soft);
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: var(--gold);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 900;
       white-space: nowrap;
     }
 
-    .toast {
-      margin-top: 0.55rem;
-      font-size: 0.79rem;
+    .feedback-line {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
       font-weight: 750;
       color: #86efac;
-      min-height: 1rem;
+      min-height: 1.1rem;
     }
 
-    .toast.is-error {
+    .feedback-line.is-error {
       color: #fda4af;
     }
 
     footer {
-      margin: 0 1.2rem 1.5rem;
-      padding: 1rem 1.2rem;
+      margin: 0 1.25rem 1.5rem;
+      padding: 1rem 1.25rem;
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--line);
@@ -784,7 +819,7 @@
     }
 
     .footer-container {
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -850,7 +885,7 @@
       <!-- Compte a rebours -->
       <section class="countdown-banner" id="home-countdown-banner">
         <div>
-          <span class="ribbon-tag ribbon-gold" id="home-cd-status-badge">Compte à rebours</span>
+          <span class="tag tag-gold" id="home-cd-status-badge">Compte à rebours</span>
           <div style="font-weight:800;font-size:0.92rem;margin-top:0.25rem;" id="home-cd-message"></div>
         </div>
         <div class="cd-digits">
@@ -862,110 +897,110 @@
       </section>
 
       <!-- Hero -->
-      <section class="festive-card">
+      <section class="section-card">
         <div class="hero-grid">
           <div>
-            <span class="ribbon-tag ribbon-gold">Recrutement &amp; Promotions</span>
+            <span class="tag tag-gold">Recrutement &amp; Promotions</span>
             <h1 class="hero-title">On recrute du monde &amp; on fait <span>monter en grade</span></h1>
             <p class="hero-sub">
-              Rejoins <strong>Jeunes Sapeurs-Pompiers de France</strong> : fiches &amp; cours JSP, modération, actualités,
-              réseaux sociaux, communauté ou technique. Gagne de l'XP et vise une promotion dans les pôles.
+              Rejoins <strong>Jeunes Sapeurs-Pompiers de France</strong> : cours &amp; fiches JSP, modération, actualités,
+              réseaux sociaux, communauté ou technique. Gagne de l'XP et décroche une promotion dans nos pôles.
             </p>
             <div class="hero-actions">
               <a href="recrutement.html" class="btn">Postuler maintenant</a>
-              <a href="#sec-recrutement-home" class="btn btn-secondary">Postes ouverts</a>
+              <a href="#sec-recrutement-home" class="btn btn-secondary">Voir les postes</a>
               <a href="#sec-xp-home" class="btn btn-gold">Gagner de l'XP</a>
             </div>
           </div>
 
-          <div class="hero-summary-box">
+          <div class="hero-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <strong style="font-size:0.92rem;">Ta progression</strong>
-              <span class="ribbon-tag ribbon-pine" id="home-ressource-unlock">300 XP = Cours</span>
+              <strong style="font-size:0.94rem;">Ton statut &amp; progression</strong>
+              <span class="tag tag-pine" id="home-ressource-unlock">300 XP = Cours</span>
             </div>
-            <p style="margin:0;font-size:0.79rem;color:var(--muted);">
-              Atteins <code>300 XP</code> (ou confirme ton statut JSP) pour publier directement des ressources.
+            <p style="margin:0;font-size:0.8rem;color:var(--muted);">
+              Atteins <code>300 XP</code> (ou valide ton statut JSP) pour publier directement des cours et fiches.
             </p>
-            <div class="kpi-row">
-              <div class="kpi-box">
+            <div class="kpi-grid">
+              <div class="kpi-item">
                 <strong id="home-stat-xp">0</strong>
                 <span>XP</span>
               </div>
-              <div class="kpi-box">
+              <div class="kpi-item">
                 <strong id="home-stat-roles">15</strong>
                 <span>Postes</span>
               </div>
-              <div class="kpi-box">
+              <div class="kpi-item">
                 <strong id="home-stat-level">JSP</strong>
-                <span>Grade</span>
+                <span>Niveau</span>
               </div>
             </div>
-            <a href="profil.html" class="btn btn-secondary btn-small">Voir mon profil</a>
+            <a href="profil.html" class="btn btn-secondary btn-small">Ouvrir mon profil XP</a>
           </div>
         </div>
       </section>
 
-      <!-- Postes a pourvoir -->
-      <section class="festive-card" id="sec-recrutement-home">
-        <div class="sec-head">
+      <!-- Recrutement & Postes a promouvoir -->
+      <section class="section-card" id="sec-recrutement-home">
+        <div class="sec-header">
           <div>
-            <span class="ribbon-tag">Équipe &amp; Promotions</span>
+            <span class="tag">Équipe &amp; Promotions</span>
             <h2>Postes ouverts à pourvoir</h2>
-            <p class="sec-sub">Les membres réguliers et actifs sont promus vers les postes clés.</p>
+            <p class="sec-desc">Les membres actifs et sérieux sont promus vers les responsabilités des pôles.</p>
           </div>
           <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Voir les 15 postes</button>
+            <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Afficher les 15 postes</button>
             <a href="recrutement.html" class="btn btn-small">Candidater</a>
           </div>
         </div>
         <div class="roles-grid" id="home-roles-grid"></div>
       </section>
 
-      <!-- Avent + XP -->
-      <div class="split-grid">
-        <section class="festive-card" id="sec-avent-home">
-          <div class="sec-head">
+      <!-- Avent + Case XP -->
+      <div class="main-split">
+        <section class="section-card" id="sec-avent-home">
+          <div class="sec-header">
             <div>
-              <span class="ribbon-tag ribbon-gold">Décembre</span>
+              <span class="tag tag-gold">Décembre</span>
               <h2>Calendrier de l'Avent</h2>
-              <p class="sec-sub">24 cases : gagne de l'XP et tente les mini-défis JSP.</p>
+              <p class="sec-desc">24 cases : ouvre les jours disponibles, gagne de l'XP et tente les quiz JSP.</p>
             </div>
-            <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
-              <span class="ribbon-tag ribbon-pine" id="avent-progress-pill">0 / 24</span>
+            <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+              <span class="tag tag-pine" id="avent-progress-pill">0 / 24</span>
               <button type="button" class="btn btn-secondary btn-small" id="avent-preview-toggle">Mode Aperçu</button>
             </div>
           </div>
 
           <div class="avent-grid" id="avent-grid"></div>
-          <div class="avent-stage" id="avent-stage">
-            <span style="color:var(--muted);">Clique sur une case du calendrier pour découvrir sa récompense.</span>
+          <div class="avent-reward-box" id="avent-stage">
+            <span style="color:var(--muted);">Sélectionne une case de l'Avent pour voir sa récompense ou son mini-défi.</span>
           </div>
         </section>
 
-        <section class="festive-card" id="sec-xp-home">
-          <div class="sec-head">
+        <section class="section-card" id="sec-xp-home">
+          <div class="sec-header">
             <div>
-              <span class="ribbon-tag ribbon-gold">Progression</span>
+              <span class="tag tag-gold">Progression</span>
               <h2>Gagner de l'XP</h2>
-              <p class="sec-sub">Cumule de l'XP pour débloquer des droits et monter en grade.</p>
+              <p class="sec-desc">Cumule de l'XP sur ton profil pour débloquer des droits et viser une promotion.</p>
             </div>
           </div>
 
-          <div class="xp-top-box">
+          <div class="xp-summary-card">
             <div>
-              <span style="font-size:0.7rem;color:var(--muted);font-weight:800;text-transform:uppercase;">Total actuel</span>
-              <div class="xp-val" id="xp-card-value">0 XP</div>
+              <span style="font-size:0.7rem;color:var(--muted);font-weight:800;text-transform:uppercase;">Compteur XP</span>
+              <div class="xp-number" id="xp-card-value">0 XP</div>
               <small style="color:var(--muted);" id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
             </div>
             <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
           </div>
 
-          <div class="xp-track">
-            <div class="xp-fill" id="xp-progress-fill"></div>
+          <div class="xp-bar">
+            <div class="xp-bar-inner" id="xp-progress-fill"></div>
           </div>
 
-          <div class="xp-list" id="xp-ways-container"></div>
-          <div class="toast" id="xp-status-msg"></div>
+          <div class="xp-ways" id="xp-ways-container"></div>
+          <div class="feedback-line" id="xp-status-msg"></div>
         </section>
       </div>
     </main>
@@ -1017,30 +1052,30 @@
     ];
 
     const AVENT_DAYS = [
-      { day: 1, title: 'Coup d\'envoi', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP ! Chaque case te fait gagner de l\'XP.' },
-      { day: 2, title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : toujours sécuriser avant d\'agir.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
-      { day: 3, title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle a son rôle pour faire tourner le portail.' },
-      { day: 4, title: 'Cursus JSP', xp: 25, reward: '+25 XP', text: 'JSP1 à JSP4 : rigueur, cohésion et progression.' },
-      { day: 5, title: 'Urgence Europe', xp: 20, reward: 'Étoile', text: 'Un réflexe simple qui compte dans toute l\'Union européenne.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
-      { day: 6, title: 'Coffre d\'XP', xp: 35, reward: '+35 XP', text: 'Un bon coup de boost vers le palier des 300 XP.' },
-      { day: 7, title: 'Cohésion', xp: 25, reward: 'Badge Équipe', text: 'L\'entraide fait la force d\'une équipe.' },
-      { day: 8, title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien est essentiel.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
-      { day: 9, title: 'Recrutement', xp: 25, reward: 'Cap Promo', text: 'Les membres actifs sont promus en priorité.' },
-      { day: 10, title: 'Cap des 10', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases ! Continue sur ta lancée.' },
-      { day: 11, title: 'Rédaction', xp: 25, reward: 'Plume', text: 'Des fiches claires aident toute la communauté.' },
-      { day: 12, title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros utiles, c\'est être prêt.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
-      { day: 13, title: 'Coffre Rouge & Or', xp: 35, reward: '+35 XP', text: 'Encore de l\'XP ajouté à ton profil.' },
-      { day: 14, title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'Déjà la moitié du calendrier parcourue !' },
-      { day: 15, title: 'Entraide', xp: 25, reward: 'Badge Entraide', text: 'Aider les autres fait progresser tout le monde.' },
-      { day: 16, title: 'Hémorragie', xp: 25, reward: 'Écrou d\'Or', text: 'Réflexe secourisme de base.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
-      { day: 17, title: 'Promotion', xp: 35, reward: '+35 XP', text: 'Régularité et sérieux ouvrent les portes du staff.' },
-      { day: 18, title: 'Fair-Play', xp: 25, reward: 'Bouclier', text: 'Garder les espaces propres et respectueux.' },
-      { day: 19, title: 'Surprise Hiver', xp: 40, reward: '+40 XP', text: 'Bientôt le réveillon, garde le rythme !' },
-      { day: 20, title: 'SAMU', xp: 25, reward: 'Expert', text: 'Dernière ligne droite avant les fêtes.', quiz: { q: 'Quel est le numéro du SAMU ?', choices: ['15', '18', '112'], answer: '15', bonusXp: 25 } },
-      { day: 21, title: 'Esprit de Corps', xp: 35, reward: '+35 XP', text: 'Respect, discipline et solidarité.' },
-      { day: 22, title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence sur le site !' },
-      { day: 23, title: 'Avant Réveillon', xp: 45, reward: '+45 XP', text: 'Plus qu\'une case avant le 24 !' },
-      { day: 24, title: 'Grande Case', xp: 75, reward: '🏆 +75 XP', text: 'Bravo ! Joyeux Noël à toi et merci pour ton implication.' }
+      { day: 1, short: 'Départ', title: 'Coup d\'envoi de l\'Avent', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP ! Ouvre une case par jour pour cumuler de l\'XP.' },
+      { day: 2, short: '18 Secours', title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : la base avant toute action.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
+      { day: 3, short: 'Pôles', title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle contribue à faire tourner la plateforme.' },
+      { day: 4, short: 'Cursus', title: 'Cursus JSP', xp: 25, reward: '+25 XP', text: 'JSP1 à JSP4 : rigueur, technique et cohésion.' },
+      { day: 5, short: '112 UE', title: 'Urgence Europe', xp: 20, reward: 'Étoile', text: 'Un numéro essentiel à connaître dans toute l\'UE.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
+      { day: 6, short: '+35 XP', title: 'Coffre d\'XP', xp: 35, reward: '+35 XP', text: 'Un bon coup de boost vers le palier des 300 XP.' },
+      { day: 7, short: 'Équipe', title: 'Cohésion', xp: 25, reward: 'Badge Équipe', text: 'L\'entraide renforce toute la communauté.' },
+      { day: 8, short: 'PLS', title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien change tout.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
+      { day: 9, short: 'Promos', title: 'Recrutement & Promos', xp: 25, reward: 'Cap Promo', text: 'Les membres réguliers sont promus en priorité.' },
+      { day: 10, short: 'Cap 10', title: 'Cap des 10 cases', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases ! Continue sur ta lancée.' },
+      { day: 11, short: 'Fiches', title: 'Rédaction JSP', xp: 25, reward: 'Plume', text: 'Des fiches claires aident des dizaines d\'élèves.' },
+      { day: 12, short: '114', title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros d\'urgence, c\'est être prêt.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
+      { day: 13, short: '+35 XP', title: 'Coffre Rouge & Or', xp: 35, reward: '+35 XP', text: 'Encore de l\'XP ajouté à ton profil.' },
+      { day: 14, short: 'Mi-chemin', title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'La moitié du calendrier est déjà derrière toi !' },
+      { day: 15, short: 'Entraide', title: 'Esprit d\'Entraide', xp: 25, reward: 'Badge Entraide', text: 'Aider un membre fait briller tout le groupe.' },
+      { day: 16, short: 'Secours', title: 'Hémorragie', xp: 25, reward: 'Écrou d\'Or', text: 'Réflexe secourisme de base.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
+      { day: 17, short: 'Grade', title: 'Cap Promotion', xp: 35, reward: '+35 XP', text: 'Régularité et initiative ouvrent les portes des pôles.' },
+      { day: 18, short: 'Cadre', title: 'Respect & Fair-Play', xp: 25, reward: 'Bouclier', text: 'Garder un espace sain et bienveillant.' },
+      { day: 19, short: '+40 XP', title: 'Surprise Hiver', xp: 40, reward: '+40 XP', text: 'On approche des fêtes, garde le rythme !' },
+      { day: 20, short: '15 SAMU', title: 'Numéro SAMU', xp: 25, reward: 'Expert', text: 'Dernière ligne droite avant le réveillon.', quiz: { q: 'Quel est le numéro du SAMU ?', choices: ['15', '18', '112'], answer: '15', bonusXp: 25 } },
+      { day: 21, short: 'Corps', title: 'Esprit de Corps', xp: 35, reward: '+35 XP', text: 'Respect, discipline et solidarité.' },
+      { day: 22, short: '+35 XP', title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence sur le portail !' },
+      { day: 23, short: '+45 XP', title: 'Avant Réveillon', xp: 45, reward: '+45 XP', text: 'Plus qu\'une case avant le 24 décembre !' },
+      { day: 24, short: 'Noël', title: 'Grande Case du Réveillon', xp: 75, reward: '🏆 +75 XP', text: 'Bravo ! Joyeux Noël et merci pour ton implication.' }
     ];
 
     let currentUser = null;
@@ -1049,6 +1084,7 @@
     let showAllRoles = false;
     let openedDaysSet = new Set();
     let solvedQuizSet = new Set();
+    let selectedAventDay = null;
     let previewAllUnlocked = false;
     let cdInterval = null;
 
@@ -1094,13 +1130,13 @@
     function renderXpWays() {
       if (!xpWaysContainer) return;
       xpWaysContainer.innerHTML = XP_WAYS.map((w) => `
-        <div class="xp-row">
+        <div class="xp-way">
           <div>
             <strong>${w.title}</strong>
             <small>${w.desc}</small>
           </div>
-          <div style="display:flex;align-items:center;gap:0.4rem;">
-            <span class="xp-gain">${w.badge}</span>
+          <div style="display:flex;align-items:center;gap:0.45rem;">
+            <span class="xp-pill">${w.badge}</span>
             ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Aller</a>` : ''}
           </div>
         </div>
@@ -1149,7 +1185,7 @@
 
       const visible = showAllRoles ? list : list.slice(0, 6);
       if (toggleBtn) {
-        toggleBtn.textContent = showAllRoles ? 'Réduire (6 postes)' : `Voir les ${list.length} postes`;
+        toggleBtn.textContent = showAllRoles ? 'Afficher 6 postes' : `Afficher les ${list.length} postes`;
       }
 
       grid.innerHTML = visible.map((r) => {
@@ -1157,16 +1193,16 @@
         return `
           <div class="role-card">
             <div>
-              <div class="role-card-top">
-                <span class="ribbon-tag ribbon-gold">Promotion</span>
-                <span class="${isClosed ? 'badge-closed' : 'badge-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
+              <div class="role-top">
+                <span class="tag tag-gold">Promotion</span>
+                <span class="${isClosed ? 'status-closed' : 'status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
               </div>
               <h3>${r.title || 'Poste'}</h3>
               <p>${r.description || ''}</p>
             </div>
             <div>
               <a href="recrutement.html?poste=${encodeURIComponent(r.title || '')}" class="${isClosed ? 'btn btn-secondary btn-small' : 'btn btn-small'}">
-                ${isClosed ? 'Voir' : 'Postuler'}
+                ${isClosed ? 'Voir le poste' : 'Postuler'}
               </a>
             </div>
           </div>
@@ -1192,12 +1228,12 @@
       const solved = solvedQuizSet.has(item.day);
 
       const quizBlock = item.quiz ? `
-        <div style="padding-top:0.55rem;border-top:1px solid rgba(255,255,255,0.1);">
+        <div style="padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.1);">
           <strong>Mini-Défi (+${item.quiz.bonusXp} XP) :</strong> ${item.quiz.q}
-          <div class="avent-quiz-options">
+          <div class="avent-choices">
             ${item.quiz.choices.map((c) => `<button type="button" class="btn btn-secondary btn-small avent-q-btn" data-c="${c.replace(/"/g, '&quot;')}">${c}</button>`).join('')}
           </div>
-          <div id="avent-q-msg" style="margin-top:0.4rem;font-size:0.78rem;font-weight:800;color:${solved ? '#86efac' : '#fde68a'};">
+          <div id="avent-q-msg" style="margin-top:0.45rem;font-size:0.79rem;font-weight:800;color:${solved ? '#86efac' : '#fde68a'};">
             ${solved ? `✓ Défi réussi (+${item.quiz.bonusXp} XP)` : ''}
           </div>
         </div>
@@ -1206,7 +1242,7 @@
       stage.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <strong style="color:var(--gold);">Case #${item.day} — ${item.title}</strong>
-          <span class="ribbon-tag ribbon-gold">+${item.xp} XP • ${item.reward}</span>
+          <span class="tag tag-gold">+${item.xp} XP • ${item.reward}</span>
         </div>
         <p style="margin:0;color:var(--muted);">${item.text}</p>
         ${quizBlock}
@@ -1250,19 +1286,22 @@
       AVENT_DAYS.forEach((item) => {
         const opened = openedDaysSet.has(item.day);
         const locked = item.day > maxDay && !opened;
+        const selected = selectedAventDay === item.day;
         const door = document.createElement('button');
         door.type = 'button';
-        door.className = `avent-door ${locked ? 'is-locked' : ''} ${opened ? 'is-opened' : ''}`;
+        door.className = `avent-case ${locked ? 'is-locked' : ''} ${opened ? 'is-opened' : ''} ${selected ? 'is-selected' : ''}`;
         door.innerHTML = `
-          <span class="avent-num">${item.day}</span>
-          <span class="avent-tag">${opened ? 'Ouverte' : (locked ? 'Bientôt' : `+${item.xp} XP`)}</span>
+          <span class="avent-day">${item.day}</span>
+          <span class="avent-mini-title">${item.short}</span>
+          <span class="avent-badge">${opened ? 'Ouverte' : (locked ? 'Bientôt' : `+${item.xp} XP`)}</span>
         `;
         door.addEventListener('click', async () => {
           const stage = document.getElementById('avent-stage');
           if (locked) {
-            if (stage) stage.innerHTML = `<strong style="color:#fda4af;">Case #${item.day} verrouillée</strong><span style="color:var(--muted);">Disponible le ${item.day} décembre (ou via Mode Aperçu).</span>`;
+            if (stage) stage.innerHTML = `<strong style="color:#fda4af;">Case #${item.day} verrouillée</strong><span style="color:var(--muted);">Disponible le ${item.day} décembre (ou via le bouton Mode Aperçu).</span>`;
             return;
           }
+          selectedAventDay = item.day;
           if (!opened) {
             openedDaysSet.add(item.day);
             if (currentAventUser) {

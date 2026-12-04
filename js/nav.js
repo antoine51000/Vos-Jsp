@@ -56,7 +56,8 @@ function injectNavStyles() {
   style.id = 'jsp-nav-clean-styles';
   style.textContent = `
     .topbar {
-      position: relative;
+      position: sticky;
+      top: 0;
       z-index: 980;
     }
 
@@ -108,8 +109,8 @@ function injectNavStyles() {
     }
 
     .drawer-label {
-      margin-top: 0.9rem;
-      margin-bottom: 0.38rem;
+      margin-top: 0.85rem;
+      margin-bottom: 0.35rem;
       padding: 0 0.55rem;
       font-size: 0.66rem;
       font-weight: 900;
@@ -176,9 +177,9 @@ function injectNavStyles() {
     }
 
     .jsp-nav-icon {
-      width: 1.55rem;
-      height: 1.55rem;
-      padding: 0.22rem;
+      width: 26px;
+      height: 26px;
+      padding: 4px;
       border-radius: 9px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(251, 191, 36, 0.2);
@@ -190,8 +191,10 @@ function injectNavStyles() {
     }
 
     .jsp-nav-icon svg {
-      width: 100%;
-      height: 100%;
+      width: 16px;
+      height: 16px;
+      max-width: 16px;
+      max-height: 16px;
       display: block;
     }
 
@@ -463,6 +466,7 @@ function bindEvents() {
 
 injectNavStyles();
 bindEvents();
+setDrawerOpen(false);
 
 try {
   const rawCache = localStorage.getItem(CACHE_KEY);

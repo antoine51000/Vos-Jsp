@@ -4,96 +4,739 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil — Jeunes Sapeurs-Pompiers de France</title>
-  <link rel="stylesheet" href="style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
-    .home-stack {
+    :root {
+      --bg: #08120e;
+      --bg-2: #16070c;
+      --surface: rgba(21, 12, 17, 0.94);
+      --surface-2: rgba(32, 18, 25, 0.96);
+      --surface-3: rgba(13, 8, 12, 0.85);
+      --ink: #fffaf4;
+      --muted: #d8c3b8;
+      --line: rgba(251, 191, 36, 0.25);
+      --line-soft: rgba(255, 255, 255, 0.09);
+      --crimson: #e11d48;
+      --crimson-deep: #9f1239;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --pine: #16a34a;
+      --pine-soft: rgba(22, 163, 74, 0.2);
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(225, 29, 72, 0.24), transparent 42%),
+        radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.32), transparent 48%),
+        linear-gradient(155deg, var(--bg), var(--bg-2));
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    svg {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .brand-logo {
+      width: 38px !important;
+      height: 38px !important;
+      max-width: 38px !important;
+      max-height: 38px !important;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      color: #fde68a;
+      font-size: 0.84em;
+    }
+
+    /* Topbar & Drawer */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 980;
+      height: 62px;
+      padding: 0 1rem;
+      background: rgba(18, 9, 14, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .xp-pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-btn span {
+      width: 17px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--ink);
+      display: block;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: #ff4d6d;
+    }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 1000;
+    }
+
+    .nav-backdrop.open,
+    .nav-backdrop.is-open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 274px;
+      max-width: 88vw;
+      background: #180b11;
+      border-right: 1px solid var(--line);
+      z-index: 1010;
+      padding: 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+
+    .drawer.open,
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .profile-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-lg);
+      background: rgba(12, 10, 15, 0.78);
+      border: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #166534, var(--crimson-deep));
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 0.2rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 1.4rem auto 2.5rem;
+      padding: 0 1.25rem;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 1.35rem;
     }
-    .home-hero-grid {
+
+    .festive-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow);
+    }
+
+    .festive-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson), var(--gold), #16a34a);
+    }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.74rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(225, 29, 72, 0.22);
+      color: #ff9ebb;
+      border: 1px solid rgba(255, 77, 109, 0.35);
+    }
+
+    .ribbon-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .ribbon-pine {
+      background: var(--pine-soft);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.38);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.62rem 1.02rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.16s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #160c07;
+      border-color: rgba(254, 240, 138, 0.45);
+    }
+
+    .btn-small {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.77rem;
+      border-radius: 10px;
+    }
+
+    /* Countdown banner */
+    .countdown-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(251, 191, 36, 0.14));
+      border: 1.5px solid var(--gold);
+    }
+
+    .countdown-banner.visible {
+      display: flex;
+    }
+
+    .cd-digits {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cd-box {
+      min-width: 64px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 12px;
+      background: rgba(12, 8, 12, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      text-align: center;
+    }
+
+    .cd-box strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .cd-box span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 1.25rem;
+      gap: 1.35rem;
       align-items: center;
     }
+
     @media (max-width: 900px) {
-      .home-hero-grid {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
     }
-    .home-two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 1.25rem;
-      align-items: start;
+
+    .hero-title {
+      margin: 0.5rem 0 0.55rem;
+      font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
-    @media (max-width: 960px) {
-      .home-two-col {
-        grid-template-columns: 1fr;
-      }
+
+    .hero-title span {
+      color: var(--gold);
     }
-    .home-roles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 0.85rem;
+
+    .hero-sub {
+      margin: 0 0 1.05rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 62ch;
     }
-    .home-role-card {
-      background: var(--surface-2, rgba(32, 18, 25, 0.96));
-      border: 1px solid var(--line, rgba(251, 191, 36, 0.24));
-      border-radius: 14px;
-      padding: 0.95rem;
+
+    .hero-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-highlight-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 0.7rem;
+      gap: 0.75rem;
     }
-    .home-xp-ways {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-    .home-xp-way {
-      background: var(--surface-2, rgba(32, 18, 25, 0.96));
-      border: 1px solid var(--line, rgba(251, 191, 36, 0.24));
-      border-radius: 12px;
-      padding: 0.65rem 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.6rem;
     }
-    .home-cal-head {
+
+    .hero-stat {
+      background: var(--surface-3);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .hero-stat span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Section headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .sec-head h2 {
+      margin: 0.32rem 0 0.15rem;
+      font-size: 1.32rem;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Recrutement & Postes a promouvoir */
+    .recruit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .role-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .role-card:hover {
+      border-color: rgba(251, 191, 36, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .role-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.7rem;
     }
-    .home-cal-weekdays,
-    .home-cal-grid {
+
+    .role-status-open {
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: var(--pine-soft);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .role-status-closed {
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .role-card h3 {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .role-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    /* XP Box + Calendar Grid */
+    .mid-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .mid-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .xp-banner-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .xp-big-num {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .xp-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 0.95rem;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, var(--gold), var(--crimson));
+      transition: width 0.25s ease;
+    }
+
+    .xp-ways-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+    }
+
+    .xp-way-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 0.68rem 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .xp-way-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+    }
+
+    .xp-way-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .xp-reward-badge {
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Calendrier */
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .cal-month-title {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--gold);
+      text-transform: capitalize;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.32rem;
+      margin-bottom: 0.35rem;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .cal-days-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 0.35rem;
     }
-    .home-cal-weekdays {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      opacity: 0.75;
-      margin-bottom: 0.3rem;
-    }
-    .home-cal-day {
-      min-height: 46px;
+
+    .cal-day-btn {
+      appearance: none;
+      min-height: 52px;
       border-radius: 10px;
-      border: 1px solid var(--line, rgba(251, 191, 36, 0.24));
-      background: var(--surface-2, rgba(32, 18, 25, 0.96));
-      color: inherit;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+      color: var(--ink);
       font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -101,20 +744,94 @@
       align-items: center;
       justify-content: center;
       gap: 0.2rem;
+      padding: 0.25rem;
     }
-    .home-cal-day:disabled {
+
+    .cal-day-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+    }
+
+    .cal-day-btn:disabled {
       opacity: 0.25;
       cursor: default;
     }
-    .home-cal-day.is-selected {
-      border-color: var(--gold, #fbbf24);
-      outline: 2px solid var(--gold, #fbbf24);
+
+    .cal-day-btn.is-selected {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(159, 18, 57, 0.35));
     }
-    .home-cal-dot {
+
+    .cal-day-btn.has-event::after {
+      content: "";
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: var(--gold, #fbbf24);
+      background: var(--gold);
+    }
+
+    .cal-detail-box {
+      margin-top: 0.85rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .cal-add-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .cal-add-row input {
+      flex: 1 1 180px;
+      padding: 0.46rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 9, 13, 0.78);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+
+    .status-toast {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 750;
+      color: #86efac;
+      min-height: 1.1rem;
+    }
+
+    .status-toast.is-error {
+      color: #fda4af;
+    }
+
+    footer {
+      margin: 0 1.25rem 1.5rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
   </style>
 </head>
@@ -122,15 +839,17 @@
   <div class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
-        <span></span><span></span><span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
       <a href="index.html" class="brand">
         <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
         <div>JSP <span>FRANCE</span></div>
       </a>
     </div>
-    <div class="adm-btns">
-      <a href="profil.html" class="ribbon-tag ribbon-gold" id="top-xp-badge">0 XP</a>
+    <div class="topbar-right">
+      <a href="profil.html" class="xp-pill-top" id="top-xp-badge">⚡ 0 XP</a>
       <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
     </div>
   </div>
@@ -163,115 +882,137 @@
 
   <div class="page-shell">
     <main class="container">
-      <div class="home-stack">
-        <!-- Compte a rebours -->
-        <section class="festive-card" id="home-countdown-banner" style="display: none;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
-            <div>
-              <span class="ribbon-tag ribbon-gold" id="home-cd-badge">Compte à rebours</span>
-              <div id="home-cd-message" style="font-weight:800;margin-top:0.35rem;"></div>
-            </div>
-            <strong id="home-cd-timer" style="font-size:1.15rem;color:var(--gold,#fbbf24);">00j 00h 00m 00s</strong>
-          </div>
-        </section>
-
-        <!-- Hero Recrutement & Promotions -->
-        <section class="festive-card">
-          <div class="home-hero-grid">
-            <div>
-              <span class="ribbon-tag ribbon-gold">On recherche du monde</span>
-              <h1 style="margin:0.45rem 0 0.4rem;">Rejoins l'équipe &amp; grimpe les postes</h1>
-              <p class="adm-sub" style="margin-bottom:1rem;">
-                On recrute activement sur tous les pôles : cours &amp; fiches JSP, modération, actualités, réseaux sociaux,
-                animation communautaire et technique. Les membres actifs gagnent de l'XP et sont promus en priorité.
-              </p>
-              <div class="adm-btns">
-                <a href="recrutement.html" class="btn">Postuler maintenant</a>
-                <a href="#home-recrutement" class="btn btn-secondary">Voir les postes ouverts</a>
-                <a href="#home-xp" class="btn btn-secondary">Gagner de l'XP</a>
-              </div>
-            </div>
-
-            <div class="adm-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-                <strong>Ton statut XP</strong>
-                <span class="ribbon-tag ribbon-pine" id="home-xp-unlock">300 XP = Rédacteur</span>
-              </div>
-              <p class="adm-sub" style="margin:0.4rem 0 0.75rem;">
-                Consulte ton XP total à tout moment sur ton <a href="profil.html">profil</a> et découvre comment en gagner.
-              </p>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-                <strong style="font-size:1.4rem;color:var(--gold,#fbbf24);" id="home-xp-stat">0 XP</strong>
-                <a href="profil.html" class="btn btn-secondary btn-small">Voir mon profil</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Postes a pourvoir & promouvoir -->
-        <section class="festive-card" id="home-recrutement">
-          <div class="adm-sec-head">
-            <div>
-              <span class="ribbon-tag">Postes à promouvoir</span>
-              <h2 style="margin-top:0.35rem;">Postes ouverts dans l'équipe</h2>
-              <p class="adm-sub">Choisis le poste qui te correspond et envoie ta candidature.</p>
-            </div>
-            <a href="recrutement.html" class="btn btn-small">Tous les postes</a>
-          </div>
-          <div class="home-roles-grid" id="home-roles-list"></div>
-        </section>
-
-        <!-- XP + Calendrier -->
-        <div class="home-two-col">
-          <!-- Case XP -->
-          <section class="festive-card" id="home-xp">
-            <div class="adm-sec-head">
-              <div>
-                <span class="ribbon-tag ribbon-gold">Progression</span>
-                <h2 style="margin-top:0.35rem;">Gagner de l'XP</h2>
-                <p class="adm-sub">Cumule de l'XP pour ton profil et débloque de nouveaux accès.</p>
-              </div>
-              <button type="button" class="btn btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
-            </div>
-
-            <div class="adm-status-box" id="home-xp-summary">
-              XP actuel : <strong id="home-xp-box-val">0 XP</strong> — Palier publication cours : <code>300 XP</code>.
-            </div>
-
-            <div class="home-xp-ways" id="home-xp-ways"></div>
-            <div id="home-xp-msg" class="adm-sub" style="margin-top:0.6rem;"></div>
-          </section>
-
-          <!-- Calendrier -->
-          <section class="festive-card" id="home-calendrier">
-            <div class="adm-sec-head">
-              <div>
-                <span class="ribbon-tag ribbon-pine">Agenda</span>
-                <h2 style="margin-top:0.35rem;">Calendrier</h2>
-                <p class="adm-sub">Clique sur un jour pour voir ou ajouter un événement.</p>
-              </div>
-            </div>
-
-            <div class="home-cal-head">
-              <button type="button" class="btn btn-secondary btn-small" id="cal-prev">&lsaquo; Préc.</button>
-              <strong id="cal-month-label">Décembre 2026</strong>
-              <button type="button" class="btn btn-secondary btn-small" id="cal-next">Suiv. &rsaquo;</button>
-            </div>
-
-            <div class="home-cal-weekdays">
-              <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
-            </div>
-            <div class="home-cal-grid" id="cal-days"></div>
-
-            <div class="adm-status-box" id="cal-detail" style="margin-top:0.85rem;"></div>
-
-            <form id="cal-form" style="display:flex;gap:0.5rem;margin-top:0.65rem;flex-wrap:wrap;">
-              <input type="text" id="cal-input" placeholder="Nouvel événement sur ce jour..." style="flex:1 1 180px;">
-              <button type="submit" class="btn btn-small">Ajouter</button>
-            </form>
-            <div id="cal-msg" class="adm-sub" style="margin-top:0.5rem;"></div>
-          </section>
+      <!-- Compte a rebours si actif -->
+      <section class="countdown-banner" id="home-countdown-banner">
+        <div>
+          <span class="ribbon-tag ribbon-gold" id="home-cd-status-badge">Compte à rebours</span>
+          <div style="font-weight: 800; font-size: 0.95rem; margin-top: 0.3rem;" id="home-cd-message"></div>
         </div>
+        <div class="cd-digits" id="home-cd-digits">
+          <div class="cd-box"><strong id="cd-days">00</strong><span>Jours</span></div>
+          <div class="cd-box"><strong id="cd-hours">00</strong><span>Heures</span></div>
+          <div class="cd-box"><strong id="cd-mins">00</strong><span>Min</span></div>
+          <div class="cd-box"><strong id="cd-secs">00</strong><span>Sec</span></div>
+        </div>
+      </section>
+
+      <!-- Hero Recrutement & Promotions -->
+      <section class="festive-card">
+        <div class="hero-grid">
+          <div>
+            <span class="ribbon-tag ribbon-gold">Recrutement &amp; Promotions Ouverts</span>
+            <h1 class="hero-title">On recrute du monde &amp; on fait <span>monter en grade</span></h1>
+            <p class="hero-sub">
+              Rejoins l'équipe <strong>Jeunes Sapeurs-Pompiers de France</strong> : cours &amp; fiches JSP, modération, actualités,
+              réseaux sociaux, communauté ou technique. Les membres actifs gagnent de l'XP et peuvent être promus vers des postes clés.
+            </p>
+            <div class="hero-actions">
+              <a href="recrutement.html" class="btn">Postuler maintenant</a>
+              <a href="#sec-recrutement-home" class="btn btn-secondary">Voir les postes ouverts</a>
+              <a href="#sec-xp-home" class="btn btn-gold">Gagner de l'XP</a>
+            </div>
+          </div>
+
+          <div class="hero-highlight-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <strong style="font-size: 0.95rem;">Progression &amp; Accès Ressources</strong>
+              <span class="ribbon-tag ribbon-pine" id="home-ressource-unlock">300 XP = Rédacteur</span>
+            </div>
+            <p style="margin: 0; font-size: 0.8rem; color: var(--muted);">
+              Atteins <code>300 XP</code> (ou valide ton statut JSP confirmé) pour débloquer la publication de fiches &amp; dossiers de cours.
+            </p>
+            <div class="hero-stat-row">
+              <div class="hero-stat">
+                <strong id="home-stat-xp">0</strong>
+                <span>Ton XP</span>
+              </div>
+              <div class="hero-stat">
+                <strong id="home-stat-roles">15</strong>
+                <span>Postes ouverts</span>
+              </div>
+              <div class="hero-stat">
+                <strong id="home-stat-level">JSP</strong>
+                <span>Niveau</span>
+              </div>
+            </div>
+            <a href="profil.html" class="btn btn-secondary btn-small">Voir mon XP sur mon profil</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Postes a pourvoir & promouvoir -->
+      <section class="festive-card" id="sec-recrutement-home">
+        <div class="sec-head">
+          <div>
+            <span class="ribbon-tag">On recherche du monde</span>
+            <h2>Postes ouverts &amp; opportunités de promotion</h2>
+            <p class="sec-sub">Choisis ton pôle d'action et postule directement : les membres actifs sont promus en priorité.</p>
+          </div>
+          <a href="recrutement.html" class="btn btn-small">Toutes les candidatures</a>
+        </div>
+        <div class="recruit-grid" id="home-roles-grid"></div>
+      </section>
+
+      <!-- Case XP + Calendrier -->
+      <div class="mid-two-col">
+        <!-- Case XP -->
+        <section class="festive-card" id="sec-xp-home">
+          <div class="sec-head">
+            <div>
+              <span class="ribbon-tag ribbon-gold">Système d'XP</span>
+              <h2>Gagner de l'XP</h2>
+              <p class="sec-sub">Cumule de l'XP pour monter de niveau, débloquer des droits et viser une promotion.</p>
+            </div>
+          </div>
+
+          <div class="xp-banner-box">
+            <div>
+              <span style="font-size: 0.74rem; color: var(--muted); font-weight: 800; text-transform: uppercase;">Ton compteur actuel</span>
+              <div class="xp-big-num" id="xp-card-value">0 XP</div>
+              <span style="font-size: 0.76rem; color: var(--muted);" id="xp-card-next">Encore 300 XP pour le palier 300 XP</span>
+            </div>
+            <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP Bonus du jour</button>
+          </div>
+
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-progress-fill"></div>
+          </div>
+
+          <div class="xp-ways-list" id="xp-ways-container"></div>
+          <div class="status-toast" id="xp-status-msg"></div>
+        </section>
+
+        <!-- Calendrier -->
+        <section class="festive-card" id="sec-calendrier-home">
+          <div class="sec-head">
+            <div>
+              <span class="ribbon-tag ribbon-pine">Planning</span>
+              <h2>Calendrier de la communauté</h2>
+              <p class="sec-sub">Clique sur un jour pour voir les événements, sessions JSP et temps forts.</p>
+            </div>
+          </div>
+
+          <div class="cal-toolbar">
+            <button type="button" class="btn btn-secondary btn-small" id="cal-prev-month">&lsaquo; Mois préc.</button>
+            <div class="cal-month-title" id="cal-month-label">Décembre 2026</div>
+            <button type="button" class="btn btn-secondary btn-small" id="cal-next-month">Mois suiv. &rsaquo;</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+          </div>
+          <div class="cal-days-grid" id="cal-days-grid"></div>
+
+          <div class="cal-detail-box" id="cal-selected-detail">
+            Sélectionne un jour sur le calendrier.
+          </div>
+
+          <form class="cal-add-row" id="cal-add-event-form">
+            <input type="text" id="cal-new-event-title" placeholder="Ajouter un événement sur ce jour (ex. : Manœuvre JSP)...">
+            <button type="submit" class="btn btn-small">Ajouter</button>
+          </form>
+          <div class="status-toast" id="cal-status-msg"></div>
+        </section>
       </div>
     </main>
 
@@ -291,10 +1032,10 @@
     import { auth, db } from './js/firebase-config.js';
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      collection, doc, getDoc, setDoc, addDoc, onSnapshot, increment, serverTimestamp
+      collection, doc, getDoc, setDoc, updateDoc, addDoc, onSnapshot, increment, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const FALLBACK_ROLES = [
+    const DEFAULT_RECRUIT_ROLES = [
       { title: 'Rédacteur Fiches & Cours JSP', description: 'Préparer des fiches de révision, résumés de techniques et guides pratiques pour aider les jeunes sapeurs-pompiers.', closed: false },
       { title: 'Modérateur Contenus & Propositions', description: 'Vérifier les propositions envoyées par les membres, signaler les contenus hors sujet ou inappropriés et garder le site propre.', closed: false },
       { title: 'Responsable des Ressources Humaines & Équipe', description: 'Gérer les candidatures, organiser l\'intégration des nouveaux arrivants et veiller à la cohésion du staff.', closed: false },
@@ -312,254 +1053,353 @@
       { title: 'Chargé Réseaux Sociaux', description: 'Préparer les publications, visuels et annonces pour faire connaître Vos JSP et relayer les nouveautés.', closed: false }
     ];
 
-    const XP_METHODS = [
-      { title: 'Bonus quotidien', desc: 'Réclamable 1 fois par jour ici.', gain: '+25 XP', href: '' },
-      { title: 'Forum & entraide', desc: 'Participer aux sujets et aider la communauté.', gain: '+30 XP', href: 'forum.html' },
-      { title: 'Galerie', desc: 'Partager des photos conformes.', gain: '+40 XP', href: 'galerie.html' },
-      { title: 'Propositions', desc: 'Soumettre une idée ou fiche utile.', gain: '+45 XP', href: 'proposer.html' },
-      { title: 'Candidature & pôles', desc: 'Postuler à un poste ouvert et s\'impliquer.', gain: '+80 XP', href: 'recrutement.html' },
-      { title: 'Palier Rédacteur Cours', desc: 'Débloque la publication de cours JSP.', gain: '300 XP', href: 'ressources.html' }
+    const XP_WAYS = [
+      { id: 'daily_bonus', title: 'Bonus de présence quotidien', desc: 'Récupère ton bonus d\'XP chaque jour sur l\'accueil.', xp: 25, actionLabel: 'Réclamer', actionType: 'daily' },
+      { id: 'forum_post', title: 'Participer au Forum & entraide JSP', desc: 'Pose des questions, aide d\'autres JSP et anime les discussions.', xp: 30, href: 'forum.html', actionLabel: 'Aller au Forum' },
+      { id: 'propose_idea', title: 'Proposer une idée ou une fiche', desc: 'Envoie une proposition utile sur le portail pour faire évoluer le site.', xp: 45, href: 'proposer.html', actionLabel: 'Proposer' },
+      { id: 'gallery_share', title: 'Partager des photos dans la Galerie', desc: 'Ajoute des visuels propres et respectueux du règlement.', xp: 40, href: 'galerie.html', actionLabel: 'Ouvrir Galerie' },
+      { id: 'apply_role', title: 'Candidater à un poste ouvert', desc: 'Rejoins un pôle actif pour gagner de l\'XP et viser une promotion.', xp: 80, href: 'recrutement.html', actionLabel: 'Postuler' },
+      { id: 'courses_300', title: 'Palier 300 XP — Publication de cours', desc: 'Débloque la publication directe de fiches & dossiers de cours JSP.', xp: 300, href: 'ressources.html', actionLabel: 'Voir Ressources' }
     ];
 
-    const BASE_EVENTS = {
-      '2026-12-05': ['Session & entraînement JSP'],
-      '2026-12-12': ['Révision fiches & point pôles'],
-      '2026-12-19': ['Événement & quiz communauté'],
-      '2026-12-25': ['Joyeux Noël à tous !']
+    const DEFAULT_CALENDAR_EVENTS = {
+      '2026-12-05': ['Entraînement JSP & manœuvre hebdomadaire', 'Vague de candidatures ouverte'],
+      '2026-12-12': ['Session de révision fiches & cours JSP', 'Point d\'avancement des pôles'],
+      '2026-12-19': ['Événement & quiz communautaire', 'Revue des propositions membres'],
+      '2026-12-24': ['Veille & permanences de Noël de l\'équipe'],
+      '2026-12-25': ['Joyeux Noël à tous les JSP & membres de la communauté !']
     };
 
     let currentUser = null;
-    let currentXp = 0;
-    let dbRoles = [];
-    let extraEvents = {};
+    let currentUserXp = 0;
+    let firestoreRoles = [];
+    let customCalendarEvents = {};
     let calYear = 2026;
-    let calMonth = 11;
-    let selectedKey = '2026-12-05';
-    let cdTimer = null;
+    let calMonth = 11; // 11 = Décembre (0-indexed)
+    let selectedDateKey = '2026-12-05';
+    let cdInterval = null;
 
-    function renderXp() {
-      const val = Math.max(0, Number(currentXp) || 0);
-      document.getElementById('top-xp-badge').textContent = `${val} XP`;
-      document.getElementById('home-xp-stat').textContent = `${val} XP`;
-      document.getElementById('home-xp-box-val').textContent = `${val} XP`;
-      document.getElementById('home-xp-unlock').textContent = val >= 300 ? '✓ 300 XP débloqué' : `${val}/300 XP`;
+    const topXpBadge = document.getElementById('top-xp-badge');
+    const homeStatXp = document.getElementById('home-stat-xp');
+    const homeStatRoles = document.getElementById('home-stat-roles');
+    const homeStatLevel = document.getElementById('home-stat-level');
+    const homeUnlockTag = document.getElementById('home-ressource-unlock');
+    const xpCardValue = document.getElementById('xp-card-value');
+    const xpCardNext = document.getElementById('xp-card-next');
+    const xpProgressFill = document.getElementById('xp-progress-fill');
+    const xpWaysContainer = document.getElementById('xp-ways-container');
+    const xpStatusMsg = document.getElementById('xp-status-msg');
+
+    function setToast(el, text, isError = false) {
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('is-error', Boolean(isError));
     }
 
-    function renderXpMethods() {
-      const box = document.getElementById('home-xp-ways');
-      box.innerHTML = '';
-      XP_METHODS.forEach((m) => {
+    function updateXpUI(xpVal) {
+      const safeXp = Math.max(0, Number(xpVal) || 0);
+      currentUserXp = safeXp;
+
+      if (topXpBadge) topXpBadge.textContent = `⚡ ${safeXp} XP`;
+      if (homeStatXp) homeStatXp.textContent = `${safeXp}`;
+      if (xpCardValue) xpCardValue.textContent = `${safeXp} XP`;
+
+      const pct = Math.min(100, Math.round((safeXp / 300) * 100));
+      if (xpProgressFill) xpProgressFill.style.width = `${pct}%`;
+
+      if (safeXp >= 300) {
+        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint : publication de cours débloquée !';
+        if (homeStatLevel) homeStatLevel.textContent = 'Confirmé';
+        if (homeUnlockTag) homeUnlockTag.textContent = '✓ 300 XP débloqué';
+      } else {
+        const rest = 300 - safeXp;
+        if (xpCardNext) xpCardNext.textContent = `Encore ${rest} XP pour atteindre 300 XP (${pct}%)`;
+        if (homeStatLevel) homeStatLevel.textContent = safeXp >= 100 ? 'Actif' : 'JSP';
+        if (homeUnlockTag) homeUnlockTag.textContent = `${safeXp}/300 XP`;
+      }
+    }
+
+    function renderXpWays() {
+      if (!xpWaysContainer) return;
+      xpWaysContainer.innerHTML = '';
+      XP_WAYS.forEach((w) => {
         const row = document.createElement('div');
-        row.className = 'home-xp-way';
+        row.className = 'xp-way-item';
+
         const left = document.createElement('div');
-        left.innerHTML = `<strong>${m.title}</strong><div class="adm-sub">${m.desc}</div>`;
+        left.innerHTML = `<span class="xp-way-title">${w.title}</span><span class="xp-way-desc">${w.desc}</span>`;
+
         const right = document.createElement('div');
-        right.className = 'adm-btns';
+        right.style.display = 'flex';
+        right.style.alignItems = 'center';
+        right.style.gap = '0.45rem';
+
         const badge = document.createElement('span');
-        badge.className = 'ribbon-tag ribbon-gold';
-        badge.textContent = m.gain;
+        badge.className = 'xp-reward-badge';
+        badge.textContent = w.id === 'courses_300' ? '300 XP' : `+${w.xp} XP`;
+
         right.appendChild(badge);
-        if (m.href) {
-          const a = document.createElement('a');
-          a.href = m.href;
-          a.className = 'btn btn-secondary btn-small';
-          a.textContent = 'Aller';
-          right.appendChild(a);
+
+        if (w.href) {
+          const link = document.createElement('a');
+          link.href = w.href;
+          link.className = 'btn btn-secondary btn-small';
+          link.textContent = w.actionLabel;
+          right.appendChild(link);
         }
+
         row.append(left, right);
-        box.appendChild(row);
+        xpWaysContainer.appendChild(row);
       });
     }
 
-    function renderRoles() {
-      const list = document.getElementById('home-roles-list');
-      const source = dbRoles.length ? dbRoles : FALLBACK_ROLES;
-      list.innerHTML = '';
-      source.slice(0, 8).forEach((r) => {
-        const closed = r.closed === true;
+    async function grantXp(amount, reasonLabel) {
+      if (!currentUser) {
+        setToast(xpStatusMsg, 'Connecte-toi d\'abord pour enregistrer ton XP sur ton profil.', true);
+        return;
+      }
+
+      const nextXp = (Number(currentUserXp) || 0) + amount;
+      await setDoc(doc(db, 'users', currentUser.uid), {
+        xp: increment(amount),
+        points: increment(amount),
+        lastXpGainAt: serverTimestamp()
+      }, { merge: true });
+
+      updateXpUI(nextXp);
+      setToast(xpStatusMsg, `+${amount} XP ajoutés à ton profil (${reasonLabel}) !`);
+    }
+
+    document.getElementById('btn-claim-daily-xp').addEventListener('click', async () => {
+      if (!currentUser) {
+        setToast(xpStatusMsg, 'Connecte-toi pour réclamer ton bonus quotidien d\'XP.', true);
+        return;
+      }
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
+      const userData = userSnap.exists() ? (userSnap.data() || {}) : {};
+      if (userData.lastDailyXpDate === todayKey) {
+        setToast(xpStatusMsg, 'Tu as déjà récupéré ton bonus +25 XP aujourd\'hui. Reviens demain !', true);
+        return;
+      }
+      await setDoc(doc(db, 'users', currentUser.uid), { lastDailyXpDate: todayKey }, { merge: true });
+      await grantXp(25, 'Bonus quotidien');
+    });
+
+    function renderHomeRoles() {
+      const grid = document.getElementById('home-roles-grid');
+      if (!grid) return;
+      const list = firestoreRoles.length ? firestoreRoles : DEFAULT_RECRUIT_ROLES;
+      const openCount = list.filter((r) => r.closed !== true).length;
+      if (homeStatRoles) homeStatRoles.textContent = String(openCount);
+
+      grid.innerHTML = '';
+      list.slice(0, 8).forEach((r) => {
+        const isClosed = r.closed === true;
         const card = document.createElement('div');
-        card.className = 'home-role-card';
-        card.innerHTML = `
-          <div>
-            <span class="ribbon-tag ${closed ? '' : 'ribbon-pine'}">${closed ? 'Complet' : 'Ouvert'}</span>
-            <h3 style="margin:0.4rem 0 0.25rem;">${r.title || 'Poste'}</h3>
-            <p class="adm-sub">${r.description || ''}</p>
-          </div>
-          <div>
-            <a href="recrutement.html?poste=${encodeURIComponent(r.title || '')}" class="btn ${closed ? 'btn-secondary' : ''} btn-small">
-              ${closed ? 'Voir' : 'Postuler'}
-            </a>
-          </div>
+        card.className = 'role-card';
+
+        const top = document.createElement('div');
+        top.className = 'role-card-top';
+        top.innerHTML = `
+          <span class="ribbon-tag ribbon-gold">Promotion &amp; Staff</span>
+          <span class="${isClosed ? 'role-status-closed' : 'role-status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
         `;
-        list.appendChild(card);
+
+        const mid = document.createElement('div');
+        mid.innerHTML = `<h3>${r.title || 'Poste'}</h3><p>${r.description || ''}</p>`;
+
+        const bottom = document.createElement('div');
+        const link = document.createElement('a');
+        link.href = `recrutement.html?poste=${encodeURIComponent(r.title || '')}`;
+        link.className = isClosed ? 'btn btn-secondary btn-small' : 'btn btn-small';
+        link.textContent = isClosed ? 'Voir les postes' : 'Postuler';
+        bottom.appendChild(link);
+
+        card.append(top, mid, bottom);
+        grid.appendChild(card);
       });
     }
 
-    function fmtKey(y, m, d) {
+    /* Calendrier */
+    function formatDateKey(y, m, d) {
       return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
 
-    function getDayEvents(key) {
-      return [...(BASE_EVENTS[key] || []), ...(extraEvents[key] || [])];
+    function getEventsForDate(key) {
+      const base = DEFAULT_CALENDAR_EVENTS[key] || [];
+      const extra = Array.isArray(customCalendarEvents[key]) ? customCalendarEvents[key] : [];
+      return [...base, ...extra];
     }
 
-    function renderCalendar() {
-      const first = new Date(calYear, calMonth, 1);
-      document.getElementById('cal-month-label').textContent = first.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-      const offset = (first.getDay() + 6) % 7;
-      const daysCount = new Date(calYear, calMonth + 1, 0).getDate();
-      const grid = document.getElementById('cal-days');
-      grid.innerHTML = '';
+    function renderCalendarDayDetail() {
+      const detailEl = document.getElementById('cal-selected-detail');
+      if (!detailEl) return;
+      const items = getEventsForDate(selectedDateKey);
+      const niceDate = new Date(`${selectedDateKey}T12:00:00`).toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
 
-      for (let i = 0; i < offset; i++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'home-cal-day';
-        b.disabled = true;
-        grid.appendChild(b);
+      if (!items.length) {
+        detailEl.innerHTML = `<strong>${niceDate}</strong><br><span style="color:var(--muted);">Aucun événement prévu ce jour. Tu peux en ajouter un ci-dessous.</span>`;
+      } else {
+        const listHtml = items.map((it) => `<li>${it}</li>`).join('');
+        detailEl.innerHTML = `<strong>${niceDate}</strong><ul style="margin:0.4rem 0 0;padding-left:1.15rem;">${listHtml}</ul>`;
+      }
+    }
+
+    function renderCalendarGrid() {
+      const labelEl = document.getElementById('cal-month-label');
+      const gridEl = document.getElementById('cal-days-grid');
+      if (!labelEl || !gridEl) return;
+
+      const firstDayObj = new Date(calYear, calMonth, 1);
+      labelEl.textContent = firstDayObj.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
+      // Lundi = 0 ... Dimanche = 6
+      const startOffset = (firstDayObj.getDay() + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      gridEl.innerHTML = '';
+      for (let i = 0; i < startOffset; i++) {
+        const emptyBtn = document.createElement('button');
+        emptyBtn.type = 'button';
+        emptyBtn.className = 'cal-day-btn';
+        emptyBtn.disabled = true;
+        gridEl.appendChild(emptyBtn);
       }
 
-      for (let d = 1; d <= daysCount; d++) {
-        const key = fmtKey(calYear, calMonth, d);
-        const hasEv = getDayEvents(key).length > 0;
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `home-cal-day ${key === selectedKey ? 'is-selected' : ''}`;
-        b.innerHTML = `<span>${d}</span>${hasEv ? '<span class="home-cal-dot"></span>' : ''}`;
-        b.addEventListener('click', () => {
-          selectedKey = key;
-          renderCalendar();
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = formatDateKey(calYear, calMonth, day);
+        const hasEv = getEventsForDate(key).length > 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cal-day-btn ${key === selectedDateKey ? 'is-selected' : ''} ${hasEv ? 'has-event' : ''}`;
+        btn.textContent = String(day);
+        btn.addEventListener('click', () => {
+          selectedDateKey = key;
+          renderCalendarGrid();
+          renderCalendarDayDetail();
         });
-        grid.appendChild(b);
+        gridEl.appendChild(btn);
       }
 
-      const evs = getDayEvents(selectedKey);
-      const nice = new Date(`${selectedKey}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('cal-detail').innerHTML = evs.length
-        ? `<strong>${nice}</strong><ul style="margin:0.35rem 0 0;padding-left:1.1rem;">${evs.map((x) => `<li>${x}</li>`).join('')}</ul>`
-        : `<strong>${nice}</strong><br><span class="adm-sub">Aucun événement prévu ce jour.</span>`;
+      renderCalendarDayDetail();
     }
 
-    document.getElementById('cal-prev').addEventListener('click', () => {
+    document.getElementById('cal-prev-month').addEventListener('click', () => {
       calMonth -= 1;
-      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
-      selectedKey = fmtKey(calYear, calMonth, 1);
-      renderCalendar();
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      }
+      selectedDateKey = formatDateKey(calYear, calMonth, 1);
+      renderCalendarGrid();
     });
 
-    document.getElementById('cal-next').addEventListener('click', () => {
+    document.getElementById('cal-next-month').addEventListener('click', () => {
       calMonth += 1;
-      if (calMonth > 11) { calMonth = 0; calYear += 1; }
-      selectedKey = fmtKey(calYear, calMonth, 1);
-      renderCalendar();
+      if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      selectedDateKey = formatDateKey(calYear, calMonth, 1);
+      renderCalendarGrid();
     });
 
-    document.getElementById('cal-form').addEventListener('submit', async (e) => {
+    document.getElementById('cal-add-event-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const msgEl = document.getElementById('cal-msg');
-      const title = document.getElementById('cal-input').value.trim();
+      const input = document.getElementById('cal-new-event-title');
+      const title = (input.value || '').trim();
       if (!title) return;
       if (!currentUser) {
-        msgEl.textContent = 'Connecte-toi pour ajouter un événement.';
+        setToast(document.getElementById('cal-status-msg'), 'Connecte-toi pour ajouter un événement au calendrier.', true);
         return;
       }
+
       await addDoc(collection(db, 'calendar_events'), {
-        dateKey: selectedKey,
+        dateKey: selectedDateKey,
         title,
         authorUid: currentUser.uid,
         createdAt: serverTimestamp()
       });
-      document.getElementById('cal-input').value = '';
-      msgEl.textContent = `Événement ajouté le ${selectedKey}.`;
+
+      input.value = '';
+      setToast(document.getElementById('cal-status-msg'), `Événement ajouté le ${selectedDateKey}.`);
     });
 
-    document.getElementById('btn-claim-daily-xp').addEventListener('click', async () => {
-      const msgEl = document.getElementById('home-xp-msg');
-      if (!currentUser) {
-        msgEl.textContent = 'Connecte-toi pour gagner de l\'XP.';
-        return;
-      }
-      const today = new Date().toISOString().slice(0, 10);
-      const snap = await getDoc(doc(db, 'users', currentUser.uid));
-      const data = snap.exists() ? (snap.data() || {}) : {};
-      if (data.lastDailyXpDate === today) {
-        msgEl.textContent = 'Bonus +25 XP déjà pris aujourd\'hui.';
-        return;
-      }
-      await setDoc(doc(db, 'users', currentUser.uid), {
-        lastDailyXpDate: today,
-        xp: increment(25),
-        points: increment(25)
-      }, { merge: true });
-      currentXp += 25;
-      renderXp();
-      msgEl.textContent = '+25 XP ajoutés à ton profil !';
-    });
-
-    function startCountdown(d) {
-      if (cdTimer) clearInterval(cdTimer);
+    /* Compte a rebours accueil */
+    function startCountdownLoop(data) {
+      if (cdInterval) clearInterval(cdInterval);
       const banner = document.getElementById('home-countdown-banner');
-      const status = (d && d.status) || 'stopped';
-      const target = Number(d && d.targetAtMs) || 0;
-      if (status === 'stopped' || !target) {
-        banner.style.display = 'none';
+      if (!banner) return;
+
+      const d = data || {};
+      const status = d.status || 'stopped';
+      const targetMs = Number(d.targetAtMs) || 0;
+      if (status === 'stopped' || !targetMs) {
+        banner.classList.remove('visible');
         return;
       }
-      banner.style.display = 'block';
-      document.getElementById('home-cd-badge').textContent = status === 'delayed' ? 'Retardé' : 'En cours';
-      document.getElementById('home-cd-message').textContent = (d && d.message) || 'Compte à rebours actif';
+
+      banner.classList.add('visible');
+      document.getElementById('home-cd-status-badge').textContent = status === 'delayed' ? 'Retardé' : 'En cours';
+      document.getElementById('home-cd-message').textContent = d.message || (status === 'delayed' ? 'Ouverture retardée, nouvelle heure en cours.' : 'Prochaine ouverture / événement en approche !');
 
       const tick = () => {
-        const rem = Math.max(0, target - Date.now());
-        const s = Math.floor(rem / 1000);
-        const days = Math.floor(s / 86400);
-        const hrs = Math.floor((s % 86400) / 3600);
-        const mins = Math.floor((s % 3600) / 60);
-        const secs = s % 60;
-        document.getElementById('home-cd-timer').textContent = `${days}j ${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+        const diff = Math.max(0, targetMs - Date.now());
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
       };
+
       tick();
-      cdTimer = setInterval(tick, 1000);
+      cdInterval = setInterval(tick, 1000);
     }
 
-    renderXp();
-    renderXpMethods();
-    renderRoles();
-    renderCalendar();
+    renderXpWays();
+    renderHomeRoles();
+    renderCalendarGrid();
 
-    onSnapshot(collection(db, 'recrutement_postes'), (s) => {
-      dbRoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-      renderRoles();
-    }, renderRoles);
+    onSnapshot(collection(db, 'recrutement_postes'), (snap) => {
+      firestoreRoles = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      renderHomeRoles();
+    }, () => renderHomeRoles());
 
-    onSnapshot(collection(db, 'calendar_events'), (s) => {
+    onSnapshot(collection(db, 'calendar_events'), (snap) => {
       const map = {};
-      s.docs.forEach((d) => {
-        const data = d.data() || {};
+      snap.docs.forEach((docSnap) => {
+        const data = docSnap.data() || {};
         if (data.dateKey && data.title) {
           if (!map[data.dateKey]) map[data.dateKey] = [];
           map[data.dateKey].push(data.title);
         }
       });
-      extraEvents = map;
-      renderCalendar();
-    }, renderCalendar);
+      customCalendarEvents = map;
+      renderCalendarGrid();
+    }, () => renderCalendarGrid());
 
-    onSnapshot(doc(db, 'site_config', 'countdown'), (s) => {
-      startCountdown(s.exists() ? (s.data() || {}) : {});
+    onSnapshot(doc(db, 'site_config', 'countdown'), (snap) => {
+      startCountdownLoop(snap.exists() ? (snap.data() || {}) : {});
     });
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user || null;
       if (!user) {
-        currentXp = 0;
-        renderXp();
+        updateXpUI(0);
         return;
       }
-      onSnapshot(doc(db, 'users', user.uid), (s) => {
-        const d = s.exists() ? (s.data() || {}) : {};
-        currentXp = typeof d.xp === 'number' ? d.xp : (typeof d.points === 'number' ? d.points : 0);
-        renderXp();
+      onSnapshot(doc(db, 'users', user.uid), (snap) => {
+        const d = snap.exists() ? (snap.data() || {}) : {};
+        const xpVal = typeof d.xp === 'number' ? d.xp : (typeof d.points === 'number' ? d.points : 0);
+        updateXpUI(xpVal);
       });
     });
   </script>

@@ -3,15 +3,130 @@ import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const SVG_ICONS = {
-  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`,
-  news: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>`,
-  folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>`,
-  gallery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>`,
-  forum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8Z"/></svg>`,
-  idea: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1.3 1.3 1.5 2.3h5c.2-1 .8-1.8 1.5-2.3A7 7 0 0 0 12 2Z"/></svg>`,
-  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9.5 12 1.7 1.7 3.3-3.4"/></svg>`,
-  info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`,
-  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`
+  home: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradGold" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="55%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#f43f5e"/>
+        </linearGradient>
+      </defs>
+      <path d="M3 10.8 12 3l9 7.8" stroke="url(#jspGradGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.5 9.8V19.5A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V9.8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M10 21v-5.5a2 2 0 0 1 4 0V21" stroke="url(#jspGradGold)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="10.5" r="1.4" fill="url(#jspGradGold)"/>
+    </svg>
+  `,
+  news: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradNews" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="100%" stop-color="#fb7185"/>
+        </linearGradient>
+      </defs>
+      <rect x="3.5" y="4" width="15" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M18.5 8h1a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 18.5 20" stroke="url(#jspGradNews)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M7 8.5h8" stroke="url(#jspGradNews)" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M7 12.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M7 16.5h5" stroke="url(#jspGradNews)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `,
+  folder: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradFolder" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+      <path d="M2.8 7.5A2.2 2.2 0 0 1 5 5.3h4.2l2 2.2H19a2.2 2.2 0 0 1 2.2 2.2v7.6A2.2 2.2 0 0 1 19 19.5H5a2.2 2.2 0 0 1-2.2-2.2V7.5Z" fill="url(#jspGradFolder)" fill-opacity="0.16" stroke="url(#jspGradFolder)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 13.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12 10.5v6" stroke="url(#jspGradFolder)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `,
+  gallery: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradGal" x1="3" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="50%" stop-color="#fb7185"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+      </defs>
+      <rect x="3" y="4" width="18" height="16" rx="2.6" stroke="url(#jspGradGal)" stroke-width="2"/>
+      <circle cx="8.8" cy="9.4" r="1.7" fill="url(#jspGradGal)"/>
+      <path d="m20.5 15.2-4.8-4.8-6.4 6.4-2.8-2.6-3 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  `,
+  forum: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradForum" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#f43f5e"/>
+        </linearGradient>
+      </defs>
+      <path d="M20.5 14.2a2.2 2.2 0 0 1-2.2 2.2H8.4L3.8 20V6.2A2.2 2.2 0 0 1 6 4h12.3a2.2 2.2 0 0 1 2.2 2.2v8Z" fill="url(#jspGradForum)" fill-opacity="0.14" stroke="url(#jspGradForum)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="8.5" cy="10.2" r="1.15" fill="currentColor"/>
+      <circle cx="12.2" cy="10.2" r="1.15" fill="url(#jspGradForum)"/>
+      <circle cx="15.9" cy="10.2" r="1.15" fill="currentColor"/>
+    </svg>
+  `,
+  idea: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradIdea" x1="6" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="60%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#f97316"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 2.5a6.8 6.8 0 0 0-3.9 12.4c.7.5 1.3 1.3 1.5 2.2h4.8c.2-.9.8-1.7 1.5-2.2A6.8 6.8 0 0 0 12 2.5Z" fill="url(#jspGradIdea)" fill-opacity="0.2" stroke="url(#jspGradIdea)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M9.5 19.8h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M10.5 22h3" stroke="url(#jspGradIdea)" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M12 7v4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  `,
+  shield: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradShield" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="55%" stop-color="#fb7185"/>
+          <stop offset="100%" stop-color="#e11d48"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 2.8 4.5 6.4v6.1c0 4.8 3.2 8.4 7.5 9.7 4.3-1.3 7.5-4.9 7.5-9.7V6.4L12 2.8Z" fill="url(#jspGradShield)" fill-opacity="0.18" stroke="url(#jspGradShield)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m9 12.2 2.1 2.1 4.1-4.3" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  `,
+  info: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradInfo" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="100%" stop-color="#fbbf24"/>
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="9" fill="url(#jspGradInfo)" fill-opacity="0.12" stroke="url(#jspGradInfo)" stroke-width="2"/>
+      <path d="M12 11v5.2" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+      <circle cx="12" cy="7.8" r="1.25" fill="url(#jspGradInfo)"/>
+    </svg>
+  `,
+  user: `
+    <svg viewBox="0 0 24 24" fill="none">
+      <defs>
+        <linearGradient id="jspGradUser" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="100%" stop-color="#fb7185"/>
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="8.2" r="3.8" fill="url(#jspGradUser)" fill-opacity="0.22" stroke="url(#jspGradUser)" stroke-width="2"/>
+      <path d="M4.5 20.2a7.7 7.7 0 0 1 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `
 };
 
 const NAV_SECTIONS = {
@@ -50,21 +165,21 @@ const ADMIN_ROLES = new Set([
 const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
 function injectNavStyles() {
-  if (document.getElementById('jsp-nav-v4-styles')) return;
+  if (document.getElementById('jsp-nav-v5-styles')) return;
 
   const style = document.createElement('style');
-  style.id = 'jsp-nav-v4-styles';
+  style.id = 'jsp-nav-v5-styles';
   style.textContent = `
     .drawer {
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
       background:
-        radial-gradient(circle at 90% 6%, rgba(251, 191, 36, 0.18), transparent 46%),
-        radial-gradient(circle at 10% 95%, rgba(225, 29, 72, 0.16), transparent 52%),
-        linear-gradient(180deg, rgba(22, 11, 17, 0.98), rgba(10, 22, 16, 0.99)) !important;
-      border-right: 1px solid rgba(251, 191, 36, 0.36) !important;
-      box-shadow: 18px 0 46px rgba(0, 0, 0, 0.62) !important;
+        radial-gradient(circle at 90% 6%, rgba(251, 191, 36, 0.2), transparent 46%),
+        radial-gradient(circle at 10% 95%, rgba(225, 29, 72, 0.18), transparent 52%),
+        linear-gradient(180deg, rgba(22, 11, 17, 0.98), rgba(9, 20, 15, 0.99)) !important;
+      border-right: 1px solid rgba(251, 191, 36, 0.38) !important;
+      box-shadow: 18px 0 46px rgba(0, 0, 0, 0.65) !important;
       backdrop-filter: blur(14px);
     }
 
@@ -83,7 +198,7 @@ function injectNavStyles() {
       letter-spacing: 0.12em !important;
       text-transform: uppercase !important;
       color: var(--gold-soft) !important;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .drawer-label.is-admin-label {
@@ -94,74 +209,85 @@ function injectNavStyles() {
     .drawer nav {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.26rem;
     }
 
     .jsp-nav-link {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.64rem 0.78rem;
-      border-radius: 12px;
+      gap: 0.72rem;
+      padding: 0.62rem 0.76rem;
+      border-radius: 13px;
       color: var(--ink);
       text-decoration: none;
       font-size: 0.89rem;
       font-weight: 700;
       border: 1px solid transparent;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .jsp-nav-link:hover {
       transform: translateX(4px);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(251, 191, 36, 0.32);
+      border-color: rgba(251, 191, 36, 0.35);
       color: #fff;
     }
 
     .jsp-nav-link.is-active {
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.38), rgba(251, 191, 36, 0.18));
-      border-color: rgba(251, 191, 36, 0.78);
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.4), rgba(251, 191, 36, 0.18));
+      border-color: rgba(251, 191, 36, 0.82);
       color: var(--gold);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 3px 0 0 var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 3px 0 0 var(--gold);
     }
 
     .jsp-nav-link.is-admin {
-      background: rgba(251, 191, 36, 0.07);
-      border-color: rgba(251, 191, 36, 0.24);
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.28);
     }
 
     .jsp-nav-link.is-admin:hover {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.58);
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.62);
     }
 
     .jsp-nav-link.is-admin.is-active {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.28), rgba(225, 29, 72, 0.25));
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.3), rgba(225, 29, 72, 0.26));
       border-color: var(--gold);
       color: var(--gold);
     }
 
     .jsp-nav-icon {
-      width: 1.15rem;
-      height: 1.15rem;
+      width: 1.55rem;
+      height: 1.55rem;
+      padding: 0.22rem;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 191, 36, 0.2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       color: var(--gold-soft);
-      transition: transform 0.15s ease, color 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .jsp-nav-link:hover .jsp-nav-icon,
+    .jsp-nav-link:hover .jsp-nav-icon {
+      transform: scale(1.08) rotate(-3deg);
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
     .jsp-nav-link.is-active .jsp-nav-icon {
-      color: var(--gold);
-      transform: scale(1.06);
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.18);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.32);
     }
 
     .jsp-nav-icon svg {
       width: 100%;
       height: 100%;
+      display: block;
     }
 
     .jsp-nav-text {
@@ -173,7 +299,7 @@ function injectNavStyles() {
     }
 
     .jsp-nav-badge {
-      padding: 0.14rem 0.45rem;
+      padding: 0.14rem 0.46rem;
       border-radius: 999px;
       font-size: 0.6rem;
       font-weight: 900;
@@ -181,7 +307,7 @@ function injectNavStyles() {
       text-transform: uppercase;
       color: var(--gold);
       background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.42);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       flex-shrink: 0;
     }
 

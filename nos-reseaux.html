@@ -20,9 +20,10 @@
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.18);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --ok: #4ade80;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -34,8 +35,9 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 80% 10%, rgba(225, 29, 72, 0.24), transparent 38%),
-        radial-gradient(circle at 22% 85%, rgba(22, 101, 52, 0.34), transparent 45%),
+        radial-gradient(circle at 82% 8%, rgba(225, 29, 72, 0.28), transparent 40%),
+        radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.36), transparent 46%),
+        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.07), transparent 55%),
         linear-gradient(155deg, var(--bg), var(--bg-2));
       color: var(--ink);
       font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -262,54 +264,115 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
-      margin: 1.4rem auto 2.4rem;
+      max-width: 1140px;
+      margin: 1.5rem auto 2.5rem;
       padding: 0 1.25rem;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.3rem;
+      gap: 1.35rem;
     }
 
     .festive-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 1.4rem;
+      padding: 1.45rem;
       box-shadow: var(--shadow);
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(225, 29, 72, 0.18), rgba(24, 14, 19, 0.96) 52%, rgba(22, 101, 52, 0.22));
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
     .ribbon-tag {
       display: inline-flex;
       align-items: center;
-      padding: 0.25rem 0.72rem;
+      gap: 0.35rem;
+      padding: 0.26rem 0.78rem;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       background: var(--gold-soft);
       color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      border: 1px solid rgba(251, 191, 36, 0.42);
     }
 
-    .hero-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(22, 101, 52, 0.32);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.38);
     }
 
-    .hero-head h1 {
-      margin: 0.4rem 0 0.25rem;
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero-title {
+      margin: 0.55rem 0 0.3rem;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
     }
 
     .hero-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -317,7 +380,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.6rem 1rem;
+      padding: 0.62rem 1rem;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
@@ -328,10 +391,12 @@
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.14s ease, border-color 0.14s ease;
     }
 
     .btn:hover {
       filter: brightness(1.1);
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
@@ -341,85 +406,220 @@
     }
 
     .btn-small {
-      padding: 0.44rem 0.8rem;
-      font-size: 0.78rem;
+      padding: 0.46rem 0.82rem;
+      font-size: 0.79rem;
       border-radius: 10px;
+    }
+
+    .toolbar-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.58rem 0.85rem;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 9, 13, 0.78);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .count-label {
+      font-size: 0.8rem;
+      font-weight: 750;
+      color: var(--muted);
     }
 
     .socials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
     }
 
     .social-card {
-      background: var(--surface-2);
+      --accent: #fbbf24;
+      position: relative;
+      background: linear-gradient(170deg, rgba(42, 22, 31, 0.96), rgba(22, 13, 18, 0.98));
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-lg);
-      padding: 1.15rem;
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      gap: 1.05rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .social-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 68%, #ffffff 10%);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
-    .social-top {
+    .social-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .social-identity {
       display: flex;
       align-items: center;
       gap: 0.85rem;
+      min-width: 0;
     }
 
-    .social-icon-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .social-icon-frame {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: color-mix(in srgb, var(--accent) 16%, rgba(12, 9, 13, 0.85));
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #fff;
+      color: var(--accent);
+      box-shadow: inset 0 0 16px color-mix(in srgb, var(--accent) 14%, transparent);
     }
 
-    .social-icon-badge svg {
-      width: 24px !important;
-      height: 24px !important;
+    .social-icon-frame svg {
+      width: 25px !important;
+      height: 25px !important;
     }
 
     .social-title {
-      font-size: 1rem;
+      margin: 0;
+      font-size: 1.03rem;
       font-weight: 850;
       color: var(--ink);
-      margin: 0;
-    }
-
-    .social-platform {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-top: 0.12rem;
-    }
-
-    .social-handle {
-      font-size: 0.83rem;
-      color: var(--muted);
+      line-height: 1.25;
       word-break: break-word;
     }
 
+    .social-platform-badge {
+      display: inline-block;
+      margin-top: 0.28rem;
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+
+    .social-handle-box {
+      padding: 0.62rem 0.75rem;
+      border-radius: 11px;
+      background: rgba(12, 9, 13, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.81rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .social-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-open-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.56rem 0.9rem;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none !important;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .social-open-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .social-open-btn svg {
+      width: 15px !important;
+      height: 15px !important;
+      transition: transform 0.15s ease;
+    }
+
+    .social-open-btn:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .social-copy-btn {
+      padding: 0.56rem 0.72rem;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(12, 9, 13, 0.72);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 750;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-copy-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .skeleton-card {
+      height: 168px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(90deg, rgba(36, 20, 27, 0.65) 25%, rgba(62, 34, 46, 0.75) 50%, rgba(36, 20, 27, 0.65) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
     .empty-box {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 2.2rem 1.2rem;
       color: var(--muted);
       border: 1px dashed rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      font-size: 0.9rem;
+      border-radius: var(--radius-lg);
+      background: rgba(12, 9, 13, 0.45);
+      font-size: 0.92rem;
     }
 
     footer {
@@ -433,7 +633,7 @@
     }
 
     .footer-container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -493,21 +693,35 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card hero-head">
-        <div>
-          <span class="ribbon-tag">Communauté &amp; liens officiels</span>
-          <h1>Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
-          <p class="hero-sub">Retrouve nos espaces communautaires, vidéos, lives et annonces sur les plateformes officielles.</p>
-        </div>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
-          <a href="forum.html" class="btn btn-small">Forum</a>
+      <section class="festive-card hero-banner">
+        <div class="hero-inner">
+          <div>
+            <div class="ribbon-row">
+              <span class="ribbon-tag">Communauté &amp; liens</span>
+              <span class="live-pill"><span class="live-dot"></span>Temps réel</span>
+            </div>
+            <h1 class="hero-title">Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
+            <p class="hero-sub">Rejoins la communauté, suis les actualités, vidéos, lives et annonces sur nos plateformes officielles.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="forum.html" class="btn btn-secondary btn-small">Forum</a>
+            <a href="recrutement.html" class="btn btn-small">Rejoindre l'équipe</a>
+          </div>
         </div>
       </section>
 
       <section class="festive-card">
+        <div class="toolbar-bar">
+          <div class="search-wrap">
+            <input type="search" id="social-filter" class="search-input" placeholder="Rechercher un réseau, un pseudo...">
+          </div>
+          <div class="count-label" id="social-count">Chargement...</div>
+        </div>
+
         <div id="socials-grid" class="socials-grid">
-          <div class="empty-box" style="grid-column: 1 / -1;">Chargement des réseaux...</div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
         </div>
       </section>
     </main>
@@ -536,7 +750,7 @@
       },
       youtube: {
         label: 'YouTube',
-        color: '#FF0000',
+        color: '#FF3B30',
         svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
       },
       tiktok: {
@@ -546,7 +760,7 @@
       },
       instagram: {
         label: 'Instagram',
-        color: '#E1306C',
+        color: '#F43F5E',
         svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'
       },
       x: {
@@ -556,17 +770,17 @@
       },
       twitch: {
         label: 'Twitch',
-        color: '#9146FF',
+        color: '#A855F7',
         svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>'
       },
       snapchat: {
         label: 'Snapchat',
-        color: '#FFFC00',
+        color: '#FACC15',
         svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.326-1.333.826-.09.24-.061.524.105.894l.03.06c.104.224.24.509.405.81.285.525.639 1.094 1.05 1.694.465.675.99 1.244 1.559 1.664.269.21.48.36.645.48.24.165.374.3.42.45.03.09.015.195-.03.299-.075.15-.225.27-.435.344-.27.09-.615.15-1.005.195-.345.045-.75.075-1.185.09-.18.015-.375.045-.57.09-.24.06-.495.15-.765.285-.24.12-.525.255-.84.39-.555.24-1.17.465-1.845.465-.375 0-.75-.075-1.125-.225-.405-.165-.825-.315-1.26-.405-.285-.06-.585-.09-.885-.09-.33 0-.645.03-.945.09-.435.09-.855.24-1.26.405-.375.15-.75.225-1.125.225-.675 0-1.29-.225-1.845-.465-.315-.135-.6-.27-.84-.39-.27-.135-.525-.225-.765-.285-.195-.045-.39-.075-.57-.09-.435-.015-.84-.045-1.185-.09-.39-.045-.735-.105-1.005-.195-.21-.075-.36-.195-.435-.345-.045-.105-.06-.21-.03-.3.045-.15.18-.285.42-.45.165-.12.375-.27.645-.48.57-.42 1.095-.99 1.56-1.665.41-.6.765-1.17 1.05-1.695.165-.3.3-.585.405-.81l.03-.06c.165-.37.195-.654.105-.894-.195-.5-.884-.691-1.334-.826a4.4 4.4 0 0 1-.344-.119c-.824-.329-1.228-.719-1.214-1.168.001-.359.285-.689.735-.838.15-.061.326-.09.508-.09.12 0 .299.016.464.104.374.181.733.285 1.033.301.198 0 .326-.045.401-.09-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>'
       },
       facebook: {
         label: 'Facebook',
-        color: '#1877F2',
+        color: '#3B82F6',
         svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
       },
       github: {
@@ -581,7 +795,13 @@
       }
     };
 
+    const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+
     const gridEl = document.getElementById('socials-grid');
+    const filterEl = document.getElementById('social-filter');
+    const countEl = document.getElementById('social-count');
+
+    let allSocials = [];
 
     function safeUrl(raw) {
       const val = String(raw || '').trim();
@@ -599,59 +819,97 @@
       return SOCIAL_PRESETS.link;
     }
 
-    onSnapshot(collection(db, 'social_links'), (snap) => {
-      const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    function renderList() {
+      const q = (filterEl ? filterEl.value : '').trim().toLowerCase();
+      const filtered = allSocials.filter((item) => {
+        if (!q) return true;
+        return `${item.title || ''} ${item.platform || ''} ${item.handle || ''} ${item.url || ''}`.toLowerCase().includes(q);
+      });
 
+      countEl.textContent = filtered.length === 1 ? '1 réseau' : `${filtered.length} réseaux`;
       gridEl.innerHTML = '';
-      if (!items.length) {
-        gridEl.innerHTML = '<div class="empty-box" style="grid-column: 1 / -1;">Aucun réseau social ajouté pour le moment.</div>';
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty-box">${q ? 'Aucun réseau ne correspond à ta recherche.' : 'Aucun réseau social ajouté pour le moment.'}</div>`;
         return;
       }
 
-      items.forEach((item) => {
+      filtered.forEach((item) => {
         const preset = getPreset(item);
         const href = safeUrl(item.url);
 
         const card = document.createElement('article');
         card.className = 'social-card';
+        card.style.setProperty('--accent', preset.color);
 
-        const top = document.createElement('div');
-        top.className = 'social-top';
+        const head = document.createElement('div');
+        head.className = 'social-head';
 
-        const badge = document.createElement('div');
-        badge.className = 'social-icon-badge';
-        badge.style.color = preset.color;
-        badge.innerHTML = preset.svg;
+        const identity = document.createElement('div');
+        identity.className = 'social-identity';
 
-        const meta = document.createElement('div');
+        const frame = document.createElement('div');
+        frame.className = 'social-icon-frame';
+        frame.innerHTML = preset.svg;
+
+        const titles = document.createElement('div');
         const h2 = document.createElement('h2');
         h2.className = 'social-title';
         h2.textContent = item.title || preset.label;
 
-        const plat = document.createElement('div');
-        plat.className = 'social-platform';
-        plat.textContent = item.platform || preset.label;
+        const badge = document.createElement('span');
+        badge.className = 'social-platform-badge';
+        badge.textContent = item.platform || preset.label;
 
-        meta.append(h2, plat);
-        top.append(badge, meta);
+        titles.append(h2, badge);
+        identity.append(frame, titles);
+        head.appendChild(identity);
 
         const handleBox = document.createElement('div');
-        handleBox.className = 'social-handle';
+        handleBox.className = 'social-handle-box';
         handleBox.textContent = item.handle ? item.handle : href;
 
-        const linkBtn = document.createElement('a');
-        linkBtn.className = 'btn btn-small';
-        linkBtn.href = href;
-        linkBtn.target = '_blank';
-        linkBtn.rel = 'noopener noreferrer';
-        linkBtn.textContent = 'Ouvrir le lien';
+        const footer = document.createElement('div');
+        footer.className = 'social-footer';
 
-        card.append(top, handleBox, linkBtn);
+        const openBtn = document.createElement('a');
+        openBtn.className = 'social-open-btn';
+        openBtn.href = href;
+        openBtn.target = '_blank';
+        openBtn.rel = 'noopener noreferrer';
+        openBtn.innerHTML = `<span>Accéder</span>${ARROW_SVG}`;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'social-copy-btn';
+        copyBtn.textContent = 'Copier';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(href);
+            copyBtn.textContent = 'Copié !';
+            setTimeout(() => { copyBtn.textContent = 'Copier'; }, 1500);
+          } catch (_) {
+            copyBtn.textContent = 'Erreur';
+          }
+        });
+
+        footer.append(openBtn, copyBtn);
+        card.append(head, handleBox, footer);
         gridEl.appendChild(card);
       });
+    }
+
+    if (filterEl) {
+      filterEl.addEventListener('input', renderList);
+    }
+
+    onSnapshot(collection(db, 'social_links'), (snap) => {
+      allSocials = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      allSocials.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+      renderList();
     }, () => {
-      gridEl.innerHTML = '<div class="empty-box" style="grid-column: 1 / -1;">Impossible de charger les réseaux pour le moment.</div>';
+      countEl.textContent = 'Erreur';
+      gridEl.innerHTML = '<div class="empty-box">Impossible de charger les réseaux pour le moment.</div>';
     });
   </script>
 </body>

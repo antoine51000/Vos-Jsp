@@ -355,6 +355,7 @@
     input[type="email"],
     input[type="password"],
     input[type="number"],
+    input[type="url"],
     input[type="datetime-local"],
     select,
     textarea {
@@ -569,7 +570,84 @@
       gap: 0.55rem;
     }
 
-    /* Cartes Membres propres & alignées */
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .icon-picker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .icon-choice-btn {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.5rem 0.35rem;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 750;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+    }
+
+    .icon-choice-btn svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .icon-choice-btn.active {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .social-adm-row {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .social-adm-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+      flex: 1 1 210px;
+    }
+
+    .social-adm-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-adm-icon svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
     .member-card {
       background: var(--surface-2);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -1033,10 +1111,11 @@
             <div>
               <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
               <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
-              <p class="adm-sub">Gestion des acces &amp; OTP, membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
+              <p class="adm-sub">Gestion des acces &amp; OTP, membres, contenus, reseaux sociaux, forum staff, compte a rebours et maintenance.</p>
             </div>
             <div class="adm-btns">
               <button type="button" id="adm-lock-otp-btn" class="btn btn-secondary btn-small" style="display: none;">Verrouiller OTP</button>
+              <a href="nos-reseaux.html" class="btn btn-secondary btn-small">Voir Nos Réseaux</a>
               <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
               <a href="mail.html" class="btn btn-small">Messagerie</a>
               <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
@@ -1056,6 +1135,10 @@
               <button type="button" class="adm-tab" data-sec="actus">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
                 <span>Actus &amp; Propositions</span>
+              </button>
+              <button type="button" class="adm-tab" data-sec="reseaux">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>Réseaux sociaux</span>
               </button>
               <button type="button" class="adm-tab" data-sec="mod">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
@@ -1212,6 +1295,52 @@
                     <div class="adm-list" id="props-list"></div>
                     <h3 style="margin-top: 1rem;">Actus en ligne</h3>
                     <div class="adm-list" id="actus-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Reseaux sociaux avec logos predefinis -->
+              <section class="festive-card adm-sec" id="sec-reseaux" style="display: none;">
+                <div class="adm-sec-head">
+                  <div>
+                    <span class="ribbon-tag ribbon-gold">nos-reseaux.html</span>
+                    <h2 style="margin-top: 0.35rem;">Réseaux sociaux</h2>
+                    <p class="adm-sub">Ajoute un réseau avec un logo prédéfini : il apparaîtra automatiquement sur la page <strong>Nos réseaux</strong>.</p>
+                  </div>
+                  <a href="nos-reseaux.html" class="btn btn-secondary btn-small">Ouvrir nos-reseaux.html</a>
+                </div>
+
+                <div class="adm-grid-2">
+                  <div class="adm-box">
+                    <h3>Ajouter un réseau social</h3>
+                    <form id="social-form">
+                      <div class="form-group">
+                        <label>Logo prédéfini</label>
+                        <div class="icon-picker-grid" id="social-icon-picker"></div>
+                      </div>
+                      <div class="form-group">
+                        <label for="social-title">Titre affiché</label>
+                        <input type="text" id="social-title" required placeholder="Ex. : Serveur Discord JSP">
+                      </div>
+                      <div class="form-group">
+                        <label for="social-handle">Pseudo / Identifiant (optionnel)</label>
+                        <input type="text" id="social-handle" placeholder="Ex. : @jspfrance.officiel">
+                      </div>
+                      <div class="form-group">
+                        <label for="social-url">Lien (URL)</label>
+                        <input type="text" id="social-url" required placeholder="https://discord.gg/...">
+                      </div>
+                      <div class="form-group">
+                        <label for="social-order">Ordre d'affichage</label>
+                        <input type="number" id="social-order" value="1" min="1" max="999">
+                      </div>
+                      <button type="submit" class="btn btn-small">Ajouter le réseau</button>
+                    </form>
+                  </div>
+
+                  <div class="adm-box">
+                    <h3>Réseaux publiés</h3>
+                    <div class="adm-list" id="socials-admin-list"></div>
                   </div>
                 </div>
               </section>
@@ -1432,6 +1561,59 @@
       collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    const SOCIAL_PRESETS = {
+      discord: {
+        label: 'Discord',
+        color: '#5865F2',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+      },
+      youtube: {
+        label: 'YouTube',
+        color: '#FF0000',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
+      },
+      tiktok: {
+        label: 'TikTok',
+        color: '#25F4EE',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
+      },
+      instagram: {
+        label: 'Instagram',
+        color: '#E1306C',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'
+      },
+      x: {
+        label: 'X / Twitter',
+        color: '#E5E7EB',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+      },
+      twitch: {
+        label: 'Twitch',
+        color: '#9146FF',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>'
+      },
+      snapchat: {
+        label: 'Snapchat',
+        color: '#FFFC00',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.326-1.333.826-.09.24-.061.524.105.894l.03.06c.104.224.24.509.405.81.285.525.639 1.094 1.05 1.694.465.675.99 1.244 1.559 1.664.269.21.48.36.645.48.24.165.374.3.42.45.03.09.015.195-.03.299-.075.15-.225.27-.435.344-.27.09-.615.15-1.005.195-.345.045-.75.075-1.185.09-.18.015-.375.045-.57.09-.24.06-.495.15-.765.285-.24.12-.525.255-.84.39-.555.24-1.17.465-1.845.465-.375 0-.75-.075-1.125-.225-.405-.165-.825-.315-1.26-.405-.285-.06-.585-.09-.885-.09-.33 0-.645.03-.945.09-.435.09-.855.24-1.26.405-.375.15-.75.225-1.125.225-.675 0-1.29-.225-1.845-.465-.315-.135-.6-.27-.84-.39-.27-.135-.525-.225-.765-.285-.195-.045-.39-.075-.57-.09-.435-.015-.84-.045-1.185-.09-.39-.045-.735-.105-1.005-.195-.21-.075-.36-.195-.435-.345-.045-.105-.06-.21-.03-.3.045-.15.18-.285.42-.45.165-.12.375-.27.645-.48.57-.42 1.095-.99 1.56-1.665.41-.6.765-1.17 1.05-1.695.165-.3.3-.585.405-.81l.03-.06c.165-.37.195-.654.105-.894-.195-.5-.884-.691-1.334-.826a4.4 4.4 0 0 1-.344-.119c-.824-.329-1.228-.719-1.214-1.168.001-.359.285-.689.735-.838.15-.061.326-.09.508-.09.12 0 .299.016.464.104.374.181.733.285 1.033.301.198 0 .326-.045.401-.09-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>'
+      },
+      facebook: {
+        label: 'Facebook',
+        color: '#1877F2',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+      },
+      github: {
+        label: 'GitHub',
+        color: '#F3F4F6',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
+      },
+      link: {
+        label: 'Lien / Site',
+        color: '#fbbf24',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+      }
+    };
+
     const alertEl = document.getElementById('adm-alert');
     const deniedEl = document.getElementById('adm-denied');
     const otpGateEl = document.getElementById('adm-otp-gate');
@@ -1450,6 +1632,7 @@
       acces: document.getElementById('sec-acces'),
       membres: document.getElementById('sec-membres'),
       actus: document.getElementById('sec-actus'),
+      reseaux: document.getElementById('sec-reseaux'),
       mod: document.getElementById('sec-mod'),
       recrut: document.getElementById('sec-recrut'),
       forumadmin: document.getElementById('sec-forumadmin'),
@@ -1463,6 +1646,14 @@
     const otpTargetUidEl = document.getElementById('otp-target-uid');
     const otpGeneratedBox = document.getElementById('otp-generated-box');
     const otpListEl = document.getElementById('otp-list');
+
+    const socialIconPickerEl = document.getElementById('social-icon-picker');
+    const socialFormEl = document.getElementById('social-form');
+    const socialTitleEl = document.getElementById('social-title');
+    const socialHandleEl = document.getElementById('social-handle');
+    const socialUrlEl = document.getElementById('social-url');
+    const socialOrderEl = document.getElementById('social-order');
+    const socialsAdminListEl = document.getElementById('socials-admin-list');
 
     const rolesSimpleBox = document.getElementById('roles-simple-box');
     const rolesBtnList = document.getElementById('roles-btn-list');
@@ -1492,6 +1683,7 @@
       { file: 'forum.html', label: 'Forum' },
       { file: 'proposer.html', label: 'Proposer une idee' },
       { file: 'recrutement.html', label: 'Recrutement' },
+      { file: 'nos-reseaux.html', label: 'Nos réseaux' },
       { file: 'a-propos.html', label: 'A propos' },
       { file: 'profil.html', label: 'Profil' },
       { file: 'login.html', label: 'Connexion' }
@@ -1518,11 +1710,12 @@
     let appMessagesMap = {};
     let adminThreadRepliesMap = {};
     let activeRole = null;
+    let selectedSocialIconKey = 'discord';
     let selectedMaintPages = new Set();
     let currentMaintScope = 'pages';
     let currentMaintEnabled = false;
 
-    let users = [], mails = [], props = [], actus = [], forum = [], galerie = [], roles = [], apps = [], otps = [], adminThreads = [];
+    let users = [], mails = [], props = [], actus = [], socials = [], forum = [], galerie = [], roles = [], apps = [], otps = [], adminThreads = [];
 
     function getOtpSessionKey(uid) {
       return `jsp_admin_otp_verified_${uid}`;
@@ -1546,6 +1739,104 @@
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
+
+    function getSocialPreset(keyOrPlatform) {
+      const k = String(keyOrPlatform || '').trim().toLowerCase();
+      if (SOCIAL_PRESETS[k]) return SOCIAL_PRESETS[k];
+      for (const key of Object.keys(SOCIAL_PRESETS)) {
+        if (k.includes(key)) return SOCIAL_PRESETS[key];
+      }
+      return SOCIAL_PRESETS.link;
+    }
+
+    function renderSocialIconPicker() {
+      if (!socialIconPickerEl) return;
+      socialIconPickerEl.innerHTML = '';
+      Object.entries(SOCIAL_PRESETS).forEach(([key, preset]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `icon-choice-btn ${selectedSocialIconKey === key ? 'active' : ''}`;
+        btn.innerHTML = `<span style="color:${preset.color}">${preset.svg}</span><span>${preset.label}</span>`;
+        btn.addEventListener('click', () => {
+          selectedSocialIconKey = key;
+          if (!socialTitleEl.value.trim()) {
+            socialTitleEl.value = preset.label;
+          }
+          renderSocialIconPicker();
+        });
+        socialIconPickerEl.appendChild(btn);
+      });
+    }
+
+    function renderSocialsAdmin() {
+      if (!socialsAdminListEl) return;
+      const sorted = [...socials].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+      socialsAdminListEl.innerHTML = '';
+      if (!sorted.length) {
+        socialsAdminListEl.innerHTML = '<div class="adm-empty">Aucun réseau ajouté pour le moment.</div>';
+        return;
+      }
+
+      sorted.forEach((s) => {
+        const preset = getSocialPreset(s.iconKey || s.icon || s.platform);
+        const row = document.createElement('div');
+        row.className = 'social-adm-row';
+
+        const left = document.createElement('div');
+        left.className = 'social-adm-left';
+
+        const badge = document.createElement('div');
+        badge.className = 'social-adm-icon';
+        badge.style.color = preset.color;
+        badge.innerHTML = preset.svg;
+
+        const txt = document.createElement('div');
+        txt.innerHTML = `
+          <span class="adm-item-title">${s.title || preset.label}</span>
+          <span class="adm-item-sub">${preset.label}${s.handle ? ` • ${s.handle}` : ''} • ${s.url || ''}</span>
+        `;
+
+        left.append(badge, txt);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-secondary btn-small';
+        delBtn.textContent = 'Suppr.';
+        delBtn.addEventListener('click', async () => {
+          await deleteDoc(doc(db, 'social_links', s.id));
+          notify('Réseau supprimé.');
+        });
+
+        row.append(left, delBtn);
+        socialsAdminListEl.appendChild(row);
+      });
+    }
+
+    socialFormEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let url = (socialUrlEl.value || '').trim();
+      if (url && !/^https?:\/\//i.test(url)) url = `https://${url}`;
+      const preset = SOCIAL_PRESETS[selectedSocialIconKey] || SOCIAL_PRESETS.link;
+      const title = (socialTitleEl.value || '').trim() || preset.label;
+      const handle = (socialHandleEl.value || '').trim();
+      const order = Number(socialOrderEl.value) || 1;
+
+      await addDoc(collection(db, 'social_links'), {
+        title,
+        platform: preset.label,
+        iconKey: selectedSocialIconKey,
+        handle,
+        url,
+        order,
+        createdAt: serverTimestamp()
+      });
+
+      socialTitleEl.value = '';
+      socialHandleEl.value = '';
+      socialUrlEl.value = '';
+      socialOrderEl.value = String(order + 1);
+      notify(`Réseau « ${title} » ajouté sur Nos réseaux.`);
+    });
 
     function activateTab(key) {
       if ((key === 'acces' || key === 'maint') && !isSuperAdmin) {
@@ -2781,6 +3072,8 @@
     function startListeners() {
       if (!canEnterAdminPanel()) return;
       clearListeners();
+      renderSocialIconPicker();
+
       dataSubs.push(onSnapshot(collection(db, 'users'), (s) => {
         users = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderUsers();
@@ -2798,6 +3091,10 @@
       dataSubs.push(onSnapshot(collection(db, 'actus'), (s) => {
         actus = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderActus();
+      }));
+      dataSubs.push(onSnapshot(collection(db, 'social_links'), (s) => {
+        socials = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderSocialsAdmin();
       }));
       dataSubs.push(onSnapshot(collection(db, 'forum'), (s) => {
         forum = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));

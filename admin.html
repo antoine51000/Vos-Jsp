@@ -20,6 +20,7 @@
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.18);
+      --ok: #4ade80;
       --radius-lg: 18px;
       --radius-md: 12px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -43,7 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Sécurité anti-image géante ou SVG démesuré */
     img {
       max-width: 100%;
       height: auto;
@@ -372,6 +372,32 @@
     textarea:focus {
       outline: none;
       border-color: var(--gold);
+    }
+
+    /* Sas de connexion OTP au démarrage */
+    .otp-gate-card {
+      max-width: 540px;
+      margin: 1.5rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .role-ok-banner {
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: rgba(22, 101, 52, 0.28);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .otp-error-msg {
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 1.1rem;
     }
 
     .adm-shell {
@@ -863,6 +889,7 @@
       <div class="adm-shell">
         <div id="adm-alert" class="adm-banner-alert"></div>
 
+        <!-- Cas 1 : Pas connecté ou pas admin/superadmin -->
         <section class="festive-card adm-sec" id="adm-denied" style="display: none; text-align: center;">
           <span class="ribbon-tag">Acces restreint</span>
           <h1>Acces admin uniquement</h1>
@@ -870,6 +897,31 @@
           <div><a href="login.html" class="btn btn-small">Connexion</a></div>
         </section>
 
+        <!-- Cas 2 : Rôle admin/superadmin détecté -> Sas de connexion OTP obligatoire -->
+        <section class="festive-card otp-gate-card" id="adm-otp-gate" style="display: none;">
+          <div>
+            <span class="ribbon-tag ribbon-gold" id="otp-gate-role-tag">role verifie</span>
+            <h1 style="margin: 0.45rem 0 0.25rem; font-size: 1.45rem;">Connexion Admin — Verification OTP</h1>
+          </div>
+
+          <div class="role-ok-banner" id="otp-role-detected-banner">
+            Vous avez bien le role Admin. Pour plus de securite, veuillez rentrer le mot de passe d'acces OTP genere par le SuperAdmin.
+          </div>
+
+          <form id="admin-otp-login-form">
+            <div class="form-group">
+              <label for="admin-otp-input">Mot de passe d'acces OTP (usage unique)</label>
+              <input type="text" id="admin-otp-input" required autocomplete="off" placeholder="Ex. : JSP-A1B2-C3D4">
+            </div>
+            <div class="otp-error-msg" id="admin-otp-error"></div>
+            <div class="adm-btns">
+              <button type="submit" class="btn">Valider mon acces Admin</button>
+              <a href="index.html" class="btn btn-secondary btn-small">Retour accueil</a>
+            </div>
+          </form>
+        </section>
+
+        <!-- Cas 3 : OTP validé -> Panneau Administration complet -->
         <div id="adm-content" style="display: none; flex-direction: column; gap: 1.2rem;">
           <header class="festive-card adm-top">
             <div>
@@ -878,6 +930,7 @@
               <p class="adm-sub">Gestion des membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
             </div>
             <div class="adm-btns">
+              <button type="button" id="adm-lock-otp-btn" class="btn btn-secondary btn-small">Verrouiller OTP</button>
               <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
               <a href="mail.html" class="btn btn-small">Messagerie</a>
               <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
@@ -1167,12 +1220,29 @@
                 <div class="adm-sec-head">
                   <div>
                     <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
-                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale) &amp; OTP</h2>
-                    <p class="adm-sub">Bloque une ou plusieurs pages precises au lieu de couper tout le site, ou active la maintenance globale.</p>
+                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale) &amp; Generateurs OTP</h2>
+                    <p class="adm-sub">Genere des mots de passe d'acces OTP a usage unique pour la connexion admin et gere la maintenance.</p>
                   </div>
                 </div>
 
                 <div class="adm-grid-2">
+                  <div class="adm-box">
+                    <h3>Generer un mot de passe d'acces OTP</h3>
+                    <form id="otp-create-form">
+                      <div class="form-group">
+                        <label for="otp-target-login">Identifiant / Pseudo admin concerne</label>
+                        <input type="text" id="otp-target-login" required placeholder="Ex. : leo ou admin.jsp">
+                      </div>
+                      <div class="form-group">
+                        <label for="otp-target-uid">UID Firebase concerne (optionnel)</label>
+                        <input type="text" id="otp-target-uid" placeholder="Laisse vide si pour n'importe quel admin">
+                      </div>
+                      <button type="submit" class="btn btn-small">Generer un mot de passe OTP</button>
+                    </form>
+                    <div class="adm-status-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
+                    <div class="adm-list" id="otp-list" style="margin-top: 0.9rem;"></div>
+                  </div>
+
                   <div class="adm-box">
                     <h3>Etat de la maintenance</h3>
                     <div class="form-group">
@@ -1203,23 +1273,6 @@
                     </div>
                     <div class="adm-status-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
                   </div>
-
-                  <div class="adm-box">
-                    <h3>Creer un code OTP a usage unique</h3>
-                    <form id="otp-create-form">
-                      <div class="form-group">
-                        <label for="otp-target-login">Identifiant temporaire (prenom.nom)</label>
-                        <input type="text" id="otp-target-login" required placeholder="Ex. : leo.pujolas">
-                      </div>
-                      <div class="form-group">
-                        <label for="otp-target-uid">UID concerne (optionnel)</label>
-                        <input type="text" id="otp-target-uid" placeholder="UID Firebase">
-                      </div>
-                      <button type="submit" class="btn btn-small">Generer un OTP unique</button>
-                    </form>
-                    <div class="adm-status-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
-                    <div class="adm-list" id="otp-list" style="margin-top: 0.9rem;"></div>
-                  </div>
                 </div>
               </section>
             </div>
@@ -1244,11 +1297,19 @@
     import { auth, db } from './js/firebase-config.js';
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp
+      collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const alertEl = document.getElementById('adm-alert');
     const deniedEl = document.getElementById('adm-denied');
+    const otpGateEl = document.getElementById('adm-otp-gate');
+    const otpGateRoleTag = document.getElementById('otp-gate-role-tag');
+    const otpRoleDetectedBanner = document.getElementById('otp-role-detected-banner');
+    const adminOtpLoginForm = document.getElementById('admin-otp-login-form');
+    const adminOtpInput = document.getElementById('admin-otp-input');
+    const adminOtpError = document.getElementById('admin-otp-error');
+    const lockOtpBtn = document.getElementById('adm-lock-otp-btn');
+
     const contentEl = document.getElementById('adm-content');
     const roleBadge = document.getElementById('adm-role-badge');
 
@@ -1307,7 +1368,10 @@
     ];
 
     let currentUser = null;
+    let currentUserData = {};
+    let isAdminUser = false;
     let isSuperAdmin = false;
+    let otpVerified = false;
     let adminLabel = 'Admin';
     let authSub = null;
     let dataSubs = [];
@@ -1324,6 +1388,10 @@
 
     let users = [], mails = [], props = [], actus = [], forum = [], galerie = [], roles = [], apps = [], otps = [], adminThreads = [];
 
+    function getOtpSessionKey(uid) {
+      return `jsp_admin_otp_verified_${uid}`;
+    }
+
     function notify(msg) {
       alertEl.style.display = 'block';
       alertEl.textContent = msg;
@@ -1334,6 +1402,103 @@
       const first = String(raw).replace(/^\s*\[[^\]]+\]\s*/g, '').trim().split(/\s+/)[0] || 'Membre';
       return `[ ADMIN ] ${first}`;
     }
+
+    function syncAdminViewState() {
+      if (!currentUser) {
+        deniedEl.style.display = 'flex';
+        otpGateEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      if (!isAdminUser) {
+        deniedEl.style.display = 'flex';
+        otpGateEl.style.display = 'none';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      deniedEl.style.display = 'none';
+      roleBadge.textContent = isSuperAdmin ? 'superadmin' : 'admin';
+
+      if (!otpVerified) {
+        otpGateRoleTag.textContent = isSuperAdmin ? 'role superadmin detecte' : 'role admin detecte';
+        otpRoleDetectedBanner.textContent = `Vous avez bien le role ${isSuperAdmin ? 'SuperAdmin' : 'Admin'}. Pour plus de securite, veuillez rentrer le mot de passe d'acces OTP genere par le SuperAdmin.`;
+        otpGateEl.style.display = 'flex';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      otpGateEl.style.display = 'none';
+      contentEl.style.display = 'flex';
+      navBtnMaint.style.display = isSuperAdmin ? 'inline-flex' : 'none';
+
+      if (!isSuperAdmin && secs.maint.style.display !== 'none') {
+        navBtns[0].click();
+      }
+    }
+
+    adminOtpLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      adminOtpError.textContent = '';
+
+      if (!currentUser || !isAdminUser) {
+        adminOtpError.textContent = 'Role admin non detecte.';
+        return;
+      }
+
+      const enteredCode = (adminOtpInput.value || '').trim().toUpperCase();
+      if (!enteredCode) {
+        adminOtpError.textContent = 'Entre le mot de passe OTP.';
+        return;
+      }
+
+      try {
+        const snap = await getDocs(collection(db, 'maintenance_otps'));
+        const matchedDoc = snap.docs.find((d) => {
+          const data = d.data() || {};
+          const codeMatch = String(data.otpCode || '').trim().toUpperCase() === enteredCode;
+          const notUsed = data.used !== true;
+          const uidMatch = !data.targetUid || String(data.targetUid).trim() === currentUser.uid;
+          return codeMatch && notUsed && uidMatch;
+        });
+
+        if (!matchedDoc) {
+          adminOtpError.textContent = 'Mot de passe OTP invalide, deja utilise ou non autorise pour ce compte.';
+          return;
+        }
+
+        await updateDoc(doc(db, 'maintenance_otps', matchedDoc.id), {
+          used: true,
+          usedByUid: currentUser.uid,
+          usedAt: serverTimestamp()
+        });
+
+        try {
+          sessionStorage.setItem(getOtpSessionKey(currentUser.uid), '1');
+        } catch (_) {}
+
+        otpVerified = true;
+        adminOtpInput.value = '';
+        adminOtpError.textContent = '';
+        syncAdminViewState();
+        startListeners();
+        notify('Mot de passe OTP valide. Bienvenue dans le panneau Admin.');
+      } catch (err) {
+        adminOtpError.textContent = 'Erreur de verification OTP. Verifie tes droits Firestore.';
+      }
+    });
+
+    lockOtpBtn.addEventListener('click', () => {
+      if (currentUser) {
+        try {
+          sessionStorage.removeItem(getOtpSessionKey(currentUser.uid));
+        } catch (_) {}
+      }
+      otpVerified = false;
+      clearListeners();
+      syncAdminViewState();
+    });
 
     navBtns.forEach((b) => {
       b.addEventListener('click', () => {
@@ -2304,7 +2469,7 @@
         const info = document.createElement('div');
         info.innerHTML = `
           <span class="adm-item-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
-          <span class="adm-item-sub">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}</span>
+          <span class="adm-item-sub">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}${o.targetUid ? ` • UID : ${o.targetUid}` : ''}</span>
         `;
         const del = document.createElement('button');
         del.type = 'button';
@@ -2338,10 +2503,10 @@
 
       otpGeneratedBox.style.display = 'block';
       otpGeneratedBox.innerHTML = `
-        <strong>Code OTP a usage unique cree :</strong><br>
-        Identifiant : <code>${loginId}</code><br>
+        <strong>Mot de passe OTP a usage unique cree :</strong><br>
+        Compte / Identifiant : <code>${loginId}</code><br>
         Mot de passe OTP : <code>${otpCode}</code><br>
-        <small>Usage unique : inutilisable des la premiere connexion.</small>
+        <small>Usage unique : des qu'il est utilise sur l'ecran de connexion Admin, il devient inutilisable.</small>
       `;
       e.target.reset();
       notify(`OTP genere pour ${loginId}.`);
@@ -2359,6 +2524,7 @@
     }
 
     function startListeners() {
+      if (!otpVerified || !isAdminUser) return;
       clearListeners();
       dataSubs.push(onSnapshot(collection(db, 'users'), (s) => {
         users = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
@@ -2429,6 +2595,11 @@
     }
 
     async function doLogout() {
+      if (currentUser) {
+        try {
+          sessionStorage.removeItem(getOtpSessionKey(currentUser.uid));
+        } catch (_) {}
+      }
       clearListeners();
       await signOut(auth);
       window.location.replace('login.html');
@@ -2442,42 +2613,40 @@
 
       if (!user) {
         currentUser = null;
+        currentUserData = {};
+        isAdminUser = false;
         isSuperAdmin = false;
+        otpVerified = false;
         navBtnMaint.style.display = 'none';
-        deniedEl.style.display = 'flex';
-        contentEl.style.display = 'none';
+        syncAdminViewState();
         return;
       }
 
       currentUser = user;
+      try {
+        otpVerified = sessionStorage.getItem(getOtpSessionKey(user.uid)) === '1';
+      } catch (_) {
+        otpVerified = false;
+      }
+
       const fallback = user.displayName || (user.email ? user.email.split('@')[0] : 'Membre');
 
       authSub = onSnapshot(doc(db, 'users', user.uid), (snap) => {
         const d = snap.exists() ? (snap.data() || {}) : {};
+        currentUserData = d;
         if (d.banned === true) {
           window.location.replace('ban.html');
           return;
         }
         const r = String(d.role || d.grade || 'membre').toLowerCase();
-        const isAdmin = r === 'admin' || r === 'superadmin';
-        isSuperAdmin = r === 'superadmin';
-        adminLabel = isAdmin ? formatAdminPseudo(d, fallback) : (d.pseudo || fallback);
-        navBtnMaint.style.display = isSuperAdmin ? 'inline-flex' : 'none';
+        isAdminUser = r === 'admin' || r === 'superadmin' || d.admin === true || d.superadmin === true;
+        isSuperAdmin = r === 'superadmin' || d.superadmin === true;
+        adminLabel = isAdminUser ? formatAdminPseudo(d, fallback) : (d.pseudo || fallback);
 
-        if (!isSuperAdmin && secs.maint.style.display !== 'none') {
-          navBtns[0].click();
+        syncAdminViewState();
+        if (isAdminUser && otpVerified) {
+          startListeners();
         }
-
-        if (!isAdmin) {
-          deniedEl.style.display = 'flex';
-          contentEl.style.display = 'none';
-          return;
-        }
-
-        roleBadge.textContent = isSuperAdmin ? 'superadmin' : 'admin';
-        deniedEl.style.display = 'none';
-        contentEl.style.display = 'flex';
-        startListeners();
       });
     });
   </script>

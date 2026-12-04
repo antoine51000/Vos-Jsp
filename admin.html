@@ -13,7 +13,7 @@
       --bg-2: #16070c;
       --surface: rgba(21, 12, 17, 0.94);
       --surface-2: rgba(32, 18, 25, 0.96);
-      --surface-3: rgba(14, 9, 13, 0.78);
+      --surface-3: rgba(14, 9, 13, 0.8);
       --ink: #fffaf4;
       --muted: #d6c1b7;
       --line: rgba(251, 191, 36, 0.24);
@@ -274,7 +274,7 @@
 
     .container {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 1.35rem auto 2.4rem;
       padding: 0 1.25rem;
       flex: 1;
@@ -291,6 +291,7 @@
     .ribbon-tag {
       display: inline-flex;
       align-items: center;
+      gap: 0.35rem;
       padding: 0.24rem 0.72rem;
       border-radius: 999px;
       font-size: 0.7rem;
@@ -597,10 +598,10 @@
       align-items: start;
     }
 
-    .adm-grid-roles {
+    .adm-grid-poles {
       display: grid;
-      grid-template-columns: 330px minmax(0, 1fr);
-      gap: 1.1rem;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 1.15rem;
       align-items: start;
     }
 
@@ -611,8 +612,8 @@
       align-items: start;
     }
 
-    @media (max-width: 1020px) {
-      .adm-grid-roles,
+    @media (max-width: 1040px) {
+      .adm-grid-poles,
       .adm-grid-access,
       .adm-grid-2 {
         grid-template-columns: 1fr;
@@ -637,80 +638,196 @@
       gap: 0.55rem;
     }
 
-    /* Systeme de Roles & Permissions */
-    .color-swatches {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+    /* Selecteur d'icones SVG style nav.js */
+    .svg-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.42rem;
       margin-top: 0.2rem;
     }
 
-    .swatch-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.18);
+    @media (max-width: 520px) {
+      .svg-picker-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .svg-choice-btn {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 10px;
+      padding: 0.48rem 0.3rem;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 750;
       cursor: pointer;
-      padding: 0;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
     }
 
-    .swatch-btn.active {
-      transform: scale(1.16);
-      border-color: #fff;
-      box-shadow: 0 0 0 2px var(--gold);
+    .svg-choice-btn svg {
+      width: 18px !important;
+      height: 18px !important;
     }
 
-    .role-card-item {
+    .svg-choice-btn:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--ink);
+    }
+
+    .svg-choice-btn.active {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Arborescence Poles -> Roles */
+    .pole-tree-block {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
       border-radius: var(--radius-md);
-      padding: 0.72rem 0.85rem;
+      overflow: hidden;
+    }
+
+    .pole-tree-header {
+      padding: 0.68rem 0.82rem;
+      background: rgba(251, 191, 36, 0.08);
+      border-bottom: 1px solid var(--line-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-      cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease;
+      gap: 0.5rem;
     }
 
-    .role-card-item:hover {
-      border-color: rgba(251, 191, 36, 0.45);
-    }
-
-    .role-card-item.active {
-      border-color: var(--gold);
-      background: rgba(251, 191, 36, 0.12);
-    }
-
-    .role-card-left {
-      display: flex;
+    .pole-tree-title {
+      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
       min-width: 0;
     }
 
-    .role-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
+    .pole-tree-title svg {
+      width: 16px !important;
+      height: 16px !important;
       flex-shrink: 0;
     }
 
-    .role-card-name {
-      font-weight: 850;
-      font-size: 0.86rem;
+    .pole-tree-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .icon-mini-btn {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 9, 13, 0.65);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .icon-mini-btn svg {
+      width: 13px !important;
+      height: 13px !important;
+    }
+
+    .icon-mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .pole-roles-sublist {
+      padding: 0.48rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .role-node-btn {
+      appearance: none;
+      width: 100%;
+      padding: 0.58rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(12, 9, 13, 0.55);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .role-node-btn:hover {
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .role-node-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(159, 18, 57, 0.25));
+    }
+
+    .role-node-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.52rem;
+      min-width: 0;
+    }
+
+    .role-node-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .role-node-icon svg {
+      width: 14px !important;
+      height: 14px !important;
+    }
+
+    .role-node-name {
+      font-size: 0.83rem;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .role-card-count {
-      font-size: 0.72rem;
+    .role-node-count {
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--muted);
-      background: rgba(0, 0, 0, 0.35);
-      padding: 0.14rem 0.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.12rem 0.48rem;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -764,16 +881,24 @@
       cursor: pointer;
     }
 
-    .custom-role-pill {
+    .staff-role-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.14rem 0.55rem;
+      gap: 0.34rem;
+      padding: 0.16rem 0.56rem;
       border-radius: 999px;
-      font-size: 0.69rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      border: 1px solid currentColor;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(251, 191, 36, 0.13);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+    }
+
+    .staff-role-badge svg {
+      width: 12px !important;
+      height: 12px !important;
+      color: var(--gold);
+      flex-shrink: 0;
     }
 
     .member-roles-modal {
@@ -784,7 +909,7 @@
       background: var(--surface-3);
       border: 1px solid rgba(251, 191, 36, 0.32);
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
       width: 100%;
     }
 
@@ -812,6 +937,11 @@
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .role-assign-chip svg {
+      width: 13px !important;
+      height: 13px !important;
     }
 
     .role-assign-chip.assigned {
@@ -1221,7 +1351,7 @@
     }
 
     .footer-container {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -1286,31 +1416,31 @@
 
         <!-- Cas 1 : Non connecte ou aucune permission admin -->
         <section class="festive-card adm-sec" id="adm-denied" style="display: none; text-align: center;">
-          <span class="ribbon-tag">Acces restreint</span>
-          <h1>Acces administration uniquement</h1>
-          <p class="adm-sub">Connecte-toi avec un compte disposant des permissions staff pour acceder au panneau.</p>
+          <span class="ribbon-tag">Accès restreint</span>
+          <h1>Accès administration uniquement</h1>
+          <p class="adm-sub">Connecte-toi avec un compte disposant des permissions staff pour accéder au panneau.</p>
           <div><a href="login.html" class="btn btn-small">Connexion</a></div>
         </section>
 
         <!-- Cas 2 : Sas OTP (uniquement pour admin sans superadmin) -->
         <section class="festive-card otp-gate-card" id="adm-otp-gate" style="display: none;">
           <div>
-            <span class="ribbon-tag ribbon-gold">verification staff</span>
-            <h1 style="margin: 0.45rem 0 0.25rem; font-size: 1.45rem;">Connexion Admin — Verification OTP</h1>
+            <span class="ribbon-tag ribbon-gold">vérification staff</span>
+            <h1 style="margin: 0.45rem 0 0.25rem; font-size: 1.45rem;">Connexion Admin — Vérification OTP</h1>
           </div>
 
           <div class="role-ok-banner">
-            Ton compte est autorise dans l'equipe. Pour plus de securite, saisis le code d'acces OTP genere par le SuperAdmin.
+            Ton compte est autorisé dans l'équipe. Pour plus de sécurité, saisis le code d'accès OTP généré par le SuperAdmin.
           </div>
 
           <form id="admin-otp-login-form">
             <div class="form-group">
-              <label for="admin-otp-input">Mot de passe d'acces OTP (usage unique)</label>
+              <label for="admin-otp-input">Mot de passe d'accès OTP (usage unique)</label>
               <input type="text" id="admin-otp-input" required autocomplete="off" placeholder="Ex. : JSP-A1B2-C3D4">
             </div>
             <div class="otp-error-msg" id="admin-otp-error"></div>
             <div class="adm-btns">
-              <button type="submit" class="btn">Valider mon acces</button>
+              <button type="submit" class="btn">Valider mon accès</button>
               <a href="index.html" class="btn btn-secondary btn-small">Retour accueil</a>
             </div>
           </form>
@@ -1322,13 +1452,13 @@
             <div>
               <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
               <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
-              <p class="adm-sub">Gestion des rôles &amp; permissions, membres, OTP, actualités, réseaux sociaux, recrutement et maintenance.</p>
+              <p class="adm-sub">Gestion des pôles &amp; rôles, permissions, membres, OTP, actualités, réseaux sociaux et maintenance.</p>
             </div>
             <div class="adm-btns">
               <a href="nos-reseaux.html" class="btn btn-secondary btn-small">Nos Réseaux</a>
               <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
               <a href="mail.html" class="btn btn-small">Messagerie</a>
-              <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
+              <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Déconnexion</button>
             </div>
           </header>
 
@@ -1336,8 +1466,8 @@
             <aside class="adm-left-menu" aria-label="Sections administration">
               <button type="button" class="adm-tab" data-sec="rolesperms" id="nav-btn-rolesperms">
                 <span class="adm-tab-left">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <span>Rôles &amp; Permissions</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  <span>Pôles &amp; Rôles</span>
                 </span>
                 <span class="tab-badge" id="badge-roles-count">0</span>
               </button>
@@ -1410,52 +1540,75 @@
             </aside>
 
             <div class="adm-right-pane">
-              <!-- SECTION ROLES & PERMISSIONS -->
+              <!-- SECTION POLES & ROLES -->
               <section class="festive-card adm-sec" id="sec-rolesperms" style="display: none;">
                 <div class="adm-sec-head">
                   <div>
-                    <span class="ribbon-tag ribbon-gold">Gestion des grades &amp; droits</span>
-                    <h2 style="margin-top: 0.35rem;">Rôles &amp; Permissions</h2>
-                    <p class="adm-sub">Crée des rôles sur mesure, renomme-les, choisis leur couleur, configure leurs permissions et attribue-les aux membres.</p>
+                    <span class="ribbon-tag ribbon-gold">Organisation Staff</span>
+                    <h2 style="margin-top: 0.35rem;">Pôles, Rôles &amp; Permissions</h2>
+                    <p class="adm-sub">Crée des pôles avec leur icône vectorielle, ajoute des rôles dans chaque pôle, configure leurs permissions et attribue-les aux membres.</p>
                   </div>
                 </div>
 
-                <div class="adm-grid-roles">
-                  <!-- Colonne gauche : Creation + Liste des roles -->
-                  <div class="adm-box">
-                    <h3>Créer un nouveau rôle</h3>
-                    <form id="create-role-form">
-                      <div class="form-group">
-                        <label for="new-role-name">Nom du rôle</label>
-                        <input type="text" id="new-role-name" required placeholder="Ex. : Responsable Actus, Modérateur...">
-                      </div>
-                      <div class="form-group">
-                        <label>Couleur du badge</label>
-                        <div class="color-swatches" id="new-role-swatches"></div>
-                      </div>
-                      <button type="submit" class="btn btn-small" style="width: 100%;">Créer le rôle</button>
-                    </form>
+                <div class="adm-grid-poles">
+                  <!-- Colonne gauche : Creer un Pole, Creer un Role dans un Pole, Arborescence -->
+                  <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="adm-box">
+                      <h3>1. Créer un Pôle</h3>
+                      <form id="create-pole-form">
+                        <div class="form-group">
+                          <label for="new-pole-name">Nom du pôle</label>
+                          <input type="text" id="new-pole-name" required placeholder="Ex. : Pôle Modération, Pôle Actus...">
+                        </div>
+                        <div class="form-group">
+                          <label>Icône du pôle</label>
+                          <div class="svg-picker-grid" id="new-pole-icon-picker"></div>
+                        </div>
+                        <button type="submit" class="btn btn-small" style="width: 100%;">Créer le pôle</button>
+                      </form>
+                    </div>
 
-                    <h3 style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.08);">Rôles existants</h3>
-                    <div class="adm-list" id="custom-roles-list"></div>
+                    <div class="adm-box">
+                      <h3>2. Créer un Rôle dans un Pôle</h3>
+                      <form id="create-role-form">
+                        <div class="form-group">
+                          <label for="new-role-pole">Pôle de rattachement</label>
+                          <select id="new-role-pole" required></select>
+                        </div>
+                        <div class="form-group">
+                          <label for="new-role-name">Nom du rôle</label>
+                          <input type="text" id="new-role-name" required placeholder="Ex. : Chef de Pôle, Modérateur...">
+                        </div>
+                        <div class="form-group">
+                          <label>Icône du rôle</label>
+                          <div class="svg-picker-grid" id="new-role-icon-picker"></div>
+                        </div>
+                        <button type="submit" class="btn btn-small" style="width: 100%;">Créer le rôle</button>
+                      </form>
+                    </div>
+
+                    <div class="adm-box">
+                      <h3>Pôles &amp; Rôles existants</h3>
+                      <div class="adm-list" id="poles-tree-list"></div>
+                    </div>
                   </div>
 
-                  <!-- Colonne droite : Edition du role selectionne (Renommer, Permissions, Attribution) -->
+                  <!-- Colonne droite : Edition du role selectionne -->
                   <div class="adm-box" id="role-editor-box">
                     <div class="adm-empty" id="role-editor-empty">
-                      Crée un rôle à gauche ou clique sur un rôle existant pour le renommer, gérer ses permissions et l'attribuer aux membres.
+                      Crée un pôle puis un rôle à gauche, ou clique sur un rôle existant pour le renommer, changer son pôle ou son icône, régler ses permissions et l'attribuer aux membres.
                     </div>
 
                     <div id="role-editor-content" style="display: none; flex-direction: column; gap: 1.15rem;">
                       <div class="adm-sec-head" style="padding-bottom: 0.65rem;">
                         <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-                          <span class="custom-role-pill" id="edit-role-preview">Rôle</span>
+                          <span class="staff-role-badge" id="edit-role-preview">Rôle</span>
                           <span class="adm-item-sub" id="edit-role-stats" style="margin: 0;">0 membre(s)</span>
                         </div>
                         <button type="button" class="btn btn-danger btn-small" id="btn-delete-selected-role">Supprimer ce rôle</button>
                       </div>
 
-                      <!-- Renommer + Couleur -->
+                      <!-- Renommer + Changer de pole -->
                       <div class="adm-grid-2">
                         <div class="form-group" style="margin-bottom: 0;">
                           <label for="edit-role-name">Renommer le rôle</label>
@@ -1466,9 +1619,15 @@
                         </div>
 
                         <div class="form-group" style="margin-bottom: 0;">
-                          <label>Couleur du rôle</label>
-                          <div class="color-swatches" id="edit-role-swatches"></div>
+                          <label for="edit-role-pole">Pôle du rôle</label>
+                          <select id="edit-role-pole"></select>
                         </div>
+                      </div>
+
+                      <!-- Modifier l'icone SVG du role -->
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label>Icône du rôle</label>
+                        <div class="svg-picker-grid" id="edit-role-icon-picker" style="grid-template-columns: repeat(8, minmax(0, 1fr));"></div>
                       </div>
 
                       <!-- Permissions du role -->
@@ -1542,9 +1701,9 @@
                 <div class="adm-sec-head">
                   <div>
                     <h2>Membres &amp; adresses mail admin</h2>
-                    <p class="adm-sub">Gère les comptes, attribue leurs rôles personnalisés, modère et gère les adresses mail de l'équipe.</p>
+                    <p class="adm-sub">Gère les comptes, attribue leurs rôles par pôle, modère et gère les adresses mail de l'équipe.</p>
                   </div>
-                  <button type="button" id="btn-jump-roles" class="btn btn-small">Gérer les rôles</button>
+                  <button type="button" id="btn-jump-roles" class="btn btn-small">Gérer les pôles &amp; rôles</button>
                 </div>
 
                 <div class="adm-grid-2">
@@ -1892,21 +2051,72 @@
       collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, query, orderBy, serverTimestamp, arrayUnion, arrayRemove
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const ROLE_COLORS = [
-      '#fbbf24', // Or JSP
-      '#e11d48', // Rouge JSP
-      '#22c55e', // Vert Emeraude
-      '#3b82f6', // Bleu
-      '#a855f7', // Violet
-      '#06b6d4', // Cyan
-      '#f97316', // Orange
-      '#ec4899', // Rose
-      '#e5e7eb'  // Argent
-    ];
+    const STAFF_ICONS = {
+      shield: {
+        label: 'Bouclier',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>'
+      },
+      flame: {
+        label: 'Flamme',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+      },
+      crown: {
+        label: 'Couronne',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>'
+      },
+      star: {
+        label: 'Étoile',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      },
+      badge: {
+        label: 'Insigne',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
+      },
+      radio: {
+        label: 'Radio',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>'
+      },
+      pen: {
+        label: 'Rédaction',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+      },
+      megaphone: {
+        label: 'Com',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>'
+      },
+      camera: {
+        label: 'Média',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>'
+      },
+      users: {
+        label: 'Équipe',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+      },
+      book: {
+        label: 'Cours',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+      },
+      wrench: {
+        label: 'Tech',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+      },
+      heart: {
+        label: 'Secours',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>'
+      },
+      compass: {
+        label: 'Terrain',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
+      },
+      layers: {
+        label: 'Pôle',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+      }
+    };
 
     const PERMISSION_DEFS = [
       { key: 'admin.panel', label: 'Accès panneau Admin', desc: 'Permet d\'ouvrir la page admin.html (avec code OTP).' },
-      { key: 'roles.manage', label: 'Gérer les rôles & permissions', desc: 'Créer, renommer, supprimer des rôles et modifier leurs droits.' },
+      { key: 'roles.manage', label: 'Gérer les pôles & rôles', desc: 'Créer, renommer, supprimer des pôles/rôles et régler leurs droits.' },
       { key: 'members.manage', label: 'Gérer membres & bans', desc: 'Attribuer des rôles aux membres, bannir ou débannir.' },
       { key: 'mails.manage', label: 'Gérer les mails admin', desc: 'Créer ou supprimer des adresses @vos-jsp.com.' },
       { key: 'actus.manage', label: 'Actualités & propositions', desc: 'Publier des actus et valider/refuser les propositions.' },
@@ -2008,14 +2218,18 @@
       maint: 'maint.manage'
     };
 
-    const newRoleSwatchesEl = document.getElementById('new-role-swatches');
-    const customRolesListEl = document.getElementById('custom-roles-list');
+    const newPoleIconPickerEl = document.getElementById('new-pole-icon-picker');
+    const newRolePoleSelect = document.getElementById('new-role-pole');
+    const newRoleIconPickerEl = document.getElementById('new-role-icon-picker');
+    const polesTreeListEl = document.getElementById('poles-tree-list');
+
     const roleEditorEmptyEl = document.getElementById('role-editor-empty');
     const roleEditorContentEl = document.getElementById('role-editor-content');
     const editRolePreviewEl = document.getElementById('edit-role-preview');
     const editRoleStatsEl = document.getElementById('edit-role-stats');
     const editRoleNameInput = document.getElementById('edit-role-name');
-    const editRoleSwatchesEl = document.getElementById('edit-role-swatches');
+    const editRolePoleSelect = document.getElementById('edit-role-pole');
+    const editRoleIconPickerEl = document.getElementById('edit-role-icon-picker');
     const rolePermissionsGridEl = document.getElementById('role-permissions-grid');
     const roleMemberFilterEl = document.getElementById('role-member-filter');
     const roleMembersAssignListEl = document.getElementById('role-members-assign-list');
@@ -2080,13 +2294,15 @@
     let appMessagesMap = {};
     let adminThreadRepliesMap = {};
 
-    let selectedNewRoleColor = ROLE_COLORS[0];
+    let selectedNewPoleIcon = 'layers';
+    let selectedNewRoleIcon = 'shield';
     let selectedEditRoleId = null;
     let selectedSocialIconKey = 'discord';
     let selectedMaintPages = new Set();
     let currentMaintScope = 'pages';
     let currentMaintEnabled = false;
 
+    let staffPoles = [];
     let customRoles = [];
     let users = [], mails = [], props = [], actus = [], socials = [], forum = [], galerie = [], roles = [], apps = [], otps = [], adminThreads = [];
 
@@ -2097,6 +2313,10 @@
     function notify(msg) {
       alertEl.style.display = 'block';
       alertEl.textContent = msg;
+    }
+
+    function getStaffIcon(key) {
+      return STAFF_ICONS[key] || STAFF_ICONS.shield;
     }
 
     function formatAdminPseudo(d, fallback) {
@@ -2218,31 +2438,96 @@
       }
     }
 
-    /* ==================== GESTION DES ROLES & PERMISSIONS ==================== */
-    function renderColorSwatches(containerEl, activeColor, onSelect) {
+    /* ==================== POLES, ROLES & ICONES SVG ==================== */
+    function renderStaffIconPicker(containerEl, activeKey, onSelect) {
       if (!containerEl) return;
       containerEl.innerHTML = '';
-      ROLE_COLORS.forEach((hex) => {
+      Object.entries(STAFF_ICONS).forEach(([key, item]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `swatch-btn ${activeColor === hex ? 'active' : ''}`;
-        btn.style.background = hex;
-        btn.title = hex;
-        btn.addEventListener('click', () => onSelect(hex));
+        btn.className = `svg-choice-btn ${activeKey === key ? 'active' : ''}`;
+        btn.innerHTML = `${item.svg}<span>${item.label}</span>`;
+        btn.addEventListener('click', () => onSelect(key));
         containerEl.appendChild(btn);
       });
     }
 
-    function renderNewRoleSwatches() {
-      renderColorSwatches(newRoleSwatchesEl, selectedNewRoleColor, (hex) => {
-        selectedNewRoleColor = hex;
-        renderNewRoleSwatches();
+    function renderCreationIconPickers() {
+      renderStaffIconPicker(newPoleIconPickerEl, selectedNewPoleIcon, (k) => {
+        selectedNewPoleIcon = k;
+        renderCreationIconPickers();
+      });
+      renderStaffIconPicker(newRoleIconPickerEl, selectedNewRoleIcon, (k) => {
+        selectedNewRoleIcon = k;
+        renderCreationIconPickers();
       });
     }
+
+    function syncPoleSelectOptions() {
+      const sortedPoles = [...staffPoles].sort((a, b) => (Number(a.createdAtMs) || 0) - (Number(b.createdAtMs) || 0));
+      if (newRolePoleSelect) {
+        const prev = newRolePoleSelect.value;
+        newRolePoleSelect.innerHTML = '';
+        if (!sortedPoles.length) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Crée d\'abord un pôle au-dessus';
+          newRolePoleSelect.appendChild(opt);
+        } else {
+          sortedPoles.forEach((p) => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.name;
+            newRolePoleSelect.appendChild(opt);
+          });
+          if (prev && sortedPoles.some((p) => p.id === prev)) newRolePoleSelect.value = prev;
+        }
+      }
+
+      if (editRolePoleSelect) {
+        editRolePoleSelect.innerHTML = '';
+        const noPoleOpt = document.createElement('option');
+        noPoleOpt.value = '';
+        noPoleOpt.textContent = 'Sans pôle';
+        editRolePoleSelect.appendChild(noPoleOpt);
+
+        sortedPoles.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          editRolePoleSelect.appendChild(opt);
+        });
+      }
+    }
+
+    document.getElementById('create-pole-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!hasPermission('roles.manage')) return;
+      const input = document.getElementById('new-pole-name');
+      const name = (input.value || '').trim();
+      if (!name) return;
+
+      const ref = await addDoc(collection(db, 'staff_poles'), {
+        name,
+        iconKey: selectedNewPoleIcon,
+        createdBy: currentUser.uid,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      input.value = '';
+      if (newRolePoleSelect) newRolePoleSelect.value = ref.id;
+      notify(`Pôle « ${name} » créé. Tu peux maintenant y ajouter des rôles !`);
+    });
 
     document.getElementById('create-role-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!hasPermission('roles.manage')) return;
+      const poleId = newRolePoleSelect ? newRolePoleSelect.value : '';
+      if (!poleId) {
+        notify('Crée d\'abord un pôle avant d\'ajouter un rôle.');
+        return;
+      }
       const nameInput = document.getElementById('new-role-name');
       const name = (nameInput.value || '').trim();
       if (!name) return;
@@ -2252,7 +2537,8 @@
 
       const ref = await addDoc(collection(db, 'staff_roles'), {
         name,
-        color: selectedNewRoleColor,
+        poleId,
+        iconKey: selectedNewRoleIcon,
         permissions: defaultPerms,
         createdBy: currentUser.uid,
         createdAtMs: Date.now(),
@@ -2261,58 +2547,135 @@
 
       nameInput.value = '';
       selectedEditRoleId = ref.id;
-      notify(`Rôle « ${name} » créé. Configure maintenant ses permissions et attribue-le !`);
+      notify(`Rôle « ${name} » ajouté dans le pôle.`);
     });
 
-    function renderCustomRolesList() {
-      if (!customRolesListEl) return;
-      const sorted = [...customRoles].sort((a, b) => (Number(a.createdAtMs) || 0) - (Number(b.createdAtMs) || 0));
-      customRolesListEl.innerHTML = '';
+    function buildRoleNodeButton(r) {
+      const iconObj = getStaffIcon(r.iconKey);
+      const membersCount = users.filter((u) => Array.isArray(u.customRoleIds) && u.customRoleIds.includes(r.id)).length;
 
-      if (!sorted.length) {
-        customRolesListEl.innerHTML = '<div class="adm-empty">Aucun rôle créé pour le moment.</div>';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `role-node-btn ${selectedEditRoleId === r.id ? 'active' : ''}`;
+      btn.addEventListener('click', () => {
+        selectedEditRoleId = r.id;
+        renderPolesTree();
+        renderRoleEditor();
+      });
+
+      const left = document.createElement('span');
+      left.className = 'role-node-left';
+
+      const ic = document.createElement('span');
+      ic.className = 'role-node-icon';
+      ic.innerHTML = iconObj.svg;
+
+      const nm = document.createElement('span');
+      nm.className = 'role-node-name';
+      nm.textContent = r.name || 'Rôle';
+
+      left.append(ic, nm);
+
+      const cnt = document.createElement('span');
+      cnt.className = 'role-node-count';
+      cnt.textContent = `${membersCount}`;
+
+      btn.append(left, cnt);
+      return btn;
+    }
+
+    function renderPolesTree() {
+      if (!polesTreeListEl) return;
+      syncPoleSelectOptions();
+
+      const sortedPoles = [...staffPoles].sort((a, b) => (Number(a.createdAtMs) || 0) - (Number(b.createdAtMs) || 0));
+      const sortedRoles = [...customRoles].sort((a, b) => (Number(a.createdAtMs) || 0) - (Number(b.createdAtMs) || 0));
+
+      if (!selectedEditRoleId && sortedRoles.length) {
+        selectedEditRoleId = sortedRoles[0].id;
+      }
+
+      polesTreeListEl.innerHTML = '';
+      if (!sortedPoles.length && !sortedRoles.length) {
+        polesTreeListEl.innerHTML = '<div class="adm-empty">Aucun pôle ni rôle créé pour le moment.</div>';
         renderRoleEditor();
         return;
       }
 
-      if (!selectedEditRoleId || !sorted.some((r) => r.id === selectedEditRoleId)) {
-        selectedEditRoleId = sorted[0].id;
-      }
+      sortedPoles.forEach((pole) => {
+        const poleRoles = sortedRoles.filter((r) => r.poleId === pole.id);
+        const poleIcon = getStaffIcon(pole.iconKey);
 
-      sorted.forEach((r) => {
-        const membersCount = users.filter((u) => {
-          const ids = Array.isArray(u.customRoleIds) ? u.customRoleIds : [];
-          return ids.includes(r.id);
-        }).length;
+        const block = document.createElement('div');
+        block.className = 'pole-tree-block';
 
-        const item = document.createElement('div');
-        item.className = `role-card-item ${selectedEditRoleId === r.id ? 'active' : ''}`;
-        item.addEventListener('click', () => {
-          selectedEditRoleId = r.id;
-          renderCustomRolesList();
-          renderRoleEditor();
+        const header = document.createElement('div');
+        header.className = 'pole-tree-header';
+
+        const title = document.createElement('div');
+        title.className = 'pole-tree-title';
+        title.innerHTML = `${poleIcon.svg}<span>${pole.name}</span>`;
+
+        const acts = document.createElement('div');
+        acts.className = 'pole-tree-actions';
+
+        const renamePoleBtn = document.createElement('button');
+        renamePoleBtn.type = 'button';
+        renamePoleBtn.className = 'icon-mini-btn';
+        renamePoleBtn.title = 'Renommer ce pôle';
+        renamePoleBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+        renamePoleBtn.addEventListener('click', async () => {
+          const nextName = prompt('Nouveau nom du pôle :', pole.name);
+          if (!nextName || !nextName.trim()) return;
+          await updateDoc(doc(db, 'staff_poles', pole.id), { name: nextName.trim() });
+          notify(`Pôle renommé en « ${nextName.trim()} ».`);
         });
 
-        const left = document.createElement('div');
-        left.className = 'role-card-left';
+        const delPoleBtn = document.createElement('button');
+        delPoleBtn.type = 'button';
+        delPoleBtn.className = 'icon-mini-btn';
+        delPoleBtn.title = 'Supprimer ce pôle';
+        delPoleBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+        delPoleBtn.addEventListener('click', async () => {
+          if (!confirm(`Supprimer le pôle « ${pole.name} » ? Ses rôles passeront en "Sans pôle".`)) return;
+          for (const r of poleRoles) {
+            await updateDoc(doc(db, 'staff_roles', r.id), { poleId: '' });
+          }
+          await deleteDoc(doc(db, 'staff_poles', pole.id));
+          notify(`Pôle « ${pole.name} » supprimé.`);
+        });
 
-        const dot = document.createElement('span');
-        dot.className = 'role-dot';
-        dot.style.background = r.color || '#fbbf24';
+        acts.append(renamePoleBtn, delPoleBtn);
+        header.append(title, acts);
 
-        const name = document.createElement('span');
-        name.className = 'role-card-name';
-        name.textContent = r.name || 'Rôle';
+        const sublist = document.createElement('div');
+        sublist.className = 'pole-roles-sublist';
+        if (!poleRoles.length) {
+          sublist.innerHTML = '<div class="adm-item-sub" style="padding:0.2rem 0.4rem;">Aucun rôle dans ce pôle.</div>';
+        } else {
+          poleRoles.forEach((r) => sublist.appendChild(buildRoleNodeButton(r)));
+        }
 
-        left.append(dot, name);
-
-        const count = document.createElement('span');
-        count.className = 'role-card-count';
-        count.textContent = `${membersCount} membre(s)`;
-
-        item.append(left, count);
-        customRolesListEl.appendChild(item);
+        block.append(header, sublist);
+        polesTreeListEl.appendChild(block);
       });
+
+      const orphanRoles = sortedRoles.filter((r) => !r.poleId || !sortedPoles.some((p) => p.id === r.poleId));
+      if (orphanRoles.length) {
+        const block = document.createElement('div');
+        block.className = 'pole-tree-block';
+
+        const header = document.createElement('div');
+        header.className = 'pole-tree-header';
+        header.innerHTML = `<div class="pole-tree-title">${STAFF_ICONS.layers.svg}<span>Autres rôles</span></div>`;
+
+        const sublist = document.createElement('div');
+        sublist.className = 'pole-roles-sublist';
+        orphanRoles.forEach((r) => sublist.appendChild(buildRoleNodeButton(r)));
+
+        block.append(header, sublist);
+        polesTreeListEl.appendChild(block);
+      }
 
       renderRoleEditor();
     }
@@ -2328,24 +2691,26 @@
       roleEditorEmptyEl.style.display = 'none';
       roleEditorContentEl.style.display = 'flex';
 
-      const color = roleObj.color || '#fbbf24';
-      editRolePreviewEl.textContent = roleObj.name || 'Rôle';
-      editRolePreviewEl.style.color = color;
-      editRolePreviewEl.style.borderColor = color;
+      const iconObj = getStaffIcon(roleObj.iconKey);
+      const poleObj = staffPoles.find((p) => p.id === roleObj.poleId);
+      editRolePreviewEl.innerHTML = `${iconObj.svg}<span>${roleObj.name || 'Rôle'}</span>`;
 
       if (document.activeElement !== editRoleNameInput) {
         editRoleNameInput.value = roleObj.name || '';
       }
+      if (editRolePoleSelect) {
+        editRolePoleSelect.value = poleObj ? poleObj.id : '';
+      }
 
-      renderColorSwatches(editRoleSwatchesEl, color, async (newHex) => {
-        await updateDoc(doc(db, 'staff_roles', roleObj.id), { color: newHex });
-        notify('Couleur du rôle mise à jour.');
+      renderStaffIconPicker(editRoleIconPickerEl, roleObj.iconKey || 'shield', async (newIconKey) => {
+        await updateDoc(doc(db, 'staff_roles', roleObj.id), { iconKey: newIconKey });
+        notify('Icône du rôle mise à jour.');
       });
 
       const perms = (roleObj.permissions && typeof roleObj.permissions === 'object') ? roleObj.permissions : {};
       const activePermCount = PERMISSION_DEFS.filter((p) => perms[p.key] === true).length;
       const assignedUsers = users.filter((u) => Array.isArray(u.customRoleIds) && u.customRoleIds.includes(roleObj.id));
-      editRoleStatsEl.textContent = `${assignedUsers.length} membre(s) • ${activePermCount}/${PERMISSION_DEFS.length} permission(s)`;
+      editRoleStatsEl.textContent = `${poleObj ? poleObj.name + ' • ' : ''}${assignedUsers.length} membre(s) • ${activePermCount}/${PERMISSION_DEFS.length} permission(s)`;
 
       rolePermissionsGridEl.innerHTML = '';
       PERMISSION_DEFS.forEach((pDef) => {
@@ -2426,6 +2791,15 @@
       roleMemberFilterEl.addEventListener('input', () => {
         const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
         if (roleObj) renderRoleMembersAssign(roleObj);
+      });
+    }
+
+    if (editRolePoleSelect) {
+      editRolePoleSelect.addEventListener('change', async () => {
+        const roleObj = customRoles.find((r) => r.id === selectedEditRoleId);
+        if (!roleObj) return;
+        await updateDoc(doc(db, 'staff_roles', roleObj.id), { poleId: editRolePoleSelect.value });
+        notify('Pôle du rôle mis à jour.');
       });
     }
 
@@ -2714,10 +3088,10 @@
         nameRow.append(nameSpan, pill);
 
         assignedDocs.forEach((rd) => {
+          const ic = getStaffIcon(rd.iconKey);
           const cp = document.createElement('span');
-          cp.className = 'custom-role-pill';
-          cp.style.color = rd.color || '#fbbf24';
-          cp.textContent = rd.name;
+          cp.className = 'staff-role-badge';
+          cp.innerHTML = `${ic.svg}<span>${rd.name}</span>`;
           nameRow.appendChild(cp);
         });
 
@@ -2854,10 +3228,10 @@
         nameRow.append(t, rPill);
 
         assignedDocs.forEach((rd) => {
+          const ic = getStaffIcon(rd.iconKey);
           const cp = document.createElement('span');
-          cp.className = 'custom-role-pill';
-          cp.style.color = rd.color || '#fbbf24';
-          cp.textContent = rd.name;
+          cp.className = 'staff-role-badge';
+          cp.innerHTML = `${ic.svg}<span>${rd.name}</span>`;
           nameRow.appendChild(cp);
         });
 
@@ -2965,17 +3339,19 @@
 
           const lbl = document.createElement('strong');
           lbl.style.fontSize = '0.78rem';
-          lbl.textContent = `Cliquer pour attribuer ou retirer un rôle à ${u.pseudo || 'ce membre'} :`;
+          lbl.textContent = `Attribuer ou retirer un rôle à ${u.pseudo || 'ce membre'} :`;
 
           const chipsWrap = document.createElement('div');
           chipsWrap.className = 'roles-chips-wrap';
 
           customRoles.forEach((cr) => {
             const isAssigned = currentRoleIds.includes(cr.id);
+            const ic = getStaffIcon(cr.iconKey);
+            const poleObj = staffPoles.find((p) => p.id === cr.poleId);
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = `role-assign-chip ${isAssigned ? 'assigned' : ''}`;
-            chip.innerHTML = `<span class="role-dot" style="width:9px;height:9px;background:${cr.color || '#fbbf24'}"></span><span>${cr.name}</span>`;
+            chip.innerHTML = `${ic.svg}<span>${cr.name}${poleObj ? ` (${poleObj.name})` : ''}</span>`;
             chip.addEventListener('click', async () => {
               await updateDoc(doc(db, 'users', u.id), {
                 customRoleIds: isAssigned ? arrayRemove(cr.id) : arrayUnion(cr.id)
@@ -3757,12 +4133,18 @@
     function startListeners() {
       if (!canEnterAdminPanel()) return;
       clearListeners();
-      renderNewRoleSwatches();
+      renderCreationIconPickers();
       renderSocialIconPicker();
+
+      dataSubs.push(onSnapshot(collection(db, 'staff_poles'), (s) => {
+        staffPoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderPolesTree();
+        renderUsers();
+      }));
 
       dataSubs.push(onSnapshot(collection(db, 'staff_roles'), (s) => {
         customRoles = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-        renderCustomRolesList();
+        renderPolesTree();
         renderUsers();
         if (isSuperAdmin) renderAccessMembers();
         updateNavBadges();
@@ -3771,7 +4153,7 @@
       dataSubs.push(onSnapshot(collection(db, 'users'), (s) => {
         users = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderUsers();
-        renderCustomRolesList();
+        renderPolesTree();
         if (isSuperAdmin) renderAccessMembers();
         updateNavBadges();
       }));

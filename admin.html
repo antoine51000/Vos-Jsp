@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration — Jeunes Sapeurs-Pompiers de France</title>
+  <title>Administration — JSP France</title>
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
     :root {
-      --bg: #0c090d;
-      --surface: #161118;
-      --surface-2: #201823;
-      --surface-3: #2a1f2e;
-      --ink: #f8fafc;
-      --muted: #a8a2b3;
-      --border: rgba(251, 191, 36, 0.22);
-      --border-active: rgba(251, 191, 36, 0.65);
-      --crimson: #e11d48;
-      --crimson-dark: #9f1239;
-      --pine: #16a34a;
-      --gold: #fbbf24;
-      --gold-soft: #fde68a;
-      --radius: 18px;
-      --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --panel-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #be123c;
+      --accent-hover: #9f1239;
+      --accent-soft: #fff1f2;
+      --ok: #15803d;
+      --warn: #b45309;
+      --radius: 10px;
     }
 
     * {
@@ -33,15 +31,12 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 10% 10%, rgba(225, 29, 72, 0.14), transparent 42%),
-        radial-gradient(circle at 90% 12%, rgba(251, 191, 36, 0.08), transparent 40%),
-        var(--bg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.45;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
     a {
@@ -57,22 +52,18 @@
       color: inherit;
     }
 
-    .muted {
-      color: var(--muted);
-    }
-
+    /* Topbar minimaliste */
     .topbar {
+      height: 54px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 40;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.72rem 1.35rem;
-      background: rgba(14, 10, 16, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
     }
 
     .topbar-left {
@@ -82,11 +73,11 @@
     }
 
     .menu-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
       display: inline-flex;
       flex-direction: column;
       justify-content: center;
@@ -96,37 +87,34 @@
     }
 
     .menu-btn span {
-      width: 17px;
-      height: 2px;
+      width: 15px;
+      height: 1.8px;
       background: var(--ink);
-      border-radius: 999px;
+      border-radius: 2px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      font-weight: 850;
-      letter-spacing: 0.03em;
-      font-size: 1rem;
-    }
-
-    .brand span {
-      color: var(--gold);
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
     }
 
     .brand-logo {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--gold);
+      border: 1px solid var(--line-strong);
     }
 
+    /* Drawer global nav.js */
     .nav-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(15, 23, 42, 0.45);
       z-index: 60;
       display: none;
     }
@@ -140,17 +128,17 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 285px;
+      width: 270px;
       max-width: 88vw;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
+      background: var(--panel);
+      border-right: 1px solid var(--line);
       z-index: 70;
-      padding: 1.1rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.75rem;
       transform: translateX(-100%);
-      transition: transform 0.2s ease;
+      transition: transform 0.18s ease;
       overflow-y: auto;
     }
 
@@ -160,49 +148,48 @@
 
     .drawer-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
     .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-size: 1.2rem;
-      line-height: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
+      font-size: 1.15rem;
       cursor: pointer;
     }
 
     .drawer-label {
-      font-size: 0.68rem;
-      font-weight: 800;
+      font-size: 0.7rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
     .profile-widget {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.65rem;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      gap: 0.6rem;
+      padding: 0.6rem;
+      border-radius: 8px;
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
       margin-top: auto;
     }
 
     .profile-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
       color: #fff;
-      font-weight: 800;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -216,250 +203,221 @@
     }
 
     .profile-name {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .profile-tag {
-      font-size: 0.7rem;
-      color: var(--gold-soft);
-      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    .page-shell {
-      min-height: calc(100vh - 54px);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 1.25rem;
-      flex: 1;
-    }
-
-    .festive-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.3rem;
-      box-shadow: var(--shadow);
-    }
-
-    .ribbon-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      color: #fecdd3;
-    }
-
-    .ribbon-gold {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.4);
-      color: var(--gold-soft);
-    }
-
-    .ribbon-pine {
-      background: rgba(22, 163, 74, 0.16);
-      border-color: rgba(74, 222, 128, 0.35);
-      color: #bbf7d0;
-    }
-
+    /* Boutons standards */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.58rem 1rem;
-      border-radius: 10px;
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
       color: #fff;
-      font-weight: 750;
+      font-weight: 600;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: transform 0.14s ease, filter 0.14s ease;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .btn-secondary {
-      background: var(--surface-2);
+      background: var(--panel);
       color: var(--ink);
-      border-color: rgba(255, 255, 255, 0.14);
+      border-color: var(--line-strong);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      border-color: var(--border);
-      background: var(--surface-3);
+      background: var(--panel-alt);
+      border-color: #94a3b8;
     }
 
     .btn-small {
-      padding: 0.42rem 0.76rem;
+      padding: 0.36rem 0.68rem;
       font-size: 0.77rem;
-      border-radius: 8px;
+      border-radius: 7px;
     }
 
-    footer {
-      background: #09070a;
-      border-top: 1px solid var(--border);
-      padding: 1rem 1.35rem;
-      margin-top: 2rem;
-    }
-
-    .footer-container {
-      max-width: 1260px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
+    .badge {
+      display: inline-flex;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--muted);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
     }
 
-    .footer-links {
-      display: flex;
-      gap: 1.1rem;
-      flex-wrap: wrap;
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: #fecdd3;
+      color: var(--accent);
     }
 
-    .footer-links a:hover {
-      color: var(--gold-soft);
-    }
-
-    /* Layout Admin : Colonne de boutons a gauche + Contenu a droite */
-    .adm-wrap {
+    /* Structure principale : Colonne boutons a gauche + Workspace a droite */
+    .admin-app {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1rem;
     }
 
-    .adm-header {
+    .admin-top-bar {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.2rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      padding: 1.1rem 1.35rem;
     }
 
-    .adm-header h1 {
-      margin: 0.35rem 0 0.15rem;
-      font-size: clamp(1.4rem, 2.6vw, 1.8rem);
-      font-weight: 850;
+    .admin-top-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
-    .adm-sub {
-      margin: 0;
+    .admin-top-title h1 {
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .admin-top-sub {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
     }
 
-    .adm-body-split {
+    .admin-layout {
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-columns: 225px minmax(0, 1fr);
       gap: 1.15rem;
       align-items: start;
     }
 
     @media (max-width: 860px) {
-      .adm-body-split {
+      .admin-layout {
         grid-template-columns: 1fr;
       }
     }
 
-    .adm-left-col {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .side-menu {
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 0.75rem;
+      padding: 0.55rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      box-shadow: var(--shadow);
+      gap: 0.25rem;
       position: sticky;
-      top: 68px;
+      top: 70px;
     }
 
     @media (max-width: 860px) {
-      .adm-left-col {
+      .side-menu {
         position: static;
+        flex-direction: row;
+        overflow-x: auto;
       }
     }
 
-    .adm-nav-btn {
+    .side-btn {
       appearance: none;
       width: 100%;
-      padding: 0.72rem 0.9rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-size: 0.83rem;
-      font-weight: 750;
-      cursor: pointer;
+      padding: 0.58rem 0.78rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
       text-align: left;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
     }
 
-    .adm-nav-btn:hover {
-      border-color: var(--border);
-      background: var(--surface-3);
-      transform: translateX(2px);
+    @media (max-width: 860px) {
+      .side-btn {
+        width: auto;
+      }
     }
 
-    .adm-nav-btn.active {
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-      border-color: var(--gold);
-      color: #fff;
+    .side-btn:hover {
+      background: var(--panel-alt);
+      color: var(--ink);
     }
 
-    .adm-right-col {
+    .side-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #fecdd3;
+      font-weight: 700;
+    }
+
+    .workspace {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1rem;
       min-width: 0;
     }
 
-    .adm-card {
+    .panel-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1rem;
     }
 
-    .adm-head {
+    .panel-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
     }
 
-    .adm-card h2 {
-      margin: 0 0 0.18rem;
-      font-size: 1.18rem;
-      font-weight: 800;
+    .panel-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
     }
 
-    .adm-two {
+    .panel-head p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 0.12rem;
+    }
+
+    .cols-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
@@ -467,324 +425,347 @@
     }
 
     @media (max-width: 820px) {
-      .adm-two {
+      .cols-2 {
         grid-template-columns: 1fr;
       }
     }
 
-    .adm-box {
-      background: rgba(12, 9, 13, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 1.05rem 1.15rem;
+    .sub-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 1rem;
     }
 
-    .adm-box h3 {
-      margin: 0 0 0.75rem;
-      font-size: 0.96rem;
-      font-weight: 800;
+    .sub-box h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
     }
 
-    .form-group {
+    .field {
       display: flex;
       flex-direction: column;
-      gap: 0.32rem;
-      margin-bottom: 0.8rem;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
     }
 
-    .form-group label {
-      font-size: 0.78rem;
-      font-weight: 700;
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
-      padding: 0.62rem 0.78rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: var(--surface-2);
+      padding: 0.52rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
       color: var(--ink);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--accent);
     }
 
-    .adm-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .adm-row {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 0.8rem 0.9rem;
+    .item-list {
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
     }
 
-    .adm-row.is-pinned {
-      border-color: var(--gold);
-      box-shadow: inset 3px 0 0 var(--gold);
+    .item-row {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.72rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
     }
 
-    .adm-row-top {
+    .item-row.pinned {
+      border-color: var(--accent);
+      background: #fffafb;
+    }
+
+    .item-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .adm-title {
-      font-weight: 800;
-      font-size: 0.9rem;
+    .item-title {
+      font-weight: 700;
+      font-size: 0.86rem;
       display: block;
     }
 
-    .adm-meta {
-      font-size: 0.76rem;
+    .item-meta {
+      font-size: 0.75rem;
       color: var(--muted);
       display: block;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
     }
 
-    .adm-actions {
+    .btn-group {
       display: flex;
-      gap: 0.42rem;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 0.38rem;
+      flex-wrap: wrap;
     }
 
-    .adm-empty {
+    .empty-msg {
       text-align: center;
-      padding: 1rem;
+      padding: 0.9rem;
       color: var(--muted);
-      font-size: 0.82rem;
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
+      font-size: 0.8rem;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      background: var(--panel);
     }
 
-    .adm-check {
+    .chk-inline {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
-      font-size: 0.77rem;
-      font-weight: 700;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--muted);
       cursor: pointer;
     }
 
-    .adm-check input {
+    .chk-inline input {
       width: auto;
-      margin: 0;
-      accent-color: var(--gold);
+      accent-color: var(--accent);
     }
 
-    .roles-simple-box {
+    .roles-panel {
       display: none;
       flex-direction: column;
-      gap: 0.85rem;
-      background: rgba(12, 9, 13, 0.7);
-      border: 1px solid var(--border-active);
-      border-radius: 14px;
-      padding: 1rem;
+      gap: 0.75rem;
+      background: var(--panel-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 0.9rem;
     }
 
-    .roles-simple-box.open {
+    .roles-panel.open {
       display: flex;
     }
 
-    .roles-btn-list {
+    .roles-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
-    .role-pick-btn {
+    .role-chip {
       appearance: none;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
       color: var(--ink);
-      font-weight: 750;
-      font-size: 0.8rem;
-      padding: 0.46rem 0.82rem;
-      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.4rem 0.72rem;
+      border-radius: 7px;
       cursor: pointer;
     }
 
-    .role-pick-btn.active {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: var(--gold);
-      color: var(--gold-soft);
+    .role-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    .person-check-row {
+    .member-chk-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 0.6rem 0.8rem;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .person-check-row input {
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      accent-color: var(--gold);
+      justify-content: space-between;
+      padding: 0.5rem 0.7rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .app-details-box {
-      background: rgba(12, 9, 13, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
+    .member-chk-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .detail-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 0.6rem 0.75rem;
       font-size: 0.8rem;
-      line-height: 1.48;
     }
 
-    .app-details-box p {
-      margin: 0.18rem 0;
+    .detail-box p {
+      margin: 0.15rem 0;
     }
 
-    .msg-count-badge {
+    .msg-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
       border-radius: 999px;
-      background: var(--gold);
-      color: #141016;
+      background: var(--accent);
+      color: #fff;
       font-size: 0.68rem;
-      font-weight: 900;
-      margin-left: 0.3rem;
+      font-weight: 700;
+      margin-left: 0.25rem;
     }
 
-    .app-chat-panel {
+    .thread-box {
       display: none;
       flex-direction: column;
-      gap: 0.5rem;
-      background: rgba(12, 9, 13, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 0.65rem;
+      gap: 0.45rem;
+      background: var(--panel-alt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem;
     }
 
-    .app-chat-panel.open {
+    .thread-box.open {
       display: flex;
     }
 
-    .app-chat-messages {
-      max-height: 200px;
+    .thread-msgs {
+      max-height: 190px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.35rem;
     }
 
-    .app-chat-bubble {
-      padding: 0.48rem 0.68rem;
-      border-radius: 9px;
+    .msg-bubble {
+      padding: 0.45rem 0.65rem;
+      border-radius: 7px;
+      background: var(--panel);
+      border: 1px solid var(--line);
       font-size: 0.8rem;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .app-chat-bubble.mine {
-      border-color: var(--gold);
+    .msg-bubble.mine {
+      border-color: #fecdd3;
+      background: #fffafb;
     }
 
-    .app-chat-sender {
+    .msg-author {
       font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--gold-soft);
+      font-weight: 700;
+      color: var(--accent);
       display: block;
       margin-bottom: 0.1rem;
     }
 
-    .app-chat-form {
+    .thread-form {
       display: flex;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
-    .app-chat-form input {
+    .thread-form input {
       flex: 1;
-      padding: 0.48rem 0.68rem;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--surface);
-      color: var(--ink);
+      padding: 0.44rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      font-size: 0.8rem;
+    }
+
+    .status-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
       font-size: 0.82rem;
     }
 
-    .cd-preview-box {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-left: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 0.8rem 0.9rem;
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-
-    .page-grid-picks {
+    .pages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 0.45rem;
-      margin-top: 0.3rem;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.4rem;
     }
 
-    .page-pick-card {
+    .page-chk {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 0.65rem;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 7px;
+      background: var(--panel);
+      border: 1px solid var(--line);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .page-pick-card input {
+    .page-chk input {
       width: auto;
-      accent-color: var(--gold);
-      cursor: pointer;
+      accent-color: var(--accent);
     }
 
-    .adm-alert {
+    .toast-bar {
       display: none;
-      padding: 0.72rem 0.95rem;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid var(--gold);
-      color: var(--gold-soft);
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      padding: 0.9rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
         <span></span>
@@ -793,11 +774,11 @@
       </button>
       <a href="index.html" class="brand">
         <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
-        <div>JSP <span>FRANCE</span></div>
+        <span>JSP France</span>
       </a>
     </div>
     <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
-  </div>
+  </header>
 
   <div class="nav-backdrop" id="nav-backdrop"></div>
 
@@ -805,14 +786,12 @@
     <div class="drawer-header">
       <a href="index.html" class="brand">
         <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="brand-logo">
-        <div>JSP <span>FRANCE</span></div>
+        <span>JSP France</span>
       </a>
       <button type="button" class="close-btn" id="menu-close" aria-label="Fermer le menu">&times;</button>
     </div>
-
     <div class="drawer-label">Navigation</div>
     <nav></nav>
-
     <div id="drawer-profile-box" class="profile-widget" style="display: none;">
       <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
       <div class="profile-meta">
@@ -820,372 +799,370 @@
         <span class="profile-tag" id="drawer-profile-role">membre</span>
       </div>
     </div>
-
     <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
     <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
   </aside>
 
-  <div class="page-shell">
-    <main class="container">
-      <div class="adm-wrap">
-        <div id="adm-alert" class="adm-alert"></div>
+  <main class="admin-app">
+    <div id="adm-alert" class="toast-bar"></div>
 
-        <section class="festive-card adm-card" id="adm-denied" style="display: none; text-align: center;">
-          <span class="ribbon-tag">Acces restreint</span>
-          <h1>Acces admin uniquement</h1>
-          <p class="adm-sub">Connecte-toi avec un compte admin ou superadmin pour acceder au panneau.</p>
-          <div><a href="login.html" class="btn btn-small">Connexion</a></div>
-        </section>
+    <section class="panel-card" id="adm-denied" style="display: none; text-align: center;">
+      <div>
+        <span class="badge badge-accent">Acces restreint</span>
+        <h1 style="font-size: 1.25rem; margin-top: 0.4rem;">Acces admin uniquement</h1>
+        <p style="color: var(--muted); font-size: 0.84rem; margin-top: 0.25rem;">Connecte-toi avec un compte admin ou superadmin pour acceder au panneau.</p>
+      </div>
+      <div><a href="login.html" class="btn btn-small">Connexion</a></div>
+    </section>
 
-        <div id="adm-content" style="display: none; flex-direction: column; gap: 1.1rem;">
-          <header class="festive-card adm-header">
-            <div>
-              <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
-              <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
-              <p class="adm-sub">Gestion des membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
-            </div>
-            <div class="adm-actions">
-              <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
-              <a href="mail.html" class="btn btn-small">Messagerie</a>
-              <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
-            </div>
-          </header>
-
-          <div class="adm-body-split">
-            <nav class="adm-left-col" aria-label="Sections administration">
-              <button type="button" class="adm-nav-btn active" data-sec="membres">1. Membres &amp; Mails</button>
-              <button type="button" class="adm-nav-btn" data-sec="actus">2. Actus &amp; Propositions</button>
-              <button type="button" class="adm-nav-btn" data-sec="mod">3. Forum &amp; Galerie</button>
-              <button type="button" class="adm-nav-btn" data-sec="recrut">4. Recrutement</button>
-              <button type="button" class="adm-nav-btn" data-sec="forumadmin">5. Forum Admin</button>
-              <button type="button" class="adm-nav-btn" data-sec="compte">6. Compte a rebours</button>
-              <button type="button" class="adm-nav-btn" data-sec="maint" id="nav-btn-maint" style="display: none;">7. Maintenance &amp; OTP</button>
-            </nav>
-
-            <div class="adm-right-col">
-              <section class="festive-card adm-card" id="sec-membres">
-                <div class="adm-head">
-                  <div>
-                    <h2>Membres &amp; adresses mail admin</h2>
-                    <p class="adm-sub">Gere les comptes, les roles et les adresses de l'equipe.</p>
-                  </div>
-                  <button type="button" id="btn-voir-roles" class="btn btn-small">Voir les roles</button>
-                </div>
-
-                <div id="roles-simple-box" class="roles-simple-box">
-                  <strong>Choisis un role :</strong>
-                  <div class="roles-btn-list" id="roles-btn-list"></div>
-
-                  <div id="role-people-box" style="display: none; flex-direction: column; gap: 0.6rem;">
-                    <strong id="role-people-title">Attribuer le role a :</strong>
-                    <div class="adm-rows" id="role-people-list"></div>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Creer une adresse mail admin</h3>
-                    <form id="mail-form">
-                      <div class="form-group">
-                        <label for="mail-addr">Adresse ou pseudo mail</label>
-                        <input type="text" id="mail-addr" required placeholder="Ex. : leo ou leo@vos-jsp.com">
-                      </div>
-                      <div class="form-group">
-                        <label for="mail-holder">Nom affiche</label>
-                        <input type="text" id="mail-holder" required placeholder="Ex. : [ ADMIN ] Leo">
-                      </div>
-                      <div class="form-group">
-                        <label for="mail-uid">UID lie (optionnel)</label>
-                        <input type="text" id="mail-uid" placeholder="UID Firebase">
-                      </div>
-                      <button type="submit" class="btn btn-small">Ajouter</button>
-                    </form>
-                    <div class="adm-rows" id="mails-list" style="margin-top: 0.9rem;"></div>
-                  </div>
-
-                  <div class="adm-box">
-                    <h3>Liste des membres</h3>
-                    <div class="form-group">
-                      <input type="search" id="user-search" placeholder="Chercher un membre...">
-                    </div>
-                    <div class="adm-rows" id="users-list"></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="festive-card adm-card" id="sec-actus" style="display: none;">
-                <div class="adm-head">
-                  <div>
-                    <h2>Actualites &amp; Propositions</h2>
-                    <p class="adm-sub">Publie une actualite ou valide les propositions envoyees par les membres.</p>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Nouvelle actualite</h3>
-                    <form id="actu-form">
-                      <div class="form-group">
-                        <label for="actu-title">Titre</label>
-                        <input type="text" id="actu-title" required>
-                      </div>
-                      <div class="form-group">
-                        <label for="actu-cat">Categorie</label>
-                        <select id="actu-cat">
-                          <option value="Cursus JSP">Cursus JSP</option>
-                          <option value="Secourisme">Secourisme</option>
-                          <option value="Securite Civile">Securite Civile</option>
-                          <option value="Vie de section">Vie de section</option>
-                        </select>
-                      </div>
-                      <div class="form-group">
-                        <label for="actu-summary">Resume</label>
-                        <textarea id="actu-summary" rows="2" required></textarea>
-                      </div>
-                      <div class="form-group">
-                        <label for="actu-body">Texte complet</label>
-                        <textarea id="actu-body" rows="4" required></textarea>
-                      </div>
-                      <button type="submit" class="btn btn-small">Publier</button>
-                    </form>
-                  </div>
-
-                  <div class="adm-box">
-                    <h3>Propositions en attente</h3>
-                    <div class="adm-rows" id="props-list"></div>
-                    <h3 style="margin-top: 1rem;">Actus en ligne</h3>
-                    <div class="adm-rows" id="actus-list"></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="festive-card adm-card" id="sec-mod" style="display: none;">
-                <div class="adm-head">
-                  <div>
-                    <h2>Forum &amp; Galerie</h2>
-                    <p class="adm-sub">Modere et supprime les publications inappropriees.</p>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Sujets du forum</h3>
-                    <div class="adm-rows" id="forum-list"></div>
-                  </div>
-                  <div class="adm-box">
-                    <h3>Photos de la galerie</h3>
-                    <div class="adm-rows" id="gallery-list"></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="festive-card adm-card" id="sec-recrut" style="display: none;">
-                <div class="adm-head">
-                  <div>
-                    <h2>Recrutement &amp; Candidatures</h2>
-                    <p class="adm-sub">Ajoute un poste, ferme un poste quand il est complet et gere les candidatures.</p>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Ajouter un poste</h3>
-                    <form id="role-form">
-                      <div class="form-group">
-                        <label for="role-title">Titre du poste</label>
-                        <input type="text" id="role-title" required placeholder="Ex. : Moderateur">
-                      </div>
-                      <div class="form-group">
-                        <label for="role-desc">Description</label>
-                        <textarea id="role-desc" rows="3" required></textarea>
-                      </div>
-                      <button type="submit" class="btn btn-small">Ajouter le poste</button>
-                    </form>
-                    <div class="adm-rows" id="roles-list" style="margin-top: 0.9rem;"></div>
-                  </div>
-
-                  <div class="adm-box">
-                    <h3>Candidatures recues</h3>
-                    <div class="adm-rows" id="apps-list"></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="festive-card adm-card" id="sec-forumadmin" style="display: none;">
-                <div class="adm-head">
-                  <div>
-                    <span class="ribbon-tag ribbon-gold">Espace prive staff</span>
-                    <h2 style="margin-top: 0.35rem;">Forum special Admin</h2>
-                    <p class="adm-sub">Fils de discussion prives entre admins &amp; superadmins, epinglage, statuts et bloc-notes equipe.</p>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Nouveau fil admin</h3>
-                    <form id="admin-forum-form">
-                      <div class="form-group">
-                        <label for="af-title">Titre du sujet</label>
-                        <input type="text" id="af-title" required placeholder="Ex. : Organisation maj / Blocage page">
-                      </div>
-                      <div class="form-group">
-                        <label for="af-channel">Canal / Categorie</label>
-                        <select id="af-channel">
-                          <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
-                          <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
-                          <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
-                          <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
-                        </select>
-                      </div>
-                      <div class="form-group">
-                        <label for="af-priority">Priorite / Statut</label>
-                        <select id="af-priority">
-                          <option value="En cours">En cours</option>
-                          <option value="Urgent">Urgent</option>
-                          <option value="Resolu">Resolu</option>
-                        </select>
-                      </div>
-                      <div class="form-group">
-                        <label for="af-body">Message d'ouverture</label>
-                        <textarea id="af-body" rows="4" required placeholder="Detaille le sujet pour l'equipe..."></textarea>
-                      </div>
-                      <button type="submit" class="btn btn-small">Publier le fil</button>
-                    </form>
-
-                    <div style="margin-top: 1.15rem; padding-top: 0.95rem; border-top: 1px solid rgba(255,255,255,0.08);">
-                      <h3>Bloc-notes rapide staff</h3>
-                      <div class="form-group">
-                        <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagees entre admins..."></textarea>
-                      </div>
-                      <button type="button" class="btn btn-secondary btn-small" id="btn-save-admin-notes">Enregistrer les notes</button>
-                    </div>
-                  </div>
-
-                  <div class="adm-box">
-                    <div class="adm-head" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
-                      <h3 style="margin: 0;">Discussions admin</h3>
-                      <select id="af-filter-channel" style="max-width: 205px; padding: 0.38rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: var(--surface-2); font-size: 0.78rem;">
-                        <option value="ALL">Tous les canaux</option>
-                        <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
-                        <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
-                        <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
-                        <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
-                      </select>
-                    </div>
-                    <div class="adm-rows" id="admin-forum-list"></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="festive-card adm-card" id="sec-compte" style="display: none;">
-                <div class="adm-head">
-                  <div>
-                    <h2>Compte a rebours d'ouverture</h2>
-                    <p class="adm-sub">Lance, retarde ou stoppe le compte a rebours affiche sur l'accueil.</p>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Parametres &amp; message</h3>
-                    <div class="form-group">
-                      <label for="cd-admin-datetime">Date et heure d'ouverture cible</label>
-                      <input type="datetime-local" id="cd-admin-datetime">
-                    </div>
-                    <div class="form-group">
-                      <label for="cd-admin-message">Message d'annonce (optionnel)</label>
-                      <textarea id="cd-admin-message" rows="3" placeholder="Ex. : Ouverture reportee a 19h."></textarea>
-                    </div>
-                    <div class="adm-actions">
-                      <button type="button" class="btn btn-small" id="cd-btn-start">Lancer / Mettre a jour</button>
-                      <button type="button" class="btn btn-secondary btn-small" id="cd-btn-delay">Retarder</button>
-                      <button type="button" class="btn btn-secondary btn-small" id="cd-btn-stop">Stopper</button>
-                    </div>
-                  </div>
-
-                  <div class="adm-box">
-                    <h3>Etat actuel sur l'accueil</h3>
-                    <div class="cd-preview-box" id="cd-admin-current">Chargement...</div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="festive-card adm-card" id="sec-maint" style="display: none;">
-                <div class="adm-head">
-                  <div>
-                    <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
-                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale) &amp; OTP</h2>
-                    <p class="adm-sub">Bloque une ou plusieurs pages precises au lieu de couper tout le site, ou active la maintenance globale.</p>
-                  </div>
-                </div>
-
-                <div class="adm-two">
-                  <div class="adm-box">
-                    <h3>Etat de la maintenance</h3>
-                    <div class="form-group">
-                      <label for="mnt-scope">Portee du blocage</label>
-                      <select id="mnt-scope">
-                        <option value="pages">Pages selectionnees uniquement</option>
-                        <option value="all">Tout le site (globale)</option>
-                      </select>
-                    </div>
-
-                    <div class="form-group" id="mnt-pages-group">
-                      <label>Pages a mettre en maintenance</label>
-                      <div class="page-grid-picks" id="mnt-pages-list"></div>
-                      <div class="adm-actions" style="margin-top: 0.5rem;">
-                        <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
-                        <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
-                      </div>
-                    </div>
-
-                    <div class="form-group">
-                      <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
-                      <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
-                    </div>
-
-                    <div class="adm-actions">
-                      <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
-                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
-                    </div>
-                    <div class="cd-preview-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
-                  </div>
-
-                  <div class="adm-box">
-                    <h3>Creer un code OTP a usage unique</h3>
-                    <form id="otp-create-form">
-                      <div class="form-group">
-                        <label for="otp-target-login">Identifiant temporaire (prenom.nom)</label>
-                        <input type="text" id="otp-target-login" required placeholder="Ex. : leo.pujolas">
-                      </div>
-                      <div class="form-group">
-                        <label for="otp-target-uid">UID concerne (optionnel)</label>
-                        <input type="text" id="otp-target-uid" placeholder="UID Firebase">
-                      </div>
-                      <button type="submit" class="btn btn-small">Generer un OTP unique</button>
-                    </form>
-                    <div class="cd-preview-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
-                    <div class="adm-rows" id="otp-list" style="margin-top: 0.9rem;"></div>
-                  </div>
-                </div>
-              </section>
-            </div>
+    <div id="adm-content" style="display: none; flex-direction: column; gap: 1rem;">
+      <div class="admin-top-bar">
+        <div>
+          <div class="admin-top-title">
+            <h1>Administration</h1>
+            <span class="badge badge-accent" id="adm-role-badge">admin</span>
           </div>
+          <p class="admin-top-sub">Gestion des membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
+        </div>
+        <div class="btn-group">
+          <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
+          <a href="mail.html" class="btn btn-small">Messagerie</a>
+          <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
         </div>
       </div>
-    </main>
 
-    <footer>
-      <div class="footer-container">
-        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
-        <div class="footer-links">
-          <a href="mentions-legales.html">Mentions legales</a>
-          <a href="confidentialite.html">Confidentialite</a>
-          <a href="a-propos.html">Contact</a>
+      <div class="admin-layout">
+        <aside class="side-menu" aria-label="Sections">
+          <button type="button" class="side-btn active" data-sec="membres">1. Membres &amp; Mails</button>
+          <button type="button" class="side-btn" data-sec="actus">2. Actus &amp; Propositions</button>
+          <button type="button" class="side-btn" data-sec="mod">3. Forum &amp; Galerie</button>
+          <button type="button" class="side-btn" data-sec="recrut">4. Recrutement</button>
+          <button type="button" class="side-btn" data-sec="forumadmin">5. Forum Admin</button>
+          <button type="button" class="side-btn" data-sec="compte">6. Compte a rebours</button>
+          <button type="button" class="side-btn" data-sec="maint" id="nav-btn-maint" style="display: none;">7. Maintenance &amp; OTP</button>
+        </aside>
+
+        <div class="workspace">
+          <section class="panel-card" id="sec-membres">
+            <div class="panel-head">
+              <div>
+                <h2>Membres &amp; adresses mail admin</h2>
+                <p>Gere les comptes, les roles et les adresses de l'equipe.</p>
+              </div>
+              <button type="button" id="btn-voir-roles" class="btn btn-small">Voir les roles</button>
+            </div>
+
+            <div id="roles-simple-box" class="roles-panel">
+              <strong style="font-size: 0.82rem;">Choisis un role :</strong>
+              <div class="roles-chips" id="roles-btn-list"></div>
+              <div id="role-people-box" style="display: none; flex-direction: column; gap: 0.5rem;">
+                <strong id="role-people-title" style="font-size: 0.82rem;">Attribuer le role a :</strong>
+                <div class="item-list" id="role-people-list"></div>
+              </div>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Creer une adresse mail admin</h3>
+                <form id="mail-form">
+                  <div class="field">
+                    <label for="mail-addr">Adresse ou pseudo mail</label>
+                    <input type="text" id="mail-addr" required placeholder="Ex. : leo ou leo@vos-jsp.com">
+                  </div>
+                  <div class="field">
+                    <label for="mail-holder">Nom affiche</label>
+                    <input type="text" id="mail-holder" required placeholder="Ex. : [ ADMIN ] Leo">
+                  </div>
+                  <div class="field">
+                    <label for="mail-uid">UID lie (optionnel)</label>
+                    <input type="text" id="mail-uid" placeholder="UID Firebase">
+                  </div>
+                  <button type="submit" class="btn btn-small">Ajouter</button>
+                </form>
+                <div class="item-list" id="mails-list" style="margin-top: 0.85rem;"></div>
+              </div>
+
+              <div class="sub-box">
+                <h3>Liste des membres</h3>
+                <div class="field">
+                  <input type="search" id="user-search" placeholder="Chercher un membre...">
+                </div>
+                <div class="item-list" id="users-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="sec-actus" style="display: none;">
+            <div class="panel-head">
+              <div>
+                <h2>Actualites &amp; Propositions</h2>
+                <p>Publie une actualite ou valide les propositions envoyees par les membres.</p>
+              </div>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Nouvelle actualite</h3>
+                <form id="actu-form">
+                  <div class="field">
+                    <label for="actu-title">Titre</label>
+                    <input type="text" id="actu-title" required>
+                  </div>
+                  <div class="field">
+                    <label for="actu-cat">Categorie</label>
+                    <select id="actu-cat">
+                      <option value="Cursus JSP">Cursus JSP</option>
+                      <option value="Secourisme">Secourisme</option>
+                      <option value="Securite Civile">Securite Civile</option>
+                      <option value="Vie de section">Vie de section</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="actu-summary">Resume</label>
+                    <textarea id="actu-summary" rows="2" required></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="actu-body">Texte complet</label>
+                    <textarea id="actu-body" rows="4" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-small">Publier</button>
+                </form>
+              </div>
+
+              <div class="sub-box">
+                <h3>Propositions en attente</h3>
+                <div class="item-list" id="props-list"></div>
+                <h3 style="margin-top: 1rem;">Actus en ligne</h3>
+                <div class="item-list" id="actus-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="sec-mod" style="display: none;">
+            <div class="panel-head">
+              <div>
+                <h2>Forum &amp; Galerie</h2>
+                <p>Modere et supprime les publications inappropriees.</p>
+              </div>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Sujets du forum</h3>
+                <div class="item-list" id="forum-list"></div>
+              </div>
+              <div class="sub-box">
+                <h3>Photos de la galerie</h3>
+                <div class="item-list" id="gallery-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="sec-recrut" style="display: none;">
+            <div class="panel-head">
+              <div>
+                <h2>Recrutement &amp; Candidatures</h2>
+                <p>Ajoute un poste, ferme un poste quand il est complet et gere les candidatures.</p>
+              </div>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Ajouter un poste</h3>
+                <form id="role-form">
+                  <div class="field">
+                    <label for="role-title">Titre du poste</label>
+                    <input type="text" id="role-title" required placeholder="Ex. : Moderateur">
+                  </div>
+                  <div class="field">
+                    <label for="role-desc">Description</label>
+                    <textarea id="role-desc" rows="3" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-small">Ajouter le poste</button>
+                </form>
+                <div class="item-list" id="roles-list" style="margin-top: 0.85rem;"></div>
+              </div>
+
+              <div class="sub-box">
+                <h3>Candidatures recues</h3>
+                <div class="item-list" id="apps-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="sec-forumadmin" style="display: none;">
+            <div class="panel-head">
+              <div>
+                <h2>Forum special Admin</h2>
+                <p>Fils de discussion prives entre admins &amp; superadmins, epinglage, statuts et bloc-notes equipe.</p>
+              </div>
+              <span class="badge badge-accent">Espace prive staff</span>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Nouveau fil admin</h3>
+                <form id="admin-forum-form">
+                  <div class="field">
+                    <label for="af-title">Titre du sujet</label>
+                    <input type="text" id="af-title" required placeholder="Ex. : Organisation maj / Blocage page">
+                  </div>
+                  <div class="field">
+                    <label for="af-channel">Canal / Categorie</label>
+                    <select id="af-channel">
+                      <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
+                      <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
+                      <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
+                      <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="af-priority">Priorite / Statut</label>
+                    <select id="af-priority">
+                      <option value="En cours">En cours</option>
+                      <option value="Urgent">Urgent</option>
+                      <option value="Resolu">Resolu</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="af-body">Message d'ouverture</label>
+                    <textarea id="af-body" rows="4" required placeholder="Detaille le sujet pour l'equipe..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-small">Publier le fil</button>
+                </form>
+
+                <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--line);">
+                  <h3>Bloc-notes rapide staff</h3>
+                  <div class="field">
+                    <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagees entre admins..."></textarea>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-small" id="btn-save-admin-notes">Enregistrer les notes</button>
+                </div>
+              </div>
+
+              <div class="sub-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
+                  <h3 style="margin: 0;">Discussions admin</h3>
+                  <select id="af-filter-channel" style="max-width: 205px; padding: 0.35rem 0.55rem; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--panel); font-size: 0.78rem;">
+                    <option value="ALL">Tous les canaux</option>
+                    <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
+                    <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
+                    <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
+                    <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
+                  </select>
+                </div>
+                <div class="item-list" id="admin-forum-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="sec-compte" style="display: none;">
+            <div class="panel-head">
+              <div>
+                <h2>Compte a rebours d'ouverture</h2>
+                <p>Lance, retarde ou stoppe le compte a rebours affiche sur l'accueil.</p>
+              </div>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Parametres &amp; message</h3>
+                <div class="field">
+                  <label for="cd-admin-datetime">Date et heure d'ouverture cible</label>
+                  <input type="datetime-local" id="cd-admin-datetime">
+                </div>
+                <div class="field">
+                  <label for="cd-admin-message">Message d'annonce (optionnel)</label>
+                  <textarea id="cd-admin-message" rows="3" placeholder="Ex. : Ouverture reportee a 19h."></textarea>
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-small" id="cd-btn-start">Lancer / Mettre a jour</button>
+                  <button type="button" class="btn btn-secondary btn-small" id="cd-btn-delay">Retarder</button>
+                  <button type="button" class="btn btn-secondary btn-small" id="cd-btn-stop">Stopper</button>
+                </div>
+              </div>
+
+              <div class="sub-box">
+                <h3>Etat actuel sur l'accueil</h3>
+                <div class="status-box" id="cd-admin-current">Chargement...</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="sec-maint" style="display: none;">
+            <div class="panel-head">
+              <div>
+                <h2>Maintenance ciblee (par page ou globale) &amp; OTP</h2>
+                <p>Bloque une ou plusieurs pages precises au lieu de couper tout le site, ou active la maintenance globale.</p>
+              </div>
+              <span class="badge">SuperAdmin uniquement</span>
+            </div>
+
+            <div class="cols-2">
+              <div class="sub-box">
+                <h3>Etat de la maintenance</h3>
+                <div class="field">
+                  <label for="mnt-scope">Portee du blocage</label>
+                  <select id="mnt-scope">
+                    <option value="pages">Pages selectionnees uniquement</option>
+                    <option value="all">Tout le site (globale)</option>
+                  </select>
+                </div>
+
+                <div class="field" id="mnt-pages-group">
+                  <label>Pages a mettre en maintenance</label>
+                  <div class="pages-grid" id="mnt-pages-list"></div>
+                  <div class="btn-group" style="margin-top: 0.45rem;">
+                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
+                  <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                  <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
+                  <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
+                </div>
+                <div class="status-box" id="mnt-admin-status" style="margin-top: 0.85rem;">Chargement...</div>
+              </div>
+
+              <div class="sub-box">
+                <h3>Creer un code OTP a usage unique</h3>
+                <form id="otp-create-form">
+                  <div class="field">
+                    <label for="otp-target-login">Identifiant temporaire (prenom.nom)</label>
+                    <input type="text" id="otp-target-login" required placeholder="Ex. : leo.pujolas">
+                  </div>
+                  <div class="field">
+                    <label for="otp-target-uid">UID concerne (optionnel)</label>
+                    <input type="text" id="otp-target-uid" placeholder="UID Firebase">
+                  </div>
+                  <button type="submit" class="btn btn-small">Generer un OTP unique</button>
+                </form>
+                <div class="status-box" id="otp-generated-box" style="display: none; margin-top: 0.8rem;"></div>
+                <div class="item-list" id="otp-list" style="margin-top: 0.85rem;"></div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
-    </footer>
-  </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>JSP France</strong> — Espace communautaire independant.</div>
+      <div class="footer-links">
+        <a href="mentions-legales.html">Mentions legales</a>
+        <a href="confidentialite.html">Confidentialite</a>
+        <a href="a-propos.html">Contact</a>
+      </div>
+    </div>
+  </footer>
 
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
@@ -1199,7 +1176,7 @@
     const contentEl = document.getElementById('adm-content');
     const roleBadge = document.getElementById('adm-role-badge');
 
-    const navBtns = Array.from(document.querySelectorAll('.adm-nav-btn'));
+    const navBtns = Array.from(document.querySelectorAll('.side-btn'));
     const navBtnMaint = document.getElementById('nav-btn-maint');
     const secs = {
       membres: document.getElementById('sec-membres'),
@@ -1313,7 +1290,7 @@
       allRoles.forEach((rName) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `role-pick-btn ${activeRole === rName ? 'active' : ''}`;
+        b.className = `role-chip ${activeRole === rName ? 'active' : ''}`;
         b.textContent = rName;
         b.addEventListener('click', () => {
           activeRole = rName;
@@ -1328,7 +1305,7 @@
       }
 
       rolePeopleBox.style.display = 'flex';
-      rolePeopleTitle.textContent = `Attribuer le role « ${activeRole} » a :`;
+      rolePeopleTitle.textContent = `Attribuer le role "${activeRole}" a :`;
       rolePeopleList.innerHTML = '';
 
       users.forEach((u) => {
@@ -1336,7 +1313,7 @@
         const hasIt = current.includes(activeRole);
 
         const row = document.createElement('label');
-        row.className = 'person-check-row';
+        row.className = 'member-chk-row';
 
         const nameSpan = document.createElement('span');
         nameSpan.textContent = u.pseudo || u.email || 'Membre';
@@ -1371,7 +1348,7 @@
       });
       box.innerHTML = '';
       if (!list.length) {
-        box.innerHTML = '<div class="adm-empty">Aucun membre.</div>';
+        box.innerHTML = '<div class="empty-msg">Aucun membre.</div>';
         return;
       }
       list.forEach((u) => {
@@ -1380,22 +1357,22 @@
         const ip = u.lastIp || u.ip || '';
         const teamRoles = Array.isArray(u.staffRoles) ? u.staffRoles : [];
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
 
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
 
         const info = document.createElement('div');
         const t = document.createElement('span');
-        t.className = 'adm-title';
+        t.className = 'item-title';
         t.textContent = `${u.pseudo || 'Membre'} (${u.email || '—'})`;
         const s = document.createElement('span');
-        s.className = 'adm-meta';
+        s.className = 'item-meta';
         s.textContent = `Role : ${role}${teamRoles.length ? ` • ${teamRoles.join(', ')}` : ''}${banned ? ' • BANNI' : ''}${ip ? ` • IP : ${ip}` : ''}`;
         info.append(t, s);
 
         const acts = document.createElement('div');
-        acts.className = 'adm-actions';
+        acts.className = 'btn-group';
 
         if (isSuperAdmin && u.id !== (currentUser && currentUser.uid)) {
           const roleBtn = document.createElement('button');
@@ -1414,18 +1391,17 @@
           const reasonIn = document.createElement('input');
           reasonIn.type = 'text';
           reasonIn.placeholder = 'Raison du ban';
-          reasonIn.style.maxWidth = '155px';
-          reasonIn.style.padding = '0.38rem 0.6rem';
-          reasonIn.style.borderRadius = '8px';
-          reasonIn.style.border = '1px solid rgba(255,255,255,0.14)';
-          reasonIn.style.background = 'var(--surface)';
-          reasonIn.style.color = 'var(--ink)';
-          reasonIn.style.fontSize = '0.78rem';
+          reasonIn.style.width = '145px';
+          reasonIn.style.padding = '0.35rem 0.55rem';
+          reasonIn.style.borderRadius = '7px';
+          reasonIn.style.border = '1px solid var(--line-strong)';
+          reasonIn.style.background = 'var(--panel)';
+          reasonIn.style.fontSize = '0.77rem';
 
           const ipChk = document.createElement('input');
           ipChk.type = 'checkbox';
           const ipLbl = document.createElement('label');
-          ipLbl.className = 'adm-check';
+          ipLbl.className = 'chk-inline';
           ipLbl.append(ipChk, document.createTextNode('Ban IP'));
 
           const banBtn = document.createElement('button');
@@ -1488,16 +1464,16 @@
       const box = document.getElementById('mails-list');
       box.innerHTML = '';
       if (!mails.length) {
-        box.innerHTML = '<div class="adm-empty">Aucune adresse mail admin.</div>';
+        box.innerHTML = '<div class="empty-msg">Aucune adresse mail admin.</div>';
         return;
       }
       mails.forEach((m) => {
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-title">${m.address || m.email || m.id} — ${m.holderName || m.pseudo || ''}</span><span class="adm-meta">${m.uid ? `UID : ${m.uid}` : 'Non lie'}</span>`;
+        info.innerHTML = `<span class="item-title">${m.address || m.email || m.id} — ${m.holderName || m.pseudo || ''}</span><span class="item-meta">${m.uid ? `UID : ${m.uid}` : 'Non lie'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-secondary btn-small';
@@ -1529,18 +1505,18 @@
       const box = document.getElementById('props-list');
       box.innerHTML = '';
       if (!props.length) {
-        box.innerHTML = '<div class="adm-empty">Aucune proposition en attente.</div>';
+        box.innerHTML = '<div class="empty-msg">Aucune proposition en attente.</div>';
         return;
       }
       props.forEach((p) => {
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-title">${p.title || 'Sans titre'}</span><span class="adm-meta">${p.category || 'Actu'} • Par ${p.authorName || 'Membre'}</span>`;
+        info.innerHTML = `<span class="item-title">${p.title || 'Sans titre'}</span><span class="item-meta">${p.category || 'Actu'} • Par ${p.authorName || 'Membre'}</span>`;
         const acts = document.createElement('div');
-        acts.className = 'adm-actions';
+        acts.className = 'btn-group';
 
         const okBtn = document.createElement('button');
         okBtn.type = 'button';
@@ -1579,16 +1555,16 @@
       const box = document.getElementById('actus-list');
       box.innerHTML = '';
       if (!actus.length) {
-        box.innerHTML = '<div class="adm-empty">Aucune actu.</div>';
+        box.innerHTML = '<div class="empty-msg">Aucune actu.</div>';
         return;
       }
       actus.forEach((a) => {
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-title">${a.title || 'Sans titre'}</span><span class="adm-meta">${a.category || ''}</span>`;
+        info.innerHTML = `<span class="item-title">${a.title || 'Sans titre'}</span><span class="item-meta">${a.category || ''}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-secondary btn-small';
@@ -1620,14 +1596,14 @@
     function renderMod() {
       const fBox = document.getElementById('forum-list');
       fBox.innerHTML = '';
-      if (!forum.length) fBox.innerHTML = '<div class="adm-empty">Aucun sujet.</div>';
+      if (!forum.length) fBox.innerHTML = '<div class="empty-msg">Aucun sujet.</div>';
       forum.forEach((f) => {
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-title">${f.title || f.subject || 'Sujet'}</span><span class="adm-meta">Par ${f.authorPseudo || f.authorName || 'Membre'}</span>`;
+        info.innerHTML = `<span class="item-title">${f.title || f.subject || 'Sujet'}</span><span class="item-meta">Par ${f.authorPseudo || f.authorName || 'Membre'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-secondary btn-small';
@@ -1643,14 +1619,14 @@
 
       const gBox = document.getElementById('gallery-list');
       gBox.innerHTML = '';
-      if (!galerie.length) gBox.innerHTML = '<div class="adm-empty">Aucune photo.</div>';
+      if (!galerie.length) gBox.innerHTML = '<div class="empty-msg">Aucune photo.</div>';
       galerie.forEach((g) => {
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
-        info.innerHTML = `<span class="adm-title">${g.title || 'Photo'}</span><span class="adm-meta">Par ${g.authorPseudo || g.authorName || 'Membre'}</span>`;
+        info.innerHTML = `<span class="item-title">${g.title || 'Photo'}</span><span class="item-meta">Par ${g.authorPseudo || g.authorName || 'Membre'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'btn btn-secondary btn-small';
@@ -1669,22 +1645,22 @@
       const box = document.getElementById('roles-list');
       box.innerHTML = '';
       if (!roles.length) {
-        box.innerHTML = '<div class="adm-empty">Aucun poste.</div>';
+        box.innerHTML = '<div class="empty-msg">Aucun poste.</div>';
         return;
       }
       roles.forEach((r) => {
         const isClosed = r.closed === true;
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
         info.innerHTML = `
-          <span class="adm-title">${r.title || 'Poste'} • ${isClosed ? 'FERME' : 'OUVERT'}</span>
-          <span class="adm-meta">${r.description || ''}</span>
+          <span class="item-title">${r.title || 'Poste'} • ${isClosed ? 'FERME' : 'OUVERT'}</span>
+          <span class="item-meta">${r.description || ''}</span>
         `;
         const acts = document.createElement('div');
-        acts.className = 'adm-actions';
+        acts.className = 'btn-group';
 
         const toggleCloseBtn = document.createElement('button');
         toggleCloseBtn.type = 'button';
@@ -1693,7 +1669,7 @@
         toggleCloseBtn.addEventListener('click', async () => {
           const nextClosed = !isClosed;
           await updateDoc(doc(db, 'recrutement_postes', r.id), { closed: nextClosed });
-          notify(nextClosed ? `Poste « ${r.title || 'Poste'} » ferme.` : `Poste « ${r.title || 'Poste'} » reouvert.`);
+          notify(nextClosed ? `Poste "${r.title || 'Poste'}" ferme.` : `Poste "${r.title || 'Poste'}" reouvert.`);
         });
 
         const del = document.createElement('button');
@@ -1738,7 +1714,7 @@
       const box = document.getElementById('apps-list');
       box.innerHTML = '';
       if (!apps.length) {
-        box.innerHTML = '<div class="adm-empty">Aucune candidature.</div>';
+        box.innerHTML = '<div class="empty-msg">Aucune candidature.</div>';
         return;
       }
       apps.forEach((a) => {
@@ -1751,19 +1727,19 @@
         const jspLabel = a.jspLevel || 'Non precise';
 
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
 
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
 
         const info = document.createElement('div');
         info.innerHTML = `
-          <span class="adm-title">${candidateName} — ${roleLabel}</span>
-          <span class="adm-meta">Contact : ${a.contact || '—'} • Statut : ${a.status || 'en_attente'}</span>
+          <span class="item-title">${candidateName} — ${roleLabel}</span>
+          <span class="item-meta">Contact : ${a.contact || '—'} • Statut : ${a.status || 'en_attente'}</span>
         `;
 
         const acts = document.createElement('div');
-        acts.className = 'adm-actions';
+        acts.className = 'btn-group';
 
         const accBtn = document.createElement('button');
         accBtn.type = 'button';
@@ -1786,7 +1762,7 @@
         const msgBtn = document.createElement('button');
         msgBtn.type = 'button';
         msgBtn.className = 'btn btn-secondary btn-small';
-        msgBtn.innerHTML = `Message${unread > 0 ? `<span class="msg-count-badge">${unread}</span>` : ''}`;
+        msgBtn.innerHTML = `Message${unread > 0 ? `<span class="msg-badge">${unread}</span>` : ''}`;
         msgBtn.addEventListener('click', async () => {
           if (openAppChats.has(a.id)) {
             openAppChats.delete(a.id);
@@ -1818,7 +1794,7 @@
         top.append(info, acts);
 
         const details = document.createElement('div');
-        details.className = 'app-details-box';
+        details.className = 'detail-box';
         details.innerHTML = `
           <p><strong>Poste :</strong> ${roleLabel}</p>
           <p><strong>Niveau JSP :</strong> ${jspLabel}</p>
@@ -1829,18 +1805,18 @@
         row.append(top, details);
 
         const chatPanel = document.createElement('div');
-        chatPanel.className = `app-chat-panel ${isChatOpen ? 'open' : ''}`;
+        chatPanel.className = `thread-box ${isChatOpen ? 'open' : ''}`;
 
         const chatList = document.createElement('div');
-        chatList.className = 'app-chat-messages';
+        chatList.className = 'thread-msgs';
         if (!msgs.length) {
-          chatList.innerHTML = '<div class="adm-empty">Aucun message dans cette discussion.</div>';
+          chatList.innerHTML = '<div class="empty-msg">Aucun message dans cette discussion.</div>';
         } else {
           msgs.forEach((m) => {
             const bubble = document.createElement('div');
-            bubble.className = `app-chat-bubble ${m.senderRole === 'admin' ? 'mine' : ''}`;
+            bubble.className = `msg-bubble ${m.senderRole === 'admin' ? 'mine' : ''}`;
             const sender = document.createElement('span');
-            sender.className = 'app-chat-sender';
+            sender.className = 'msg-author';
             sender.textContent = m.senderName || (m.senderRole === 'admin' ? adminLabel : candidateName);
             const txt = document.createElement('div');
             txt.textContent = m.text || '';
@@ -1850,7 +1826,7 @@
         }
 
         const chatForm = document.createElement('form');
-        chatForm.className = 'app-chat-form';
+        chatForm.className = 'thread-form';
         const chatInput = document.createElement('input');
         chatInput.type = 'text';
         chatInput.required = true;
@@ -1910,7 +1886,7 @@
 
       adminForumListEl.innerHTML = '';
       if (!sorted.length) {
-        adminForumListEl.innerHTML = '<div class="adm-empty">Aucun fil admin dans ce canal.</div>';
+        adminForumListEl.innerHTML = '<div class="empty-msg">Aucun fil admin dans ce canal.</div>';
         return;
       }
 
@@ -1919,24 +1895,24 @@
         const replies = adminThreadRepliesMap[t.id] || [];
         const isOpen = openAdminThreads.has(t.id);
         const row = document.createElement('div');
-        row.className = `adm-row ${t.pinned ? 'is-pinned' : ''}`;
+        row.className = `item-row ${t.pinned ? 'pinned' : ''}`;
 
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
 
         const info = document.createElement('div');
         const title = document.createElement('span');
-        title.className = 'adm-title';
+        title.className = 'item-title';
         title.textContent = `${t.pinned ? '[EPINGLE] ' : ''}${t.title || 'Sujet staff'}`;
 
         const meta = document.createElement('span');
-        meta.className = 'adm-meta';
+        meta.className = 'item-meta';
         meta.textContent = `${t.channel || 'Decisions & Reunions'} • Statut : ${t.priority || 'En cours'} • Par ${t.authorName || adminLabel} • ${replies.length} reponse(s)`;
 
         info.append(title, meta);
 
         const acts = document.createElement('div');
-        acts.className = 'adm-actions';
+        acts.className = 'btn-group';
 
         const pinBtn = document.createElement('button');
         pinBtn.type = 'button';
@@ -1984,24 +1960,24 @@
         top.append(info, acts);
 
         const bodyBox = document.createElement('div');
-        bodyBox.className = 'app-details-box';
+        bodyBox.className = 'detail-box';
         bodyBox.textContent = t.body || '';
 
         row.append(top, bodyBox);
 
         const panel = document.createElement('div');
-        panel.className = `app-chat-panel ${isOpen ? 'open' : ''}`;
+        panel.className = `thread-box ${isOpen ? 'open' : ''}`;
 
         const listEl = document.createElement('div');
-        listEl.className = 'app-chat-messages';
+        listEl.className = 'thread-msgs';
         if (!replies.length) {
-          listEl.innerHTML = '<div class="adm-empty">Aucune reponse pour le moment.</div>';
+          listEl.innerHTML = '<div class="empty-msg">Aucune reponse pour le moment.</div>';
         } else {
           replies.forEach((r) => {
             const bubble = document.createElement('div');
-            bubble.className = 'app-chat-bubble mine';
+            bubble.className = 'msg-bubble mine';
             const snd = document.createElement('span');
-            snd.className = 'app-chat-sender';
+            snd.className = 'msg-author';
             snd.textContent = r.authorName || adminLabel;
             const txt = document.createElement('div');
             txt.textContent = r.text || '';
@@ -2011,7 +1987,7 @@
         }
 
         const repForm = document.createElement('form');
-        repForm.className = 'app-chat-form';
+        repForm.className = 'thread-form';
         const repInput = document.createElement('input');
         repInput.type = 'text';
         repInput.required = true;
@@ -2143,7 +2119,7 @@
       mntPagesListEl.innerHTML = '';
       SITE_PAGES.forEach((p) => {
         const lbl = document.createElement('label');
-        lbl.className = 'page-pick-card';
+        lbl.className = 'page-chk';
 
         const chk = document.createElement('input');
         chk.type = 'checkbox';
@@ -2246,18 +2222,18 @@
     function renderOtpsList() {
       otpListEl.innerHTML = '';
       if (!otps.length) {
-        otpListEl.innerHTML = '<div class="adm-empty">Aucun code OTP genere.</div>';
+        otpListEl.innerHTML = '<div class="empty-msg">Aucun code OTP genere.</div>';
         return;
       }
       otps.forEach((o) => {
         const row = document.createElement('div');
-        row.className = 'adm-row';
+        row.className = 'item-row';
         const top = document.createElement('div');
-        top.className = 'adm-row-top';
+        top.className = 'item-top';
         const info = document.createElement('div');
         info.innerHTML = `
-          <span class="adm-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
-          <span class="adm-meta">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}</span>
+          <span class="item-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
+          <span class="item-meta">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}</span>
         `;
         const del = document.createElement('button');
         del.type = 'button';

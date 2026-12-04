@@ -15,70 +15,83 @@
         url("fondn1-jspfrance.jpg") center / cover fixed no-repeat;
     }
 
-    /* Topbar mobile & desktop propre sans cassure */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.55rem 0.85rem;
+    /* Bloc mobile uniquement : cache sur PC */
+    .mobile-only-controls {
+      display: none;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      min-width: 0;
-    }
+    @media (max-width: 768px) {
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+        padding: 0.5rem 0.65rem;
+      }
 
-    .topbar .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
 
-    .topbar .brand > div {
-      font-size: 0.9rem;
-      font-weight: 900;
-      line-height: 1;
-      white-space: nowrap;
-    }
+      .topbar .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        min-width: 0;
+      }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-    }
+      .topbar .brand-logo {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
 
-    .music-pill {
-      appearance: none;
-      -webkit-appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.36rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid rgba(251, 191, 36, 0.48);
-      background: rgba(20, 14, 18, 0.82);
-      color: var(--gold-soft);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-    }
+      .topbar .brand > div {
+        font-size: 0.78rem;
+        font-weight: 900;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
 
-    #top-auth-btn.btn {
-      padding: 0.38rem 0.65rem !important;
-      font-size: 0.72rem !important;
-      line-height: 1.1 !important;
-      white-space: nowrap !important;
-      max-width: 120px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      .mobile-only-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-shrink: 0;
+      }
+
+      .music-pill {
+        appearance: none;
+        -webkit-appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.32rem 0.52rem;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 191, 36, 0.48);
+        background: rgba(20, 14, 18, 0.85);
+        color: var(--gold-soft);
+        font-family: inherit;
+        font-size: 0.66rem;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      #mobile-auth-btn.btn {
+        padding: 0.34rem 0.55rem !important;
+        font-size: 0.66rem !important;
+        line-height: 1.05 !important;
+        white-space: nowrap !important;
+        max-width: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     /* Fallback tiroir au cas ou nav.js n'ouvre pas le drawer */
@@ -441,12 +454,13 @@
         <div>JSP <span>FRANCE</span></div>
       </a>
     </div>
-    <div class="topbar-right">
+
+    <div class="mobile-only-controls">
       <button type="button" class="music-pill" id="music-toggle" aria-pressed="false" title="Musique de Noel douce">
-        <span id="music-icon">SON</span>
-        <span id="music-label">ON</span>
+        <span id="music-icon">OFF</span>
+        <span id="music-label">MUTE</span>
       </button>
-      <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
+      <a href="login.html" id="mobile-auth-btn" class="btn btn-small">Connexion</a>
     </div>
   </div>
 
@@ -640,12 +654,25 @@
       }
 
       openBtn.addEventListener('click', () => {
-        const next = !drawer.classList.contains('is-open');
-        setOpen(next);
+        setOpen(!drawer.classList.contains('is-open'));
       });
 
       if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
       if (backdrop) backdrop.addEventListener('click', () => setOpen(false));
+    })();
+
+    (function syncMobileAuthLabel() {
+      const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+      if (!mobileAuthBtn) return;
+      try {
+        const raw = localStorage.getItem('jsp_france_nav_profile_v1') || localStorage.getItem('jsp_user_cache');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.isLoggedIn) {
+          mobileAuthBtn.textContent = data.pseudo || data.username || data.displayName || 'Profil';
+          mobileAuthBtn.href = 'profil.html';
+        }
+      } catch (_) {}
     })();
 
     (function initSnow() {

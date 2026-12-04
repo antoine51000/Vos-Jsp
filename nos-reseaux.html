@@ -4,219 +4,452 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nos réseaux — Jeunes Sapeurs-Pompiers de France</title>
-  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
-    .reseaux-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
+    :root {
+      --bg: #0c1812;
+      --bg-2: #19090d;
+      --surface: rgba(24, 14, 19, 0.94);
+      --surface-2: rgba(36, 20, 27, 0.96);
+      --ink: #fff9f2;
+      --muted: #d8c3b8;
+      --line: rgba(255, 204, 102, 0.25);
+      --crimson: #e11d48;
+      --crimson-deep: #9f1239;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.18);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    .wip-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding: 1rem 1.2rem;
-      border-radius: 16px;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      margin-top: 1rem;
+    * {
+      box-sizing: border-box;
     }
 
-    .wip-banner strong {
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(225, 29, 72, 0.24), transparent 38%),
+        radial-gradient(circle at 22% 85%, rgba(22, 101, 52, 0.34), transparent 45%),
+        linear-gradient(155deg, var(--bg), var(--bg-2));
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
       display: block;
-      font-size: 0.94rem;
-      color: var(--gold);
     }
 
-    .wip-banner span {
-      font-size: 0.83rem;
-      color: var(--muted);
+    svg {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
     }
 
-    .preset-picker {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin: 0.5rem 0 1rem;
-    }
-
-    @media (max-width: 720px) {
-      .preset-picker {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .preset-btn {
-      appearance: none;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.65rem 0.75rem;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(16, 14, 18, 0.78);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: rgba(251, 191, 36, 0.55);
-      transform: translateY(-1px);
-    }
-
-    .preset-btn.is-selected {
-      border-color: var(--gold);
-      background: rgba(225, 29, 72, 0.24);
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22);
-    }
-
-    .preset-icon {
-      width: 24px;
-      height: 24px;
+    .brand-logo {
+      width: 38px !important;
+      height: 38px !important;
+      max-width: 38px !important;
+      max-height: 38px !important;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    }
+
+    a {
       color: var(--gold);
+      text-decoration: none;
     }
 
-    .admin-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-      margin-bottom: 0.9rem;
+    a:hover {
+      text-decoration: underline;
     }
 
-    @media (max-width: 680px) {
-      .admin-form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .field-box label {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--muted);
-    }
-
-    .field-box input {
-      width: 100%;
-      padding: 0.7rem 0.85rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(14, 12, 17, 0.8);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .field-box input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .networks-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    @media (max-width: 820px) {
-      .networks-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .network-card {
-      padding: 1.1rem;
-      border-radius: 18px;
-      background: rgba(14, 11, 16, 0.82);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .network-head {
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 980;
+      height: 62px;
+      padding: 0 1rem;
+      background: rgba(22, 11, 16, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .network-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
+      gap: 4px;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .network-title {
-      margin: 0;
-      font-size: 0.98rem;
+    .menu-btn span {
+      width: 17px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--ink);
+      display: block;
     }
 
-    .network-handle {
-      font-size: 0.8rem;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: #ff4d6d;
+    }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 1000;
+    }
+
+    .nav-backdrop.open,
+    .nav-backdrop.is-open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 274px;
+      max-width: 88vw;
+      background: #180b11;
+      border-right: 1px solid var(--line);
+      z-index: 1010;
+      padding: 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+    }
+
+    .drawer.open,
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
-    .network-actions {
+    .profile-widget {
       display: flex;
-      gap: 0.5rem;
       align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-lg);
+      background: rgba(12, 10, 15, 0.78);
+      border: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #166534, var(--crimson-deep));
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 0.2rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 1.4rem auto 2.4rem;
+      padding: 0 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .festive-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .feedback-box {
-      margin-top: 0.8rem;
-      padding: 0.7rem 0.9rem;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: none;
-      background: rgba(225, 29, 72, 0.2);
-      border: 1px solid rgba(255, 77, 109, 0.5);
+    .hero-head h1 {
+      margin: 0.4rem 0 0.25rem;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
     }
 
-    .feedback-box.is-ok {
-      background: rgba(20, 83, 45, 0.38);
-      border-color: rgba(74, 222, 128, 0.5);
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-small {
+      padding: 0.44rem 0.8rem;
+      font-size: 0.78rem;
+      border-radius: 10px;
+    }
+
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+
+    .social-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .social-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .social-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .social-icon-badge svg {
+      width: 24px !important;
+      height: 24px !important;
+    }
+
+    .social-title {
+      font-size: 1rem;
+      font-weight: 850;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .social-platform {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 0.12rem;
+    }
+
+    .social-handle {
+      font-size: 0.83rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin: 0 1.25rem 1.5rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <div class="garland" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  </div>
-
-  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
-
   <div class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
@@ -260,75 +493,23 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card" id="access-status-card">
-        <span class="ribbon-tag ribbon-gold">Vérification</span>
-        <h1 style="margin: 0.45rem 0 0.3rem; font-size: clamp(1.4rem, 3vw, 1.9rem);">Nos réseaux</h1>
-        <p class="muted" id="access-status-text" style="margin: 0 0 1rem;">
-          Vérification de tes droits administrateur en cours...
-        </p>
-        <a href="index.html" class="btn btn-secondary btn-small">Retour à l'accueil</a>
+      <section class="festive-card hero-head">
+        <div>
+          <span class="ribbon-tag">Communauté &amp; liens officiels</span>
+          <h1>Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
+          <p class="hero-sub">Retrouve nos espaces communautaires, vidéos, lives et annonces sur les plateformes officielles.</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
+          <a href="forum.html" class="btn btn-small">Forum</a>
+        </div>
       </section>
 
-      <div class="reseaux-stack" id="admin-reseaux-app" style="display: none;">
-        <section class="festive-card">
-          <span class="ribbon-tag ribbon-gold">Espace Réseaux • Admin</span>
-          <h1 style="margin: 0.45rem 0 0.3rem; font-size: clamp(1.5rem, 3.2vw, 2.05rem);">Nos réseaux</h1>
-          <p class="muted" style="margin: 0;">
-            Gère ici les liens officiels et communautaires affichés pour JSP France.
-          </p>
-
-          <div class="wip-banner">
-            <div>
-              <strong>Page Nos réseaux en cours de construction</strong>
-              <span>Accès actif pour les administrateurs afin de préparer et publier les réseaux.</span>
-            </div>
-            <a href="index.html" class="btn btn-secondary btn-small">Retour accueil</a>
-          </div>
-        </section>
-
-        <section class="festive-card">
-          <span class="ribbon-tag">Administration</span>
-          <h2 style="margin: 0.4rem 0 0.3rem; font-size: 1.25rem;">Ajouter un réseau</h2>
-          <p class="muted" style="margin: 0 0 0.85rem; font-size: 0.86rem;">
-            Choisis un logo prédéfini, renseigne le nom affiché et le lien du réseau.
-          </p>
-
-          <div class="preset-picker" id="preset-picker"></div>
-
-          <form id="add-network-form" novalidate>
-            <div class="admin-form-grid">
-              <div class="field-box">
-                <label for="net-title">Nom du réseau</label>
-                <input type="text" id="net-title" placeholder="Ex. : Serveur Discord JSP">
-              </div>
-              <div class="field-box">
-                <label for="net-handle">Pseudo / Tag (optionnel)</label>
-                <input type="text" id="net-handle" placeholder="Ex. : @jspfrance">
-              </div>
-            </div>
-
-            <div class="field-box" style="margin-bottom: 0.9rem;">
-              <label for="net-url">Lien (URL)</label>
-              <input type="url" id="net-url" placeholder="https://...">
-            </div>
-
-            <button type="submit" class="btn" id="add-network-btn">Ajouter le réseau</button>
-            <div class="feedback-box" id="net-feedback"></div>
-          </form>
-        </section>
-
-        <section class="festive-card">
-          <h2 style="margin: 0 0 0.95rem; font-size: 1.25rem;">Réseaux enregistrés</h2>
-          <div class="networks-grid" id="networks-list">
-            <div class="network-card">
-              <div>
-                <h3 class="network-title">Chargement...</h3>
-                <div class="network-handle">Récupération des réseaux en cours.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section class="festive-card">
+        <div id="socials-grid" class="socials-grid">
+          <div class="empty-box" style="grid-column: 1 / -1;">Chargement des réseaux...</div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -343,293 +524,134 @@
     </footer>
   </div>
 
-  <script>
-    (function initSnow() {
-      const snowLayer = document.getElementById('snow-layer');
-      if (!snowLayer) return;
-      for (let i = 0; i < 22; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'flake';
-        const px = 3 + (i % 4) * 1.5;
-        flake.style.width = `${px}px`;
-        flake.style.height = `${px}px`;
-        flake.style.left = `${(i * 4.5) % 100}%`;
-        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
-        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
-        snowLayer.appendChild(flake);
-      }
-    })();
-  </script>
-
   <script type="module">
-    import { auth, db } from './js/firebase-config.js';
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      doc,
-      getDoc,
-      collection,
-      addDoc,
-      deleteDoc,
-      onSnapshot,
-      orderBy,
-      query,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { db } from './js/firebase-config.js';
+    import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const ADMIN_ROLES = new Set(['admin', 'superadmin', 'ADMIN', 'SUPERADMIN']);
-
-    const PRESET_NETWORKS = [
-      {
-        id: 'discord',
+    const SOCIAL_PRESETS = {
+      discord: {
         label: 'Discord',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9a13.8 13.8 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0 13.8 13.8 0 0 0-.6-1.3A19.8 19.8 0 0 0 3.7 4.4C.6 9.1-.3 13.7.2 18.2a20 20 0 0 0 6 3 15 15 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.7.4-1.3.7-2 .9.4.8.8 1.5 1.3 2.1a20 20 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8ZM8 15.4c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.6 8 10.6s2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg>'
+        color: '#5865F2',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
       },
-      {
-        id: 'instagram',
-        label: 'Instagram',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
-      },
-      {
-        id: 'tiktok',
-        label: 'TikTok',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.4-3.4V2h-3.4v13.8a2.8 2.8 0 1 1-2-2.7V9.6A6.2 6.2 0 1 0 16.2 15.8V8.8a8.2 8.2 0 0 0 4.8 1.6V7c-.5 0-1-.2-1.4-.7Z"/></svg>'
-      },
-      {
-        id: 'youtube',
+      youtube: {
         label: 'YouTube',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>'
+        color: '#FF0000',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
       },
-      {
-        id: 'x',
+      tiktok: {
+        label: 'TikTok',
+        color: '#25F4EE',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
+      },
+      instagram: {
+        label: 'Instagram',
+        color: '#E1306C',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'
+      },
+      x: {
         label: 'X / Twitter',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.9L18.2 2Zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3Z"/></svg>'
+        color: '#E5E7EB',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
       },
-      {
-        id: 'twitch',
+      twitch: {
         label: 'Twitch',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2h16v11.5L15.5 18H11l-3 3H6v-3H3V5l1-3Zm2 2v12h4v3l3-3h3.5l2.5-2.5V4H6Zm5 4h2v5h-2V8Zm5 0h2v5h-2V8Z"/></svg>'
+        color: '#9146FF',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>'
       },
-      {
-        id: 'github',
+      snapchat: {
+        label: 'Snapchat',
+        color: '#FFFC00',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.326-1.333.826-.09.24-.061.524.105.894l.03.06c.104.224.24.509.405.81.285.525.639 1.094 1.05 1.694.465.675.99 1.244 1.559 1.664.269.21.48.36.645.48.24.165.374.3.42.45.03.09.015.195-.03.299-.075.15-.225.27-.435.344-.27.09-.615.15-1.005.195-.345.045-.75.075-1.185.09-.18.015-.375.045-.57.09-.24.06-.495.15-.765.285-.24.12-.525.255-.84.39-.555.24-1.17.465-1.845.465-.375 0-.75-.075-1.125-.225-.405-.165-.825-.315-1.26-.405-.285-.06-.585-.09-.885-.09-.33 0-.645.03-.945.09-.435.09-.855.24-1.26.405-.375.15-.75.225-1.125.225-.675 0-1.29-.225-1.845-.465-.315-.135-.6-.27-.84-.39-.27-.135-.525-.225-.765-.285-.195-.045-.39-.075-.57-.09-.435-.015-.84-.045-1.185-.09-.39-.045-.735-.105-1.005-.195-.21-.075-.36-.195-.435-.345-.045-.105-.06-.21-.03-.3.045-.15.18-.285.42-.45.165-.12.375-.27.645-.48.57-.42 1.095-.99 1.56-1.665.41-.6.765-1.17 1.05-1.695.165-.3.3-.585.405-.81l.03-.06c.165-.37.195-.654.105-.894-.195-.5-.884-.691-1.334-.826a4.4 4.4 0 0 1-.344-.119c-.824-.329-1.228-.719-1.214-1.168.001-.359.285-.689.735-.838.15-.061.326-.09.508-.09.12 0 .299.016.464.104.374.181.733.285 1.033.301.198 0 .326-.045.401-.09-.008-.165-.018-.33-.03-.51l-.003-.06c-.104-1.628-.23-3.654.299-4.847C7.859 1.069 11.216.793 12.206.793z"/></svg>'
+      },
+      facebook: {
+        label: 'Facebook',
+        color: '#1877F2',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>'
+      },
+      github: {
         label: 'GitHub',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>'
+        color: '#F3F4F6',
+        svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
       },
-      {
-        id: 'web',
-        label: 'Site / Lien',
-        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+      link: {
+        label: 'Lien / Site',
+        color: '#fbbf24',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
       }
-    ];
+    };
 
-    const presetMap = Object.fromEntries(PRESET_NETWORKS.map((p) => [p.id, p]));
-    const statusCard = document.getElementById('access-status-card');
-    const statusText = document.getElementById('access-status-text');
-    const adminApp = document.getElementById('admin-reseaux-app');
-    const presetPicker = document.getElementById('preset-picker');
-    const addForm = document.getElementById('add-network-form');
-    const titleInput = document.getElementById('net-title');
-    const handleInput = document.getElementById('net-handle');
-    const urlInput = document.getElementById('net-url');
-    const feedbackEl = document.getElementById('net-feedback');
-    const listEl = document.getElementById('networks-list');
+    const gridEl = document.getElementById('socials-grid');
 
-    let selectedPreset = 'discord';
-    let isAdmin = false;
-    let unsubscribeLinks = null;
-
-    function showFeedback(msg, ok = false) {
-      feedbackEl.textContent = msg;
-      feedbackEl.classList.toggle('is-ok', ok);
-      feedbackEl.style.display = 'block';
+    function safeUrl(raw) {
+      const val = String(raw || '').trim();
+      if (/^https?:\/\//i.test(val)) return val;
+      if (val && !val.includes(' ')) return `https://${val}`;
+      return '#';
     }
 
-    function renderPresetPicker() {
-      presetPicker.innerHTML = '';
-      PRESET_NETWORKS.forEach((preset) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'preset-btn';
-        if (preset.id === selectedPreset) btn.classList.add('is-selected');
-
-        const icon = document.createElement('span');
-        icon.className = 'preset-icon';
-        icon.innerHTML = preset.svg;
-
-        const label = document.createElement('span');
-        label.textContent = preset.label;
-
-        btn.append(icon, label);
-        btn.addEventListener('click', () => {
-          selectedPreset = preset.id;
-          if (!titleInput.value.trim()) {
-            titleInput.value = preset.label;
-          }
-          renderPresetPicker();
-        });
-        presetPicker.appendChild(btn);
-      });
+    function getPreset(item) {
+      const key = String(item.iconKey || item.icon || item.platform || '').trim().toLowerCase();
+      if (SOCIAL_PRESETS[key]) return SOCIAL_PRESETS[key];
+      for (const k of Object.keys(SOCIAL_PRESETS)) {
+        if (key.includes(k)) return SOCIAL_PRESETS[k];
+      }
+      return SOCIAL_PRESETS.link;
     }
 
-    function renderNetworks(items) {
-      listEl.innerHTML = '';
+    onSnapshot(collection(db, 'social_links'), (snap) => {
+      const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
 
+      gridEl.innerHTML = '';
       if (!items.length) {
-        const empty = document.createElement('div');
-        empty.className = 'network-card';
-        empty.innerHTML = `
-          <div>
-            <h3 class="network-title">Aucun réseau enregistré</h3>
-            <div class="network-handle">Ajoute ton premier réseau avec le formulaire ci-dessus.</div>
-          </div>
-        `;
-        listEl.appendChild(empty);
+        gridEl.innerHTML = '<div class="empty-box" style="grid-column: 1 / -1;">Aucun réseau social ajouté pour le moment.</div>';
         return;
       }
 
       items.forEach((item) => {
-        const preset = presetMap[item.platform] || presetMap.web;
-        const card = document.createElement('article');
-        card.className = 'network-card';
+        const preset = getPreset(item);
+        const href = safeUrl(item.url);
 
-        const head = document.createElement('div');
-        head.className = 'network-head';
+        const card = document.createElement('article');
+        card.className = 'social-card';
+
+        const top = document.createElement('div');
+        top.className = 'social-top';
 
         const badge = document.createElement('div');
-        badge.className = 'network-badge';
+        badge.className = 'social-icon-badge';
+        badge.style.color = preset.color;
         badge.innerHTML = preset.svg;
 
         const meta = document.createElement('div');
-        const h3 = document.createElement('h3');
-        h3.className = 'network-title';
-        h3.textContent = item.title || preset.label;
+        const h2 = document.createElement('h2');
+        h2.className = 'social-title';
+        h2.textContent = item.title || preset.label;
 
-        const sub = document.createElement('div');
-        sub.className = 'network-handle';
-        sub.textContent = item.handle || preset.label;
+        const plat = document.createElement('div');
+        plat.className = 'social-platform';
+        plat.textContent = item.platform || preset.label;
 
-        meta.append(h3, sub);
-        head.append(badge, meta);
+        meta.append(h2, plat);
+        top.append(badge, meta);
 
-        const actions = document.createElement('div');
-        actions.className = 'network-actions';
+        const handleBox = document.createElement('div');
+        handleBox.className = 'social-handle';
+        handleBox.textContent = item.handle ? item.handle : href;
 
         const linkBtn = document.createElement('a');
         linkBtn.className = 'btn btn-small';
-        linkBtn.href = item.url;
+        linkBtn.href = href;
         linkBtn.target = '_blank';
         linkBtn.rel = 'noopener noreferrer';
-        linkBtn.textContent = 'Ouvrir';
-        actions.appendChild(linkBtn);
+        linkBtn.textContent = 'Ouvrir le lien';
 
-        if (isAdmin) {
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-secondary btn-small';
-          delBtn.textContent = 'Supprimer';
-          delBtn.addEventListener('click', async () => {
-            try {
-              await deleteDoc(doc(db, 'social_links', item.id));
-              showFeedback('Réseau supprimé.', true);
-            } catch (_) {
-              showFeedback('Impossible de supprimer ce réseau.', false);
-            }
-          });
-          actions.appendChild(delBtn);
-        }
-
-        card.append(head, actions);
-        listEl.appendChild(card);
+        card.append(top, handleBox, linkBtn);
+        gridEl.appendChild(card);
       });
-    }
-
-    function startLinksListener() {
-      if (unsubscribeLinks) unsubscribeLinks();
-      const q = query(collection(db, 'social_links'), orderBy('createdAt', 'asc'));
-      unsubscribeLinks = onSnapshot(q, (snap) => {
-        const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-        renderNetworks(items);
-      }, () => {
-        renderNetworks([]);
-      });
-    }
-
-    renderPresetPicker();
-
-    addForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      feedbackEl.style.display = 'none';
-
-      if (!isAdmin) {
-        showFeedback('Accès réservé aux administrateurs.', false);
-        return;
-      }
-
-      const title = titleInput.value.trim();
-      const handle = handleInput.value.trim();
-      const rawUrl = urlInput.value.trim();
-
-      if (!title || !rawUrl) {
-        showFeedback('Renseigne au moins un nom et un lien.', false);
-        return;
-      }
-
-      const safeUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
-
-      try {
-        await addDoc(collection(db, 'social_links'), {
-          platform: selectedPreset,
-          title,
-          handle,
-          url: safeUrl,
-          createdAt: serverTimestamp()
-        });
-        titleInput.value = '';
-        handleInput.value = '';
-        urlInput.value = '';
-        showFeedback('Réseau ajouté avec succès.', true);
-      } catch (_) {
-        showFeedback('Erreur lors de l’ajout dans Firestore.', false);
-      }
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      if (unsubscribeLinks) {
-        unsubscribeLinks();
-        unsubscribeLinks = null;
-      }
-
-      if (!user) {
-        isAdmin = false;
-        adminApp.style.display = 'none';
-        statusCard.style.display = 'block';
-        statusText.textContent = 'La page Nos réseaux est en cours de construction et réservée aux administrateurs.';
-        return;
-      }
-
-      try {
-        const snap = await getDoc(doc(db, 'users', user.uid));
-        const data = snap.exists() ? (snap.data() || {}) : {};
-        const roleVal = data.role || data.grade || '';
-        const allowed = data.banned !== true && ADMIN_ROLES.has(roleVal);
-
-        if (!allowed) {
-          isAdmin = false;
-          adminApp.style.display = 'none';
-          statusCard.style.display = 'block';
-          statusText.textContent = 'La page Nos réseaux est en cours de construction — accès réservé aux administrateurs.';
-          return;
-        }
-
-        isAdmin = true;
-        statusCard.style.display = 'none';
-        adminApp.style.display = 'flex';
-        startLinksListener();
-      } catch (_) {
-        isAdmin = false;
-        adminApp.style.display = 'none';
-        statusCard.style.display = 'block';
-        statusText.textContent = 'Impossible de vérifier les droits administrateur pour le moment.';
-      }
+    }, () => {
+      gridEl.innerHTML = '<div class="empty-box" style="grid-column: 1 / -1;">Impossible de charger les réseaux pour le moment.</div>';
     });
   </script>
 </body>

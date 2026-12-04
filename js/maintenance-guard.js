@@ -3,30 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QG Admin — Jeunes Sapeurs-Pompiers de France</title>
+  <title>Administration — Jeunes Sapeurs-Pompiers de France</title>
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
     :root {
-      --bg: #0c080b;
-      --surface: rgba(25, 16, 22, 0.84);
-      --surface-2: rgba(41, 25, 35, 0.92);
-      --surface-glass: rgba(20, 13, 18, 0.68);
+      --bg: #0b090c;
+      --surface: #151117;
+      --surface-2: #1e1821;
+      --surface-3: #261e2b;
       --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(251, 191, 36, 0.25);
-      --border-strong: rgba(251, 191, 36, 0.58);
+      --muted: #a1a1aa;
+      --border: rgba(251, 191, 36, 0.18);
+      --border-hover: rgba(251, 191, 36, 0.45);
       --crimson: #e11d48;
       --crimson-dark: #9f1239;
-      --crimson-glow: rgba(225, 29, 72, 0.38);
       --pine: #16a34a;
-      --pine-dark: #14532d;
       --gold: #fbbf24;
       --gold-soft: #fde68a;
-      --gold-glow: rgba(251, 191, 36, 0.28);
-      --radius: 22px;
-      --shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
+      --radius: 16px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -38,12 +35,11 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(225, 29, 72, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(22, 163, 74, 0.2), transparent 45%),
-        radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.11), transparent 55%),
+        radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.12), transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(251, 191, 36, 0.08), transparent 38%),
         var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -65,67 +61,7 @@
       color: var(--muted);
     }
 
-    /* Guirlande festive & hype */
-    .garland {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 6px 12px;
-      background: rgba(10, 6, 9, 0.95);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
-      position: relative;
-      z-index: 50;
-    }
-
-    .bulb {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
-      animation: bulbPulse 2.4s ease-in-out infinite;
-    }
-
-    .bulb:nth-child(3n + 1) {
-      background: #fb7185;
-      box-shadow: 0 0 10px #fb7185;
-      animation-delay: 0.4s;
-    }
-
-    .bulb:nth-child(3n + 2) {
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
-      animation-delay: 0.8s;
-    }
-
-    @keyframes bulbPulse {
-      0%, 100% { opacity: 0.72; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    .flake {
-      position: absolute;
-      top: -12px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.7);
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh);
-      }
-    }
-
-    /* Topbar & Drawer */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -134,40 +70,34 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 0.78rem 1.35rem;
-      background: rgba(14, 9, 13, 0.84);
-      backdrop-filter: blur(14px);
+      padding: 0.7rem 1.35rem;
+      background: rgba(15, 11, 17, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       display: inline-flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       gap: 4px;
       cursor: pointer;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-
-    .menu-btn:hover {
-      border-color: var(--gold);
-      transform: scale(1.03);
     }
 
     .menu-btn span {
-      width: 18px;
+      width: 17px;
       height: 2px;
       background: var(--ink);
       border-radius: 999px;
@@ -176,10 +106,10 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      font-weight: 900;
+      gap: 0.6rem;
+      font-weight: 800;
       letter-spacing: 0.03em;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .brand span {
@@ -187,19 +117,17 @@
     }
 
     .brand-logo {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 12px var(--gold-glow);
     }
 
     .nav-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(3px);
       z-index: 60;
       display: none;
     }
@@ -213,17 +141,17 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 295px;
+      width: 285px;
       max-width: 88vw;
-      background: #170f14;
+      background: var(--surface);
       border-right: 1px solid var(--border);
       z-index: 70;
-      padding: 1.15rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.8rem;
       transform: translateX(-100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.2s ease;
       overflow-y: auto;
     }
 
@@ -235,47 +163,47 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.7rem;
       border-bottom: 1px solid var(--border);
     }
 
     .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       line-height: 1;
       cursor: pointer;
     }
 
     .drawer-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold-soft);
+      letter-spacing: 0.09em;
+      color: var(--muted);
     }
 
     .profile-widget {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.75rem;
-      border-radius: 14px;
+      gap: 0.65rem;
+      padding: 0.65rem;
+      border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       margin-top: auto;
     }
 
     .profile-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
       color: #fff;
-      font-weight: 900;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -289,29 +217,27 @@
     }
 
     .profile-name {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .profile-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--gold-soft);
       font-weight: 700;
     }
 
     .page-shell {
-      position: relative;
-      z-index: 10;
-      min-height: calc(100vh - 58px);
+      min-height: calc(100vh - 54px);
       display: flex;
       flex-direction: column;
     }
 
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 1.25rem;
       flex: 1;
@@ -319,37 +245,35 @@
 
     .festive-card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.4rem;
+      padding: 1.25rem;
       box-shadow: var(--shadow);
     }
 
     .ribbon-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      background: rgba(225, 29, 72, 0.22);
-      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.35);
       color: #fecdd3;
     }
 
     .ribbon-gold {
-      background: rgba(251, 191, 36, 0.16);
-      border-color: rgba(251, 191, 36, 0.48);
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.38);
       color: var(--gold-soft);
     }
 
     .ribbon-pine {
-      background: rgba(22, 163, 74, 0.22);
-      border-color: rgba(74, 222, 128, 0.44);
+      background: rgba(22, 163, 74, 0.16);
+      border-color: rgba(74, 222, 128, 0.35);
       color: #bbf7d0;
     }
 
@@ -357,59 +281,57 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      padding: 0.66rem 1.12rem;
-      border-radius: 12px;
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      gap: 0.35rem;
+      padding: 0.58rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
       color: #fff;
-      font-weight: 800;
-      font-size: 0.86rem;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(159, 18, 57, 0.35);
-      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45);
+      transform: translateY(-1px);
+      filter: brightness(1.06);
     }
 
     .btn-secondary {
       background: var(--surface-2);
       color: var(--ink);
-      border-color: var(--border);
-      box-shadow: none;
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      border-color: var(--gold);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      border-color: var(--border-hover);
+      background: var(--surface-3);
     }
 
     .btn-small {
-      padding: 0.46rem 0.84rem;
-      font-size: 0.79rem;
-      border-radius: 10px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.77rem;
+      border-radius: 8px;
     }
 
     footer {
-      background: rgba(11, 7, 10, 0.94);
+      background: #09070a;
       border-top: 1px solid var(--border);
-      padding: 1.15rem 1.35rem;
-      margin-top: 2.2rem;
+      padding: 1rem 1.35rem;
+      margin-top: 2rem;
     }
 
     .footer-container {
-      max-width: 1160px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -423,126 +345,136 @@
       color: var(--gold-soft);
     }
 
-    /* Hype Admin Command Center */
+    /* Layout Admin Pro avec Sidebar a gauche */
     .adm-wrap {
-      max-width: 1160px;
-      margin: 0.25rem auto 2.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1rem;
     }
 
-    .adm-hero {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-      background:
-        radial-gradient(circle at 92% 14%, rgba(251, 191, 36, 0.22), transparent 42%),
-        radial-gradient(circle at 8% 85%, rgba(22, 163, 74, 0.18), transparent 46%),
-        linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(23, 15, 21, 0.92) 55%, rgba(20, 83, 45, 0.28));
-      border: 1.5px solid var(--border-strong);
-    }
-
-    .adm-hero-top {
+    .adm-topbar-panel {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.05rem 1.3rem;
+    }
+
+    .adm-topbar-panel h1 {
+      margin: 0.35rem 0 0.15rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 850;
+      letter-spacing: -0.015em;
+    }
+
+    .adm-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .adm-stats-strip {
+      display: flex;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    .adm-hero h1 {
-      margin: 0.5rem 0 0.25rem;
-      font-size: clamp(1.6rem, 3.3vw, 2.25rem);
-      font-weight: 950;
-      letter-spacing: -0.02em;
+    .stat-pill {
+      padding: 0.45rem 0.78rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
     }
 
-    .adm-hero h1 span {
-      background: linear-gradient(90deg, var(--gold), #fef08a, #fb7185);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .stat-pill strong {
+      color: var(--gold);
+      font-weight: 850;
     }
 
-    .adm-kpis {
+    .adm-main-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.7rem;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
     }
 
-    .kpi-tile {
-      padding: 0.8rem 0.95rem;
-      border-radius: 16px;
-      background: rgba(14, 9, 13, 0.62);
-      border: 1px solid rgba(251, 191, 36, 0.24);
+    @media (max-width: 900px) {
+      .adm-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .adm-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.25rem;
+      position: sticky;
+      top: 70px;
+      box-shadow: var(--shadow);
     }
 
-    .kpi-val {
-      font-size: 1.35rem;
-      font-weight: 950;
-      color: var(--gold);
-      line-height: 1.15;
-    }
-
-    .kpi-lbl {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .adm-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.55rem;
-      padding: 0.45rem;
-      border-radius: 18px;
-      background: rgba(16, 10, 14, 0.78);
-      border: 1px solid var(--border);
+    @media (max-width: 900px) {
+      .adm-sidebar {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.35rem;
+      }
     }
 
     .adm-nav-btn {
       appearance: none;
-      padding: 0.74rem 0.85rem;
-      border-radius: 13px;
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
       font-size: 0.82rem;
-      font-weight: 850;
+      font-weight: 700;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.16s ease;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .adm-nav-btn {
+        width: auto;
+      }
     }
 
     .adm-nav-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(251, 191, 36, 0.3);
+      color: var(--ink);
+      background: var(--surface-2);
     }
 
     .adm-nav-btn.active {
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      background: var(--surface-3);
       border-color: var(--gold);
-      color: #fff;
-      box-shadow: 0 6px 20px var(--crimson-glow);
-      transform: translateY(-1px);
+      color: var(--gold-soft);
+    }
+
+    .adm-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
     }
 
     .adm-card {
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
-      animation: cardFade 0.22s ease;
-    }
-
-    @keyframes cardFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      gap: 1.1rem;
     }
 
     .adm-head {
@@ -551,20 +483,14 @@
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .adm-card h2 {
-      margin: 0 0 0.2rem;
-      font-size: 1.25rem;
-      font-weight: 900;
-    }
-
-    .adm-sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.87rem;
+      margin: 0 0 0.18rem;
+      font-size: 1.15rem;
+      font-weight: 800;
     }
 
     .adm-two {
@@ -574,36 +500,36 @@
       align-items: start;
     }
 
-    @media (max-width: 840px) {
+    @media (max-width: 820px) {
       .adm-two {
         grid-template-columns: 1fr;
       }
     }
 
     .adm-box {
-      background: var(--surface-glass);
-      border: 1px solid rgba(251, 191, 36, 0.2);
-      border-radius: 18px;
-      padding: 1.15rem 1.2rem;
+      background: rgba(12, 9, 13, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.05rem 1.15rem;
     }
 
     .adm-box h3 {
-      margin: 0 0 0.8rem;
-      font-size: 1rem;
-      font-weight: 850;
-      color: var(--gold-soft);
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 0.85rem;
+      gap: 0.32rem;
+      margin-bottom: 0.8rem;
     }
 
     .form-group label {
-      font-size: 0.79rem;
-      font-weight: 800;
+      font-size: 0.77rem;
+      font-weight: 700;
       color: var(--muted);
     }
 
@@ -611,13 +537,12 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 0.66rem 0.82rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(20, 13, 18, 0.9);
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface-2);
       color: var(--ink);
-      font-size: 0.88rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 0.85rem;
     }
 
     .form-group input:focus,
@@ -625,79 +550,82 @@
     .form-group textarea:focus {
       outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
     }
 
     .adm-rows {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
 
     .adm-row {
-      background: rgba(28, 18, 25, 0.86);
-      border: 1px solid rgba(251, 191, 36, 0.2);
-      border-radius: 15px;
-      padding: 0.9rem 1rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .adm-row:hover {
-      transform: translateY(-1px);
-      border-color: rgba(251, 191, 36, 0.45);
+      gap: 0.5rem;
     }
 
     .adm-row.is-pinned {
       border-color: var(--gold);
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.11), rgba(28, 18, 25, 0.9));
       box-shadow: inset 3px 0 0 var(--gold);
     }
 
+    /* Boutons d'action bien alignes a droite / a cote */
     .adm-row-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
     }
 
+    .adm-row-info {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
     .adm-title {
-      font-weight: 850;
-      font-size: 0.94rem;
+      font-weight: 800;
+      font-size: 0.89rem;
       display: block;
     }
 
     .adm-meta {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
       display: block;
-      margin-top: 0.18rem;
+      margin-top: 0.15rem;
     }
 
     .adm-actions {
       display: flex;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .adm-empty {
       text-align: center;
-      padding: 1.1rem;
+      padding: 1rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      border: 1px dashed rgba(251, 191, 36, 0.26);
-      border-radius: 14px;
+      font-size: 0.82rem;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
     }
 
     .adm-check {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.8rem;
+      gap: 0.32rem;
+      padding: 0.36rem 0.55rem;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -712,11 +640,11 @@
     .roles-simple-box {
       display: none;
       flex-direction: column;
-      gap: 0.9rem;
-      background: rgba(16, 11, 15, 0.78);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 1.1rem;
+      gap: 0.85rem;
+      background: rgba(12, 9, 13, 0.72);
+      border: 1px solid var(--border-hover);
+      border-radius: 14px;
+      padding: 1rem;
     }
 
     .roles-simple-box.open {
@@ -732,17 +660,17 @@
     .role-pick-btn {
       appearance: none;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--ink);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 0.5rem 0.85rem;
-      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
       cursor: pointer;
     }
 
     .role-pick-btn.active {
-      background: rgba(251, 191, 36, 0.2);
+      background: rgba(251, 191, 36, 0.16);
       border-color: var(--gold);
       color: var(--gold-soft);
     }
@@ -751,59 +679,59 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.65rem 0.85rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .person-check-row input {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       margin: 0;
       accent-color: var(--gold);
       cursor: pointer;
     }
 
     .app-details-box {
-      background: rgba(14, 9, 13, 0.65);
-      border: 1px solid rgba(251, 191, 36, 0.18);
-      border-radius: 12px;
-      padding: 0.7rem 0.85rem;
-      font-size: 0.83rem;
-      line-height: 1.5;
+      background: rgba(12, 9, 13, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.8rem;
+      line-height: 1.48;
     }
 
     .app-details-box p {
-      margin: 0.2rem 0;
+      margin: 0.18rem 0;
     }
 
     .msg-count-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 19px;
-      height: 19px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 5px;
       border-radius: 999px;
       background: var(--gold);
-      color: #181410;
-      font-size: 0.7rem;
+      color: #141016;
+      font-size: 0.68rem;
       font-weight: 900;
-      margin-left: 0.35rem;
+      margin-left: 0.3rem;
     }
 
     .app-chat-panel {
       display: none;
       flex-direction: column;
-      gap: 0.55rem;
-      background: rgba(14, 9, 13, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 0.75rem;
+      gap: 0.5rem;
+      background: rgba(12, 9, 13, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.65rem;
     }
 
     .app-chat-panel.open {
@@ -811,32 +739,31 @@
     }
 
     .app-chat-messages {
-      max-height: 220px;
+      max-height: 200px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
+      gap: 0.38rem;
     }
 
     .app-chat-bubble {
-      padding: 0.52rem 0.72rem;
-      border-radius: 11px;
-      font-size: 0.82rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      padding: 0.48rem 0.68rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .app-chat-bubble.mine {
       border-color: var(--gold);
-      background: rgba(251, 191, 36, 0.08);
     }
 
     .app-chat-sender {
-      font-size: 0.72rem;
-      font-weight: 850;
+      font-size: 0.7rem;
+      font-weight: 800;
       color: var(--gold-soft);
       display: block;
-      margin-bottom: 0.12rem;
+      margin-bottom: 0.1rem;
     }
 
     .app-chat-form {
@@ -846,47 +773,42 @@
 
     .app-chat-form input {
       flex: 1;
-      padding: 0.52rem 0.72rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: var(--surface-2);
+      padding: 0.48rem 0.68rem;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .cd-preview-box {
-      background: rgba(14, 9, 13, 0.72);
-      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-left: 3px solid var(--gold);
-      border-radius: 13px;
-      padding: 0.85rem 1rem;
-      font-size: 0.84rem;
-      line-height: 1.55;
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
     }
 
     .page-grid-picks {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 0.48rem;
-      margin-top: 0.35rem;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.3rem;
     }
 
     .page-pick-card {
       display: flex;
       align-items: center;
-      gap: 0.48rem;
-      padding: 0.55rem 0.7rem;
-      border-radius: 12px;
-      background: rgba(28, 18, 25, 0.88);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 750;
+      gap: 0.45rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .page-pick-card:hover {
-      border-color: var(--gold);
     }
 
     .page-pick-card input {
@@ -897,27 +819,17 @@
 
     .adm-alert {
       display: none;
-      padding: 0.8rem 1rem;
-      border-radius: 14px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(225, 29, 72, 0.16));
+      padding: 0.72rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.12);
       border: 1px solid var(--gold);
       color: var(--gold-soft);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
   </style>
 </head>
 <body>
-  <div class="garland" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  </div>
-
-  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
-
   <div class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
@@ -971,349 +883,349 @@
           <div><a href="login.html" class="btn btn-small">Connexion</a></div>
         </section>
 
-        <div id="adm-content" style="display: none; flex-direction: column; gap: 1.15rem;">
-          <header class="festive-card adm-hero">
-            <div class="adm-hero-top">
-              <div>
-                <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
-                <h1>QG <span>Administration</span> JSP</h1>
-                <p class="adm-sub">Pilotage complet : membres, contenus, candidatures, forum prive staff, compte a rebours &amp; maintenance ciblee.</p>
-              </div>
-              <div class="adm-actions">
-                <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
-                <a href="mail.html" class="btn btn-small">Messagerie</a>
-                <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
-              </div>
+        <div id="adm-content" style="display: none; flex-direction: column; gap: 1rem;">
+          <header class="festive-card adm-topbar-panel">
+            <div>
+              <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
+              <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
+              <p class="adm-sub">Gestion des membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
             </div>
 
-            <div class="adm-kpis">
-              <div class="kpi-tile">
-                <span class="kpi-val" id="kpi-users">0</span>
-                <span class="kpi-lbl">Membres inscrits</span>
-              </div>
-              <div class="kpi-tile">
-                <span class="kpi-val" id="kpi-props">0</span>
-                <span class="kpi-lbl">Propositions en attente</span>
-              </div>
-              <div class="kpi-tile">
-                <span class="kpi-val" id="kpi-apps">0</span>
-                <span class="kpi-lbl">Candidatures</span>
-              </div>
-              <div class="kpi-tile">
-                <span class="kpi-val" id="kpi-threads">0</span>
-                <span class="kpi-lbl">Fils Forum Admin</span>
-              </div>
-              <div class="kpi-tile">
-                <span class="kpi-val" id="kpi-mnt">OFF</span>
-                <span class="kpi-lbl">Maintenance</span>
-              </div>
+            <div class="adm-stats-strip">
+              <div class="stat-pill"><span>Membres :</span><strong id="kpi-users">0</strong></div>
+              <div class="stat-pill"><span>Propositions :</span><strong id="kpi-props">0</strong></div>
+              <div class="stat-pill"><span>Candidatures :</span><strong id="kpi-apps">0</strong></div>
+              <div class="stat-pill"><span>Forum Admin :</span><strong id="kpi-threads">0</strong></div>
+              <div class="stat-pill"><span>Maintenance :</span><strong id="kpi-mnt">OFF</strong></div>
+            </div>
+
+            <div class="adm-actions">
+              <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
+              <a href="mail.html" class="btn btn-small">Messagerie</a>
+              <button type="button" id="adm-logout" class="btn btn-secondary btn-small">Deconnexion</button>
             </div>
           </header>
 
-          <nav class="adm-tabs">
-            <button type="button" class="adm-nav-btn active" data-sec="membres">1. Membres &amp; Mails</button>
-            <button type="button" class="adm-nav-btn" data-sec="actus">2. Actus &amp; Propositions</button>
-            <button type="button" class="adm-nav-btn" data-sec="mod">3. Forum &amp; Galerie</button>
-            <button type="button" class="adm-nav-btn" data-sec="recrut">4. Recrutement</button>
-            <button type="button" class="adm-nav-btn" data-sec="forumadmin">5. Forum Admin</button>
-            <button type="button" class="adm-nav-btn" data-sec="compte">6. Compte a rebours</button>
-            <button type="button" class="adm-nav-btn" data-sec="maint" id="nav-btn-maint" style="display: none;">7. Maintenance &amp; OTP</button>
-          </nav>
+          <div class="adm-main-grid">
+            <aside class="adm-sidebar">
+              <button type="button" class="adm-nav-btn active" data-sec="membres">1. Membres &amp; Mails</button>
+              <button type="button" class="adm-nav-btn" data-sec="actus">2. Actus &amp; Propositions</button>
+              <button type="button" class="adm-nav-btn" data-sec="mod">3. Forum &amp; Galerie</button>
+              <button type="button" class="adm-nav-btn" data-sec="recrut">4. Recrutement</button>
+              <button type="button" class="adm-nav-btn" data-sec="forumadmin">5. Forum Admin</button>
+              <button type="button" class="adm-nav-btn" data-sec="compte">6. Compte a rebours</button>
+              <button type="button" class="adm-nav-btn" data-sec="maint" id="nav-btn-maint" style="display: none;">7. Maintenance &amp; OTP</button>
+            </aside>
 
-          <section class="festive-card adm-card" id="sec-membres">
-            <div class="adm-head">
-              <div>
-                <h2>Membres &amp; adresses mail admin</h2>
-                <p class="adm-sub">Gere les comptes, les roles et les adresses de l'equipe.</p>
-              </div>
-              <button type="button" id="btn-voir-roles" class="btn btn-small">Voir les roles</button>
-            </div>
-
-            <div id="roles-simple-box" class="roles-simple-box">
-              <strong>Choisis un role :</strong>
-              <div class="roles-btn-list" id="roles-btn-list"></div>
-
-              <div id="role-people-box" style="display: none; flex-direction: column; gap: 0.6rem;">
-                <strong id="role-people-title">Attribuer le role a :</strong>
-                <div class="adm-rows" id="role-people-list"></div>
-              </div>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Creer une adresse mail admin</h3>
-                <form id="mail-form">
-                  <div class="form-group">
-                    <label for="mail-addr">Adresse ou pseudo mail</label>
-                    <input type="text" id="mail-addr" required placeholder="Ex. : leo ou leo@vos-jsp.com">
+            <div class="adm-workspace">
+              <section class="festive-card adm-card" id="sec-membres">
+                <div class="adm-head">
+                  <div>
+                    <h2>Membres &amp; adresses mail admin</h2>
+                    <p class="adm-sub">Gere les comptes, les roles et les adresses de l'equipe.</p>
                   </div>
-                  <div class="form-group">
-                    <label for="mail-holder">Nom affiche</label>
-                    <input type="text" id="mail-holder" required placeholder="Ex. : [ ADMIN ] Leo">
-                  </div>
-                  <div class="form-group">
-                    <label for="mail-uid">UID lie (optionnel)</label>
-                    <input type="text" id="mail-uid" placeholder="UID Firebase">
-                  </div>
-                  <button type="submit" class="btn btn-small">Ajouter</button>
-                </form>
-                <div class="adm-rows" id="mails-list" style="margin-top: 0.9rem;"></div>
-              </div>
-
-              <div class="adm-box">
-                <h3>Liste des membres</h3>
-                <div class="form-group">
-                  <input type="search" id="user-search" placeholder="Chercher un membre...">
-                </div>
-                <div class="adm-rows" id="users-list"></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="festive-card adm-card" id="sec-actus" style="display: none;">
-            <div>
-              <h2>Actualites &amp; Propositions</h2>
-              <p class="adm-sub">Publie une actualite ou valide les propositions envoyees par les membres.</p>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Nouvelle actualite</h3>
-                <form id="actu-form">
-                  <div class="form-group">
-                    <label for="actu-title">Titre</label>
-                    <input type="text" id="actu-title" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="actu-cat">Categorie</label>
-                    <select id="actu-cat">
-                      <option value="Cursus JSP">Cursus JSP</option>
-                      <option value="Secourisme">Secourisme</option>
-                      <option value="Securite Civile">Securite Civile</option>
-                      <option value="Vie de section">Vie de section</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="actu-summary">Resume</label>
-                    <textarea id="actu-summary" rows="2" required></textarea>
-                  </div>
-                  <div class="form-group">
-                    <label for="actu-body">Texte complet</label>
-                    <textarea id="actu-body" rows="4" required></textarea>
-                  </div>
-                  <button type="submit" class="btn btn-small">Publier</button>
-                </form>
-              </div>
-
-              <div class="adm-box">
-                <h3>Propositions en attente</h3>
-                <div class="adm-rows" id="props-list"></div>
-                <h3 style="margin-top: 1rem;">Actus en ligne</h3>
-                <div class="adm-rows" id="actus-list"></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="festive-card adm-card" id="sec-mod" style="display: none;">
-            <div>
-              <h2>Forum &amp; Galerie</h2>
-              <p class="adm-sub">Modere et supprime les publications inappropriees.</p>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Sujets du forum</h3>
-                <div class="adm-rows" id="forum-list"></div>
-              </div>
-              <div class="adm-box">
-                <h3>Photos de la galerie</h3>
-                <div class="adm-rows" id="gallery-list"></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="festive-card adm-card" id="sec-recrut" style="display: none;">
-            <div>
-              <h2>Recrutement &amp; Candidatures</h2>
-              <p class="adm-sub">Ajoute un poste, ferme un poste quand il est complet et gere les candidatures.</p>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Ajouter un poste</h3>
-                <form id="role-form">
-                  <div class="form-group">
-                    <label for="role-title">Titre du poste</label>
-                    <input type="text" id="role-title" required placeholder="Ex. : Moderateur">
-                  </div>
-                  <div class="form-group">
-                    <label for="role-desc">Description</label>
-                    <textarea id="role-desc" rows="3" required></textarea>
-                  </div>
-                  <button type="submit" class="btn btn-small">Ajouter le poste</button>
-                </form>
-                <div class="adm-rows" id="roles-list" style="margin-top: 0.9rem;"></div>
-              </div>
-
-              <div class="adm-box">
-                <h3>Candidatures recues</h3>
-                <div class="adm-rows" id="apps-list"></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="festive-card adm-card" id="sec-forumadmin" style="display: none;">
-            <div>
-              <span class="ribbon-tag ribbon-gold">Espace prive staff</span>
-              <h2 style="margin-top: 0.45rem;">Forum special Admin</h2>
-              <p class="adm-sub">Fils de discussion prives entre admins &amp; superadmins, epinglage, statuts et bloc-notes equipe.</p>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Nouveau fil admin</h3>
-                <form id="admin-forum-form">
-                  <div class="form-group">
-                    <label for="af-title">Titre du sujet</label>
-                    <input type="text" id="af-title" required placeholder="Ex. : Organisation maj Noel / Blocage page">
-                  </div>
-                  <div class="form-group">
-                    <label for="af-channel">Canal / Categorie</label>
-                    <select id="af-channel">
-                      <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
-                      <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
-                      <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
-                      <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="af-priority">Priorite / Statut</label>
-                    <select id="af-priority">
-                      <option value="En cours">En cours</option>
-                      <option value="Urgent">Urgent</option>
-                      <option value="Resolu">Resolu</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="af-body">Message d'ouverture</label>
-                    <textarea id="af-body" rows="4" required placeholder="Detaille le sujet pour l'equipe..."></textarea>
-                  </div>
-                  <button type="submit" class="btn btn-small">Publier le fil</button>
-                </form>
-
-                <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-                  <h3>Bloc-notes rapide staff</h3>
-                  <div class="form-group">
-                    <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagees entre admins..."></textarea>
-                  </div>
-                  <button type="button" class="btn btn-secondary btn-small" id="btn-save-admin-notes">Enregistrer les notes</button>
-                </div>
-              </div>
-
-              <div class="adm-box">
-                <div class="adm-head" style="margin-bottom: 0.75rem;">
-                  <h3 style="margin: 0;">Discussions admin</h3>
-                  <select id="af-filter-channel" style="max-width: 210px; padding: 0.42rem 0.65rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: var(--surface-2); font-size: 0.8rem;">
-                    <option value="ALL">Tous les canaux</option>
-                    <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
-                    <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
-                    <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
-                    <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
-                  </select>
-                </div>
-                <div class="adm-rows" id="admin-forum-list"></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="festive-card adm-card" id="sec-compte" style="display: none;">
-            <div>
-              <h2>Compte a rebours d'ouverture</h2>
-              <p class="adm-sub">Lance, retarde ou stoppe le compte a rebours affiche sur l'accueil.</p>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Parametres &amp; message</h3>
-                <div class="form-group">
-                  <label for="cd-admin-datetime">Date et heure d'ouverture cible</label>
-                  <input type="datetime-local" id="cd-admin-datetime">
-                </div>
-                <div class="form-group">
-                  <label for="cd-admin-message">Message d'annonce (optionnel)</label>
-                  <textarea id="cd-admin-message" rows="3" placeholder="Ex. : Ouverture reportee a 19h."></textarea>
-                </div>
-                <div class="adm-actions">
-                  <button type="button" class="btn btn-small" id="cd-btn-start">Lancer / Mettre a jour</button>
-                  <button type="button" class="btn btn-secondary btn-small" id="cd-btn-delay">Retarder</button>
-                  <button type="button" class="btn btn-secondary btn-small" id="cd-btn-stop">Stopper</button>
-                </div>
-              </div>
-
-              <div class="adm-box">
-                <h3>Etat actuel sur l'accueil</h3>
-                <div class="cd-preview-box" id="cd-admin-current">Chargement...</div>
-              </div>
-            </div>
-          </section>
-
-          <section class="festive-card adm-card" id="sec-maint" style="display: none;">
-            <div>
-              <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
-              <h2 style="margin-top: 0.45rem;">Maintenance ciblee (par page ou globale) &amp; OTP</h2>
-              <p class="adm-sub">Bloque une ou plusieurs pages precises au lieu de couper tout le site, ou active la maintenance globale.</p>
-            </div>
-
-            <div class="adm-two">
-              <div class="adm-box">
-                <h3>Etat de la maintenance</h3>
-                <div class="form-group">
-                  <label for="mnt-scope">Portee du blocage</label>
-                  <select id="mnt-scope">
-                    <option value="pages">Pages selectionnees uniquement</option>
-                    <option value="all">Tout le site (globale)</option>
-                  </select>
+                  <button type="button" id="btn-voir-roles" class="btn btn-small">Voir les roles</button>
                 </div>
 
-                <div class="form-group" id="mnt-pages-group">
-                  <label>Pages a mettre en maintenance</label>
-                  <div class="page-grid-picks" id="mnt-pages-list"></div>
-                  <div class="adm-actions" style="margin-top: 0.55rem;">
-                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
-                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
+                <div id="roles-simple-box" class="roles-simple-box">
+                  <strong>Choisis un role :</strong>
+                  <div class="roles-btn-list" id="roles-btn-list"></div>
+
+                  <div id="role-people-box" style="display: none; flex-direction: column; gap: 0.55rem;">
+                    <strong id="role-people-title">Attribuer le role a :</strong>
+                    <div class="adm-rows" id="role-people-list"></div>
                   </div>
                 </div>
 
-                <div class="form-group">
-                  <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
-                  <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Creer une adresse mail admin</h3>
+                    <form id="mail-form">
+                      <div class="form-group">
+                        <label for="mail-addr">Adresse ou pseudo mail</label>
+                        <input type="text" id="mail-addr" required placeholder="Ex. : leo ou leo@vos-jsp.com">
+                      </div>
+                      <div class="form-group">
+                        <label for="mail-holder">Nom affiche</label>
+                        <input type="text" id="mail-holder" required placeholder="Ex. : [ ADMIN ] Leo">
+                      </div>
+                      <div class="form-group">
+                        <label for="mail-uid">UID lie (optionnel)</label>
+                        <input type="text" id="mail-uid" placeholder="UID Firebase">
+                      </div>
+                      <button type="submit" class="btn btn-small">Ajouter</button>
+                    </form>
+                    <div class="adm-rows" id="mails-list" style="margin-top: 0.9rem;"></div>
+                  </div>
+
+                  <div class="adm-box">
+                    <h3>Liste des membres</h3>
+                    <div class="form-group">
+                      <input type="search" id="user-search" placeholder="Chercher un membre...">
+                    </div>
+                    <div class="adm-rows" id="users-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="festive-card adm-card" id="sec-actus" style="display: none;">
+                <div class="adm-head">
+                  <div>
+                    <h2>Actualites &amp; Propositions</h2>
+                    <p class="adm-sub">Publie une actualite ou valide les propositions envoyees par les membres.</p>
+                  </div>
                 </div>
 
-                <div class="adm-actions">
-                  <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
-                  <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
-                </div>
-                <div class="cd-preview-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
-              </div>
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Nouvelle actualite</h3>
+                    <form id="actu-form">
+                      <div class="form-group">
+                        <label for="actu-title">Titre</label>
+                        <input type="text" id="actu-title" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="actu-cat">Categorie</label>
+                        <select id="actu-cat">
+                          <option value="Cursus JSP">Cursus JSP</option>
+                          <option value="Secourisme">Secourisme</option>
+                          <option value="Securite Civile">Securite Civile</option>
+                          <option value="Vie de section">Vie de section</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="actu-summary">Resume</label>
+                        <textarea id="actu-summary" rows="2" required></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label for="actu-body">Texte complet</label>
+                        <textarea id="actu-body" rows="4" required></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-small">Publier</button>
+                    </form>
+                  </div>
 
-              <div class="adm-box">
-                <h3>Creer un code OTP a usage unique</h3>
-                <form id="otp-create-form">
-                  <div class="form-group">
-                    <label for="otp-target-login">Identifiant temporaire (prenom.nom)</label>
-                    <input type="text" id="otp-target-login" required placeholder="Ex. : leo.pujolas">
+                  <div class="adm-box">
+                    <h3>Propositions en attente</h3>
+                    <div class="adm-rows" id="props-list"></div>
+                    <h3 style="margin-top: 1rem;">Actus en ligne</h3>
+                    <div class="adm-rows" id="actus-list"></div>
                   </div>
-                  <div class="form-group">
-                    <label for="otp-target-uid">UID concerne (optionnel)</label>
-                    <input type="text" id="otp-target-uid" placeholder="UID Firebase">
+                </div>
+              </section>
+
+              <section class="festive-card adm-card" id="sec-mod" style="display: none;">
+                <div class="adm-head">
+                  <div>
+                    <h2>Forum &amp; Galerie</h2>
+                    <p class="adm-sub">Modere et supprime les publications inappropriees.</p>
                   </div>
-                  <button type="submit" class="btn btn-small">Generer un OTP unique</button>
-                </form>
-                <div class="cd-preview-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
-                <div class="adm-rows" id="otp-list" style="margin-top: 0.9rem;"></div>
-              </div>
+                </div>
+
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Sujets du forum</h3>
+                    <div class="adm-rows" id="forum-list"></div>
+                  </div>
+                  <div class="adm-box">
+                    <h3>Photos de la galerie</h3>
+                    <div class="adm-rows" id="gallery-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="festive-card adm-card" id="sec-recrut" style="display: none;">
+                <div class="adm-head">
+                  <div>
+                    <h2>Recrutement &amp; Candidatures</h2>
+                    <p class="adm-sub">Ajoute un poste, ferme un poste quand il est complet et gere les candidatures.</p>
+                  </div>
+                </div>
+
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Ajouter un poste</h3>
+                    <form id="role-form">
+                      <div class="form-group">
+                        <label for="role-title">Titre du poste</label>
+                        <input type="text" id="role-title" required placeholder="Ex. : Moderateur">
+                      </div>
+                      <div class="form-group">
+                        <label for="role-desc">Description</label>
+                        <textarea id="role-desc" rows="3" required></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-small">Ajouter le poste</button>
+                    </form>
+                    <div class="adm-rows" id="roles-list" style="margin-top: 0.9rem;"></div>
+                  </div>
+
+                  <div class="adm-box">
+                    <h3>Candidatures recues</h3>
+                    <div class="adm-rows" id="apps-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="festive-card adm-card" id="sec-forumadmin" style="display: none;">
+                <div class="adm-head">
+                  <div>
+                    <span class="ribbon-tag ribbon-gold">Espace prive staff</span>
+                    <h2 style="margin-top: 0.35rem;">Forum special Admin</h2>
+                    <p class="adm-sub">Fils de discussion prives entre admins &amp; superadmins, epinglage, statuts et bloc-notes equipe.</p>
+                  </div>
+                </div>
+
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Nouveau fil admin</h3>
+                    <form id="admin-forum-form">
+                      <div class="form-group">
+                        <label for="af-title">Titre du sujet</label>
+                        <input type="text" id="af-title" required placeholder="Ex. : Organisation maj / Blocage page">
+                      </div>
+                      <div class="form-group">
+                        <label for="af-channel">Canal / Categorie</label>
+                        <select id="af-channel">
+                          <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
+                          <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
+                          <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
+                          <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="af-priority">Priorite / Statut</label>
+                        <select id="af-priority">
+                          <option value="En cours">En cours</option>
+                          <option value="Urgent">Urgent</option>
+                          <option value="Resolu">Resolu</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="af-body">Message d'ouverture</label>
+                        <textarea id="af-body" rows="4" required placeholder="Detaille le sujet pour l'equipe..."></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-small">Publier le fil</button>
+                    </form>
+
+                    <div style="margin-top: 1.15rem; padding-top: 0.95rem; border-top: 1px solid rgba(255,255,255,0.08);">
+                      <h3>Bloc-notes rapide staff</h3>
+                      <div class="form-group">
+                        <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagees entre admins..."></textarea>
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-small" id="btn-save-admin-notes">Enregistrer les notes</button>
+                    </div>
+                  </div>
+
+                  <div class="adm-box">
+                    <div class="adm-head" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                      <h3 style="margin: 0;">Discussions admin</h3>
+                      <select id="af-filter-channel" style="max-width: 205px; padding: 0.38rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: var(--surface-2); font-size: 0.78rem;">
+                        <option value="ALL">Tous les canaux</option>
+                        <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
+                        <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
+                        <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
+                        <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
+                      </select>
+                    </div>
+                    <div class="adm-rows" id="admin-forum-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="festive-card adm-card" id="sec-compte" style="display: none;">
+                <div class="adm-head">
+                  <div>
+                    <h2>Compte a rebours d'ouverture</h2>
+                    <p class="adm-sub">Lance, retarde ou stoppe le compte a rebours affiche sur l'accueil.</p>
+                  </div>
+                </div>
+
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Parametres &amp; message</h3>
+                    <div class="form-group">
+                      <label for="cd-admin-datetime">Date et heure d'ouverture cible</label>
+                      <input type="datetime-local" id="cd-admin-datetime">
+                    </div>
+                    <div class="form-group">
+                      <label for="cd-admin-message">Message d'annonce (optionnel)</label>
+                      <textarea id="cd-admin-message" rows="3" placeholder="Ex. : Ouverture reportee a 19h."></textarea>
+                    </div>
+                    <div class="adm-actions">
+                      <button type="button" class="btn btn-small" id="cd-btn-start">Lancer / Mettre a jour</button>
+                      <button type="button" class="btn btn-secondary btn-small" id="cd-btn-delay">Retarder</button>
+                      <button type="button" class="btn btn-secondary btn-small" id="cd-btn-stop">Stopper</button>
+                    </div>
+                  </div>
+
+                  <div class="adm-box">
+                    <h3>Etat actuel sur l'accueil</h3>
+                    <div class="cd-preview-box" id="cd-admin-current">Chargement...</div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="festive-card adm-card" id="sec-maint" style="display: none;">
+                <div class="adm-head">
+                  <div>
+                    <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
+                    <h2 style="margin-top: 0.35rem;">Maintenance ciblee (par page ou globale) &amp; OTP</h2>
+                    <p class="adm-sub">Bloque une ou plusieurs pages precises au lieu de couper tout le site, ou active la maintenance globale.</p>
+                  </div>
+                </div>
+
+                <div class="adm-two">
+                  <div class="adm-box">
+                    <h3>Etat de la maintenance</h3>
+                    <div class="form-group">
+                      <label for="mnt-scope">Portee du blocage</label>
+                      <select id="mnt-scope">
+                        <option value="pages">Pages selectionnees uniquement</option>
+                        <option value="all">Tout le site (globale)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group" id="mnt-pages-group">
+                      <label>Pages a mettre en maintenance</label>
+                      <div class="page-grid-picks" id="mnt-pages-list"></div>
+                      <div class="adm-actions" style="margin-top: 0.5rem;">
+                        <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
+                        <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
+                      <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
+                    </div>
+
+                    <div class="adm-actions">
+                      <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
+                      <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
+                    </div>
+                    <div class="cd-preview-box" id="mnt-admin-status" style="margin-top: 0.9rem;">Chargement...</div>
+                  </div>
+
+                  <div class="adm-box">
+                    <h3>Creer un code OTP a usage unique</h3>
+                    <form id="otp-create-form">
+                      <div class="form-group">
+                        <label for="otp-target-login">Identifiant temporaire (prenom.nom)</label>
+                        <input type="text" id="otp-target-login" required placeholder="Ex. : leo.pujolas">
+                      </div>
+                      <div class="form-group">
+                        <label for="otp-target-uid">UID concerne (optionnel)</label>
+                        <input type="text" id="otp-target-uid" placeholder="UID Firebase">
+                      </div>
+                      <button type="submit" class="btn btn-small">Generer un OTP unique</button>
+                    </form>
+                    <div class="cd-preview-box" id="otp-generated-box" style="display: none; margin-top: 0.85rem;"></div>
+                    <div class="adm-rows" id="otp-list" style="margin-top: 0.9rem;"></div>
+                  </div>
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
         </div>
       </div>
     </main>
@@ -1329,24 +1241,6 @@
       </div>
     </footer>
   </div>
-
-  <script>
-    (function initSnow() {
-      const snowLayer = document.getElementById('snow-layer');
-      if (!snowLayer) return;
-      for (let i = 0; i < 22; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'flake';
-        const px = 3 + (i % 4) * 1.5;
-        flake.style.width = `${px}px`;
-        flake.style.height = `${px}px`;
-        flake.style.left = `${(i * 4.5) % 100}%`;
-        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
-        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
-        snowLayer.appendChild(flake);
-      }
-    })();
-  </script>
 
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
@@ -1566,6 +1460,7 @@
         top.className = 'adm-row-top';
 
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         const t = document.createElement('span');
         t.className = 'adm-title';
         t.textContent = `${u.pseudo || 'Membre'} (${u.email || '—'})`;
@@ -1594,12 +1489,13 @@
           const reasonIn = document.createElement('input');
           reasonIn.type = 'text';
           reasonIn.placeholder = 'Raison du ban';
-          reasonIn.style.maxWidth = '165px';
-          reasonIn.style.padding = '0.42rem 0.65rem';
-          reasonIn.style.borderRadius = '10px';
+          reasonIn.style.width = '145px';
+          reasonIn.style.padding = '0.38rem 0.6rem';
+          reasonIn.style.borderRadius = '8px';
           reasonIn.style.border = '1px solid rgba(255,255,255,0.14)';
-          reasonIn.style.background = 'var(--surface-2)';
+          reasonIn.style.background = 'var(--surface)';
           reasonIn.style.color = 'var(--ink)';
+          reasonIn.style.fontSize = '0.78rem';
 
           const ipChk = document.createElement('input');
           ipChk.type = 'checkbox';
@@ -1676,6 +1572,7 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `<span class="adm-title">${m.address || m.email || m.id} — ${m.holderName || m.pseudo || ''}</span><span class="adm-meta">${m.uid ? `UID : ${m.uid}` : 'Non lie'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
@@ -1718,6 +1615,7 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `<span class="adm-title">${p.title || 'Sans titre'}</span><span class="adm-meta">${p.category || 'Actu'} • Par ${p.authorName || 'Membre'}</span>`;
         const acts = document.createElement('div');
         acts.className = 'adm-actions';
@@ -1768,6 +1666,7 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `<span class="adm-title">${a.title || 'Sans titre'}</span><span class="adm-meta">${a.category || ''}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
@@ -1807,6 +1706,7 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `<span class="adm-title">${f.title || f.subject || 'Sujet'}</span><span class="adm-meta">Par ${f.authorPseudo || f.authorName || 'Membre'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
@@ -1830,6 +1730,7 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `<span class="adm-title">${g.title || 'Photo'}</span><span class="adm-meta">Par ${g.authorPseudo || g.authorName || 'Membre'}</span>`;
         const del = document.createElement('button');
         del.type = 'button';
@@ -1859,8 +1760,9 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `
-          <span class="adm-title">${r.title || 'Poste'} ${isClosed ? '• FERME' : '• OUVERT'}</span>
+          <span class="adm-title">${r.title || 'Poste'} • ${isClosed ? 'FERME' : 'OUVERT'}</span>
           <span class="adm-meta">${r.description || ''}</span>
         `;
         const acts = document.createElement('div');
@@ -1938,6 +1840,7 @@
         top.className = 'adm-row-top';
 
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `
           <span class="adm-title">${candidateName} — ${roleLabel}</span>
           <span class="adm-meta">Contact : ${a.contact || '—'} • Statut : ${a.status || 'en_attente'}</span>
@@ -2107,9 +2010,10 @@
         top.className = 'adm-row-top';
 
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         const title = document.createElement('span');
         title.className = 'adm-title';
-        title.textContent = `${t.pinned ? '📌 ' : ''}${t.title || 'Sujet staff'}`;
+        title.textContent = `${t.pinned ? '[EPINGLE] ' : ''}${t.title || 'Sujet staff'}`;
 
         const meta = document.createElement('span');
         meta.className = 'adm-meta';
@@ -2438,6 +2342,7 @@
         const top = document.createElement('div');
         top.className = 'adm-row-top';
         const info = document.createElement('div');
+        info.className = 'adm-row-info';
         info.innerHTML = `
           <span class="adm-title">${o.loginId || '—'} • <code>${o.otpCode || '—'}</code></span>
           <span class="adm-meta">${o.used ? 'Deja utilise' : 'Valide (1 usage)'}</span>

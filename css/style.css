@@ -144,10 +144,10 @@ a:hover {
   display: none;
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 980;
   height: 62px;
   padding: 0 1rem;
-  background: rgba(22, 11, 16, 0.94);
+  background: rgba(22, 11, 16, 0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   align-items: center;
@@ -159,6 +159,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  min-width: 0;
 }
 
 .menu-btn {
@@ -173,6 +174,8 @@ a:hover {
   justify-content: center;
   gap: 4px;
   cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -197,6 +200,7 @@ a:hover {
   color: var(--ink);
   letter-spacing: -0.02em;
   text-decoration: none !important;
+  white-space: nowrap;
 }
 
 .brand-logo {
@@ -220,10 +224,11 @@ a:hover {
   inset: 0;
   background: rgba(0, 0, 0, 0.64);
   backdrop-filter: blur(4px);
-  z-index: 55;
+  z-index: 1000;
 }
 
-.nav-backdrop.open {
+.nav-backdrop.open,
+.nav-backdrop.is-open {
   display: block;
 }
 
@@ -238,12 +243,13 @@ a:hover {
     radial-gradient(circle at 100% 100%, rgba(251, 191, 36, 0.11), transparent 48%),
     #180b11;
   border-right: 1px solid rgba(251, 191, 36, 0.25);
-  z-index: 60;
+  z-index: 1010;
   padding: 1.1rem 0.95rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1);
   box-shadow: 18px 0 48px rgba(0, 0, 0, 0.5);
 }
@@ -904,7 +910,8 @@ footer {
     transform: translateX(-100%);
   }
 
-  .drawer.open {
+  .drawer.open,
+  .drawer.is-open {
     transform: translateX(0);
   }
 

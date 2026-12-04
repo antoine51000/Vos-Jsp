@@ -20,9 +20,9 @@
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
       --gold-soft: rgba(251, 191, 36, 0.18);
-      --radius-lg: 20px;
+      --radius-lg: 22px;
       --radius-md: 13px;
-      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.56);
     }
 
     * {
@@ -34,7 +34,8 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 50% 18%, rgba(225, 29, 72, 0.24), transparent 44%),
+        radial-gradient(circle at 26% 30%, rgba(225, 29, 72, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.12), transparent 38%),
         radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.36), transparent 46%),
         linear-gradient(155deg, var(--bg), var(--bg-2));
       color: var(--ink);
@@ -275,48 +276,8 @@
       background: var(--surface);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 1.45rem;
+      padding: 1.5rem;
       box-shadow: var(--shadow);
-    }
-
-    .logo-header-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.65rem;
-      padding: 0.5rem 0 0.25rem;
-    }
-
-    .hero-emblem-wrap {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--gold), var(--crimson), #166534);
-      box-shadow: 0 0 32px rgba(251, 191, 36, 0.24), 0 14px 28px rgba(0, 0, 0, 0.55);
-    }
-
-    .hero-emblem-wrap img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #160a10;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
-      font-weight: 900;
-    }
-
-    .hero-sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 540px;
     }
 
     .btn {
@@ -324,14 +285,14 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.62rem 1rem;
+      padding: 0.58rem 0.95rem;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
@@ -353,40 +314,246 @@
       border-radius: 10px;
     }
 
-    .socials-grid {
+    /* Bloc Logo + Aperçu actif */
+    .top-hub {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 1rem;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
     }
 
-    .social-card {
+    @media (max-width: 820px) {
+      .top-hub {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .emblem-orbit-zone {
+      position: relative;
+      width: 290px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(251, 191, 36, 0.42);
+      animation: spinSlow 28s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-ring-glow {
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.24), rgba(251, 191, 36, 0.08) 65%, transparent 75%);
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .emblem-core {
+      position: relative;
+      z-index: 2;
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold), var(--crimson), #166534);
+      box-shadow: 0 0 40px rgba(225, 29, 72, 0.35), 0 16px 32px rgba(0, 0, 0, 0.65);
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    .emblem-core:hover {
+      transform: scale(1.03);
+    }
+
+    .emblem-core img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #160a10;
+    }
+
+    .satellite-node {
+      position: absolute;
+      z-index: 3;
+      width: 42px;
+      height: 42px;
+      margin-left: -21px;
+      margin-top: -21px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(24, 13, 19, 0.95);
+      color: var(--sat-color, var(--gold));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .satellite-node svg {
+      width: 19px !important;
+      height: 19px !important;
+    }
+
+    .satellite-node:hover,
+    .satellite-node.is-selected {
+      transform: scale(1.15);
+      border-color: var(--sat-color, var(--gold));
+    }
+
+    .hub-intro {
+      --spot: #fbbf24;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(40, 20, 29, 0.96), rgba(19, 11, 16, 0.98));
+      border: 1.5px solid color-mix(in srgb, var(--spot) 42%, rgba(255, 255, 255, 0.12));
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 900;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .selected-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding: 0.8rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(12, 9, 13, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .selected-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .selected-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--spot) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--spot) 45%, transparent);
+      color: var(--spot);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .selected-icon svg {
+      width: 21px !important;
+      height: 21px !important;
+    }
+
+    .selected-name {
+      font-weight: 850;
+      font-size: 0.95rem;
+    }
+
+    .selected-handle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .selected-btns {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Liste directe super claire */
+    .section-heading {
+      margin: 0 0 1rem;
+      font-size: 1.05rem;
+      font-weight: 850;
+    }
+
+    .links-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .link-row-card {
       --accent: #fbbf24;
       background: var(--surface-2);
       border: 1.5px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.95rem;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      gap: 0.85rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .social-card:hover {
-      transform: translateY(-3px);
+    .link-row-card:hover {
+      transform: translateY(-2px);
       border-color: var(--accent);
     }
 
-    .social-top {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
+    .link-row-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
-    .social-icon-badge {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .row-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: color-mix(in srgb, var(--accent) 16%, rgba(12, 9, 13, 0.85));
       border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       color: var(--accent);
@@ -396,74 +563,66 @@
       flex-shrink: 0;
     }
 
-    .social-icon-badge svg {
-      width: 24px !important;
-      height: 24px !important;
+    .row-icon svg {
+      width: 21px !important;
+      height: 21px !important;
     }
 
-    .social-title {
+    .row-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 850;
-      color: var(--ink);
     }
 
-    .social-platform {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-top: 0.12rem;
-    }
-
-    .social-handle {
-      font-size: 0.82rem;
+    .row-sub {
+      font-size: 0.76rem;
       color: var(--muted);
       word-break: break-all;
     }
 
-    .social-actions {
+    .row-actions {
       display: flex;
       gap: 0.45rem;
     }
 
-    .social-go {
+    .row-open {
       flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.55rem 0.85rem;
-      border-radius: 11px;
+      padding: 0.5rem 0.8rem;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff !important;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-decoration: none !important;
     }
 
-    .social-go:hover {
-      filter: brightness(1.12);
+    .row-open:hover {
+      filter: brightness(1.1);
     }
 
-    .social-copy {
-      padding: 0.55rem 0.72rem;
-      border-radius: 11px;
+    .row-copy {
+      padding: 0.5rem 0.68rem;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: rgba(12, 9, 13, 0.72);
       color: var(--ink);
       font-family: inherit;
       font-weight: 750;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
     .empty-box {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 1.8rem 1rem;
       color: var(--muted);
       border: 1px dashed rgba(255, 255, 255, 0.16);
       border-radius: var(--radius-md);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     footer {
@@ -537,16 +696,41 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card logo-header-box">
-        <div class="hero-emblem-wrap">
-          <img src="logo-jspdefrance.jpg" alt="Logo JSP de France">
+      <section class="festive-card">
+        <div class="top-hub">
+          <div class="emblem-orbit-zone" id="orbit-zone">
+            <div class="orbit-ring-glow"></div>
+            <div class="orbit-ring"></div>
+            <div class="emblem-core" id="emblem-core">
+              <img src="logo-jspdefrance.jpg" alt="Emblème JSP de France">
+            </div>
+          </div>
+
+          <div class="hub-intro" id="hub-intro">
+            <span class="hero-tag">Communauté officielle</span>
+            <h1 class="hero-title">Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
+            <p class="hero-sub">Clique sur un réseau autour du logo pour l'illuminer ici, ou ouvre directement n'importe quel lien dans la liste juste en dessous.</p>
+
+            <div class="selected-preview">
+              <div class="selected-left">
+                <div class="selected-icon" id="selected-icon"></div>
+                <div>
+                  <div class="selected-name" id="selected-name">Chargement...</div>
+                  <div class="selected-handle" id="selected-handle">En attente des liens...</div>
+                </div>
+              </div>
+              <div class="selected-btns">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-small" id="selected-open">Ouvrir</a>
+                <button type="button" class="btn btn-secondary btn-small" id="selected-copy">Copier</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <h1 class="hero-title">Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
-        <p class="hero-sub">Clique simplement sur le réseau de ton choix ci-dessous pour nous suivre.</p>
       </section>
 
       <section class="festive-card">
-        <div id="socials-grid" class="socials-grid">
+        <h2 class="section-heading">Accès direct aux réseaux</h2>
+        <div id="links-list" class="links-list">
           <div class="empty-box">Chargement des réseaux...</div>
         </div>
       </section>
@@ -621,7 +805,18 @@
       }
     };
 
-    const gridEl = document.getElementById('socials-grid');
+    const orbitZone = document.getElementById('orbit-zone');
+    const emblemCore = document.getElementById('emblem-core');
+    const hubIntro = document.getElementById('hub-intro');
+    const selectedIcon = document.getElementById('selected-icon');
+    const selectedName = document.getElementById('selected-name');
+    const selectedHandle = document.getElementById('selected-handle');
+    const selectedOpen = document.getElementById('selected-open');
+    const selectedCopy = document.getElementById('selected-copy');
+    const linksList = document.getElementById('links-list');
+
+    let items = [];
+    let selectedId = null;
 
     function safeUrl(raw) {
       const val = String(raw || '').trim();
@@ -639,77 +834,138 @@
       return SOCIAL_PRESETS.link;
     }
 
-    onSnapshot(collection(db, 'social_links'), (snap) => {
-      const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    function renderAll() {
+      orbitZone.querySelectorAll('.satellite-node').forEach((n) => n.remove());
+      linksList.innerHTML = '';
 
-      gridEl.innerHTML = '';
       if (!items.length) {
-        gridEl.innerHTML = '<div class="empty-box">Aucun réseau social ajouté pour le moment.</div>';
+        hubIntro.style.setProperty('--spot', '#fbbf24');
+        selectedIcon.innerHTML = SOCIAL_PRESETS.link.svg;
+        selectedName.textContent = 'Aucun réseau configuré';
+        selectedHandle.textContent = 'Ajoute des réseaux dans le panneau Admin.';
+        selectedOpen.href = '#';
+        linksList.innerHTML = '<div class="empty-box">Aucun réseau social ajouté pour le moment.</div>';
         return;
       }
 
-      items.forEach((item) => {
+      if (!items.some((x) => x.id === selectedId)) {
+        selectedId = items[0].id;
+      }
+
+      const active = items.find((x) => x.id === selectedId) || items[0];
+      const activePreset = getPreset(active);
+      const activeHref = safeUrl(active.url);
+
+      hubIntro.style.setProperty('--spot', activePreset.color);
+      emblemCore.style.boxShadow = `0 0 42px color-mix(in srgb, ${activePreset.color} 42%, transparent), 0 16px 32px rgba(0, 0, 0, 0.65)`;
+      selectedIcon.innerHTML = activePreset.svg;
+      selectedName.textContent = active.title || activePreset.label;
+      selectedHandle.textContent = active.handle ? `${active.handle} — ${activeHref}` : activeHref;
+      selectedOpen.href = activeHref;
+
+      selectedCopy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(activeHref);
+          selectedCopy.textContent = 'Copié !';
+          setTimeout(() => { selectedCopy.textContent = 'Copier'; }, 1500);
+        } catch (_) {
+          selectedCopy.textContent = 'Erreur';
+        }
+      };
+
+      const radius = 112;
+      const center = 145;
+
+      items.forEach((item, idx) => {
         const preset = getPreset(item);
         const href = safeUrl(item.url);
+        const isSel = item.id === selectedId;
+
+        const angle = (idx / items.length) * Math.PI * 2 - Math.PI / 2;
+        const x = center + radius * Math.cos(angle);
+        const y = center + radius * Math.sin(angle);
+
+        const sat = document.createElement('button');
+        sat.type = 'button';
+        sat.className = `satellite-node ${isSel ? 'is-selected' : ''}`;
+        sat.style.setProperty('--sat-color', preset.color);
+        sat.style.left = `${x}px`;
+        sat.style.top = `${y}px`;
+        sat.title = item.title || preset.label;
+        sat.setAttribute('aria-label', item.title || preset.label);
+        sat.innerHTML = preset.svg;
+        sat.addEventListener('click', () => {
+          selectedId = item.id;
+          renderAll();
+        });
+        orbitZone.appendChild(sat);
 
         const card = document.createElement('article');
-        card.className = 'social-card';
+        card.className = `link-row-card ${isSel ? 'is-selected' : ''}`;
         card.style.setProperty('--accent', preset.color);
-
-        const top = document.createElement('div');
-        top.className = 'social-top';
-
-        const badge = document.createElement('div');
-        badge.className = 'social-icon-badge';
-        badge.innerHTML = preset.svg;
-
-        const meta = document.createElement('div');
-        const h2 = document.createElement('h2');
-        h2.className = 'social-title';
-        h2.textContent = item.title || preset.label;
-
-        const plat = document.createElement('div');
-        plat.className = 'social-platform';
-        plat.textContent = item.platform || preset.label;
-
-        meta.append(h2, plat);
-        top.append(badge, meta);
-
-        const handle = document.createElement('div');
-        handle.className = 'social-handle';
-        handle.textContent = item.handle || href;
-
-        const actions = document.createElement('div');
-        actions.className = 'social-actions';
-
-        const go = document.createElement('a');
-        go.className = 'social-go';
-        go.href = href;
-        go.target = '_blank';
-        go.rel = 'noopener noreferrer';
-        go.textContent = 'Ouvrir';
-
-        const copy = document.createElement('button');
-        copy.type = 'button';
-        copy.className = 'social-copy';
-        copy.textContent = 'Copier';
-        copy.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(href);
-            copy.textContent = 'Copié !';
-            setTimeout(() => { copy.textContent = 'Copier'; }, 1500);
-          } catch (_) {
-            copy.textContent = 'Erreur';
+        card.addEventListener('mouseenter', () => {
+          if (selectedId !== item.id) {
+            selectedId = item.id;
+            renderAll();
           }
         });
 
-        actions.append(go, copy);
-        card.append(top, handle, actions);
-        gridEl.appendChild(card);
+        const top = document.createElement('div');
+        top.className = 'row-top';
+
+        const iconBox = document.createElement('div');
+        iconBox.className = 'row-icon';
+        iconBox.innerHTML = preset.svg;
+
+        const textWrap = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.className = 'row-title';
+        h3.textContent = item.title || preset.label;
+
+        const sub = document.createElement('div');
+        sub.className = 'row-sub';
+        sub.textContent = item.handle || preset.label;
+
+        textWrap.append(h3, sub);
+        top.append(iconBox, textWrap);
+
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const openBtn = document.createElement('a');
+        openBtn.className = 'row-open';
+        openBtn.href = href;
+        openBtn.target = '_blank';
+        openBtn.rel = 'noopener noreferrer';
+        openBtn.textContent = 'Ouvrir';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'row-copy';
+        copyBtn.textContent = 'Copier';
+        copyBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          try {
+            await navigator.clipboard.writeText(href);
+            copyBtn.textContent = 'Copié !';
+            setTimeout(() => { copyBtn.textContent = 'Copier'; }, 1500);
+          } catch (_) {
+            copyBtn.textContent = 'Erreur';
+          }
+        });
+
+        actions.append(openBtn, copyBtn);
+        card.append(top, actions);
+        linksList.appendChild(card);
       });
+    }
+
+    onSnapshot(collection(db, 'social_links'), (snap) => {
+      items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+      renderAll();
     }, () => {
-      gridEl.innerHTML = '<div class="empty-box">Impossible de charger les réseaux pour le moment.</div>';
+      linksList.innerHTML = '<div class="empty-box">Impossible de charger les réseaux pour le moment.</div>';
     });
   </script>
 </body>

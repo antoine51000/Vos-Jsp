@@ -50,26 +50,17 @@ const ADMIN_ROLES = new Set([
 const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
 function injectNavStyles() {
-  if (document.getElementById('jsp-nav-safe-styles')) return;
+  if (document.getElementById('jsp-nav-clean-styles')) return;
 
   const style = document.createElement('style');
-  style.id = 'jsp-nav-safe-styles';
+  style.id = 'jsp-nav-clean-styles';
   style.textContent = `
     .topbar {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      visibility: visible !important;
-      opacity: 1 !important;
       position: relative;
       z-index: 980;
     }
 
-    #menu-open,
     .menu-btn {
-      display: inline-flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
       position: relative;
       z-index: 990;
       touch-action: manipulation;
@@ -91,9 +82,9 @@ function injectNavStyles() {
     #nav-backdrop.open,
     .nav-backdrop.is-open,
     .nav-backdrop.open {
-      display: block !important;
-      opacity: 1 !important;
-      pointer-events: auto !important;
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     #drawer,
@@ -102,40 +93,15 @@ function injectNavStyles() {
       top: 0;
       left: 0;
       bottom: 0;
-      width: min(310px, 86vw);
-      max-width: 310px;
       z-index: 1010;
-      transform: translateX(-105%);
-      transition: transform 0.24s ease;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
-      background:
-        radial-gradient(circle at 90% 6%, rgba(251, 191, 36, 0.2), transparent 46%),
-        radial-gradient(circle at 10% 95%, rgba(225, 29, 72, 0.18), transparent 52%),
-        linear-gradient(180deg, rgba(22, 11, 17, 0.98), rgba(9, 20, 15, 0.99));
-      border-right: 1px solid rgba(251, 191, 36, 0.38);
-      box-shadow: 18px 0 46px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(14px);
-    }
-
-    #drawer.is-open,
-    #drawer.open,
-    aside.drawer.is-open,
-    aside.drawer.open {
-      transform: translateX(0) !important;
-      visibility: visible !important;
-      opacity: 1 !important;
     }
 
     .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
       padding-bottom: 0.75rem;
       margin-bottom: 0.35rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -340,14 +306,22 @@ function createNavAnchor(item, currentPage, isAdminSection = false) {
   return link;
 }
 
+function clearOldDrawerNav(drawer) {
+  const protectedIds = new Set(['drawer-profile-box', 'drawer-auth-btn', 'drawer-logout-btn']);
+
+  Array.from(drawer.children).forEach((child) => {
+    if (child.classList.contains('drawer-header')) return;
+    if (child.id && protectedIds.has(child.id)) return;
+    child.remove();
+  });
+}
+
 function renderNavigation({ isLoggedIn, isAdmin }) {
   const { drawer } = getDrawerElements();
   if (!drawer) return;
 
   const currentPage = getCurrentPage();
-
-  // Nettoie uniquement les blocs generes precedemment par nav.js
-  drawer.querySelectorAll('.jsp-generated-nav-group').forEach((el) => el.remove());
+  clearOldDrawerNav(drawer);
 
   const insertBeforeTarget =
     document.getElementById('drawer-profile-box') ||

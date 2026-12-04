@@ -50,49 +50,66 @@ const ADMIN_ROLES = new Set([
 const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
 function injectNavStyles() {
-  if (document.getElementById('jsp-nav-universal-styles')) return;
+  if (document.getElementById('jsp-nav-safe-styles')) return;
 
   const style = document.createElement('style');
-  style.id = 'jsp-nav-universal-styles';
+  style.id = 'jsp-nav-safe-styles';
   style.textContent = `
     .topbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      visibility: visible !important;
+      opacity: 1 !important;
       position: relative;
       z-index: 980;
     }
 
+    #menu-open,
     .menu-btn {
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
       position: relative;
       z-index: 990;
       touch-action: manipulation;
     }
 
-    #nav-backdrop {
+    #nav-backdrop,
+    .nav-backdrop {
       position: fixed;
       inset: 0;
       z-index: 1000;
       display: none;
       opacity: 0;
       pointer-events: none;
+      background: rgba(0, 0, 0, 0.55);
       transition: opacity 0.2s ease;
     }
 
     #nav-backdrop.is-open,
-    #nav-backdrop.open {
-      display: block;
-      opacity: 1;
-      pointer-events: auto;
+    #nav-backdrop.open,
+    .nav-backdrop.is-open,
+    .nav-backdrop.open {
+      display: block !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
     }
 
-    #drawer {
+    #drawer,
+    aside.drawer {
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
+      width: min(310px, 86vw);
+      max-width: 310px;
       z-index: 1010;
       transform: translateX(-105%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s ease;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
@@ -106,11 +123,19 @@ function injectNavStyles() {
     }
 
     #drawer.is-open,
-    #drawer.open {
-      transform: translateX(0);
+    #drawer.open,
+    aside.drawer.is-open,
+    aside.drawer.open {
+      transform: translateX(0) !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
 
     .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
       padding-bottom: 0.75rem;
       margin-bottom: 0.35rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -133,7 +158,7 @@ function injectNavStyles() {
       opacity: 1;
     }
 
-    #drawer nav {
+    .jsp-drawer-nav {
       display: flex;
       flex-direction: column;
       gap: 0.26rem;
@@ -171,6 +196,11 @@ function injectNavStyles() {
     .jsp-nav-link.is-admin {
       background: rgba(251, 191, 36, 0.08);
       border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .jsp-nav-link.is-admin:hover {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.62);
     }
 
     .jsp-nav-link.is-admin.is-active {
@@ -306,6 +336,7 @@ function createNavAnchor(item, currentPage, isAdminSection = false) {
     link.appendChild(badgeEl);
   }
 
+  link.addEventListener('click', () => setDrawerOpen(false));
   return link;
 }
 
@@ -315,8 +346,8 @@ function renderNavigation({ isLoggedIn, isAdmin }) {
 
   const currentPage = getCurrentPage();
 
-  drawer.querySelectorAll('nav').forEach((el) => el.remove());
-  drawer.querySelectorAll('.drawer-label').forEach((el) => el.remove());
+  // Nettoie uniquement les blocs generes precedemment par nav.js
+  drawer.querySelectorAll('.jsp-generated-nav-group').forEach((el) => el.remove());
 
   const insertBeforeTarget =
     document.getElementById('drawer-profile-box') ||
@@ -340,22 +371,23 @@ function renderNavigation({ isLoggedIn, isAdmin }) {
   for (const group of groups) {
     if (!group.items.length) continue;
 
+    const wrap = document.createElement('div');
+    wrap.className = 'jsp-generated-nav-group';
+
     const labelEl = document.createElement('div');
     labelEl.className = group.adminGroup ? 'drawer-label is-admin-label' : 'drawer-label';
     labelEl.textContent = group.title;
 
     const navEl = document.createElement('nav');
+    navEl.className = 'jsp-drawer-nav';
+
     for (const item of group.items) {
       navEl.appendChild(createNavAnchor(item, currentPage, group.adminGroup));
     }
 
-    drawer.insertBefore(labelEl, insertBeforeTarget);
-    drawer.insertBefore(navEl, insertBeforeTarget);
+    wrap.append(labelEl, navEl);
+    drawer.insertBefore(wrap, insertBeforeTarget);
   }
-
-  drawer.querySelectorAll('a').forEach((anchor) => {
-    anchor.addEventListener('click', () => setDrawerOpen(false));
-  });
 }
 
 function syncSessionUi(profile, isLoggedIn) {
@@ -411,7 +443,6 @@ function syncSessionUi(profile, isLoggedIn) {
 }
 
 function bindEvents() {
-  // Delegation globale pour fonctionner sur toutes les pages meme si le bouton est rendu tard
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;

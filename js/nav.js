@@ -7,35 +7,19 @@ const SVG_ICONS = {
   news: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>`,
   folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>`,
   gallery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>`,
-  globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg>`,
   forum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8Z"/></svg>`,
   idea: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1.3 1.3 1.5 2.3h5c.2-1 .8-1.8 1.5-2.3A7 7 0 0 0 12 2Z"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9.5 12 1.7 1.7 3.3-3.4"/></svg>`,
   info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>`,
-  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`,
-  clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v2H9V4Z"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>`
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`
 };
-
-const EXCLUDED_SLUGS = new Set([
-  'maintenance',
-  'maintenance.html',
-  'ban',
-  'ban.html',
-  'banni',
-  'banni.html',
-  'contester',
-  'contester.html',
-  'appel',
-  'appel.html'
-]);
 
 const NAV_SECTIONS = {
   main: [
     { label: 'Calendrier & Accueil', href: 'index.html', icon: 'home', badge: 'NOEL' },
     { label: 'Actualites', href: 'actus.html', icon: 'news' },
     { label: 'Ressources', href: 'ressources.html', icon: 'folder' },
-    { label: 'Galerie', href: 'galerie.html', icon: 'gallery' },
-    { label: 'Nos reseaux', href: 'reseaux.html', icon: 'globe', badge: 'SOON' }
+    { label: 'Galerie', href: 'galerie.html', icon: 'gallery' }
   ],
   community: [
     { label: 'Forum', href: 'forum.html', icon: 'forum' },
@@ -47,8 +31,7 @@ const NAV_SECTIONS = {
     { label: 'Mon profil', href: 'profil.html', icon: 'user', requiresAuth: true }
   ],
   admin: [
-    { label: 'Tableau de bord Admin', href: 'admin.html', icon: 'shield', badge: 'ADMIN' },
-    { label: 'Moderation & Candidatures', href: 'admin-moderation.html', icon: 'clipboard' }
+    { label: 'Panel Admin', href: 'admin.html', icon: 'shield', badge: 'ADMIN' }
   ]
 };
 
@@ -66,16 +49,6 @@ const ADMIN_ROLES = new Set([
 
 const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
-function isAllowedHref(href) {
-  const clean = String(href || '').split('?')[0].split('#')[0].trim().toLowerCase();
-  if (!clean) return false;
-  if (EXCLUDED_SLUGS.has(clean)) return false;
-  if (clean.includes('maintenance') || clean.includes('ban') || clean.includes('contester')) {
-    return false;
-  }
-  return true;
-}
-
 function injectNavStyles() {
   if (document.getElementById('jsp-nav-v4-styles')) return;
 
@@ -89,7 +62,7 @@ function injectNavStyles() {
       background:
         radial-gradient(circle at 90% 6%, rgba(251, 191, 36, 0.18), transparent 46%),
         radial-gradient(circle at 10% 95%, rgba(225, 29, 72, 0.16), transparent 52%),
-        linear-gradient(180deg, rgba(20, 10, 16, 0.98), rgba(9, 20, 15, 0.99)) !important;
+        linear-gradient(180deg, rgba(22, 11, 17, 0.98), rgba(10, 22, 16, 0.99)) !important;
       border-right: 1px solid rgba(251, 191, 36, 0.36) !important;
       box-shadow: 18px 0 46px rgba(0, 0, 0, 0.62) !important;
       backdrop-filter: blur(14px);
@@ -312,19 +285,17 @@ function renderNavigation({ isLoggedIn, isAdmin }) {
   const groups = [
     {
       title: 'Navigation',
-      items: NAV_SECTIONS.main.filter((entry) => isAllowedHref(entry.href)),
+      items: NAV_SECTIONS.main,
       adminGroup: false
     },
     {
       title: 'Communaute',
-      items: NAV_SECTIONS.community.filter((entry) => isAllowedHref(entry.href)),
+      items: NAV_SECTIONS.community,
       adminGroup: false
     },
     {
       title: 'Espace Membre',
-      items: NAV_SECTIONS.member.filter(
-        (entry) => isAllowedHref(entry.href) && (!entry.requiresAuth || isLoggedIn)
-      ),
+      items: NAV_SECTIONS.member.filter((entry) => !entry.requiresAuth || isLoggedIn),
       adminGroup: false
     }
   ];
@@ -332,7 +303,7 @@ function renderNavigation({ isLoggedIn, isAdmin }) {
   if (isAdmin) {
     groups.push({
       title: 'Administration',
-      items: NAV_SECTIONS.admin.filter((entry) => isAllowedHref(entry.href)),
+      items: NAV_SECTIONS.admin,
       adminGroup: true
     });
   }
@@ -414,7 +385,7 @@ function syncSessionUi(profile, isLoggedIn) {
   if (profileBox) {
     profileBox.style.display = 'flex';
     if (profileName) profileName.textContent = pseudo;
-    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} - ADMIN` : roleLabel;
+    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} • ADMIN` : roleLabel;
     if (profileAvatar) {
       profileAvatar.textContent = pseudo.slice(0, 2).toUpperCase();
     }

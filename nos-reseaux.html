@@ -9,20 +9,20 @@
   <script type="module" src="js/ban-guard.js"></script>
   <style>
     :root {
-      --bg: #0c1812;
-      --bg-2: #19090d;
-      --surface: rgba(24, 14, 19, 0.94);
-      --surface-2: rgba(36, 20, 27, 0.96);
-      --ink: #fff9f2;
-      --muted: #d8c3b8;
-      --line: rgba(255, 204, 102, 0.25);
-      --crimson: #e11d48;
+      --bg: #08120d;
+      --bg-2: #14060a;
+      --surface: rgba(25, 13, 19, 0.86);
+      --surface-2: rgba(41, 20, 30, 0.9);
+      --ink: #fffaf4;
+      --muted: #dec8be;
+      --line: rgba(251, 191, 36, 0.28);
+      --crimson: #ff1e56;
       --crimson-deep: #9f1239;
       --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.18);
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --shadow: 0 22px 55px rgba(0, 0, 0, 0.56);
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 15px;
+      --shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -34,9 +34,9 @@
       padding: 0;
       min-height: 100%;
       background:
-        radial-gradient(circle at 20% 15%, rgba(225, 29, 72, 0.24), transparent 44%),
-        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.11), transparent 40%),
-        radial-gradient(circle at 15% 88%, rgba(22, 101, 52, 0.36), transparent 46%),
+        radial-gradient(circle at 50% 10%, rgba(255, 30, 86, 0.28), transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(251, 191, 36, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 88%, rgba(22, 163, 74, 0.28), transparent 48%),
         linear-gradient(155deg, var(--bg), var(--bg-2));
       color: var(--ink);
       font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -82,8 +82,8 @@
       z-index: 980;
       height: 62px;
       padding: 0 1rem;
-      background: rgba(22, 11, 16, 0.96);
-      backdrop-filter: blur(12px);
+      background: rgba(18, 9, 14, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -263,170 +263,315 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 1.5rem auto 2.5rem;
       padding: 0 1.25rem;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.4rem;
     }
 
     .festive-card {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: 1.55rem;
       box-shadow: var(--shadow);
     }
 
-    /* Poste Central JSP */
-    .dispatch-header {
-      --active-color: #fbbf24;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: center;
+    /* Stage Hero Boosté */
+    .boost-hero {
+      --neon: #fbbf24;
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(125deg, rgba(225, 29, 72, 0.15), rgba(24, 14, 19, 0.96) 52%, rgba(22, 101, 52, 0.16));
+        linear-gradient(135deg, rgba(255, 30, 86, 0.2), rgba(22, 11, 17, 0.92) 50%, rgba(22, 163, 74, 0.2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+      padding: 2.2rem 1.4rem;
     }
 
-    @media (max-width: 740px) {
-      .dispatch-header {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
+    .boost-hero::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--neon) 34%, transparent), transparent 68%);
+      pointer-events: none;
+      transition: background 0.25s ease;
     }
 
-    .crest-badge {
+    .boost-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .gyro-stage {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gyro-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--neon) 65%, transparent);
+      animation: gyroWave 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gyroWave {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    .gyro-ring {
       position: relative;
       width: 132px;
       height: 132px;
-      border-radius: 28px;
+      border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(145deg, var(--active-color), var(--crimson), #166534);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.58), 0 0 28px color-mix(in srgb, var(--active-color) 32%, transparent);
-      transform: rotate(-3deg);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      flex-shrink: 0;
+      background: conic-gradient(from 0deg, var(--neon), var(--crimson), #22c55e, var(--gold), var(--neon));
+      box-shadow: 0 0 42px color-mix(in srgb, var(--neon) 52%, transparent), 0 16px 36px rgba(0, 0, 0, 0.65);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
     }
 
-    .crest-badge:hover {
-      transform: rotate(0deg) scale(1.03);
+    .gyro-ring:hover {
+      transform: scale(1.05) rotate(2deg);
     }
 
-    .crest-badge img {
+    .gyro-ring img {
       width: 100%;
       height: 100%;
-      border-radius: 24px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 3px solid #160a10;
+      border: 3px solid #14080e;
     }
 
-    .crest-code {
-      position: absolute;
-      bottom: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 0.16rem 0.6rem;
-      border-radius: 999px;
-      background: #14090e;
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
-      font-size: 0.66rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-
-    .dispatch-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      min-width: 0;
-    }
-
-    .dispatch-kicker {
+    .boost-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      width: fit-content;
-      padding: 0.2rem 0.7rem;
+      padding: 0.25rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 900;
-      text-transform: uppercase;
       letter-spacing: 0.06em;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      text-transform: uppercase;
+      background: rgba(14, 8, 12, 0.75);
+      color: var(--neon);
+      border: 1px solid color-mix(in srgb, var(--neon) 50%, transparent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--neon) 24%, transparent);
     }
 
-    @media (max-width: 740px) {
-      .dispatch-kicker {
-        margin: 0 auto;
-      }
+    .boost-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
     }
 
-    .dispatch-title {
+    .boost-title {
       margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+      font-weight: 950;
+      letter-spacing: -0.03em;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
     }
 
-    .dispatch-desc {
+    .boost-title .accent-word {
+      background: linear-gradient(90deg, var(--gold), #ff4d6d, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .boost-sub {
       margin: 0;
+      max-width: 560px;
       color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 580px;
+      font-size: 0.94rem;
     }
 
-    .live-canal-bar {
-      margin-top: 0.35rem;
-      padding: 0.7rem 0.9rem;
-      border-radius: 13px;
-      background: rgba(12, 9, 13, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Grille Cartes Boostées */
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .boost-card {
+      --accent: #fbbf24;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(48, 22, 35, 0.92), rgba(18, 10, 15, 0.97));
+      border: 1.5px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.05rem;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .boost-card::after {
+      content: "";
+      position: absolute;
+      top: -45px;
+      right: -45px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .boost-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--accent);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 28px color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+
+    .boost-card:hover::after {
+      transform: scale(1.25);
+    }
+
+    .boost-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      gap: 0.9rem;
     }
 
-    .live-canal-text {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--accent) 18%, rgba(12, 8, 12, 0.9));
+      border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 24%, transparent);
+      flex-shrink: 0;
     }
 
-    .live-canal-text strong {
+    .card-icon svg {
+      width: 26px !important;
+      height: 26px !important;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
       color: var(--ink);
+    }
+
+    .card-platform {
+      display: inline-block;
+      margin-top: 0.2rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 850;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .card-handle {
+      padding: 0.62rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(10, 7, 10, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.81rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .go-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 0.95rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff !important;
+      font-weight: 850;
+      font-size: 0.84rem;
+      text-decoration: none !important;
+      box-shadow: 0 6px 18px rgba(255, 30, 86, 0.32);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .go-btn:hover {
+      filter: brightness(1.14);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn {
+      padding: 0.62rem 0.82rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(14, 9, 13, 0.78);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.52rem 0.9rem;
-      border-radius: 11px;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-decoration: none !important;
       white-space: nowrap;
-    }
-
-    .btn:hover {
-      filter: brightness(1.12);
     }
 
     .btn-secondary {
@@ -436,123 +581,13 @@
     }
 
     .btn-small {
-      padding: 0.44rem 0.8rem;
-      font-size: 0.76rem;
+      padding: 0.45rem 0.82rem;
+      font-size: 0.78rem;
       border-radius: 10px;
     }
 
-    /* Lignes de Départ / Canaux */
-    .canal-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .canal-line {
-      --canal: #fbbf24;
-      display: grid;
-      grid-template-columns: 46px 46px minmax(0, 1fr) auto;
-      gap: 0.85rem;
-      align-items: center;
-      padding: 0.85rem 1rem;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-left: 4px solid var(--canal);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .canal-line:hover,
-    .canal-line.is-active {
-      transform: translateX(3px);
-      border-color: color-mix(in srgb, var(--canal) 65%, transparent);
-      border-left-width: 5px;
-      background: rgba(45, 23, 33, 0.98);
-    }
-
-    @media (max-width: 680px) {
-      .canal-line {
-        grid-template-columns: 38px 42px minmax(0, 1fr);
-      }
-      .canal-actions {
-        grid-column: 1 / -1;
-        justify-content: flex-end;
-      }
-    }
-
-    .canal-num {
-      font-size: 0.82rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      text-align: center;
-      padding: 0.25rem 0;
-      border-radius: 8px;
-      background: rgba(12, 9, 13, 0.6);
-      border: 1px solid rgba(255, 204, 102, 0.18);
-    }
-
-    .canal-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: color-mix(in srgb, var(--canal) 16%, rgba(12, 9, 13, 0.85));
-      border: 1px solid color-mix(in srgb, var(--canal) 45%, transparent);
-      color: var(--canal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .canal-icon svg {
-      width: 21px !important;
-      height: 21px !important;
-    }
-
-    .canal-meta {
-      min-width: 0;
-    }
-
-    .canal-name-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .canal-name {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 850;
-      color: var(--ink);
-    }
-
-    .canal-badge {
-      font-size: 0.68rem;
-      font-weight: 850;
-      color: var(--canal);
-      padding: 0.1rem 0.48rem;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--canal) 14%, transparent);
-    }
-
-    .canal-sub {
-      font-size: 0.79rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 0.12rem;
-    }
-
-    .canal-actions {
-      display: flex;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
     .empty-box {
+      grid-column: 1 / -1;
       text-align: center;
       padding: 2rem 1rem;
       color: var(--muted);
@@ -572,7 +607,7 @@
     }
 
     .footer-container {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -632,27 +667,24 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card dispatch-header" id="dispatch-header">
-        <div class="crest-badge">
-          <img src="logo-jspdefrance.jpg" alt="Logo JSP de France">
-          <span class="crest-code">JSP • FRANCE</span>
-        </div>
-
-        <div class="dispatch-info">
-          <span class="dispatch-kicker" id="canal-counter">CENTRALE RÉSEAUX</span>
-          <h1 class="dispatch-title">Nos <span style="color: var(--gold);">réseaux sociaux</span></h1>
-          <p class="dispatch-desc">Tous les canaux officiels de la communauté réunis en un point unique pour suivre les actus et discuter.</p>
-
-          <div class="live-canal-bar">
-            <div class="live-canal-text" id="active-summary">Sélectionne un canal ci-dessous</div>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-small" id="active-go">Rejoindre</a>
+      <section class="festive-card boost-hero" id="boost-hero">
+        <div class="gyro-stage">
+          <div class="gyro-pulse"></div>
+          <div class="gyro-ring">
+            <img src="logo-jspdefrance.jpg" alt="Logo JSP de France">
           </div>
         </div>
+        <span class="boost-pill" id="boost-status">
+          <span class="boost-dot"></span>
+          <span id="boost-count">ESPACE COMMUNAUTAIRE JSP</span>
+        </span>
+        <h1 class="boost-title">Nos <span class="accent-word">réseaux sociaux</span></h1>
+        <p class="boost-sub">Rejoins la commu sur toutes nos plateformes pour rien louper des actus, annonces et échanges.</p>
       </section>
 
       <section class="festive-card">
-        <div id="canal-stack" class="canal-stack">
-          <div class="empty-box">Chargement des canaux...</div>
+        <div id="socials-grid" class="socials-grid">
+          <div class="empty-box">Chargement des réseaux...</div>
         </div>
       </section>
     </main>
@@ -726,14 +758,9 @@
       }
     };
 
-    const dispatchHeader = document.getElementById('dispatch-header');
-    const canalCounter = document.getElementById('canal-counter');
-    const activeSummary = document.getElementById('active-summary');
-    const activeGo = document.getElementById('active-go');
-    const canalStack = document.getElementById('canal-stack');
-
-    let items = [];
-    let activeId = null;
+    const boostHero = document.getElementById('boost-hero');
+    const boostCount = document.getElementById('boost-count');
+    const gridEl = document.getElementById('socials-grid');
 
     function safeUrl(raw) {
       const val = String(raw || '').trim();
@@ -751,96 +778,68 @@
       return SOCIAL_PRESETS.link;
     }
 
-    function renderView() {
-      canalStack.innerHTML = '';
+    onSnapshot(collection(db, 'social_links'), (snap) => {
+      const items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+
+      boostCount.textContent = items.length === 1 ? '1 RÉSEAU EN LIGNE' : `${items.length} RÉSEAUX EN LIGNE`;
+      gridEl.innerHTML = '';
 
       if (!items.length) {
-        canalCounter.textContent = '0 CANAL ACTIF';
-        activeSummary.textContent = 'Aucun réseau enregistré pour le moment.';
-        activeGo.href = '#';
-        canalStack.innerHTML = '<div class="empty-box">Aucun réseau social ajouté pour le moment.</div>';
+        gridEl.innerHTML = '<div class="empty-box">Aucun réseau social ajouté pour le moment.</div>';
         return;
       }
 
-      if (!items.some((x) => x.id === activeId)) {
-        activeId = items[0].id;
-      }
-
-      canalCounter.textContent = items.length === 1 ? '1 CANAL ACTIF' : `${items.length} CANAUX ACTIFS`;
-
-      const current = items.find((x) => x.id === activeId) || items[0];
-      const currentPreset = getPreset(current);
-      const currentHref = safeUrl(current.url);
-
-      dispatchHeader.style.setProperty('--active-color', currentPreset.color);
-      activeSummary.innerHTML = `Canal sélectionné : <strong>${current.title || currentPreset.label}</strong>${current.handle ? ` (${current.handle})` : ''}`;
-      activeGo.href = currentHref;
-
-      items.forEach((item, index) => {
+      items.forEach((item) => {
         const preset = getPreset(item);
         const href = safeUrl(item.url);
-        const isActive = item.id === activeId;
-        const num = String(index + 1).padStart(2, '0');
 
-        const line = document.createElement('div');
-        line.className = `canal-line ${isActive ? 'is-active' : ''}`;
-        line.style.setProperty('--canal', preset.color);
+        const card = document.createElement('article');
+        card.className = 'boost-card';
+        card.style.setProperty('--accent', preset.color);
 
-        const activate = () => {
-          if (activeId !== item.id) {
-            activeId = item.id;
-            renderView();
-          }
-        };
-        line.addEventListener('mouseenter', activate);
-        line.addEventListener('click', activate);
+        card.addEventListener('mouseenter', () => {
+          boostHero.style.setProperty('--neon', preset.color);
+        });
 
-        const numEl = document.createElement('div');
-        numEl.className = 'canal-num';
-        numEl.textContent = num;
+        const head = document.createElement('div');
+        head.className = 'card-head';
 
-        const iconEl = document.createElement('div');
-        iconEl.className = 'canal-icon';
-        iconEl.innerHTML = preset.svg;
+        const iconBox = document.createElement('div');
+        iconBox.className = 'card-icon';
+        iconBox.innerHTML = preset.svg;
 
-        const metaEl = document.createElement('div');
-        metaEl.className = 'canal-meta';
+        const info = document.createElement('div');
+        const h2 = document.createElement('h2');
+        h2.className = 'card-title';
+        h2.textContent = item.title || preset.label;
 
-        const nameRow = document.createElement('div');
-        nameRow.className = 'canal-name-row';
+        const plat = document.createElement('span');
+        plat.className = 'card-platform';
+        plat.textContent = item.platform || preset.label;
 
-        const titleEl = document.createElement('h2');
-        titleEl.className = 'canal-name';
-        titleEl.textContent = item.title || preset.label;
+        info.append(h2, plat);
+        head.append(iconBox, info);
 
-        const badgeEl = document.createElement('span');
-        badgeEl.className = 'canal-badge';
-        badgeEl.textContent = item.platform || preset.label;
+        const handle = document.createElement('div');
+        handle.className = 'card-handle';
+        handle.textContent = item.handle || href;
 
-        nameRow.append(titleEl, badgeEl);
-
-        const subEl = document.createElement('div');
-        subEl.className = 'canal-sub';
-        subEl.textContent = item.handle || href;
-
-        metaEl.append(nameRow, subEl);
-
-        const actionsEl = document.createElement('div');
-        actionsEl.className = 'canal-actions';
+        const btns = document.createElement('div');
+        btns.className = 'card-btns';
 
         const goBtn = document.createElement('a');
-        goBtn.className = 'btn btn-small';
+        goBtn.className = 'go-btn';
         goBtn.href = href;
         goBtn.target = '_blank';
         goBtn.rel = 'noopener noreferrer';
-        goBtn.textContent = 'Ouvrir';
+        goBtn.textContent = 'Rejoindre';
 
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
-        copyBtn.className = 'btn btn-secondary btn-small';
+        copyBtn.className = 'copy-btn';
         copyBtn.textContent = 'Copier';
-        copyBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
+        copyBtn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(href);
             copyBtn.textContent = 'Copié !';
@@ -850,18 +849,12 @@
           }
         });
 
-        actionsEl.append(goBtn, copyBtn);
-        line.append(numEl, iconEl, metaEl, actionsEl);
-        canalStack.appendChild(line);
+        btns.append(goBtn, copyBtn);
+        card.append(head, handle, btns);
+        gridEl.appendChild(card);
       });
-    }
-
-    onSnapshot(collection(db, 'social_links'), (snap) => {
-      items = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
-      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-      renderView();
     }, () => {
-      canalStack.innerHTML = '<div class="empty-box">Impossible de charger les réseaux pour le moment.</div>';
+      gridEl.innerHTML = '<div class="empty-box">Impossible de charger les réseaux pour le moment.</div>';
     });
   </script>
 </body>

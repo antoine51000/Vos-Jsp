@@ -70,15 +70,19 @@
       color: var(--gold);
     }
 
-    /* Planche & grille calendrier de l'Avent style propre */
+    /* Section Calendrier de l'Avent (.av-racine / .av-planche / .av-grille / .av-bilan) */
+    .av-racine {
+      margin-top: 0.25rem;
+    }
+
     .av-planche {
       padding: 1.15rem;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 55%),
-        linear-gradient(155deg, rgba(28, 12, 19, 0.92), rgba(13, 30, 21, 0.92));
-      border: 1.5px solid rgba(251, 191, 36, 0.42);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.15), transparent 55%),
+        linear-gradient(155deg, rgba(28, 12, 19, 0.94), rgba(13, 30, 21, 0.94));
+      border: 1.5px solid rgba(251, 191, 36, 0.44);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
     }
 
     .av-grille {
@@ -104,10 +108,10 @@
       appearance: none;
       -webkit-appearance: none;
       position: relative;
-      min-height: 92px;
+      min-height: 98px;
       border-radius: 16px;
-      border: 1.5px solid rgba(251, 191, 36, 0.38);
-      background: linear-gradient(150deg, rgba(159, 18, 57, 0.34), rgba(20, 83, 45, 0.36));
+      border: 1.5px solid rgba(251, 191, 36, 0.4);
+      background: linear-gradient(150deg, rgba(159, 18, 57, 0.36), rgba(20, 83, 45, 0.38));
       color: var(--ink);
       font-family: inherit;
       cursor: pointer;
@@ -115,36 +119,36 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.28rem;
-      padding: 0.75rem 0.5rem;
+      gap: 0.25rem;
+      padding: 0.7rem 0.45rem;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
 
     .av-case:hover:not(.is-locked) {
       transform: translateY(-3px);
       border-color: var(--gold);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(251, 191, 36, 0.25);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42), 0 0 16px rgba(251, 191, 36, 0.25);
     }
 
     .av-case.is-locked {
       opacity: 0.48;
       cursor: not-allowed;
       border-style: dashed;
-      background: rgba(15, 13, 18, 0.65);
+      background: rgba(15, 13, 18, 0.68);
     }
 
     .av-case.is-opened {
-      border-color: rgba(74, 222, 128, 0.75);
-      background: linear-gradient(150deg, rgba(22, 101, 52, 0.55), rgba(159, 18, 57, 0.25));
+      border-color: rgba(74, 222, 128, 0.78);
+      background: linear-gradient(150deg, rgba(22, 101, 52, 0.58), rgba(159, 18, 57, 0.24));
     }
 
     .av-case.is-selected {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.7);
     }
 
     .av-num {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--gold);
       line-height: 1;
@@ -164,9 +168,9 @@
 
     .av-bilan {
       margin-top: 1rem;
-      padding: 1rem 1.2rem;
+      padding: 1.05rem 1.25rem;
       border-radius: 18px;
-      background: rgba(12, 16, 14, 0.85);
+      background: rgba(12, 16, 14, 0.88);
       border: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -197,6 +201,36 @@
     .av-pastille.done {
       background: #4ade80;
       box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
+    }
+
+    .av-gains {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .av-gains > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .av-gains b {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .av-gains span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .av-note {
+      margin: 0.75rem 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -306,7 +340,7 @@
           </div>
         </section>
 
-        <section id="avent-accueil" class="festive-card">
+        <section id="avent-accueil" class="av-racine festive-card">
           <div class="section-head">
             <div>
               <span class="ribbon-tag ribbon-gold">1 au 24 Decembre</span>
@@ -321,19 +355,18 @@
 
           <div class="av-bilan" id="av-bilan">
             <div>
-              <p class="av-compte"><b id="av-faits">0</b> / 24 cases ouvertes</p>
+              <p class="av-compte"><b data-r="faits">0</b> / 24 cases ouvertes</p>
               <div class="av-pastilles" id="av-pastilles"></div>
             </div>
-            <a href="profil.html" class="btn btn-secondary btn-small">Mon profil</a>
-          </div>
-
-          <div class="advent-preview" id="advent-preview">
-            <div>
-              <span class="ribbon-tag ribbon-pine" id="advent-preview-tag">Calendrier de l'Avent</span>
-              <h3 id="advent-preview-title">Clique sur une case de 1 a 24</h3>
-              <p id="advent-preview-desc">Vingt-quatre cases, une par jour en decembre, a debloquer au fil du mois.</p>
+            <div class="av-gains">
+              <div><b data-r="points">0 pts</b><span>points JSP</span></div>
+              <div><b data-r="badges">0</b><span>badges debloques</span></div>
             </div>
           </div>
+
+          <p class="av-note" id="advent-preview-desc">
+            Clique sur une case debloquee pour decouvrir ta recompense JSP du jour.
+          </p>
         </section>
 
         <section class="festive-card">
@@ -449,22 +482,41 @@
     import { db } from './js/firebase-config.js';
     import { collection, getDocs, limit, query } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const ADVENT_MESSAGES = {
-      1: { tag: 'Jour 1 • Ouverte', title: 'Premiere etincelle de decembre', desc: 'Le calendrier de l\'Avent JSP France est lance ! Reviens chaque jour decouvrir la suite.' },
-      2: { tag: 'Jour 2 • Ouverte', title: 'Esprit d\'equipe & entraide', desc: 'Rigueur, respect et bonne ambiance : les bases de la section comme sur le portail.' },
-      3: { tag: 'Jour 3 • Ouverte', title: 'Nouvelle dynamique sur le site', desc: 'Les fiches, le forum et les retours de la communaute continuent d\'avancer.' },
-      4: { tag: 'Jour 4 • Ouverte', title: 'Nouvelle page en preparation', desc: 'L\'espace Nos reseaux arrive bientot sur le portail JSP France.' },
-      24: { tag: 'Jour 24 • Reveillon', title: 'Veille de Noel JSP France', desc: 'Derniere case du calendrier ! Joyeuses fetes a tous les jeunes sapeurs-pompiers et membres.' }
+    const ADVENT_REWARDS = {
+      1:  { points: 25,  badge: 'Recrue de Decembre', text: 'Jour 1 : +25 pts JSP & badge "Recrue de Decembre" — l\'Avent JSP France est ouvert !' },
+      2:  { points: 30,  badge: null, text: 'Jour 2 : +30 pts JSP — bonus esprit d\'equipe et entraide sur le portail.' },
+      3:  { points: 35,  badge: 'Veilleur des Fiches', text: 'Jour 3 : +35 pts JSP & badge "Veilleur des Fiches" — pack revision JSP1 → JSP4.' },
+      4:  { points: 40,  badge: null, text: 'Jour 4 : +40 pts JSP — avant-premiere de la future page Nos reseaux.' },
+      5:  { points: 45,  badge: null, text: 'Jour 5 : +45 pts JSP — bonus endurance et regularite d\'entrainement.' },
+      6:  { points: 50,  badge: 'Chef de File', text: 'Jour 6 : +50 pts JSP & badge "Chef de File" — bravo pour ta presence.' },
+      7:  { points: 55,  badge: null, text: 'Jour 7 : +55 pts JSP — bonus semaine 1 terminee.' },
+      8:  { points: 60,  badge: null, text: 'Jour 8 : +60 pts JSP — fiche bonus : organisation des secours et sang-froid.' },
+      9:  { points: 65,  badge: null, text: 'Jour 9 : +65 pts JSP — bonus collectif pour la communaute.' },
+      10: { points: 70,  badge: 'Sentinelle du Forum', text: 'Jour 10 : +70 pts JSP & badge "Sentinelle du Forum".' },
+      11: { points: 75,  badge: null, text: 'Jour 11 : +75 pts JSP — bonus preparation physique et cohésion.' },
+      12: { points: 80,  badge: null, text: 'Jour 12 : +80 pts JSP — mi-parcours du calendrier de l\'Avent !' },
+      13: { points: 85,  badge: null, text: 'Jour 13 : +85 pts JSP — bonus quiz et revision rapide.' },
+      14: { points: 90,  badge: 'Photographe de Section', text: 'Jour 14 : +90 pts JSP & badge "Photographe de Section".' },
+      15: { points: 95,  badge: null, text: 'Jour 15 : +95 pts JSP — bonus special fetes d\'hiver.' },
+      16: { points: 100, badge: null, text: 'Jour 16 : +100 pts JSP — cap des 100 points sur cette case franchi.' },
+      17: { points: 110, badge: null, text: 'Jour 17 : +110 pts JSP — bonus soutien et bonnes idees.' },
+      18: { points: 120, badge: 'Esprit Pompier', text: 'Jour 18 : +120 pts JSP & badge "Esprit Pompier".' },
+      19: { points: 130, badge: null, text: 'Jour 19 : +130 pts JSP — plus que quelques cases avant Noel !' },
+      20: { points: 140, badge: null, text: 'Jour 20 : +140 pts JSP — bonus fin de mois et entraide.' },
+      21: { points: 150, badge: null, text: 'Jour 21 : +150 pts JSP — debut de l\'hiver et gros bonus de points.' },
+      22: { points: 165, badge: null, text: 'Jour 22 : +165 pts JSP — bonus presque au bout du calendrier.' },
+      23: { points: 180, badge: null, text: 'Jour 23 : +180 pts JSP — dernier jour avant le reveillon.' },
+      24: { points: 250, badge: 'Majordome de Noel JSP', text: 'Jour 24 : +250 pts JSP & badge "Majordome de Noel JSP" — joyeuses fetes a toute la communaute !' }
     };
 
-    const STORAGE_KEY = 'jsp_france_advent_opened_v1';
+    const STORAGE_KEY = 'jsp_france_advent_opened_v2';
     const grilleEl = document.getElementById('av-grille');
-    const faitsEl = document.getElementById('av-faits');
+    const faitsEl = document.querySelector('[data-r="faits"]');
+    const pointsEl = document.querySelector('[data-r="points"]');
+    const badgesEl = document.querySelector('[data-r="badges"]');
     const pastillesEl = document.getElementById('av-pastilles');
     const dayInfoEl = document.getElementById('advent-day-info');
     const openedCountEl = document.getElementById('stat-opened-count');
-    const previewTagEl = document.getElementById('advent-preview-tag');
-    const previewTitleEl = document.getElementById('advent-preview-title');
     const previewDescEl = document.getElementById('advent-preview-desc');
     const actusListEl = document.getElementById('home-actus-list');
 
@@ -494,22 +546,29 @@
       } catch (_) {}
     }
 
-    function getDoorContent(day) {
-      if (ADVENT_MESSAGES[day]) return ADVENT_MESSAGES[day];
-      return {
-        tag: `Jour ${day} • Debloquee`,
-        title: `Case n°${day} ouverte`,
-        desc: `Surprise du ${day} decembre sur JSP France — continue de suivre les actus et les nouveautes de la plateforme.`
-      };
+    function computeTotals(openedSet) {
+      let totalPoints = 0;
+      const badges = [];
+      openedSet.forEach((day) => {
+        const r = ADVENT_REWARDS[day];
+        if (r) {
+          totalPoints += r.points;
+          if (r.badge) badges.push(r.badge);
+        }
+      });
+      return { totalPoints, badges };
     }
 
     function renderAvent() {
       const maxDay = getUnlockedMaxDay();
       const opened = loadOpenedDoors();
+      const { totalPoints, badges } = computeTotals(opened);
 
-      if (dayInfoEl) dayInfoEl.textContent = `Cases disponibles : 1 a ${maxDay} / 24`;
+      if (dayInfoEl) dayInfoEl.textContent = `Cases debloquees : 1 a ${maxDay} / 24`;
       if (openedCountEl) openedCountEl.textContent = `${opened.size} / 24`;
       if (faitsEl) faitsEl.textContent = String(opened.size);
+      if (pointsEl) pointsEl.textContent = `${totalPoints} pts`;
+      if (badgesEl) badgesEl.textContent = badges.length ? `${badges.length} (${badges.join(', ')})` : '0';
 
       if (pastillesEl) {
         pastillesEl.innerHTML = '';
@@ -550,19 +609,15 @@
         btn.addEventListener('click', () => {
           selectedDay = day;
           if (!unlocked) {
-            previewTagEl.textContent = `Jour ${day} • Verrouillee`;
-            previewTitleEl.textContent = `Case n°${day} pas encore ouverte`;
-            previewDescEl.textContent = `Rendez-vous le ${day} decembre pour ouvrir cette case du calendrier.`;
+            previewDescEl.textContent = `Case n°${day} verrouillee — rendez-vous le ${day} decembre pour l'ouvrir.`;
             renderAvent();
             return;
           }
 
           opened.add(day);
           saveOpenedDoors(opened);
-          const info = getDoorContent(day);
-          previewTagEl.textContent = info.tag;
-          previewTitleEl.textContent = info.title;
-          previewDescEl.textContent = info.desc;
+          const reward = ADVENT_REWARDS[day];
+          previewDescEl.textContent = reward ? reward.text : `Case n°${day} ouverte !`;
           renderAvent();
         });
 

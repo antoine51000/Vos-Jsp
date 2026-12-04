@@ -9,6 +9,104 @@
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
+    .hero-showcase {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .hero-banner-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 6.2;
+      min-height: 210px;
+      max-height: 340px;
+      overflow: hidden;
+      background: #0b1410;
+    }
+
+    @media (max-width: 720px) {
+      .hero-banner-media {
+        aspect-ratio: 16 / 9;
+        max-height: 240px;
+      }
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: saturate(1.08) contrast(1.04);
+      transform: scale(1.01);
+    }
+
+    .hero-banner-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12, 10, 15, 0.14) 0%, rgba(16, 10, 14, 0.65) 68%, rgba(24, 14, 19, 0.98) 100%),
+        radial-gradient(circle at 80% 25%, rgba(251, 191, 36, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-content-wrap {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem 1.5rem;
+      margin-top: -46px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-content-wrap {
+        padding: 0 1.1rem 1.25rem;
+        margin-top: -38px;
+        text-align: center;
+      }
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      .hero-top-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+    }
+
+    .hero-emblem-ring {
+      width: 96px;
+      height: 96px;
+      padding: 3.5px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, var(--gold), var(--crimson), var(--pine-mid));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 26px rgba(251, 191, 36, 0.32);
+      flex-shrink: 0;
+      background-color: #160c11;
+    }
+
+    .hero-emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+
+    .hero-heading-group {
+      flex: 1;
+      min-width: 240px;
+      padding-bottom: 0.15rem;
+    }
+
     .advent-scene-box {
       position: relative;
       overflow: hidden;
@@ -158,20 +256,7 @@
     </div>
 
     <div class="drawer-label">Navigation</div>
-    <nav>
-      <a href="index.html">Calendrier &amp; Accueil</a>
-      <a href="actus.html">Actualites</a>
-      <a href="ressources.html">Ressources</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="proposer.html">Proposer</a>
-      <a href="a-propos.html">A propos</a>
-      <a href="contester.html">Contester</a>
-      <a href="forum.html">Forum</a>
-      <a href="recrutement.html">Recrutement</a>
-      <a href="profil.html">Profil</a>
-      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
-      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
-    </nav>
+    <nav></nav>
 
     <div id="drawer-profile-box" class="profile-widget" style="display: none;">
       <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
@@ -188,38 +273,46 @@
   <div class="page-shell">
     <main class="container">
       <div class="home-stack">
-        <section class="festive-card hero-banner">
-          <div class="hero-inner">
-            <div class="hero-logo-wrap">
-              <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="hero-logo">
-            </div>
+        <section class="festive-card hero-showcase">
+          <div class="hero-banner-media">
+            <img src="banniere-jsp.jpg" alt="Bannière JSP France Édition Hiver" class="hero-banner-img">
+            <div class="hero-banner-scrim"></div>
+          </div>
 
-            <div>
-              <span class="ribbon-tag ribbon-gold">Portail Communautaire JSP</span>
-              <h1 class="hero-title">Bienvenue sur <span>JSP France</span></h1>
-              <p class="hero-sub">
-                Retrouve les fiches et ressources JSP, suis les prochaines nouveautes de la plateforme, echange sur le forum et ouvre les cases du calendrier de l'Avent.
-              </p>
-
-              <div class="hero-actions">
-                <a href="ressources.html" class="btn btn-small">Explorer les ressources</a>
-                <a href="forum.html" class="btn btn-secondary btn-small">Rejoindre le forum</a>
-                <a href="proposer.html" class="btn btn-secondary btn-small">Proposer une idee</a>
+          <div class="hero-content-wrap">
+            <div class="hero-top-row">
+              <div class="hero-emblem-ring">
+                <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="hero-emblem-img">
               </div>
 
-              <div class="hero-stats">
-                <div class="stat-chip">
-                  <strong id="stat-opened-count">0 / 24</strong>
-                  <span>Cases ouvertes</span>
-                </div>
-                <div class="stat-chip">
-                  <strong>JSP1 → JSP4</strong>
-                  <span>Niveaux &amp; dossiers</span>
-                </div>
-                <div class="stat-chip">
-                  <strong>Decembre</strong>
-                  <span>Calendrier de l'Avent</span>
-                </div>
+              <div class="hero-heading-group">
+                <span class="ribbon-tag ribbon-gold">Portail Communautaire JSP • Édition Hiver</span>
+                <h1 class="hero-title">Bienvenue sur <span>JSP France</span></h1>
+              </div>
+            </div>
+
+            <p class="hero-sub" style="margin-top: 0.75rem;">
+              Retrouve les fiches et ressources JSP, suis les prochaines nouveautes de la plateforme, echange sur le forum et ouvre les cases du calendrier de l'Avent.
+            </p>
+
+            <div class="hero-actions">
+              <a href="ressources.html" class="btn btn-small">Explorer les ressources</a>
+              <a href="forum.html" class="btn btn-secondary btn-small">Rejoindre le forum</a>
+              <a href="proposer.html" class="btn btn-secondary btn-small">Proposer une idee</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-chip">
+                <strong id="stat-opened-count">0 / 24</strong>
+                <span>Cases ouvertes</span>
+              </div>
+              <div class="stat-chip">
+                <strong>JSP1 → JSP4</strong>
+                <span>Niveaux &amp; dossiers</span>
+              </div>
+              <div class="stat-chip">
+                <strong>Décembre</strong>
+                <span>Édition Hiver</span>
               </div>
             </div>
           </div>

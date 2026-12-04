@@ -1,65 +1,92 @@
 import { auth, db } from './firebase-config.js';
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js".replace(
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js",
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"
-);
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const MAIN_LINKS = [
-  { label: 'Calendrier & Accueil', href: 'index.html', icon: '🎄' },
-  { label: 'Actualites', href: 'actus.html', icon: '📰' },
-  { label: 'Ressources', href: 'ressources.html', icon: '📁' },
-  { label: 'Galerie', href: 'galerie.html', icon: '📸' },
-  { label: 'Nos reseaux', href: 'reseaux.html', icon: '🌐' }
-];
+const NAV_SECTIONS = {
+  main: [
+    { label: 'Calendrier & Accueil', href: 'index.html', icon: '🎄' },
+    { label: 'Actualites', href: 'actus.html', icon: '📰' },
+    { label: 'Ressources', href: 'ressources.html', icon: '📁' },
+    { label: 'Galerie', href: 'galerie.html', icon: '📸' },
+    { label: 'Nos reseaux', href: 'reseaux.html', icon: '🌐' }
+  ],
+  community: [
+    { label: 'Forum', href: 'forum.html', icon: '💬' },
+    { label: 'Proposer une idee', href: 'proposer.html', icon: '💡' },
+    { label: 'Recrutement', href: 'recrutement.html', icon: '🚒' },
+    { label: 'A propos', href: 'a-propos.html', icon: 'ℹ️' }
+  ],
+  member: [
+    { label: 'Mon profil', href: 'profil.html', icon: '👤', requiresAuth: true },
+    { label: 'Contester', href: 'contester.html', icon: '⚖️' }
+  ],
+  admin: [
+    { label: 'Tableau de bord Admin', href: 'admin.html', icon: '🛡️' },
+    { label: 'Gestion Maintenance', href: 'maintenance.html', icon: '🛠️' },
+    { label: 'Moderation & Candidatures', href: 'admin-moderation.html', icon: '📋' }
+  ]
+};
 
-const COMMUNITY_LINKS = [
-  { label: 'Forum', href: 'forum.html', icon: '💬' },
-  { label: 'Proposer une idee', href: 'proposer.html', icon: '💡' },
-  { label: 'Recrutement', href: 'recrutement.html', icon: '🚒' },
-  { label: 'A propos', href: 'a-propos.html', icon: 'ℹ️' }
-];
+const ADMIN_ROLES = new Set([
+  'admin',
+  'administrateur',
+  'superadmin',
+  'super-admin',
+  'super_admin',
+  'fondateur',
+  'co-fondateur',
+  'staff-admin',
+  'staff_admin'
+]);
 
-const MEMBER_LINKS = [
-  { label: 'Mon profil', href: 'profil.html', icon: '👤', requiresAuth: true },
-  { label: 'Contester', href: 'contester.html', icon: '⚖️' }
-];
-
-// Adapte ou ajoute tes pages admin ici si besoin
-const ADMIN_LINKS = [
-  { label: 'Panel Admin', href: 'admin.html', icon: '🛡️' },
-  { label: 'Maintenance', href: 'maintenance.html', icon: '🛠️' }
-];
+const CACHE_KEY = 'jsp_france_nav_profile_v1';
 
 function injectNavStyles() {
-  if (document.getElementById('jsp-custom-nav-style')) return;
+  if (document.getElementById('jsp-nav-v2-styles')) return;
+
   const style = document.createElement('style');
-  style.id = 'jsp-custom-nav-style';
+  style.id = 'jsp-nav-v2-styles';
   style.textContent = `
     .drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
       background:
-        radial-gradient(circle at top right, rgba(251, 191, 36, 0.14), transparent 48%),
-        linear-gradient(180deg, rgba(24, 12, 18, 0.97), rgba(11, 23, 17, 0.98)) !important;
-      border-right: 1px solid rgba(251, 191, 36, 0.32) !important;
+        radial-gradient(circle at 85% 8%, rgba(251, 191, 36, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 92%, rgba(225, 29, 72, 0.14), transparent 50%),
+        linear-gradient(180deg, rgba(22, 11, 17, 0.97), rgba(10, 22, 16, 0.98)) !important;
+      border-right: 1px solid rgba(251, 191, 36, 0.35) !important;
+      box-shadow: 16px 0 42px rgba(0, 0, 0, 0.55) !important;
       backdrop-filter: blur(12px);
     }
 
+    .drawer-header {
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .drawer-label {
-      margin-top: 1rem !important;
-      margin-bottom: 0.4rem !important;
-      padding: 0 0.45rem !important;
+      margin-top: 0.85rem !important;
+      margin-bottom: 0.35rem !important;
+      padding: 0 0.55rem !important;
       font-size: 0.68rem !important;
       font-weight: 900 !important;
       letter-spacing: 0.1em !important;
       text-transform: uppercase !important;
       color: var(--gold-soft) !important;
-      opacity: 0.85;
+      opacity: 0.88;
+    }
+
+    .drawer-label.is-admin-label {
+      color: var(--gold) !important;
+      opacity: 1;
     }
 
     .drawer nav {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.24rem;
     }
 
     .jsp-nav-link {
@@ -79,25 +106,31 @@ function injectNavStyles() {
     .jsp-nav-link:hover {
       transform: translateX(3px);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(251, 191, 36, 0.25);
+      border-color: rgba(251, 191, 36, 0.28);
       color: #fff;
     }
 
     .jsp-nav-link.is-active {
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.34), rgba(251, 191, 36, 0.18));
-      border-color: rgba(251, 191, 36, 0.65);
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.36), rgba(251, 191, 36, 0.18));
+      border-color: rgba(251, 191, 36, 0.72);
       color: var(--gold);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     .jsp-nav-link.is-admin {
       background: rgba(251, 191, 36, 0.08);
-      border-color: rgba(251, 191, 36, 0.25);
+      border-color: rgba(251, 191, 36, 0.26);
+    }
+
+    .jsp-nav-link.is-admin:hover {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: rgba(251, 191, 36, 0.55);
     }
 
     .jsp-nav-link.is-admin.is-active {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.28), rgba(225, 29, 72, 0.28));
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.28), rgba(225, 29, 72, 0.26));
       border-color: var(--gold);
+      color: var(--gold);
     }
 
     .jsp-nav-icon {
@@ -108,98 +141,63 @@ function injectNavStyles() {
     }
 
     .profile-widget {
-      margin-top: auto;
-      border: 1px solid rgba(251, 191, 36, 0.35) !important;
-      background: rgba(10, 16, 13, 0.65) !important;
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.78rem !important;
       border-radius: 14px !important;
+      border: 1px solid rgba(251, 191, 36, 0.36) !important;
+      background: rgba(10, 16, 13, 0.72) !important;
     }
   `;
+
   document.head.appendChild(style);
 }
 
 function getCurrentPage() {
-  const path = window.location.pathname.split('/').pop();
-  return path && path.trim() !== '' ? path : 'index.html';
+  const raw = window.location.pathname.split('/').pop();
+  if (!raw || raw.trim() === '') return 'index.html';
+  return raw.split('?')[0].split('#')[0];
 }
 
-function isAdminRole(role) {
-  const normalized = String(role || '').toLowerCase().trim();
-  return ['admin', 'administrateur', 'superadmin', 'super-admin', 'fondateur', 'staff-admin'].includes(normalized);
-}
-
-function buildLinkItem(item, currentPage, extraClass = '') {
-  const a = document.createElement('a');
-  a.href = item.href;
-  a.className = `jsp-nav-link ${extraClass}`.trim();
-  if (currentPage === item.href) {
-    a.classList.add('is-active');
-    a.setAttribute('aria-current', 'page');
-  }
-
-  const iconSpan = document.createElement('span');
-  iconSpan.className = 'jsp-nav-icon';
-  iconSpan.textContent = item.icon || '•';
-
-  const labelSpan = document.createElement('span');
-  labelSpan.textContent = item.label;
-
-  a.append(iconSpan, labelSpan);
-  return a;
-}
-
-function renderDrawerNav({ isLoggedIn, isAdmin }) {
-  const drawer = document.getElementById('drawer');
-  if (!drawer) return;
-
-  const currentPage = getCurrentPage();
-  const existingNavs = drawer.querySelectorAll('nav');
-  const existingLabels = drawer.querySelectorAll('.drawer-label');
-
-  existingNavs.forEach((n) => n.remove());
-  existingLabels.forEach((l) => l.remove());
-
-  const anchorBefore =
-    document.getElementById('drawer-profile-box') ||
-    document.getElementById('drawer-auth-btn') ||
-    null;
-
-  const sections = [
-    { title: 'Navigation', items: MAIN_LINKS, extraClass: '' },
-    { title: 'Communaute', items: COMMUNITY_LINKS, extraClass: '' },
-    {
-      title: 'Espace Membre',
-      items: MEMBER_LINKS.filter((l) => !l.requiresAuth || isLoggedIn),
-      extraClass: ''
+function normalizeRole(profile) {
+  if (!profile) return 'membre';
+  const candidates = [profile.role, profile.rang, profile.grade, profile.userRole];
+  for (const val of candidates) {
+    if (typeof val === 'string' && val.trim() !== '') {
+      return val.trim();
     }
-  ];
+  }
+  return 'membre';
+}
 
-  if (isAdmin) {
-    sections.push({
-      title: 'Administration',
-      items: ADMIN_LINKS,
-      extraClass: 'is-admin'
-    });
+function hasAdminAccess(profile) {
+  if (!profile) return false;
+  if (profile.isAdmin === true || profile.admin === true || profile.superadmin === true) {
+    return true;
+  }
+  const roleKey = normalizeRole(profile).toLowerCase();
+  return ADMIN_ROLES.has(roleKey);
+}
+
+function createNavAnchor(item, currentPage, isAdminSection = false) {
+  const link = document.createElement('a');
+  link.href = item.href;
+  link.className = isAdminSection ? 'jsp-nav-link is-admin' : 'jsp-nav-link';
+
+  if (currentPage === item.href) {
+    link.classList.add('is-active');
+    link.setAttribute('aria-current', 'page');
   }
 
-  sections.forEach((sec) => {
-    if (!sec.items.length) return;
+  const iconEl = document.createElement('span');
+  iconEl.className = 'jsp-nav-icon';
+  iconEl.setAttribute('aria-hidden', 'true');
+  iconEl.textContent = item.icon || '•';
 
-    const label = document.createElement('div');
-    label.className = 'drawer-label';
-    label.textContent = sec.title;
+  const textEl = document.createElement('span');
+  textEl.textContent = item.label;
 
-    const nav = document.createElement('nav');
-    sec.items.forEach((item) => {
-      nav.appendChild(buildLinkItem(item, currentPage, sec.extraClass));
-    });
-
-    drawer.insertBefore(label, anchorBefore);
-    drawer.insertBefore(nav, anchorBefore);
-  });
-
-  drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => closeDrawer());
-  });
+  link.append(iconEl, textEl);
+  return link;
 }
 
 function openDrawer() {
@@ -216,21 +214,68 @@ function closeDrawer() {
   if (backdrop) backdrop.classList.remove('is-open');
 }
 
-function initDrawerControls() {
-  const openBtn = document.getElementById('menu-open');
-  const closeBtn = document.getElementById('menu-close');
-  const backdrop = document.getElementById('nav-backdrop');
+function renderNavigation({ isLoggedIn, isAdmin }) {
+  const drawer = document.getElementById('drawer');
+  if (!drawer) return;
 
-  if (openBtn) openBtn.addEventListener('click', openDrawer);
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  const currentPage = getCurrentPage();
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+  drawer.querySelectorAll('nav').forEach((el) => el.remove());
+  drawer.querySelectorAll('.drawer-label').forEach((el) => el.remove());
+
+  const insertBeforeTarget =
+    document.getElementById('drawer-profile-box') ||
+    document.getElementById('drawer-auth-btn') ||
+    null;
+
+  const groups = [
+    {
+      title: 'Navigation',
+      items: NAV_SECTIONS.main,
+      adminGroup: false
+    },
+    {
+      title: 'Communaute',
+      items: NAV_SECTIONS.community,
+      adminGroup: false
+    },
+    {
+      title: 'Espace Membre',
+      items: NAV_SECTIONS.member.filter((entry) => !entry.requiresAuth || isLoggedIn),
+      adminGroup: false
+    }
+  ];
+
+  if (isAdmin) {
+    groups.push({
+      title: 'Administration',
+      items: NAV_SECTIONS.admin,
+      adminGroup: true
+    });
+  }
+
+  for (const group of groups) {
+    if (!group.items.length) continue;
+
+    const labelEl = document.createElement('div');
+    labelEl.className = group.adminGroup ? 'drawer-label is-admin-label' : 'drawer-label';
+    labelEl.textContent = group.title;
+
+    const navEl = document.createElement('nav');
+    for (const item of group.items) {
+      navEl.appendChild(createNavAnchor(item, currentPage, group.adminGroup));
+    }
+
+    drawer.insertBefore(labelEl, insertBeforeTarget);
+    drawer.insertBefore(navEl, insertBeforeTarget);
+  }
+
+  drawer.querySelectorAll('a').forEach((anchor) => {
+    anchor.addEventListener('click', closeDrawer);
   });
 }
 
-function updateUserUi(userData, isLoggedIn) {
+function syncSessionUi(profile, isLoggedIn) {
   const topAuthBtn = document.getElementById('top-auth-btn');
   const drawerAuthBtn = document.getElementById('drawer-auth-btn');
   const drawerLogoutBtn = document.getElementById('drawer-logout-btn');
@@ -249,74 +294,109 @@ function updateUserUi(userData, isLoggedIn) {
       drawerAuthBtn.textContent = 'Connexion';
       drawerAuthBtn.href = 'login.html';
     }
-    if (drawerLogoutBtn) drawerLogoutBtn.style.display = 'none';
-    if (profileBox) profileBox.style.display = 'none';
-    renderDrawerNav({ isLoggedIn: false, isAdmin: false });
+    if (drawerLogoutBtn) {
+      drawerLogoutBtn.style.display = 'none';
+    }
+    if (profileBox) {
+      profileBox.style.display = 'none';
+    }
+
+    renderNavigation({ isLoggedIn: false, isAdmin: false });
     return;
   }
 
-  const displayName =
-    userData?.pseudo ||
-    userData?.username ||
-    userData?.displayName ||
-    userData?.email?.split('@')[0] ||
+  const pseudo =
+    profile?.pseudo ||
+    profile?.username ||
+    profile?.displayName ||
+    profile?.email?.split('@')[0] ||
     'Membre JSP';
 
-  const role = userData?.role || 'membre';
-  const admin = isAdminRole(role);
+  const roleLabel = normalizeRole(profile);
+  const adminAccess = hasAdminAccess(profile);
 
   if (topAuthBtn) {
-    topAuthBtn.textContent = displayName;
+    topAuthBtn.textContent = pseudo;
     topAuthBtn.href = 'profil.html';
   }
-  if (drawerAuthBtn) drawerAuthBtn.style.display = 'none';
-  if (drawerLogoutBtn) drawerLogoutBtn.style.display = '';
+
+  if (drawerAuthBtn) {
+    drawerAuthBtn.style.display = 'none';
+  }
+
+  if (drawerLogoutBtn) {
+    drawerLogoutBtn.style.display = '';
+  }
 
   if (profileBox) {
     profileBox.style.display = 'flex';
-    if (profileName) profileName.textContent = displayName;
-    if (profileRole) profileRole.textContent = role;
+    if (profileName) profileName.textContent = pseudo;
+    if (profileRole) profileRole.textContent = adminAccess ? `${roleLabel} • Admin` : roleLabel;
     if (profileAvatar) {
-      profileAvatar.textContent = displayName.slice(0, 2).toUpperCase();
+      profileAvatar.textContent = pseudo.slice(0, 2).toUpperCase();
     }
   }
 
-  renderDrawerNav({ isLoggedIn: true, isAdmin: admin });
+  renderNavigation({ isLoggedIn: true, isAdmin: adminAccess });
 }
 
-function initLogout() {
+function bindEvents() {
+  const openBtn = document.getElementById('menu-open');
+  const closeBtn = document.getElementById('menu-close');
+  const backdrop = document.getElementById('nav-backdrop');
   const logoutBtn = document.getElementById('drawer-logout-btn');
-  if (!logoutBtn) return;
 
-  logoutBtn.addEventListener('click', async () => {
-    try {
-      await signOut(auth);
-      localStorage.removeItem('jsp_user_cache');
-      window.location.href = 'index.html';
-    } catch (_) {}
+  if (openBtn) {
+    openBtn.addEventListener('click', openDrawer);
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeDrawer);
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', closeDrawer);
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeDrawer();
+    }
   });
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+      } catch (_) {}
+      try {
+        localStorage.removeItem(CACHE_KEY);
+      } catch (_) {}
+      window.location.href = 'index.html';
+    });
+  }
 }
 
 injectNavStyles();
-initDrawerControls();
-initLogout();
+bindEvents();
 
-// Affichage immediat depuis le cache local si present
+// Rendu instantane depuis le cache local avant la reponse Auth/Firestore
 try {
-  const cached = JSON.parse(localStorage.getItem('jsp_user_cache') || 'null');
+  const rawCache = localStorage.getItem(CACHE_KEY);
+  const cached = rawCache ? JSON.parse(rawCache) : null;
   if (cached && cached.isLoggedIn) {
-    updateUserUi(cached, true);
+    syncSessionUi(cached, true);
   } else {
-    renderDrawerNav({ isLoggedIn: false, isAdmin: false });
+    syncSessionUi(null, false);
   }
 } catch (_) {
-  renderDrawerNav({ isLoggedIn: false, isAdmin: false });
+  syncSessionUi(null, false);
 }
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    localStorage.removeItem('jsp_user_cache');
-    updateUserUi(null, false);
+    try {
+      localStorage.removeItem(CACHE_KEY);
+    } catch (_) {}
+    syncSessionUi(null, false);
     return;
   }
 
@@ -335,8 +415,8 @@ onAuthStateChanged(auth, async (user) => {
   } catch (_) {}
 
   try {
-    localStorage.setItem('jsp_user_cache', JSON.stringify({ ...profile, isLoggedIn: true }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ ...profile, isLoggedIn: true }));
   } catch (_) {}
 
-  updateUserUi(profile, true);
+  syncSessionUi(profile, true);
 });

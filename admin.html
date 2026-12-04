@@ -436,7 +436,7 @@
 
     .adm-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 0.6rem;
     }
 
@@ -562,6 +562,11 @@
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
+    }
+
+    .adm-row.is-pinned {
+      border-color: rgba(251, 191, 36, 0.75);
+      box-shadow: inset 3px 0 0 var(--gold);
     }
 
     .adm-row-top {
@@ -719,7 +724,7 @@
     }
 
     .app-chat-messages {
-      max-height: 200px;
+      max-height: 210px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -771,6 +776,32 @@
       line-height: 1.5;
     }
 
+    .page-grid-picks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .page-pick-card {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.68rem;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-pick-card input {
+      width: auto;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
     .adm-alert {
       display: none;
       padding: 0.75rem 0.95rem;
@@ -820,20 +851,7 @@
     </div>
 
     <div class="drawer-label">Navigation</div>
-    <nav>
-      <a href="index.html">Calendrier &amp; Accueil</a>
-      <a href="actus.html">Actualites</a>
-      <a href="ressources.html">Ressources</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="proposer.html">Proposer</a>
-      <a href="a-propos.html">A propos</a>
-      <a href="contester.html">Contester</a>
-      <a href="forum.html">Forum</a>
-      <a href="recrutement.html">Recrutement</a>
-      <a href="profil.html">Profil</a>
-      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
-      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
-    </nav>
+    <nav></nav>
 
     <div id="drawer-profile-box" class="profile-widget" style="display: none;">
       <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
@@ -864,7 +882,7 @@
             <div>
               <span class="ribbon-tag ribbon-gold" id="adm-role-badge">admin</span>
               <h1>Panneau <span style="color: var(--gold);">Administration</span></h1>
-              <p class="adm-sub">Gestion des membres, contenus, candidatures, compte a rebours et maintenance.</p>
+              <p class="adm-sub">Gestion des membres, contenus, candidatures, forum staff, compte a rebours et maintenance.</p>
             </div>
             <div class="adm-actions">
               <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
@@ -878,8 +896,9 @@
             <button type="button" class="adm-nav-btn" data-sec="actus">2. Actus &amp; Propositions</button>
             <button type="button" class="adm-nav-btn" data-sec="mod">3. Forum &amp; Galerie</button>
             <button type="button" class="adm-nav-btn" data-sec="recrut">4. Recrutement</button>
-            <button type="button" class="adm-nav-btn" data-sec="compte">5. Compte a rebours</button>
-            <button type="button" class="adm-nav-btn" data-sec="maint" id="nav-btn-maint" style="display: none;">6. Maintenance &amp; OTP</button>
+            <button type="button" class="adm-nav-btn" data-sec="forumadmin">5. Forum Admin</button>
+            <button type="button" class="adm-nav-btn" data-sec="compte">6. Compte a rebours</button>
+            <button type="button" class="adm-nav-btn" data-sec="maint" id="nav-btn-maint" style="display: none;">7. Maintenance &amp; OTP</button>
           </nav>
 
           <section class="festive-card adm-card" id="sec-membres">
@@ -1024,6 +1043,70 @@
             </div>
           </section>
 
+          <section class="festive-card adm-card" id="sec-forumadmin" style="display: none;">
+            <div>
+              <span class="ribbon-tag ribbon-gold">Espace prive staff</span>
+              <h2 style="margin-top: 0.45rem;">Forum special Admin</h2>
+              <p class="adm-sub">Fils de discussion prives entre admins &amp; superadmins, epinglage, statuts et bloc-notes equipe.</p>
+            </div>
+
+            <div class="adm-two">
+              <div class="adm-box">
+                <h3>Nouveau fil admin</h3>
+                <form id="admin-forum-form">
+                  <div class="form-group">
+                    <label for="af-title">Titre du sujet</label>
+                    <input type="text" id="af-title" required placeholder="Ex. : Organisation maj Noel / Blocage page">
+                  </div>
+                  <div class="form-group">
+                    <label for="af-channel">Canal / Categorie</label>
+                    <select id="af-channel">
+                      <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
+                      <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
+                      <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
+                      <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="af-priority">Priorite / Statut</label>
+                    <select id="af-priority">
+                      <option value="En cours">En cours</option>
+                      <option value="Urgent">Urgent</option>
+                      <option value="Resolu">Resolu</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="af-body">Message d'ouverture</label>
+                    <textarea id="af-body" rows="4" required placeholder="Detaille le sujet pour l'equipe..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-small">Publier le fil</button>
+                </form>
+
+                <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                  <h3>Bloc-notes rapide staff</h3>
+                  <div class="form-group">
+                    <textarea id="admin-notes-input" rows="3" placeholder="Consignes rapides partagees entre admins..."></textarea>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-small" id="btn-save-admin-notes">Enregistrer les notes</button>
+                </div>
+              </div>
+
+              <div class="adm-box">
+                <div class="adm-head" style="margin-bottom: 0.75rem;">
+                  <h3 style="margin: 0;">Discussions admin</h3>
+                  <select id="af-filter-channel" style="max-width: 210px; padding: 0.42rem 0.65rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: var(--surface-2); font-size: 0.8rem;">
+                    <option value="ALL">Tous les canaux</option>
+                    <option value="Decisions & Reunions">Decisions &amp; Reunions</option>
+                    <option value="Technique & Maintenance">Technique &amp; Maintenance</option>
+                    <option value="Moderation & Litiges">Moderation &amp; Litiges</option>
+                    <option value="Recrutement & Staff">Recrutement &amp; Staff</option>
+                  </select>
+                </div>
+                <div class="adm-rows" id="admin-forum-list"></div>
+              </div>
+            </div>
+          </section>
+
           <section class="festive-card adm-card" id="sec-compte" style="display: none;">
             <div>
               <h2>Compte a rebours d'ouverture</h2>
@@ -1058,17 +1141,35 @@
           <section class="festive-card adm-card" id="sec-maint" style="display: none;">
             <div>
               <span class="ribbon-tag ribbon-pine">SuperAdmin uniquement</span>
-              <h2 style="margin-top: 0.45rem;">Maintenance &amp; Acces OTP a usage unique</h2>
-              <p class="adm-sub">Active ou desactive la maintenance et genere un identifiant + code OTP unique.</p>
+              <h2 style="margin-top: 0.45rem;">Maintenance ciblee (par page ou globale) &amp; OTP</h2>
+              <p class="adm-sub">Bloque une ou plusieurs pages precises au lieu de couper tout le site, ou active la maintenance globale.</p>
             </div>
 
             <div class="adm-two">
               <div class="adm-box">
                 <h3>Etat de la maintenance</h3>
                 <div class="form-group">
-                  <label for="mnt-admin-msg">Message affiche sur la page maintenance</label>
+                  <label for="mnt-scope">Portee du blocage</label>
+                  <select id="mnt-scope">
+                    <option value="pages">Pages selectionnees uniquement</option>
+                    <option value="all">Tout le site (globale)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="mnt-pages-group">
+                  <label>Pages a mettre en maintenance</label>
+                  <div class="page-grid-picks" id="mnt-pages-list"></div>
+                  <div class="adm-actions" style="margin-top: 0.5rem;">
+                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-select-none">Tout decocher</button>
+                    <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-save-pages">Appliquer aux pages cochees</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mnt-admin-msg">Message affiche sur la page / maintenance</label>
                   <textarea id="mnt-admin-msg" rows="3" placeholder="Message de maintenance..."></textarea>
                 </div>
+
                 <div class="adm-actions">
                   <button type="button" class="btn btn-small" id="btn-mnt-on">Activer la maintenance</button>
                   <button type="button" class="btn btn-secondary btn-small" id="btn-mnt-off">Desactiver la maintenance</button>
@@ -1147,6 +1248,7 @@
       actus: document.getElementById('sec-actus'),
       mod: document.getElementById('sec-mod'),
       recrut: document.getElementById('sec-recrut'),
+      forumadmin: document.getElementById('sec-forumadmin'),
       compte: document.getElementById('sec-compte'),
       maint: document.getElementById('sec-maint')
     };
@@ -1161,10 +1263,30 @@
     const cdMessageInput = document.getElementById('cd-admin-message');
     const cdCurrentBox = document.getElementById('cd-admin-current');
 
+    const mntScopeSelect = document.getElementById('mnt-scope');
+    const mntPagesGroup = document.getElementById('mnt-pages-group');
+    const mntPagesListEl = document.getElementById('mnt-pages-list');
     const mntAdminMsg = document.getElementById('mnt-admin-msg');
     const mntAdminStatus = document.getElementById('mnt-admin-status');
     const otpGeneratedBox = document.getElementById('otp-generated-box');
     const otpListEl = document.getElementById('otp-list');
+
+    const adminForumListEl = document.getElementById('admin-forum-list');
+    const afFilterChannelEl = document.getElementById('af-filter-channel');
+    const adminNotesInput = document.getElementById('admin-notes-input');
+
+    const SITE_PAGES = [
+      { file: 'index.html', label: 'Accueil & Avent' },
+      { file: 'actus.html', label: 'Actualites' },
+      { file: 'ressources.html', label: 'Ressources' },
+      { file: 'galerie.html', label: 'Galerie' },
+      { file: 'forum.html', label: 'Forum' },
+      { file: 'proposer.html', label: 'Proposer une idee' },
+      { file: 'recrutement.html', label: 'Recrutement' },
+      { file: 'a-propos.html', label: 'A propos' },
+      { file: 'profil.html', label: 'Profil' },
+      { file: 'login.html', label: 'Connexion' }
+    ];
 
     const DEFAULT_ROLES = [
       'Moderateur / Moderatrice',
@@ -1179,11 +1301,17 @@
     let authSub = null;
     let dataSubs = [];
     let chatSubs = {};
+    let adminThreadSubs = {};
     let openAppChats = new Set();
+    let openAdminThreads = new Set();
     let appMessagesMap = {};
+    let adminThreadRepliesMap = {};
     let activeRole = null;
+    let selectedMaintPages = new Set();
+    let currentMaintScope = 'pages';
+    let currentMaintEnabled = false;
 
-    let users = [], mails = [], props = [], actus = [], forum = [], galerie = [], roles = [], apps = [], otps = [];
+    let users = [], mails = [], props = [], actus = [], forum = [], galerie = [], roles = [], apps = [], otps = [], adminThreads = [];
 
     function notify(msg) {
       alertEl.style.display = 'block';
@@ -1800,6 +1928,202 @@
       });
     }
 
+    /* --- FORUM SPECIAL ADMIN --- */
+    function ensureAdminThreadListener(threadId) {
+      if (adminThreadSubs[threadId]) return;
+      const qRep = query(collection(db, 'admin_forum', threadId, 'replies'), orderBy('createdAt', 'asc'));
+      adminThreadSubs[threadId] = onSnapshot(qRep, (snap) => {
+        adminThreadRepliesMap[threadId] = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderAdminForum();
+      });
+    }
+
+    function renderAdminForum() {
+      if (!adminForumListEl) return;
+      const filterCh = afFilterChannelEl ? afFilterChannelEl.value : 'ALL';
+
+      const sorted = [...adminThreads]
+        .filter((t) => filterCh === 'ALL' || (t.channel || 'Decisions & Reunions') === filterCh)
+        .sort((a, b) => {
+          const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+          if (pinDiff !== 0) return pinDiff;
+          return (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0);
+        });
+
+      adminForumListEl.innerHTML = '';
+      if (!sorted.length) {
+        adminForumListEl.innerHTML = '<div class="adm-empty">Aucun fil admin dans ce canal.</div>';
+        return;
+      }
+
+      sorted.forEach((t) => {
+        ensureAdminThreadListener(t.id);
+        const replies = adminThreadRepliesMap[t.id] || [];
+        const isOpen = openAdminThreads.has(t.id);
+        const row = document.createElement('div');
+        row.className = `adm-row ${t.pinned ? 'is-pinned' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'adm-row-top';
+
+        const info = document.createElement('div');
+        const title = document.createElement('span');
+        title.className = 'adm-title';
+        title.textContent = `${t.pinned ? '📌 ' : ''}${t.title || 'Sujet staff'}`;
+
+        const meta = document.createElement('span');
+        meta.className = 'adm-meta';
+        meta.textContent = `${t.channel || 'Decisions & Reunions'} • Statut : ${t.priority || 'En cours'} • Par ${t.authorName || adminLabel} • ${replies.length} reponse(s)`;
+
+        info.append(title, meta);
+
+        const acts = document.createElement('div');
+        acts.className = 'adm-actions';
+
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'btn btn-secondary btn-small';
+        pinBtn.textContent = t.pinned ? 'Desepingler' : 'Epingler';
+        pinBtn.addEventListener('click', async () => {
+          await updateDoc(doc(db, 'admin_forum', t.id), { pinned: !t.pinned });
+        });
+
+        const statusBtn = document.createElement('button');
+        statusBtn.type = 'button';
+        statusBtn.className = 'btn btn-secondary btn-small';
+        statusBtn.textContent = t.priority === 'Resolu' ? 'Rouvrir' : 'Marquer resolu';
+        statusBtn.addEventListener('click', async () => {
+          const nextP = t.priority === 'Resolu' ? 'En cours' : 'Resolu';
+          await updateDoc(doc(db, 'admin_forum', t.id), { priority: nextP });
+        });
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'btn btn-small';
+        openBtn.textContent = isOpen ? 'Fermer fil' : `Repondre (${replies.length})`;
+        openBtn.addEventListener('click', () => {
+          if (openAdminThreads.has(t.id)) openAdminThreads.delete(t.id);
+          else openAdminThreads.add(t.id);
+          renderAdminForum();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-secondary btn-small';
+        delBtn.textContent = 'Suppr.';
+        delBtn.addEventListener('click', async () => {
+          if (!confirm('Supprimer ce fil du forum admin ?')) return;
+          if (adminThreadSubs[t.id]) {
+            adminThreadSubs[t.id]();
+            delete adminThreadSubs[t.id];
+          }
+          openAdminThreads.delete(t.id);
+          await deleteDoc(doc(db, 'admin_forum', t.id));
+          notify('Fil admin supprime.');
+        });
+
+        acts.append(pinBtn, statusBtn, openBtn, delBtn);
+        top.append(info, acts);
+
+        const bodyBox = document.createElement('div');
+        bodyBox.className = 'app-details-box';
+        bodyBox.textContent = t.body || '';
+
+        row.append(top, bodyBox);
+
+        const panel = document.createElement('div');
+        panel.className = `app-chat-panel ${isOpen ? 'open' : ''}`;
+
+        const listEl = document.createElement('div');
+        listEl.className = 'app-chat-messages';
+        if (!replies.length) {
+          listEl.innerHTML = '<div class="adm-empty">Aucune reponse pour le moment.</div>';
+        } else {
+          replies.forEach((r) => {
+            const bubble = document.createElement('div');
+            bubble.className = 'app-chat-bubble mine';
+            const snd = document.createElement('span');
+            snd.className = 'app-chat-sender';
+            snd.textContent = r.authorName || adminLabel;
+            const txt = document.createElement('div');
+            txt.textContent = r.text || '';
+            bubble.append(snd, txt);
+            listEl.appendChild(bubble);
+          });
+        }
+
+        const repForm = document.createElement('form');
+        repForm.className = 'app-chat-form';
+        const repInput = document.createElement('input');
+        repInput.type = 'text';
+        repInput.required = true;
+        repInput.placeholder = 'Ecrire une reponse interne au staff...';
+        const repSend = document.createElement('button');
+        repSend.type = 'submit';
+        repSend.className = 'btn btn-small';
+        repSend.textContent = 'Poster';
+
+        repForm.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const txt = repInput.value.trim();
+          if (!txt) return;
+          await addDoc(collection(db, 'admin_forum', t.id, 'replies'), {
+            text: txt,
+            authorUid: currentUser.uid,
+            authorName: adminLabel,
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          });
+          repInput.value = '';
+        });
+
+        repForm.append(repInput, repSend);
+        panel.append(listEl, repForm);
+        row.appendChild(panel);
+
+        adminForumListEl.appendChild(row);
+      });
+    }
+
+    document.getElementById('admin-forum-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('af-title').value.trim();
+      const channel = document.getElementById('af-channel').value;
+      const priority = document.getElementById('af-priority').value;
+      const body = document.getElementById('af-body').value.trim();
+      if (!title || !body) return;
+
+      await addDoc(collection(db, 'admin_forum'), {
+        title,
+        channel,
+        priority,
+        body,
+        pinned: false,
+        authorUid: currentUser.uid,
+        authorName: adminLabel,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+
+      e.target.reset();
+      notify('Nouveau fil publie dans le Forum Admin.');
+    });
+
+    if (afFilterChannelEl) {
+      afFilterChannelEl.addEventListener('change', renderAdminForum);
+    }
+
+    document.getElementById('btn-save-admin-notes').addEventListener('click', async () => {
+      const notes = adminNotesInput ? adminNotesInput.value : '';
+      await setDoc(doc(db, 'site_config', 'admin_notes'), {
+        text: notes,
+        updatedBy: adminLabel,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      notify('Bloc-notes staff enregistre.');
+    });
+
+    /* --- COMPTE A REBOURS --- */
     function toDatetimeLocalValue(ms) {
       if (!ms) return '';
       const d = new Date(Number(ms));
@@ -1857,6 +2181,48 @@
     document.getElementById('cd-btn-delay').addEventListener('click', () => saveCountdownState('delayed'));
     document.getElementById('cd-btn-stop').addEventListener('click', () => saveCountdownState('stopped'));
 
+    /* --- MAINTENANCE PAGE PAR PAGE + OTP --- */
+    function renderPageCheckboxes() {
+      if (!mntPagesListEl) return;
+      mntPagesListEl.innerHTML = '';
+      SITE_PAGES.forEach((p) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'page-pick-card';
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.checked = selectedMaintPages.has(p.file);
+        chk.addEventListener('change', () => {
+          if (chk.checked) selectedMaintPages.add(p.file);
+          else selectedMaintPages.delete(p.file);
+        });
+
+        const txt = document.createElement('span');
+        txt.textContent = p.label;
+
+        lbl.append(chk, txt);
+        mntPagesListEl.appendChild(lbl);
+      });
+    }
+
+    function syncScopeVisibility() {
+      if (!mntScopeSelect || !mntPagesGroup) return;
+      const isGlobal = mntScopeSelect.value === 'all';
+      mntPagesGroup.style.display = isGlobal ? 'none' : 'block';
+    }
+
+    if (mntScopeSelect) {
+      mntScopeSelect.addEventListener('change', () => {
+        currentMaintScope = mntScopeSelect.value;
+        syncScopeVisibility();
+      });
+    }
+
+    document.getElementById('btn-mnt-select-none').addEventListener('click', () => {
+      selectedMaintPages.clear();
+      renderPageCheckboxes();
+    });
+
     function generateOneTimeOtpCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let a = '';
@@ -1869,11 +2235,57 @@
     function renderMaintenanceAdmin(data) {
       const d = data || {};
       const enabled = d.enabled === true;
+      const scope = d.scope === 'all' ? 'all' : 'pages';
+      const lockedPages = Array.isArray(d.pages) ? d.pages : [];
+
+      currentMaintEnabled = enabled;
+      currentMaintScope = scope;
+      selectedMaintPages = new Set(lockedPages);
+
+      if (mntScopeSelect) mntScopeSelect.value = scope;
+      syncScopeVisibility();
+      renderPageCheckboxes();
+
+      const pagesLabel = lockedPages.length ? lockedPages.join(', ') : 'Aucune page selectionnee';
       mntAdminStatus.innerHTML = `
-        <strong>Etat actuel :</strong> ${enabled ? 'MAINTENANCE ACTIVEE' : 'SITE EN LIGNE'}<br>
+        <strong>Etat :</strong> ${enabled ? 'MAINTENANCE ACTIVEE' : 'SITE / PAGES ACCESSIBLES'}<br>
+        <strong>Mode :</strong> ${scope === 'all' ? 'Tout le site (globale)' : 'Par page'}<br>
+        <strong>Pages bloquees :</strong> ${scope === 'all' ? 'Toutes les pages' : pagesLabel}<br>
         <strong>Message :</strong> ${d.message || 'Message par defaut'}
       `;
     }
+
+    async function persistMaintenanceConfig(forceEnabled) {
+      if (!isSuperAdmin) return;
+      const nextEnabled = typeof forceEnabled === 'boolean' ? forceEnabled : currentMaintEnabled;
+      const scope = mntScopeSelect ? mntScopeSelect.value : 'pages';
+      const pagesArr = Array.from(selectedMaintPages);
+      const msg = mntAdminMsg.value.trim() || "Maintenance en cours sur cette page. Merci de patienter.";
+
+      await setDoc(doc(db, 'site_config', 'maintenance'), {
+        enabled: nextEnabled,
+        scope,
+        pages: pagesArr,
+        message: msg,
+        updatedBy: currentUser.uid,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+
+    document.getElementById('btn-mnt-save-pages').addEventListener('click', async () => {
+      await persistMaintenanceConfig(true);
+      notify('Liste des pages en maintenance mise a jour.');
+    });
+
+    document.getElementById('btn-mnt-on').addEventListener('click', async () => {
+      await persistMaintenanceConfig(true);
+      notify('Maintenance ACTIVEE.');
+    });
+
+    document.getElementById('btn-mnt-off').addEventListener('click', async () => {
+      await persistMaintenanceConfig(false);
+      notify('Maintenance DESACTIVEE.');
+    });
 
     function renderOtpsList() {
       otpListEl.innerHTML = '';
@@ -1904,28 +2316,6 @@
         otpListEl.appendChild(row);
       });
     }
-
-    document.getElementById('btn-mnt-on').addEventListener('click', async () => {
-      if (!isSuperAdmin) return;
-      const msg = mntAdminMsg.value.trim() || "Maintenance en cours. Merci de patienter.";
-      await setDoc(doc(db, 'site_config', 'maintenance'), {
-        enabled: true,
-        message: msg,
-        updatedBy: currentUser.uid,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-      notify('Mode maintenance ACTIVE.');
-    });
-
-    document.getElementById('btn-mnt-off').addEventListener('click', async () => {
-      if (!isSuperAdmin) return;
-      await setDoc(doc(db, 'site_config', 'maintenance'), {
-        enabled: false,
-        updatedBy: currentUser.uid,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-      notify('Mode maintenance DESACTIVE.');
-    });
 
     document.getElementById('otp-create-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1959,7 +2349,10 @@
       dataSubs = [];
       Object.values(chatSubs).forEach((fn) => { try { fn(); } catch (_) {} });
       chatSubs = {};
+      Object.values(adminThreadSubs).forEach((fn) => { try { fn(); } catch (_) {} });
+      adminThreadSubs = {};
       appMessagesMap = {};
+      adminThreadRepliesMap = {};
     }
 
     function startListeners() {
@@ -1996,6 +2389,15 @@
       dataSubs.push(onSnapshot(collection(db, 'candidatures'), (s) => {
         apps = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
         renderApps();
+      }));
+      dataSubs.push(onSnapshot(collection(db, 'admin_forum'), (s) => {
+        adminThreads = s.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+        renderAdminForum();
+      }));
+      dataSubs.push(onSnapshot(doc(db, 'site_config', 'admin_notes'), (snap) => {
+        if (snap.exists() && adminNotesInput && document.activeElement !== adminNotesInput) {
+          adminNotesInput.value = (snap.data() || {}).text || '';
+        }
       }));
       dataSubs.push(onSnapshot(doc(db, 'site_config', 'countdown'), (snap) => {
         const d = snap.exists() ? (snap.data() || {}) : {};

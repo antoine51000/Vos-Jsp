@@ -4,30 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil — Jeunes Sapeurs-Pompiers de France</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
     :root {
-      --bg: #070d14;
-      --bg-2: #170610;
-      --surface: rgba(20, 11, 20, 0.93);
-      --surface-2: rgba(33, 16, 29, 0.96);
-      --surface-3: rgba(11, 7, 13, 0.88);
-      --ink: #fffdf9;
-      --muted: #e2cbe0;
-      --line: rgba(251, 191, 36, 0.36);
-      --line-soft: rgba(255, 255, 255, 0.11);
-      --crimson: #ff1e56;
-      --crimson-deep: #a80c38;
-      --gold: #ffd166;
-      --gold-2: #ff9f1c;
-      --pine: #22c55e;
-      --neon: #38bdf8;
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 11px;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --bg: #0b0d12;
+      --bg-elevated: #12161f;
+      --surface: #161b26;
+      --surface-hover: #1c2230;
+      --surface-subtle: #10131b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -38,22 +42,15 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(255, 30, 86, 0.32), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(255, 209, 102, 0.24), transparent 40%),
-        radial-gradient(circle at 50% 92%, rgba(34, 197, 94, 0.24), transparent 48%),
-        linear-gradient(145deg, var(--bg), var(--bg-2));
-      background-size: 140% 140%;
-      animation: bgPulse 12s ease-in-out infinite alternate;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(225, 29, 72, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 10%, rgba(245, 158, 11, 0.07), transparent);
       color: var(--ink);
-      font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-    }
-
-    @keyframes bgPulse {
-      0% { background-position: 0% 0%; }
-      100% { background-position: 100% 100%; }
     }
 
     img {
@@ -62,190 +59,19 @@
       display: block;
     }
 
-    .brand-logo {
-      width: 38px !important;
-      height: 38px !important;
-      max-width: 38px !important;
-      max-height: 38px !important;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 14px rgba(255, 209, 102, 0.45);
-      flex-shrink: 0;
-    }
-
     a {
-      color: var(--gold);
+      color: var(--ink);
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
     code {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 209, 102, 0.25);
-      padding: 0.12rem 0.45rem;
-      border-radius: 7px;
-      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-strong);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.84em;
-    }
-
-    /* Flocons / etincelles de fond */
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 40;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -20px;
-      color: rgba(255, 253, 249, 0.75);
-      font-size: var(--size, 14px);
-      animation: snowDrift var(--fall, 8s) linear infinite;
-      animation-delay: var(--delay, 0s);
-    }
-
-    @keyframes snowDrift {
-      0% {
-        transform: translate3d(0, -20px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      15% { opacity: 0.85; }
-      100% {
-        transform: translate3d(var(--sway, 45px), 105vh, 0) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Confettis */
-    .confetti-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1400;
-      overflow: hidden;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      top: -18px;
-      width: 10px;
-      height: 16px;
-      border-radius: 3px;
-      animation: confettiFall var(--dur, 1.5s) cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
-    }
-
-    @keyframes confettiFall {
-      0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(var(--drift, 40px), 100vh, 0) rotate(680deg);
-        opacity: 0;
-      }
-    }
-
-    /* Modal / banniere de bienvenue Joyeux Noel */
-    .welcome-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1300;
-      background: rgba(5, 3, 9, 0.78);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-    }
-
-    .welcome-overlay.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .welcome-card {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 26px;
-      padding: 1.85rem 1.55rem 1.65rem;
-      background:
-        radial-gradient(circle at top, rgba(255, 209, 102, 0.24), transparent 60%),
-        linear-gradient(155deg, rgba(44, 12, 28, 0.98), rgba(14, 34, 24, 0.98));
-      border: 2px solid var(--gold);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 209, 102, 0.28);
-      text-align: center;
-      transform: scale(0.72) translateY(24px) rotate(-2deg);
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-
-    .welcome-overlay.is-visible .welcome-card {
-      transform: scale(1) translateY(0) rotate(0deg);
-    }
-
-    .welcome-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--pine), var(--gold), var(--crimson));
-      background-size: 200% 100%;
-      animation: rainbowBar 3.5s linear infinite;
-    }
-
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(255, 209, 102, 0.2);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: 0.74rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      animation: badgeGlow 1.8s ease-in-out infinite;
-    }
-
-    .welcome-title {
-      margin: 0.75rem 0 0.45rem;
-      font-size: clamp(1.85rem, 4.5vw, 2.65rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      background: linear-gradient(90deg, #fff, var(--gold), #ff758f, var(--gold), #fff);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: textShine 2.6s linear infinite;
-    }
-
-    .welcome-text {
-      margin: 0 auto 1.25rem;
-      max-width: 42ch;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .welcome-actions {
-      display: flex;
-      gap: 0.65rem;
-      justify-content: center;
-      flex-wrap: wrap;
+      color: #fde68a;
     }
 
     /* Topbar & Drawer */
@@ -254,43 +80,27 @@
       top: 0;
       z-index: 980;
       height: 64px;
-      padding: 0 1.1rem;
-      background: rgba(14, 7, 15, 0.94);
-      backdrop-filter: blur(14px);
+      padding: 0 1.5rem;
+      background: rgba(11, 13, 18, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 1rem;
     }
 
     .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .xp-pill-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.36rem 0.85rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 209, 102, 0.22), rgba(255, 159, 28, 0.16));
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 900;
-      white-space: nowrap;
-      box-shadow: 0 0 16px rgba(255, 209, 102, 0.22);
+      gap: 0.75rem;
     }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       background: var(--surface);
       display: inline-flex;
       flex-direction: column;
@@ -298,12 +108,17 @@
       justify-content: center;
       gap: 4px;
       cursor: pointer;
-      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .menu-btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .menu-btn span {
-      width: 17px;
-      height: 2px;
+      width: 16px;
+      height: 1.75px;
       border-radius: 999px;
       background: var(--ink);
       display: block;
@@ -313,22 +128,59 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      font-weight: 900;
+      font-weight: 800;
+      font-size: 0.98rem;
       color: var(--ink);
       letter-spacing: -0.02em;
-      text-decoration: none !important;
-      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
     }
 
     .brand span {
-      color: var(--crimson);
+      color: var(--accent-hover);
     }
 
+    .xp-pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.36rem 0.8rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fbbf24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .xp-pill-top:hover {
+      background: rgba(245, 158, 11, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .xp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+    }
+
+    /* Drawer */
     .nav-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
       z-index: 1000;
     }
 
@@ -342,18 +194,18 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 274px;
-      max-width: 88vw;
-      background: #170914;
+      width: 280px;
+      max-width: 86vw;
+      background: var(--bg-elevated);
       border-right: 1px solid var(--line);
       z-index: 1010;
-      padding: 1rem 0.9rem;
+      padding: 1.15rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
       overflow-y: auto;
       transform: translateX(-100%);
-      transition: transform 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .drawer.open,
@@ -365,18 +217,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.85rem;
       border-bottom: 1px solid var(--line);
     }
 
     .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -384,8 +236,8 @@
     }
 
     .drawer-label {
-      font-size: 0.7rem;
-      font-weight: 800;
+      font-size: 0.68rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -394,23 +246,22 @@
     .profile-widget {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
       padding: 0.75rem;
       border-radius: var(--radius-lg);
-      background: rgba(12, 10, 15, 0.78);
+      background: var(--surface);
       border: 1px solid var(--line);
       margin-top: auto;
     }
 
     .profile-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #16a34a, var(--crimson-deep));
-      border: 1.5px solid var(--gold);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #9f1239);
       color: #fff;
-      font-weight: 900;
-      font-size: 0.85rem;
+      font-weight: 800;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -424,7 +275,8 @@
     }
 
     .profile-name {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -433,20 +285,69 @@
     .profile-tag {
       display: inline-block;
       width: fit-content;
-      margin-top: 0.2rem;
-      padding: 0.1rem 0.5rem;
+      margin-top: 0.15rem;
+      padding: 0.08rem 0.48rem;
       border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
       color: var(--muted);
     }
 
-    /* Layout & cartes */
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.55);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      box-shadow: none;
+    }
+
+    .btn-gold {
+      background: #f59e0b;
+      color: #090b10;
+    }
+
+    .btn-gold:hover {
+      background: #fbbf24;
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.5);
+    }
+
+    .btn-small {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Layout principal */
     .page-shell {
-      position: relative;
-      z-index: 50;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -454,153 +355,64 @@
 
     .container {
       width: 100%;
-      max-width: 1220px;
-      margin: 1.5rem auto 2.6rem;
-      padding: 0 1.25rem;
+      max-width: 1180px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.5rem;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.6rem;
+      gap: 1.75rem;
     }
 
-    .shiny-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
+    /* Bandeau evenement / Noel discret et soigne */
+    .season-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1.2rem;
       border-radius: var(--radius-lg);
-      padding: 1.55rem;
-      box-shadow: var(--shadow);
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.14), rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .shiny-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--pine), var(--neon), var(--gold), var(--crimson));
-      background-size: 220% 100%;
-      animation: rainbowBar 5s linear infinite;
-    }
-
-    @keyframes rainbowBar {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 220% 50%; }
-    }
-
-    .badge-pill {
-      display: inline-flex;
+    .season-strip-left {
+      display: flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.26rem 0.78rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .season-pill {
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fbbf24;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: rgba(255, 30, 86, 0.22);
-      color: #ff9ebb;
-      border: 1px solid rgba(255, 30, 86, 0.45);
     }
 
-    .badge-gold {
-      background: rgba(255, 209, 102, 0.18);
-      color: var(--gold);
-      border-color: rgba(255, 209, 102, 0.5);
-    }
-
-    .badge-pine {
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
-    }
-
-    .badge-pulse {
-      animation: badgeGlow 1.9s ease-in-out infinite;
-    }
-
-    @keyframes badgeGlow {
-      0%, 100% { box-shadow: 0 0 0 rgba(255, 209, 102, 0); transform: scale(1); }
-      50% { box-shadow: 0 0 18px rgba(255, 209, 102, 0.45); transform: scale(1.03); }
-    }
-
-    .btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.42rem;
-      padding: 0.66rem 1.08rem;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
-      color: #fff;
-      font-family: inherit;
-      font-weight: 850;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-decoration: none !important;
-      white-space: nowrap;
-      box-shadow: 0 8px 22px rgba(255, 30, 86, 0.28);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.16s ease;
-    }
-
-    .btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.45s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 28px rgba(255, 30, 86, 0.42);
-      filter: brightness(1.06);
-    }
-
-    .btn:hover::after {
-      left: 140%;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
+    .season-text {
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--ink);
-      border-color: var(--line);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #190d06;
-      border-color: #fff3b0;
-      box-shadow: 0 8px 24px rgba(255, 209, 102, 0.35);
-    }
-
-    .btn-small {
-      padding: 0.44rem 0.82rem;
-      font-size: 0.77rem;
-      border-radius: var(--radius-sm);
-    }
-
-    /* Countdown */
+    /* Countdown banner */
     .countdown-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      padding: 1rem 1.3rem;
+      padding: 0.95rem 1.25rem;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(255, 30, 86, 0.24), rgba(255, 209, 102, 0.18));
-      border: 1.5px solid var(--gold);
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .countdown-banner.visible {
@@ -609,38 +421,62 @@
 
     .cd-digits {
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
     .cd-box {
-      min-width: 62px;
-      padding: 0.45rem 0.6rem;
-      border-radius: 12px;
-      background: rgba(12, 8, 12, 0.85);
-      border: 1px solid rgba(255, 209, 102, 0.4);
+      min-width: 58px;
+      padding: 0.4rem 0.55rem;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
       text-align: center;
     }
 
     .cd-box strong {
       display: block;
-      font-size: 1.15rem;
-      color: var(--gold);
-      line-height: 1.1;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.15;
     }
 
     .cd-box span {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
       color: var(--muted);
-      font-weight: 800;
+      font-weight: 700;
+    }
+
+    /* Cartes */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fb7185;
+    }
+
+    .eyebrow-gold {
+      color: #fbbf24;
     }
 
     /* Hero */
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.92fr);
-      gap: 1.45rem;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
       align-items: center;
     }
 
@@ -651,54 +487,63 @@
     }
 
     .hero-title {
-      margin: 0.55rem 0 0.6rem;
-      font-size: clamp(1.75rem, 3.6vw, 2.6rem);
-      line-height: 1.1;
+      margin: 0.5rem 0 0.7rem;
+      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.12;
       letter-spacing: -0.03em;
     }
 
-    .hero-shine-word {
-      background: linear-gradient(90deg, var(--gold), #fff, var(--gold-2), var(--gold));
-      background-size: 200% auto;
+    .hero-title span {
+      background: linear-gradient(120deg, #fb7185, #fbbf24);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: textShine 3.2s linear infinite;
-    }
-
-    @keyframes textShine {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
     }
 
     .hero-sub {
-      margin: 0 0 1.15rem;
+      margin: 0 0 1.25rem;
       color: var(--muted);
       font-size: 0.94rem;
-      max-width: 58ch;
+      max-width: 56ch;
     }
 
     .hero-actions {
       display: flex;
-      gap: 0.7rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .hero-spotlight {
-      background: linear-gradient(160deg, rgba(44, 18, 38, 0.96), rgba(19, 25, 36, 0.96));
-      border: 1.5px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
+    .passport-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      box-shadow: 0 0 32px rgba(255, 209, 102, 0.16);
-      animation: floatCard 4s ease-in-out infinite;
+      gap: 0.95rem;
     }
 
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    .passport-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .passport-head strong {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--success-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
     }
 
     .kpi-grid {
@@ -708,47 +553,49 @@
     }
 
     .kpi-item {
-      background: var(--surface-3);
-      border: 1px solid rgba(255, 209, 102, 0.25);
-      border-radius: var(--radius-sm);
-      padding: 0.72rem 0.5rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.5rem;
       text-align: center;
     }
 
     .kpi-item strong {
       display: block;
-      font-size: 1.2rem;
-      color: var(--gold);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
     }
 
     .kpi-item span {
       font-size: 0.7rem;
       color: var(--muted);
-      font-weight: 750;
+      font-weight: 600;
     }
 
-    /* En-tetes */
+    /* En-tetes de sections */
     .sec-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
     }
 
     .sec-header h2 {
-      margin: 0.3rem 0 0.15rem;
-      font-size: 1.3rem;
+      margin: 0.25rem 0 0.15rem;
+      font-size: 1.28rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .sec-desc {
       margin: 0;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     /* Postes & Promotions */
@@ -771,22 +618,21 @@
     }
 
     .role-card {
-      position: relative;
-      background: var(--surface-2);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 0.9rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
     .role-card:hover {
-      transform: translateY(-4px) scale(1.015);
-      border-color: var(--gold);
-      box-shadow: 0 14px 30px rgba(255, 209, 102, 0.18);
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
     }
 
     .role-top {
@@ -796,50 +642,52 @@
       gap: 0.5rem;
     }
 
-    .status-open {
-      padding: 0.16rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 900;
+    .role-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
       text-transform: uppercase;
-      background: rgba(34, 197, 94, 0.22);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.5);
-      animation: pulseOpen 2s infinite;
+      letter-spacing: 0.05em;
+      color: var(--muted);
     }
 
-    @keyframes pulseOpen {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.72; }
+    .status-open {
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: var(--success-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
     }
 
     .status-closed {
-      padding: 0.16rem 0.6rem;
+      padding: 0.16rem 0.56rem;
       border-radius: 999px;
       font-size: 0.66rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
       color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--line);
     }
 
     .role-card h3 {
-      margin: 0.38rem 0 0.25rem;
-      font-size: 0.97rem;
+      margin: 0.45rem 0 0.28rem;
+      font-size: 0.96rem;
+      font-weight: 700;
     }
 
     .role-card p {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--muted);
+      line-height: 1.5;
     }
 
-    /* Split Avent + XP */
+    /* Grille Avent + XP */
     .main-split {
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-      gap: 1.6rem;
+      gap: 1.75rem;
       align-items: start;
     }
 
@@ -849,12 +697,11 @@
       }
     }
 
-    /* Calendrier de l'Avent anime */
+    /* Calendrier de l'Avent soigne */
     .avent-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 0.65rem;
-      perspective: 800px;
     }
 
     @media (max-width: 720px) {
@@ -870,74 +717,75 @@
     }
 
     .avent-door {
-      position: relative;
       appearance: none;
-      min-height: 86px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid rgba(255, 209, 102, 0.45);
-      background:
-        radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 60%),
-        linear-gradient(145deg, #ff1e56, #8f0a2f 55%, #15803d);
+      min-height: 82px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(160deg, var(--surface-hover), var(--surface));
       color: var(--ink);
       font-family: inherit;
       cursor: pointer;
-      padding: 0.6rem 0.35rem;
+      padding: 0.6rem 0.4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.24rem;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 0.26rem;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease;
     }
 
     .avent-door:hover:not(.is-locked) {
-      transform: translateY(-4px) rotateZ(-1.5deg) scale(1.04);
-      border-color: #fff3b0;
-      box-shadow: 0 14px 26px rgba(255, 209, 102, 0.34);
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(160deg, #242b3d, #181e2c);
     }
 
     .avent-door.is-locked {
-      opacity: 0.44;
-      background: rgba(15, 10, 16, 0.88);
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: none;
+      opacity: 0.42;
+      background: var(--surface-subtle);
+      border-color: var(--line);
       cursor: not-allowed;
     }
 
     .avent-door.is-opened {
-      background:
-        radial-gradient(circle at center, rgba(255, 209, 102, 0.24), transparent 70%),
-        linear-gradient(145deg, rgba(22, 163, 74, 0.45), rgba(33, 16, 29, 0.98));
-      border-color: #4ade80;
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), var(--surface));
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
     .avent-door.is-selected {
-      box-shadow: 0 0 0 2.5px var(--gold), 0 0 24px rgba(255, 209, 102, 0.45);
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3);
     }
 
     .avent-door.just-opened {
-      animation: doorSwingOpen 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: doorFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes doorSwingOpen {
-      0% { transform: rotateY(-55deg) scale(0.9); }
-      65% { transform: rotateY(10deg) scale(1.07); }
-      100% { transform: rotateY(0deg) scale(1); }
+    @keyframes doorFlip {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
 
     .avent-num {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--gold);
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink);
       line-height: 1;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .avent-door:not(.is-locked) .avent-num {
+      color: #fbbf24;
+    }
+
+    .avent-door.is-opened .avent-num {
+      color: #34d399;
     }
 
     .avent-short {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--muted);
       max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
@@ -946,34 +794,38 @@
 
     .avent-tag {
       font-size: 0.6rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 0.1rem 0.46rem;
+      font-weight: 700;
+      padding: 0.08rem 0.44rem;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.42);
-      color: #fde68a;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .avent-door:not(.is-locked):not(.is-opened) .avent-tag {
+      background: var(--gold-soft);
+      color: #fbbf24;
     }
 
     .avent-door.is-opened .avent-tag {
-      background: rgba(74, 222, 128, 0.25);
-      color: #86efac;
+      background: var(--success-soft);
+      color: #34d399;
     }
 
     .avent-stage {
       margin-top: 1rem;
-      background: linear-gradient(145deg, rgba(40, 18, 36, 0.96), rgba(20, 26, 36, 0.96));
-      border: 1.5px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem 1.15rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
       font-size: 0.85rem;
-      animation: stagePop 0.28s ease;
+      animation: fadeSlide 0.22s ease;
     }
 
-    @keyframes stagePop {
-      from { opacity: 0.35; transform: translateY(6px); }
+    @keyframes fadeSlide {
+      from { opacity: 0.4; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -984,42 +836,42 @@
       margin-top: 0.45rem;
     }
 
-    /* Case XP flashy */
+    /* Case XP */
     .xp-box {
-      background: linear-gradient(145deg, rgba(46, 22, 39, 0.96), rgba(24, 18, 34, 0.96));
-      border: 1.5px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.8rem;
       flex-wrap: wrap;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
     .xp-num {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: var(--gold);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fbbf24;
       line-height: 1.1;
-      text-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+      letter-spacing: -0.02em;
     }
 
     .xp-bar {
       width: 100%;
-      height: 11px;
+      height: 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
+      background: var(--surface-subtle);
       overflow: hidden;
-      margin-bottom: 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 1rem;
+      border: 1px solid var(--line);
     }
 
     .xp-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--pine), var(--gold), var(--crimson));
+      background: linear-gradient(90deg, var(--accent), #fbbf24);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1030,68 +882,70 @@
     }
 
     .xp-way {
-      background: var(--surface-2);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.72rem 0.88rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .xp-way:hover {
-      transform: translateX(3px);
-      border-color: rgba(255, 209, 102, 0.45);
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
     }
 
     .xp-way strong {
       display: block;
       font-size: 0.84rem;
+      font-weight: 700;
     }
 
     .xp-way small {
       display: block;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     .xp-pill {
-      padding: 0.22rem 0.6rem;
+      padding: 0.2rem 0.58rem;
       border-radius: 999px;
-      background: rgba(255, 209, 102, 0.18);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 900;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+      font-size: 0.71rem;
+      font-weight: 700;
       white-space: nowrap;
     }
 
     .feedback-line {
       margin-top: 0.65rem;
       font-size: 0.8rem;
-      font-weight: 800;
-      color: #86efac;
+      font-weight: 600;
+      color: #34d399;
       min-height: 1.1rem;
     }
 
     .feedback-line.is-error {
-      color: #fda4af;
+      color: #fb7185;
     }
 
+    /* Footer */
     footer {
-      margin: 0 1.25rem 1.5rem;
-      padding: 1rem 1.25rem;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
+      margin: 0 1.5rem 1.75rem;
+      padding: 1.05rem 1.35rem;
+      border-radius: var(--radius-xl);
+      background: var(--bg-elevated);
       border: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .footer-container {
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -1102,31 +956,21 @@
 
     .footer-links {
       display: flex;
-      gap: 1rem;
+      gap: 1.15rem;
       flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
     }
   </style>
 </head>
 <body>
-  <div class="snow-layer" id="snow-layer"></div>
-  <div class="confetti-layer" id="confetti-layer"></div>
-
-  <!-- Animation de bienvenue Joyeux Noel -->
-  <div class="welcome-overlay is-visible" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <div class="welcome-card">
-      <span class="welcome-badge">🎄 Édition Spéciale Fêtes</span>
-      <h2 class="welcome-title" id="welcome-title">Joyeux Noël !</h2>
-      <p class="welcome-text">
-        Bienvenue sur <strong>Jeunes Sapeurs-Pompiers de France</strong> ! Ouvre les cases du Calendrier de l'Avent,
-        récupère de l'XP et vise une promotion dans nos pôles.
-      </p>
-      <div class="welcome-actions">
-        <button type="button" class="btn btn-gold" id="btn-close-welcome">🎁 C'est parti !</button>
-        <a href="recrutement.html" class="btn btn-secondary">🚀 Voir les postes</a>
-      </div>
-    </div>
-  </div>
-
   <div class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
@@ -1140,8 +984,10 @@
       </a>
     </div>
     <div class="topbar-right">
-      <button type="button" class="btn btn-secondary btn-small" id="btn-replay-welcome">🎄 Joyeux Noël</button>
-      <a href="profil.html" class="xp-pill-top" id="top-xp-badge">⚡ 0 XP</a>
+      <a href="profil.html" class="xp-pill-top" id="top-xp-badge">
+        <span class="xp-dot"></span>
+        <span id="top-xp-text">0 XP</span>
+      </a>
       <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
     </div>
   </div>
@@ -1169,16 +1015,25 @@
     </div>
 
     <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
-    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
+    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Déconnexion</button>
   </aside>
 
   <div class="page-shell">
     <main class="container">
-      <!-- Compte a rebours -->
+      <!-- Bandeau saisonnier sobre et soigne -->
+      <div class="season-strip">
+        <div class="season-strip-left">
+          <span class="season-pill">Édition Décembre</span>
+          <span class="season-text">Joyeux Noël à toute la communauté — Ouvre tes cases de l'Avent et cumule de l'XP chaque jour.</span>
+        </div>
+        <a href="#sec-avent-home" class="btn btn-secondary btn-small">Ouvrir le calendrier</a>
+      </div>
+
+      <!-- Compte a rebours dynamique -->
       <section class="countdown-banner" id="home-countdown-banner">
         <div>
-          <span class="badge-pill badge-gold" id="home-cd-status-badge">Compte à rebours</span>
-          <div style="font-weight:850;font-size:0.94rem;margin-top:0.25rem;" id="home-cd-message"></div>
+          <span class="season-pill" id="home-cd-status-badge">Compte à rebours</span>
+          <div style="font-weight:700;font-size:0.92rem;margin-top:0.25rem;" id="home-cd-message"></div>
         </div>
         <div class="cd-digits">
           <div class="cd-box"><strong id="cd-days">00</strong><span>Jours</span></div>
@@ -1189,29 +1044,29 @@
       </section>
 
       <!-- Hero -->
-      <section class="shiny-card">
+      <section class="card">
         <div class="hero-grid">
           <div>
-            <span class="badge-pill badge-gold badge-pulse">🎄 Joyeux Noël • Recrutement &amp; Promotions</span>
-            <h1 class="hero-title">On recrute du monde &amp; on fait <span class="hero-shine-word">monter en grade</span></h1>
+            <span class="eyebrow">Recrutement &amp; Promotions</span>
+            <h1 class="hero-title">Rejoins l'équipe &amp; fais <span>évoluer ton grade</span></h1>
             <p class="hero-sub">
-              Rejoins <strong>Jeunes Sapeurs-Pompiers de France</strong> : cours &amp; fiches JSP, modération, actualités,
-              réseaux sociaux, communauté ou technique. Gagne de l'XP, ouvre les cases de l'Avent et décroche une promotion !
+              Participe au développement de <strong>Jeunes Sapeurs-Pompiers de France</strong> : rédaction de fiches et cours,
+              modération, actualités, réseaux sociaux, communauté ou technique. Gagne de l'XP et accède aux postes à responsabilité.
             </p>
             <div class="hero-actions">
-              <a href="recrutement.html" class="btn">🚀 Postuler maintenant</a>
+              <a href="recrutement.html" class="btn">Postuler maintenant</a>
               <a href="#sec-recrutement-home" class="btn btn-secondary">Voir les postes</a>
-              <a href="#sec-xp-home" class="btn btn-gold">⚡ Gagner de l'XP</a>
+              <a href="#sec-xp-home" class="btn btn-gold">Gagner de l'XP</a>
             </div>
           </div>
 
-          <div class="hero-spotlight">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <strong style="font-size:0.96rem;">✨ Ton Passeport XP &amp; Grade</strong>
-              <span class="badge-pill badge-pine" id="home-ressource-unlock">300 XP = Cours</span>
+          <div class="passport-card">
+            <div class="passport-head">
+              <strong>Progression du compte</strong>
+              <span class="badge-status" id="home-ressource-unlock">300 XP = Cours</span>
             </div>
-            <p style="margin:0;font-size:0.8rem;color:var(--muted);">
-              Passe le cap des <code>300 XP</code> (ou valide ton statut JSP) pour publier tes propres cours et viser le staff.
+            <p style="margin:0;font-size:0.81rem;color:var(--muted);">
+              Atteins <code>300 XP</code> (ou confirme ton statut JSP) pour publier directement des ressources et viser une promotion.
             </p>
             <div class="kpi-grid">
               <div class="kpi-item">
@@ -1224,21 +1079,21 @@
               </div>
               <div class="kpi-item">
                 <strong id="home-stat-level">JSP</strong>
-                <span>Grade</span>
+                <span>Statut</span>
               </div>
             </div>
-            <a href="profil.html" class="btn btn-gold btn-small">Voir mon XP sur mon profil</a>
+            <a href="profil.html" class="btn btn-secondary btn-small">Consulter mon profil</a>
           </div>
         </div>
       </section>
 
-      <!-- Postes a pourvoir & promotions -->
-      <section class="shiny-card" id="sec-recrutement-home">
+      <!-- Postes ouverts & promotions -->
+      <section class="card" id="sec-recrutement-home">
         <div class="sec-header">
           <div>
-            <span class="badge-pill">⚡ On recherche du monde</span>
+            <span class="eyebrow">Équipe &amp; Pôles</span>
             <h2>Postes ouverts &amp; opportunités de promotion</h2>
-            <p class="sec-desc">Les membres motivés, réguliers et actifs sont promus vers les postes de responsabilité.</p>
+            <p class="sec-desc">Les membres réguliers et impliqués sont promus en priorité vers les rôles clés.</p>
           </div>
           <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Afficher les 15 postes</button>
@@ -1248,43 +1103,43 @@
         <div class="roles-grid" id="home-roles-grid"></div>
       </section>
 
-      <!-- Avent + Case XP -->
+      <!-- Calendrier de l'Avent + Case XP -->
       <div class="main-split">
-        <section class="shiny-card" id="sec-avent-home">
+        <section class="card" id="sec-avent-home">
           <div class="sec-header">
             <div>
-              <span class="badge-pill badge-gold badge-pulse">🎄 Calendrier Boosté</span>
-              <h2>Calendrier de l'Avent</h2>
-              <p class="sec-desc">Clique sur une porte pour l'ouvrir, faire pleuvoir l'XP et tenter les mini-défis JSP.</p>
+              <span class="eyebrow eyebrow-gold">Calendrier de l'Avent</span>
+              <h2>24 cases &amp; mini-défis JSP</h2>
+              <p class="sec-desc">Ouvre une case par jour pour récupérer de l'XP et répondre aux quiz.</p>
             </div>
             <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-              <span class="badge-pill badge-pine" id="avent-progress-pill">0 / 24</span>
+              <span class="badge-status" id="avent-progress-pill">0 / 24</span>
               <button type="button" class="btn btn-secondary btn-small" id="avent-preview-toggle">Mode Aperçu</button>
             </div>
           </div>
 
           <div class="avent-grid" id="avent-grid"></div>
           <div class="avent-stage" id="avent-stage">
-            <span style="color:var(--muted);">🎁 Clique sur une case du Calendrier de l'Avent pour la faire s'ouvrir !</span>
+            <span style="color:var(--muted);">Sélectionne une case disponible du calendrier pour afficher sa récompense.</span>
           </div>
         </section>
 
-        <section class="shiny-card" id="sec-xp-home">
+        <section class="card" id="sec-xp-home">
           <div class="sec-header">
             <div>
-              <span class="badge-pill badge-gold">⚡ Boost &amp; Progression</span>
+              <span class="eyebrow eyebrow-gold">Système d'XP</span>
               <h2>Gagner de l'XP</h2>
-              <p class="sec-desc">Cumule de l'XP sur ton compte pour débloquer des droits et monter en grade.</p>
+              <p class="sec-desc">Cumule de l'XP pour débloquer des droits et soutenir ta candidature.</p>
             </div>
           </div>
 
           <div class="xp-box">
             <div>
-              <span style="font-size:0.7rem;color:var(--muted);font-weight:850;text-transform:uppercase;">Ton XP actuel</span>
+              <span style="font-size:0.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Total actuel</span>
               <div class="xp-num" id="xp-card-value">0 XP</div>
               <small style="color:var(--muted);" id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
             </div>
-            <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">🎁 +25 XP / jour</button>
+            <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
           </div>
 
           <div class="xp-bar">
@@ -1344,84 +1199,31 @@
     ];
 
     const AVENT_DAYS = [
-      { day: 1, short: 'Départ', title: 'Coup d\'envoi de l\'Avent', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP ! Ouvre une case par jour pour cumuler de l\'XP.' },
-      { day: 2, short: '18 Secours', title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : la base avant toute action.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
-      { day: 3, short: 'Pôles', title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle contribue à faire tourner la plateforme.' },
+      { day: 1, short: 'Départ', title: 'Coup d\'envoi de l\'Avent', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP. Ouvre une case chaque jour pour cumuler de l\'XP.' },
+      { day: 2, short: 'Secours', title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : toujours sécuriser avant d\'intervenir.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
+      { day: 3, short: 'Pôles', title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle contribue à faire avancer la plateforme.' },
       { day: 4, short: 'Cursus', title: 'Cursus JSP', xp: 25, reward: '+25 XP', text: 'JSP1 à JSP4 : rigueur, technique et cohésion.' },
-      { day: 5, short: '112 UE', title: 'Urgence Europe', xp: 20, reward: 'Étoile', text: 'Un numéro essentiel à connaître dans toute l\'UE.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
-      { day: 6, short: '+35 XP', title: 'Coffre d\'XP', xp: 35, reward: '+35 XP', text: 'Un bon coup de boost vers le palier des 300 XP.' },
+      { day: 5, short: 'Europe', title: 'Urgence Européenne', xp: 20, reward: 'Étoile', text: 'Un numéro essentiel à connaître dans toute l\'Union européenne.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
+      { day: 6, short: '+35 XP', title: 'Bonus XP', xp: 35, reward: '+35 XP', text: 'Un coup d\'accélérateur vers le palier des 300 XP.' },
       { day: 7, short: 'Équipe', title: 'Cohésion', xp: 25, reward: 'Badge Équipe', text: 'L\'entraide renforce toute la communauté.' },
-      { day: 8, short: 'PLS', title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien change tout.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
+      { day: 8, short: 'Bilan', title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien est déterminant.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
       { day: 9, short: 'Promos', title: 'Recrutement & Promos', xp: 25, reward: 'Cap Promo', text: 'Les membres réguliers sont promus en priorité.' },
-      { day: 10, short: 'Cap 10', title: 'Cap des 10 cases', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases ! Continue sur ta lancée.' },
+      { day: 10, short: 'Cap 10', title: 'Cap des 10 cases', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases validées. Continue sur cette lancée.' },
       { day: 11, short: 'Fiches', title: 'Rédaction JSP', xp: 25, reward: 'Plume', text: 'Des fiches claires aident des dizaines d\'élèves.' },
-      { day: 12, short: '114', title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros d\'urgence, c\'est être prêt.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
-      { day: 13, short: '+35 XP', title: 'Coffre Rouge & Or', xp: 35, reward: '+35 XP', text: 'Encore de l\'XP ajouté à ton profil.' },
-      { day: 14, short: 'Mi-chemin', title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'La moitié du calendrier est déjà derrière toi !' },
-      { day: 15, short: 'Entraide', title: 'Esprit d\'Entraide', xp: 25, reward: 'Badge Entraide', text: 'Aider un membre fait briller tout le groupe.' },
-      { day: 16, short: 'Secours', title: 'Hémorragie', xp: 25, reward: 'Écrou d\'Or', text: 'Réflexe secourisme de base.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
+      { day: 12, short: 'Urgence', title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros d\'urgence permet d\'agir sans hésiter.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
+      { day: 13, short: '+35 XP', title: 'Réserve d\'XP', xp: 35, reward: '+35 XP', text: 'Nouveau bonus ajouté directement sur ton profil.' },
+      { day: 14, short: 'Étape', title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'La moitié du calendrier est déjà validée.' },
+      { day: 15, short: 'Entraide', title: 'Esprit d\'Entraide', xp: 25, reward: 'Badge Entraide', text: 'Aider un membre fait progresser tout le groupe.' },
+      { day: 16, short: 'Geste', title: 'Hémorragie', xp: 25, reward: 'Insigne Secours', text: 'Réflexe secourisme fondamental.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
       { day: 17, short: 'Grade', title: 'Cap Promotion', xp: 35, reward: '+35 XP', text: 'Régularité et initiative ouvrent les portes des pôles.' },
-      { day: 18, short: 'Cadre', title: 'Respect & Fair-Play', xp: 25, reward: 'Bouclier', text: 'Garder un espace sain et bienveillant.' },
-      { day: 19, short: '+40 XP', title: 'Surprise Hiver', xp: 40, reward: '+40 XP', text: 'On approche des fêtes, garde le rythme !' },
-      { day: 20, short: '15 SAMU', title: 'Numéro SAMU', xp: 25, reward: 'Expert', text: 'Dernière ligne droite avant le réveillon.', quiz: { q: 'Quel est le numéro du SAMU ?', choices: ['15', '18', '112'], answer: '15', bonusXp: 25 } },
+      { day: 18, short: 'Cadre', title: 'Respect & Fair-Play', xp: 25, reward: 'Bouclier', text: 'Maintenir un espace sain et bienveillant.' },
+      { day: 19, short: '+40 XP', title: 'Bonus Hiver', xp: 40, reward: '+40 XP', text: 'Dernière semaine avant les fêtes, garde le rythme.' },
+      { day: 20, short: 'SAMU', title: 'Numéro SAMU', xp: 25, reward: 'Expert', text: 'Dernière ligne droite avant le réveillon.', quiz: { q: 'Quel est le numéro du SAMU ?', choices: ['15', '18', '112'], answer: '15', bonusXp: 25 } },
       { day: 21, short: 'Corps', title: 'Esprit de Corps', xp: 35, reward: '+35 XP', text: 'Respect, discipline et solidarité.' },
-      { day: 22, short: '+35 XP', title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence sur le portail !' },
-      { day: 23, short: '+45 XP', title: 'Avant Réveillon', xp: 45, reward: '+45 XP', text: 'Plus qu\'une case avant le 24 décembre !' },
-      { day: 24, short: 'Noël', title: 'Grande Case du Réveillon', xp: 75, reward: '🏆 +75 XP', text: 'Bravo ! Joyeux Noël et merci pour ton implication.' }
+      { day: 22, short: '+35 XP', title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence régulière sur le portail.' },
+      { day: 23, short: '+45 XP', title: 'Avant Réveillon', xp: 45, reward: '+45 XP', text: 'Plus qu\'une case avant le 24 décembre.' },
+      { day: 24, short: 'Noël', title: 'Case du Réveillon', xp: 75, reward: '+75 XP', text: 'Félicitations et Joyeux Noël à toi pour ton implication.' }
     ];
-
-    function launchConfetti(count = 28) {
-      const layer = document.getElementById('confetti-layer');
-      if (!layer) return;
-      const colors = ['#ff1e56', '#ffd166', '#22c55e', '#38bdf8', '#ff9f1c', '#f472b6'];
-      for (let i = 0; i < count; i++) {
-        const piece = document.createElement('span');
-        piece.className = 'confetti-piece';
-        piece.style.left = `${Math.random() * 100}%`;
-        piece.style.background = colors[i % colors.length];
-        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 190}px`);
-        piece.style.setProperty('--dur', `${1.2 + Math.random() * 0.9}s`);
-        layer.appendChild(piece);
-        setTimeout(() => piece.remove(), 2300);
-      }
-    }
-
-    function initSnowfall() {
-      const snow = document.getElementById('snow-layer');
-      if (!snow) return;
-      const glyphs = ['✦', '❄', '✨', '•'];
-      for (let i = 0; i < 22; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'snowflake';
-        flake.textContent = glyphs[i % glyphs.length];
-        flake.style.left = `${Math.random() * 100}%`;
-        flake.style.setProperty('--size', `${11 + Math.random() * 9}px`);
-        flake.style.setProperty('--fall', `${6.5 + Math.random() * 7}s`);
-        flake.style.setProperty('--delay', `${-Math.random() * 8}s`);
-        flake.style.setProperty('--sway', `${(Math.random() - 0.5) * 110}px`);
-        snow.appendChild(flake);
-      }
-    }
-
-    const welcomeOverlay = document.getElementById('welcome-overlay');
-    function openWelcomeBanner() {
-      if (!welcomeOverlay) return;
-      welcomeOverlay.classList.add('is-visible');
-      launchConfetti(36);
-    }
-    function closeWelcomeBanner() {
-      if (!welcomeOverlay) return;
-      welcomeOverlay.classList.remove('is-visible');
-    }
-
-    document.getElementById('btn-close-welcome').addEventListener('click', closeWelcomeBanner);
-    document.getElementById('btn-replay-welcome').addEventListener('click', openWelcomeBanner);
-    welcomeOverlay.addEventListener('click', (e) => {
-      if (e.target === welcomeOverlay) closeWelcomeBanner();
-    });
-
-    initSnowfall();
-    setTimeout(() => launchConfetti(32), 250);
 
     let currentUser = null;
     let currentUserXp = 0;
@@ -1434,7 +1236,7 @@
     let previewAllUnlocked = false;
     let cdInterval = null;
 
-    const topXpBadge = document.getElementById('top-xp-badge');
+    const topXpText = document.getElementById('top-xp-text');
     const homeStatXp = document.getElementById('home-stat-xp');
     const homeStatRoles = document.getElementById('home-stat-roles');
     const homeStatLevel = document.getElementById('home-stat-level');
@@ -1454,7 +1256,7 @@
     function updateXpUI(xpVal) {
       const safeXp = Math.max(0, Number(xpVal) || 0);
       currentUserXp = safeXp;
-      if (topXpBadge) topXpBadge.textContent = `⚡ ${safeXp} XP`;
+      if (topXpText) topXpText.textContent = `${safeXp} XP`;
       if (homeStatXp) homeStatXp.textContent = `${safeXp}`;
       if (xpCardValue) xpCardValue.textContent = `${safeXp} XP`;
 
@@ -1462,14 +1264,14 @@
       if (xpProgressFill) xpProgressFill.style.width = `${pct}%`;
 
       if (safeXp >= 300) {
-        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint : publication débloquée !';
+        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint — publication débloquée';
         if (homeStatLevel) homeStatLevel.textContent = 'Confirmé';
-        if (homeUnlockTag) homeUnlockTag.textContent = '✓ 300 XP';
+        if (homeUnlockTag) homeUnlockTag.textContent = '300 XP atteints';
       } else {
         const rest = 300 - safeXp;
         if (xpCardNext) xpCardNext.textContent = `Encore ${rest} XP pour atteindre 300 XP (${pct}%)`;
         if (homeStatLevel) homeStatLevel.textContent = safeXp >= 100 ? 'Actif' : 'JSP';
-        if (homeUnlockTag) homeUnlockTag.textContent = `${safeXp}/300 XP`;
+        if (homeUnlockTag) homeUnlockTag.textContent = `${safeXp} / 300 XP`;
       }
     }
 
@@ -1483,14 +1285,13 @@
           </div>
           <div style="display:flex;align-items:center;gap:0.45rem;">
             <span class="xp-pill">${w.badge}</span>
-            ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Aller</a>` : ''}
+            ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Ouvrir</a>` : ''}
           </div>
         </div>
       `).join('');
     }
 
     async function grantXp(amount, reasonLabel) {
-      launchConfetti(24);
       if (!currentUser) {
         setToast(xpStatusMsg, 'Connecte-toi pour enregistrer ton XP sur ton profil.', true);
         return;
@@ -1502,7 +1303,7 @@
         lastXpGainAt: serverTimestamp()
       }, { merge: true });
       updateXpUI(nextXp);
-      setToast(xpStatusMsg, `+${amount} XP ajoutés (${reasonLabel}) !`);
+      setToast(xpStatusMsg, `+${amount} XP ajoutés (${reasonLabel}).`);
     }
 
     document.getElementById('btn-claim-daily-xp').addEventListener('click', async () => {
@@ -1514,7 +1315,7 @@
       const snap = await getDoc(doc(db, 'users', currentUser.uid));
       const d = snap.exists() ? (snap.data() || {}) : {};
       if (d.lastDailyXpDate === todayKey) {
-        setToast(xpStatusMsg, 'Bonus +25 XP déjà pris aujourd\'hui. Reviens demain !', true);
+        setToast(xpStatusMsg, 'Bonus +25 XP déjà récupéré aujourd\'hui. Reviens demain.', true);
         return;
       }
       await setDoc(doc(db, 'users', currentUser.uid), { lastDailyXpDate: todayKey }, { merge: true });
@@ -1532,7 +1333,7 @@
 
       const visible = showAllRoles ? list : list.slice(0, 6);
       if (toggleBtn) {
-        toggleBtn.textContent = showAllRoles ? 'Afficher 6 postes' : `Afficher les ${list.length} postes`;
+        toggleBtn.textContent = showAllRoles ? 'Réduire (6 postes)' : `Afficher les ${list.length} postes`;
       }
 
       grid.innerHTML = visible.map((r) => {
@@ -1541,7 +1342,7 @@
           <div class="role-card">
             <div>
               <div class="role-top">
-                <span class="badge-pill badge-gold">Promotion</span>
+                <span class="role-cat">Promotion</span>
                 <span class="${isClosed ? 'status-closed' : 'status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
               </div>
               <h3>${r.title || 'Poste'}</h3>
@@ -1549,7 +1350,7 @@
             </div>
             <div>
               <a href="recrutement.html?poste=${encodeURIComponent(r.title || '')}" class="${isClosed ? 'btn btn-secondary btn-small' : 'btn btn-small'}">
-                ${isClosed ? 'Voir le poste' : 'Postuler'}
+                ${isClosed ? 'Consulter' : 'Postuler'}
               </a>
             </div>
           </div>
@@ -1566,7 +1367,7 @@
       if (previewAllUnlocked) return 24;
       const now = new Date();
       if (now.getMonth() === 11) return Math.min(24, Math.max(1, now.getDate()));
-      return 4;
+      return 5;
     }
 
     function renderAventStage(item) {
@@ -1575,21 +1376,21 @@
       const solved = solvedQuizSet.has(item.day);
 
       const quizBlock = item.quiz ? `
-        <div style="padding-top:0.65rem;border-top:1px solid rgba(255,255,255,0.12);">
-          <strong>🎯 Mini-Défi (+${item.quiz.bonusXp} XP) :</strong> ${item.quiz.q}
+        <div style="padding-top:0.65rem;border-top:1px solid var(--line);">
+          <strong>Mini-défi (+${item.quiz.bonusXp} XP) :</strong> ${item.quiz.q}
           <div class="avent-choices">
             ${item.quiz.choices.map((c) => `<button type="button" class="btn btn-secondary btn-small avent-q-btn" data-c="${c.replace(/"/g, '&quot;')}">${c}</button>`).join('')}
           </div>
-          <div id="avent-q-msg" style="margin-top:0.45rem;font-size:0.79rem;font-weight:850;color:${solved ? '#86efac' : '#fde68a'};">
-            ${solved ? `✓ Défi réussi (+${item.quiz.bonusXp} XP)` : ''}
+          <div id="avent-q-msg" style="margin-top:0.45rem;font-size:0.79rem;font-weight:700;color:${solved ? '#34d399' : '#fbbf24'};">
+            ${solved ? `Défi validé (+${item.quiz.bonusXp} XP)` : ''}
           </div>
         </div>
       ` : '';
 
       stage.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <strong style="color:var(--gold);font-size:0.95rem;">🎁 Case #${item.day} — ${item.title}</strong>
-          <span class="badge-pill badge-gold">+${item.xp} XP • ${item.reward}</span>
+          <strong style="color:#fbbf24;font-size:0.95rem;">Case #${item.day} — ${item.title}</strong>
+          <span class="season-pill">+${item.xp} XP · ${item.reward}</span>
         </div>
         <p style="margin:0;color:var(--muted);">${item.text}</p>
         ${quizBlock}
@@ -1602,10 +1403,9 @@
             const msgEl = document.getElementById('avent-q-msg');
             if (picked === item.quiz.answer) {
               solvedQuizSet.add(item.day);
-              launchConfetti(22);
               if (msgEl) {
-                msgEl.style.color = '#86efac';
-                msgEl.textContent = `✓ Bien joué ! C'était bien « ${item.quiz.answer} » (+${item.quiz.bonusXp} XP)`;
+                msgEl.style.color = '#34d399';
+                msgEl.textContent = `Bonne réponse : ${item.quiz.answer} (+${item.quiz.bonusXp} XP)`;
               }
               if (currentUser) {
                 await setDoc(doc(db, 'users', currentUser.uid), {
@@ -1615,8 +1415,8 @@
                 }, { merge: true });
               }
             } else if (msgEl) {
-              msgEl.style.color = '#fda4af';
-              msgEl.textContent = `✗ Pas tout à fait (« ${picked} »). Réessaie !`;
+              msgEl.style.color = '#fb7185';
+              msgEl.textContent = `Réponse incorrecte (« ${picked} »). Réessaie.`;
             }
           });
         });
@@ -1642,19 +1442,18 @@
         door.innerHTML = `
           <span class="avent-num">${item.day}</span>
           <span class="avent-short">${item.short}</span>
-          <span class="avent-tag">${opened ? '✓ Ouverte' : (locked ? '🔒 Bientôt' : `+${item.xp} XP`)}</span>
+          <span class="avent-tag">${opened ? 'Ouverte' : (locked ? 'Verrouillée' : `+${item.xp} XP`)}</span>
         `;
         door.addEventListener('click', async () => {
           const stage = document.getElementById('avent-stage');
           if (locked) {
-            if (stage) stage.innerHTML = `<strong style="color:#fda4af;">🔒 Case #${item.day} verrouillée</strong><span style="color:var(--muted);">Disponible le ${item.day} décembre (ou via Mode Aperçu).</span>`;
+            if (stage) stage.innerHTML = `<strong style="color:#fb7185;">Case #${item.day} verrouillée</strong><span style="color:var(--muted);">Disponible le ${item.day} décembre (ou via le bouton Mode Aperçu).</span>`;
             return;
           }
           selectedAventDay = item.day;
           if (!opened) {
             openedDaysSet.add(item.day);
             justOpenedDay = item.day;
-            launchConfetti(30);
             if (currentUser) {
               await setDoc(doc(db, 'users', currentUser.uid), {
                 xp: increment(item.xp),
@@ -1665,7 +1464,7 @@
             }
             setTimeout(() => {
               if (justOpenedDay === item.day) justOpenedDay = null;
-            }, 600);
+            }, 500);
           }
           renderAventGrid();
           renderAventStage(item);
@@ -1733,8 +1532,8 @@
         const d = snap.exists() ? (snap.data() || {}) : {};
         const xpVal = typeof d.xp === 'number' ? d.xp : (typeof d.points === 'number' ? d.points : 0);
         updateXpUI(xpVal);
-        openedDaysSet = new Set(Array.from(d.aventOpenedDays) ? d.aventOpenedDays : []);
-        solvedQuizSet = new Set(Array.from(d.aventSolvedQuizzes) ? d.aventSolvedQuizzes : []);
+        openedDaysSet = new Set(Array.isArray(d.aventOpenedDays) ? d.aventOpenedDays : []);
+        solvedQuizSet = new Set(Array.isArray(d.aventSolvedQuizzes) ? d.aventSolvedQuizzes : []);
         renderAventGrid();
       });
     });

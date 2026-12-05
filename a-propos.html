@@ -3,152 +3,783 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A propos — Jeunes Sapeurs-Pompiers de France</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>À propos &amp; Équipe — Jeunes Sapeurs-Pompiers de France</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
   <style>
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.2fr;
-      gap: 1.15rem;
-      margin-top: 1.2rem;
-      align-items: start;
+    :root {
+      --bg: #0b0d12;
+      --bg-elevated: #12161f;
+      --surface: #161b26;
+      --surface-hover: #1c2230;
+      --surface-subtle: #10131b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
     }
 
-    @media (max-width: 880px) {
-      .about-grid {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(225, 29, 72, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 95% 15%, rgba(245, 158, 11, 0.07), transparent);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Topbar & Drawer */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 980;
+      height: 64px;
+      padding: 0 1.5rem;
+      background: rgba(11, 13, 18, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 16px;
+      height: 1.75px;
+      border-radius: 999px;
+      background: var(--ink);
+      display: block;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--accent-hover);
+    }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+    }
+
+    .nav-backdrop.open,
+    .nav-backdrop.is-open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 86vw;
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--line);
+      z-index: 1010;
+      padding: 1.15rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open,
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .profile-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #9f1239);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 0.15rem;
+      padding: 0.08rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-small {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Conteneur */
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fb7185;
+    }
+
+    .eyebrow-gold {
+      color: #fbbf24;
+    }
+
+    /* Hero A propos */
+    .about-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .about-hero {
         grid-template-columns: 1fr;
       }
     }
 
-    .about-points {
-      margin: 0.75rem 0 0;
-      padding-left: 1.15rem;
-      font-size: 0.88rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+    .about-title {
+      margin: 0.45rem 0 0.7rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
     }
 
-    .faq-section {
-      margin-top: 1.2rem;
+    .about-sub {
+      margin: 0 0 1.2rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 540px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1rem;
+    }
+
+    .pillar-box strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 0.2rem;
+      color: var(--ink);
+    }
+
+    .pillar-box span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* En-tetes */
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.3rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-header h2 {
+      margin: 0.25rem 0 0.15rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Filtres equipe */
+    .filter-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      appearance: none;
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .filter-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Grille Equipe (Admins & Moderateurs) */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .member-head {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .member-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-avatar.cat-direction {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(225, 29, 72, 0.25));
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .member-avatar.cat-admin {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(159, 18, 57, 0.25));
+      border-color: rgba(225, 29, 72, 0.45);
+      color: #fb7185;
+    }
+
+    .member-avatar.cat-moderateur {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 95, 70, 0.25));
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34d399;
+    }
+
+    .member-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .member-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.22rem;
+    }
+
+    .role-badge {
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .role-badge.cat-direction {
+      background: var(--gold-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .role-badge.cat-admin {
+      background: var(--accent-soft);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.32);
+    }
+
+    .role-badge.cat-moderateur {
+      background: var(--success-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .role-badge.cat-staff {
+      background: var(--info-soft);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+
+    .pole-chip {
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .member-bio {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .poles-strip {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .poles-strip-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    /* FAQ Accordeon */
+    .faq-search {
+      width: 100%;
+      max-width: 320px;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    .faq-search:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .faq-list {
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
-      margin-top: 0.9rem;
     }
 
     .faq-item {
-      border-radius: 14px;
-      border: 1px solid rgba(251, 191, 36, 0.24);
-      background: rgba(255, 255, 255, 0.025);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      transition: border-color 0.16s ease;
     }
 
-    .faq-trigger {
-      width: 100%;
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
+    .faq-item[open] {
+      border-color: var(--line-strong);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 1rem 1.15rem;
       font-size: 0.92rem;
-      font-weight: 800;
-      text-align: left;
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      user-select: none;
     }
 
-    .faq-trigger:hover {
-      background: rgba(251, 191, 36, 0.06);
-      color: #fde68a;
+    .faq-item summary::-webkit-details-marker {
+      display: none;
     }
 
     .faq-icon {
-      flex-shrink: 0;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--gold);
-      transition: transform 0.2s ease;
-    }
-
-    .faq-item.is-open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    .faq-panel {
-      display: none;
-      padding: 0 1rem 0.9rem;
-      font-size: 0.88rem;
-      line-height: 1.55;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
       color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
-    .faq-item.is-open .faq-panel {
-      display: block;
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      color: #fbbf24;
     }
 
-    .field {
+    .faq-answer {
+      padding: 0 1.15rem 1.05rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--line);
+      padding-top: 0.85rem;
+    }
+
+    /* Formulaire contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
       margin-bottom: 0.85rem;
     }
 
-    .field label {
-      font-size: 0.82rem;
-      font-weight: 800;
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--muted);
     }
 
-    .field input,
-    .field textarea {
+    .form-control {
       width: 100%;
-      padding: 0.65rem 0.8rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
-    .field textarea {
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
       min-height: 110px;
       resize: vertical;
     }
 
-    .feedback-box {
-      margin-top: 0.75rem;
-      padding: 0.7rem 0.85rem;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      display: none;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.4);
+    .feedback-line {
+      margin-top: 0.6rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: #34d399;
+      min-height: 1.1rem;
+    }
+
+    .feedback-line.is-error {
+      color: #fb7185;
+    }
+
+    /* Footer */
+    footer {
+      margin: 0 1.5rem 1.75rem;
+      padding: 1.05rem 1.35rem;
+      border-radius: var(--radius-xl);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .footer-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
     }
   </style>
 </head>
 <body>
-  <div class="garland" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  </div>
-
-  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
-
   <div class="topbar">
     <div class="topbar-left">
       <button type="button" class="menu-btn" id="menu-open" aria-label="Ouvrir le menu">
@@ -161,7 +792,10 @@
         <div>JSP <span>FRANCE</span></div>
       </a>
     </div>
-    <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
+    <div class="topbar-right">
+      <a href="index.html" class="btn btn-secondary btn-small">Accueil</a>
+      <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
+    </div>
   </div>
 
   <div class="nav-backdrop" id="nav-backdrop"></div>
@@ -176,20 +810,7 @@
     </div>
 
     <div class="drawer-label">Navigation</div>
-    <nav>
-      <a href="index.html">Calendrier &amp; Accueil</a>
-      <a href="actus.html">Actualites</a>
-      <a href="ressources.html">Ressources</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="proposer.html">Proposer</a>
-      <a href="a-propos.html">A propos</a>
-      <a href="contester.html">Contester</a>
-      <a href="forum.html">Forum</a>
-      <a href="recrutement.html">Recrutement</a>
-      <a href="profil.html">Profil</a>
-      <a href="mail.html" id="drawer-mail-link" style="display: none;">Messagerie Admin</a>
-      <a href="admin.html" id="drawer-admin-link" style="display: none;">Panel Admin</a>
-    </nav>
+    <nav></nav>
 
     <div id="drawer-profile-box" class="profile-widget" style="display: none;">
       <div class="profile-avatar" id="drawer-profile-avatar">JS</div>
@@ -200,188 +821,406 @@
     </div>
 
     <a href="login.html" id="drawer-auth-btn" class="btn">Connexion</a>
-    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Deconnexion</button>
+    <button type="button" id="drawer-logout-btn" class="btn btn-secondary btn-small" style="display: none;">Déconnexion</button>
   </aside>
 
   <div class="page-shell">
     <main class="container">
-      <section class="festive-card">
-        <span class="ribbon-tag ribbon-gold">Presentation, FAQ &amp; Contact</span>
-        <h1 style="margin: 0.5rem 0 0.25rem;">A propos</h1>
-        <p class="muted" style="margin: 0; font-size: 0.92rem;">
-          Espace communautaire independant dedie aux Jeunes Sapeurs-Pompiers, aux revisions et aux echanges.
-        </p>
+      <!-- Presentation du projet -->
+      <section class="card">
+        <div class="about-hero">
+          <div>
+            <span class="eyebrow">Présentation de la plateforme</span>
+            <h1 class="about-title">C'est quoi Jeunes Sapeurs-Pompiers de France ?</h1>
+            <p class="about-sub">
+              <strong>Jeunes Sapeurs-Pompiers de France (Vos JSP)</strong> est un espace communautaire indépendant dédié aux
+              Jeunes Sapeurs-Pompiers (JSP1 à JSP4), aux passionnés de sécurité civile et à celles et ceux qui préparent
+              leur parcours vers les sapeurs-pompiers.
+            </p>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <a href="recrutement.html" class="btn">Rejoindre l'équipe</a>
+              <a href="#sec-faq" class="btn btn-secondary">Questions fréquentes</a>
+              <a href="#sec-contact" class="btn btn-secondary">Nous contacter</a>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar-box">
+              <strong>Réviser &amp; partager</strong>
+              <span>Fiches de cours classées par niveau (JSP1 à JSP4) et dossiers thématiques rédigés par la communauté.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>S'entraider</strong>
+              <span>Un forum d'échange pour poser ses questions sur les manœuvres, le secourisme ou les épreuves.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>S'informer</strong>
+              <span>Actualités, galerie photo encadrée et suivi des projets portés par les membres.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>Cadre indépendant</strong>
+              <span>Projet associatif/communautaire non affilié au ministère de l'Intérieur ni aux SDIS officiels.</span>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="about-grid">
-        <article class="festive-card">
-          <span class="ribbon-tag ribbon-pine">Le projet</span>
-          <h2 style="margin: 0.5rem 0 0.35rem; font-size: 1.15rem;">Qui sommes-nous ?</h2>
-          <p class="muted" style="margin: 0; font-size: 0.88rem; line-height: 1.55;">
-            Ce portail rassemble un calendrier de l'Avent interactif, des actualites, des fiches de revision, une galerie photo et un espace d'entraide.
-          </p>
-          <ul class="about-points">
-            <li>Plateforme communautaire independante</li>
-            <li>Outils de revision et partage entre membres</li>
-            <li>Contact direct avec l'administration du site</li>
-          </ul>
-        </article>
+      <!-- Equipe : Admins, Moderateurs & Staff -->
+      <section class="card" id="sec-equipe">
+        <div class="sec-header">
+          <div>
+            <span class="eyebrow eyebrow-gold">Organisation &amp; Encadrement</span>
+            <h2>Qui sont nos administrateurs et modérateurs ?</h2>
+            <p class="sec-desc">L'équipe qui veille au bon fonctionnement du site, à la validation des contenus et à l'animation.</p>
+          </div>
+          <div class="filter-tabs" id="team-filter-tabs">
+            <button type="button" class="filter-tab is-active" data-filter="all">Toute l'équipe</button>
+            <button type="button" class="filter-tab" data-filter="direction">Direction</button>
+            <button type="button" class="filter-tab" data-filter="admin">Administrateurs</button>
+            <button type="button" class="filter-tab" data-filter="moderateur">Modérateurs</button>
+            <button type="button" class="filter-tab" data-filter="staff">Staff &amp; Pôles</button>
+          </div>
+        </div>
 
-        <article class="festive-card">
-          <h2 style="margin: 0 0 0.75rem; font-size: 1.15rem;">Contacter l'equipe</h2>
+        <div class="team-grid" id="team-grid"></div>
+
+        <div class="poles-strip" id="poles-strip">
+          <span class="poles-strip-label">Pôles actifs :</span>
+        </div>
+      </section>
+
+      <!-- FAQ complete -->
+      <section class="card" id="sec-faq">
+        <div class="sec-header">
+          <div>
+            <span class="eyebrow">Foire aux questions</span>
+            <h2>Tout ce qu'il faut savoir sur le site</h2>
+            <p class="sec-desc">Fonctionnement, accès, système d'XP, grades, sécurité et recrutement.</p>
+          </div>
+          <input type="search" class="faq-search" id="faq-search-input" placeholder="Rechercher une question...">
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+
+      <!-- Contact direct -->
+      <section class="card" id="sec-contact">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow eyebrow-gold">Assistance &amp; Questions</span>
+            <h2 style="margin:0.3rem 0 0.5rem;font-size:1.3rem;">Contacter l'équipe</h2>
+            <p style="margin:0 0 1rem;color:var(--muted);font-size:0.88rem;">
+              Une question sur le fonctionnement du site, un signalement, une demande de partenariat ou un problème de compte ?
+              Envoie un message directement aux administrateurs.
+            </p>
+            <div class="pillar-box" style="margin-bottom:0.75rem;">
+              <strong>Délai de réponse moyen</strong>
+              <span>Sous 24 à 48 heures par l'équipe d'administration ou de support.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>Contestation ou recrutement</strong>
+              <span>Pour postuler à un poste, passe directement par la page <a href="recrutement.html" style="text-decoration:underline;">Recrutement</a>.</span>
+            </div>
+          </div>
+
           <form id="contact-form">
-            <div class="field">
-              <label for="c-name">Nom ou pseudo</label>
-              <input type="text" id="c-name" required placeholder="Ton nom ou pseudo">
+            <div class="form-group">
+              <label for="contact-name">Nom ou pseudo</label>
+              <input type="text" id="contact-name" class="form-control" maxlength="100" required placeholder="Ex. Léo">
             </div>
-
-            <div class="field">
-              <label for="c-email">Adresse e-mail</label>
-              <input type="email" id="c-email" required placeholder="ton.email@exemple.fr">
+            <div class="form-group">
+              <label for="contact-email">Adresse e-mail de réponse</label>
+              <input type="email" id="contact-email" class="form-control" maxlength="160" required placeholder="ton.email@exemple.fr">
             </div>
-
-            <div class="field">
-              <label for="c-subject">Sujet</label>
-              <input type="text" id="c-subject" maxlength="200" required placeholder="Objet de ton message">
+            <div class="form-group">
+              <label for="contact-subject">Sujet</label>
+              <input type="text" id="contact-subject" class="form-control" maxlength="180" required placeholder="Objet de ta demande">
             </div>
-
-            <div class="field">
-              <label for="c-body">Message</label>
-              <textarea id="c-body" maxlength="4000" required placeholder="Ecris ton message..."></textarea>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" class="form-control" maxlength="4000" required placeholder="Explique ta demande clairement..."></textarea>
             </div>
-
-            <button type="submit" class="btn btn-small">Envoyer le message</button>
-            <div class="feedback-box" id="c-feedback"></div>
+            <button type="submit" class="btn">Envoyer le message</button>
+            <div class="feedback-line" id="contact-feedback"></div>
           </form>
-        </article>
-      </section>
-
-      <section class="festive-card faq-section">
-        <span class="ribbon-tag">Questions frequentes</span>
-        <h2 style="margin: 0.5rem 0 0.25rem; font-size: 1.2rem;">FAQ</h2>
-        <p class="muted" style="margin: 0; font-size: 0.88rem;">
-          Les reponses rapides sur l'organisation du site et son fonctionnement.
-        </p>
-
-        <div class="faq-list" id="faq-list">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>Est-ce que vous dependez des Sapeurs-Pompiers de France ou d'un SDIS ?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              Non, le site est totalement independant. Il n'est rattache ni a une federation officielle, ni a un SDIS, ni a un corps de sapeurs-pompiers. C'est un espace communautaire et de revision cree pour les membres et passionnes.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Comment fonctionnent les points et le calendrier de l'Avent ?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              Chaque porte disponible peut etre ouverte pour recuperer sa recompense une seule fois, puis refermee en recliquant dessus. Tes points et cases recuperees sont enregistres sur ton compte.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Puis-je proposer une actualite, une ressource ou rejoindre l'equipe ?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              Oui : tu peux envoyer une proposition d'actualite ou une suggestion sur la page Proposer, publier dans la galerie une fois connecte, ou postuler depuis la page Recrutement.
-            </div>
-          </div>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="footer-container">
-        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire independant.</div>
+        <div><strong>Jeunes Sapeurs-Pompiers de France</strong> — Espace communautaire indépendant.</div>
         <div class="footer-links">
-          <a href="mentions-legales.html">Mentions legales</a>
-          <a href="confidentialite.html">Confidentialite</a>
-          <a href="a-propos.html">Contact</a>
+          <a href="index.html">Accueil</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
         </div>
       </div>
     </footer>
   </div>
 
-  <script>
-    (function initSnow() {
-      const snowLayer = document.getElementById('snow-layer');
-      if (!snowLayer) return;
-      for (let i = 0; i < 22; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'flake';
-        const px = 3 + (i % 4) * 1.5;
-        flake.style.width = `${px}px`;
-        flake.style.height = `${px}px`;
-        flake.style.left = `${(i * 4.5) % 100}%`;
-        flake.style.animationDuration = `${7 + (i % 6) * 1.5}s`;
-        flake.style.animationDelay = `${(i % 5) * -1.3}s`;
-        snowLayer.appendChild(flake);
-      }
-    })();
-
-    (function initFaq() {
-      const triggers = document.querySelectorAll('.faq-trigger');
-      triggers.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.closest('.faq-item');
-          if (!item) return;
-          const open = item.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-      });
-    })();
-  </script>
-
   <script type="module">
     import { auth, db } from './js/firebase-config.js';
-    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      collection, addDoc, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const DEFAULT_TEAM = [
+      {
+        pseudo: 'Direction Générale',
+        category: 'direction',
+        roleLabel: 'Fondateur & SuperAdmin',
+        poleName: 'Pôle Direction',
+        jspLevel: 'JSP',
+        bio: 'Pilotage global de la plateforme, coordination des pôles, décisions stratégiques et maintenance technique.',
+        order: 1
+      },
+      {
+        pseudo: 'Administration Site',
+        category: 'admin',
+        roleLabel: 'Administrateur',
+        poleName: 'Pôle Organisation & Qualité',
+        jspLevel: 'JSP',
+        bio: 'Gestion des recrutements, supervision des ressources publiées, paramétrage du site et accompagnement du staff.',
+        order: 2
+      },
+      {
+        pseudo: 'Équipe Modération',
+        category: 'moderateur',
+        roleLabel: 'Modérateur Forum & Galerie',
+        poleName: 'Pôle Modération & Support',
+        jspLevel: 'JSP',
+        bio: 'Veille au respect du règlement sur le forum, validation des photos de la galerie et traitement des signalements.',
+        order: 3
+      }
+    ];
+
+    const DEFAULT_POLES = [
+      'Pôle Direction',
+      'Pôle Éditorial & Cours JSP',
+      'Pôle Modération & Support',
+      'Pôle Ressources Humaines',
+      'Pôle Communauté & Réseaux',
+      'Pôle Technique Web'
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: 'C\'est quoi exactement Jeunes Sapeurs-Pompiers de France ?',
+        a: 'C\'est une plateforme communautaire indépendante créée pour rassembler les Jeunes Sapeurs-Pompiers (JSP1 à JSP4) et les passionnés de sécurité civile autour de fiches de révision, d\'un forum d\'entraide, d\'actualités et d\'une galerie photo.'
+      },
+      {
+        q: 'À quoi sert le site au quotidien pour un JSP ?',
+        a: 'Il permet de retrouver des résumés de cours et de techniques classés par année (JSP1 à JSP4), de poser des questions sur le forum en cas de doute avant une manœuvre ou un examen, et de suivre l\'actualité liée au monde des secours.'
+      },
+      {
+        q: 'Est-ce un site officiel du ministère de l\'Intérieur ou d\'un SDIS ?',
+        a: 'Non. Le site est une initiative communautaire indépendante. Il ne remplace pas les supports officiels remis par tes formateurs en section JSP ou par ton SDIS, mais vient en complément pour réviser et échanger.'
+      },
+      {
+        q: 'Comment fonctionne le système d\'XP et à quoi sert-il ?',
+        a: 'Tu gagnes de l\'XP en étant actif sur la plateforme : bonus quotidien sur l\'accueil, ouverture des cases du Calendrier de l\'Avent, participation au forum, ajout de photos conformes dans la galerie ou envoi de propositions utiles. L\'XP reflète ton implication et débloque des fonctionnalités.'
+      },
+      {
+        q: 'Pourquoi faut-il 300 XP (ou le statut JSP confirmé) pour publier un cours ?',
+        a: 'Ce seuil permet d\'éviter le spam et de garantir que les personnes qui publient des fiches de cours connaissent le fonctionnement du site ou ont fait vérifier leur parcours JSP auprès de l\'équipe.'
+      },
+      {
+        q: 'Comment obtenir le statut « JSP confirmé » ?',
+        a: 'Une fois ton compte créé, tu peux contacter l\'équipe ou candidater via l\'espace recrutement en précisant ton niveau (JSP1 à JSP4). Après vérification par un administrateur, ton profil obtient le badge JSP confirmé.'
+      },
+      {
+        q: 'Qui sont les administrateurs et les modérateurs du site ?',
+        a: 'L\'équipe est organisée en pôles (Direction, Éditorial, Modération, Ressources Humaines, Communauté, Technique). Les administrateurs gèrent l\'ensemble de la plateforme et les recrutements, tandis que les modérateurs veillent au respect des règles sur le forum, les propositions et la galerie.'
+      },
+      {
+        q: 'Comment rejoindre le staff ou obtenir une promotion ?',
+        a: 'Rends-toi sur la page Recrutement pour consulter les postes ouverts et envoyer ta candidature. Les membres actifs, sérieux et réguliers sont également repérés pour évoluer vers des postes à responsabilité.'
+      },
+      {
+        q: 'L\'inscription et l\'utilisation du site sont-elles gratuites ?',
+        a: 'Oui, l\'accès aux ressources, au forum, à la galerie et au système d\'XP est entièrement gratuit. Aucun paiement n\'est demandé.'
+      },
+      {
+        q: 'Comment mes données personnelles sont-elles protégées ?',
+        a: 'Les règles de sécurité Firebase interdisent l\'exposition publique des adresses e-mail et données privées des membres et des administrateurs. Seuls ton pseudo et tes éléments publics choisis sont visibles.'
+      }
+    ];
+
+    let liveTeam = [];
+    let livePoles = [];
+    let activeTeamFilter = 'all';
+
+    function getCategoryLabel(cat) {
+      if (cat === 'direction') return 'Direction';
+      if (cat === 'admin') return 'Administrateur';
+      if (cat === 'moderateur') return 'Modérateur';
+      return 'Staff';
+    }
+
+    function getInitials(name) {
+      const clean = String(name || 'JS').trim();
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTeam() {
+      const grid = document.getElementById('team-grid');
+      if (!grid) return;
+
+      const source = liveTeam.length ? liveTeam : DEFAULT_TEAM;
+      const sorted = [...source].sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+      const filtered = activeTeamFilter === 'all'
+        ? sorted
+        : sorted.filter((m) => (m.category || 'staff') === activeTeamFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-size:0.86rem;">Aucun membre affiché dans cette catégorie pour le moment.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((m) => {
+        const cat = ['direction', 'admin', 'moderateur', 'staff'].includes(m.category) ? m.category : 'staff';
+        const pseudo = escapeHtml(m.pseudo || 'Membre Staff');
+        const roleLabel = escapeHtml(m.roleLabel || getCategoryLabel(cat));
+        const poleName = m.poleName ? `<span class="pole-chip">${escapeHtml(m.poleName)}</span>` : '';
+        const jspTag = m.jspLevel ? `<span class="pole-chip">${escapeHtml(m.jspLevel)}</span>` : '';
+        const bio = escapeHtml(m.bio || 'Membre de l\'équipe d\'encadrement Jeunes Sapeurs-Pompiers de France.');
+
+        return `
+          <article class="member-card">
+            <div class="member-head">
+              <div class="member-avatar cat-${cat}">${escapeHtml(getInitials(m.pseudo))}</div>
+              <div>
+                <h3 class="member-name">${pseudo}</h3>
+                <div class="member-badges">
+                  <span class="role-badge cat-${cat}">${roleLabel}</span>
+                  ${poleName}
+                  ${jspTag}
+                </div>
+              </div>
+            </div>
+            <p class="member-bio">${bio}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPoles() {
+      const strip = document.getElementById('poles-strip');
+      if (!strip) return;
+      const names = livePoles.length
+        ? livePoles.map((p) => p.name || p.title || p.id).filter(Boolean)
+        : DEFAULT_POLES;
+
+      strip.innerHTML = `<span class="poles-strip-label">Pôles actifs :</span>` +
+        names.map((n) => `<span class="pole-chip">${escapeHtml(n)}</span>`).join('');
+    }
+
+    function renderFaq(query = '') {
+      const list = document.getElementById('faq-list');
+      if (!list) return;
+      const q = query.trim().toLowerCase();
+      const matches = q
+        ? FAQ_ITEMS.filter((item) => item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q))
+        : FAQ_ITEMS;
+
+      if (!matches.length) {
+        list.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;">Aucune question ne correspond à ta recherche.</div>`;
+        return;
+      }
+
+      list.innerHTML = matches.map((item, idx) => `
+        <details class="faq-item" ${idx === 0 && !q ? 'open' : ''}>
+          <summary>
+            <span>${escapeHtml(item.q)}</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-answer">${escapeHtml(item.a)}</div>
+        </details>
+      `).join('');
+    }
+
+    document.getElementById('team-filter-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-tab');
+      if (!btn) return;
+      activeTeamFilter = btn.dataset.filter || 'all';
+      document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderTeam();
+    });
+
+    document.getElementById('faq-search-input').addEventListener('input', (e) => {
+      renderFaq(e.target.value);
+    });
 
     const contactForm = document.getElementById('contact-form');
-    const cFeedback = document.getElementById('c-feedback');
+    const contactFeedback = document.getElementById('contact-feedback');
 
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('c-name').value.trim();
-      const email = document.getElementById('c-email').value.trim();
-      const subject = document.getElementById('c-subject').value.trim();
-      const body = document.getElementById('c-body').value.trim();
-      if (!name || !email || !subject || !body) return;
+      contactFeedback.textContent = '';
+      contactFeedback.classList.remove('is-error');
+
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        contactFeedback.textContent = 'Merci de remplir tous les champs.';
+        contactFeedback.classList.add('is-error');
+        return;
+      }
 
       try {
         await addDoc(collection(db, 'contacts'), {
           name,
           email,
           subject,
-          message: body,
-          createdAt: serverTimestamp()
-        });
-
-        await addDoc(collection(db, 'admin_messages'), {
-          to: 'admin',
-          fromName: name,
-          fromEmail: email,
-          senderUid: auth.currentUser ? auth.currentUser.uid : null,
-          subject,
-          body,
+          message,
+          authorUid: auth.currentUser ? auth.currentUser.uid : null,
           read: false,
           createdAt: serverTimestamp()
-        }).catch(() => {});
-
+        });
         contactForm.reset();
-        cFeedback.textContent = 'Message envoye avec succes.';
-        cFeedback.style.display = 'block';
+        contactFeedback.textContent = 'Ton message a bien été transmis aux administrateurs.';
       } catch (err) {
-        cFeedback.textContent = err && err.message ? err.message : 'Erreur lors de l\'envoi.';
-        cFeedback.style.display = 'block';
+        contactFeedback.textContent = 'Impossible d\'envoyer le message pour le moment. Réessaie plus tard.';
+        contactFeedback.classList.add('is-error');
       }
     });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email) {
+        const emailInput = document.getElementById('contact-email');
+        if (emailInput && !emailInput.value) emailInput.value = user.email;
+      }
+    });
+
+    renderTeam();
+    renderPoles();
+    renderFaq();
+
+    onSnapshot(collection(db, 'public_admins'), (snap) => {
+      liveTeam = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      renderTeam();
+    }, () => renderTeam());
+
+    onSnapshot(collection(db, 'staff_poles'), (snap) => {
+      livePoles = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+      renderPoles();
+    }, () => renderPoles());
   </script>
 </body>
 </html>

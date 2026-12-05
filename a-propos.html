@@ -449,7 +449,7 @@
       color: #fff;
     }
 
-    /* Grille Equipe (Admins & Moderateurs) */
+    /* Grille Equipe */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -475,7 +475,7 @@
       padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.8rem;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
@@ -486,7 +486,7 @@
 
     .member-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.8rem;
     }
 
@@ -494,9 +494,9 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(30, 41, 59, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
       font-weight: 800;
       font-size: 0.92rem;
       display: flex;
@@ -505,66 +505,80 @@
       flex-shrink: 0;
     }
 
-    .member-avatar.cat-direction {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(225, 29, 72, 0.25));
+    .member-avatar.tone-gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(225, 29, 72, 0.22));
       border-color: rgba(245, 158, 11, 0.45);
       color: #fbbf24;
     }
 
-    .member-avatar.cat-admin {
+    .member-avatar.tone-red {
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(159, 18, 57, 0.25));
       border-color: rgba(225, 29, 72, 0.45);
       color: #fb7185;
     }
 
-    .member-avatar.cat-moderateur {
+    .member-avatar.tone-green {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 95, 70, 0.25));
       border-color: rgba(16, 185, 129, 0.45);
       color: #34d399;
     }
 
+    .member-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
     .member-name {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin: 0;
     }
 
-    .member-badges {
+    .jsp-tag {
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .member-roles-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin-top: 0.22rem;
+      margin-top: 0.35rem;
     }
 
     .role-badge {
-      padding: 0.14rem 0.52rem;
+      padding: 0.18rem 0.56rem;
       border-radius: 999px;
-      font-size: 0.66rem;
+      font-size: 0.67rem;
       font-weight: 700;
-    }
-
-    .role-badge.cat-direction {
-      background: var(--gold-soft);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.32);
-    }
-
-    .role-badge.cat-admin {
-      background: var(--accent-soft);
-      color: #fb7185;
-      border: 1px solid rgba(225, 29, 72, 0.32);
-    }
-
-    .role-badge.cat-moderateur {
-      background: var(--success-soft);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.32);
-    }
-
-    .role-badge.cat-staff {
       background: var(--info-soft);
       color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .role-badge.tone-gold {
+      background: var(--gold-soft);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.34);
+    }
+
+    .role-badge.tone-red {
+      background: var(--accent-soft);
+      color: #fb7185;
+      border-color: rgba(225, 29, 72, 0.34);
+    }
+
+    .role-badge.tone-green {
+      background: var(--success-soft);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.34);
     }
 
     .pole-chip {
@@ -581,7 +595,7 @@
       margin: 0;
       font-size: 0.81rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     .poles-strip {
@@ -865,20 +879,21 @@
         </div>
       </section>
 
-      <!-- Equipe : Admins, Moderateurs & Staff -->
+      <!-- Equipe : Roles attribues & Descriptions dynamiques -->
       <section class="card" id="sec-equipe">
         <div class="sec-header">
           <div>
             <span class="eyebrow eyebrow-gold">Organisation &amp; Encadrement</span>
-            <h2>Qui sont nos administrateurs et modérateurs ?</h2>
-            <p class="sec-desc">L'équipe qui veille au bon fonctionnement du site, à la validation des contenus et à l'animation.</p>
+            <h2>Qui sont nos administrateurs, modérateurs &amp; responsables ?</h2>
+            <p class="sec-desc">Chaque membre de l'équipe affiche les rôles exacts qui lui ont été attribués ainsi que ses missions.</p>
           </div>
           <div class="filter-tabs" id="team-filter-tabs">
             <button type="button" class="filter-tab is-active" data-filter="all">Toute l'équipe</button>
             <button type="button" class="filter-tab" data-filter="direction">Direction</button>
-            <button type="button" class="filter-tab" data-filter="admin">Administrateurs</button>
-            <button type="button" class="filter-tab" data-filter="moderateur">Modérateurs</button>
-            <button type="button" class="filter-tab" data-filter="staff">Staff &amp; Pôles</button>
+            <button type="button" class="filter-tab" data-filter="admin">Administration</button>
+            <button type="button" class="filter-tab" data-filter="moderateur">Modération</button>
+            <button type="button" class="filter-tab" data-filter="editorial">Rédaction &amp; Contenu</button>
+            <button type="button" class="filter-tab" data-filter="technique">Technique &amp; Réseaux</button>
           </div>
         </div>
 
@@ -966,32 +981,115 @@
       collection, addDoc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    // Dictionnaire : associe chaque role attribue a sa description specifique et son groupe de filtre
+    const ROLE_PROFILES = {
+      'Fondateur & SuperAdmin': {
+        group: 'direction',
+        tone: 'gold',
+        desc: 'Pilote l\'ensemble de la plateforme Vos JSP, définit les orientations du projet, supervise la sécurité technique et coordonne tous les pôles.'
+      },
+      'Directeur Adjoint / Coordonnateur Général': {
+        group: 'direction',
+        tone: 'gold',
+        desc: 'Assiste la direction dans le pilotage quotidien du projet, suit l\'avancement des pôles et veille à la coordination entre les équipes.'
+      },
+      'Administrateur': {
+        group: 'admin',
+        tone: 'red',
+        desc: 'Administre la plateforme, valide les statuts JSP confirmés, gère les paramètres du site et accompagne l\'ensemble des équipes.'
+      },
+      'Responsable des Ressources Humaines & Équipe': {
+        group: 'admin',
+        tone: 'red',
+        desc: 'Étudie les candidatures reçues, organise l\'intégration des nouveaux membres dans les pôles et veille à la cohésion de l\'équipe.'
+      },
+      'Responsable Organisation & Qualité': {
+        group: 'admin',
+        tone: 'red',
+        desc: 'Structure les méthodes de travail, contrôle la qualité des ressources publiées et suit les objectifs fixés pour chaque pôle.'
+      },
+      'Modérateur Forum / Discord': {
+        group: 'moderateur',
+        tone: 'green',
+        desc: 'Veille au respect du règlement sur le forum et les espaces d\'échange, accompagne les discussions et maintient un climat serein.'
+      },
+      'Modérateur Contenus & Propositions': {
+        group: 'moderateur',
+        tone: 'green',
+        desc: 'Examine les propositions envoyées par les membres, valide les photos de la galerie et écarte tout contenu non conforme.'
+      },
+      'Chargé Support & Signalements': {
+        group: 'moderateur',
+        tone: 'green',
+        desc: 'Répond aux demandes d\'assistance des utilisateurs, traite les signalements et oriente les membres vers les bonnes ressources.'
+      },
+      'Rédacteur Fiches & Cours JSP': {
+        group: 'editorial',
+        tone: 'blue',
+        desc: 'Rédige et met en forme des fiches de révision, des résumés de manœuvres et des guides pédagogiques pour les niveaux JSP1 à JSP4.'
+      },
+      'Rédacteur Actualités': {
+        group: 'editorial',
+        tone: 'blue',
+        desc: 'Rédige les articles d\'actualité autour des Jeunes Sapeurs-Pompiers, du secourisme et de la sécurité civile.'
+      },
+      'Relecteur / Correcteur Éditorial': {
+        group: 'editorial',
+        tone: 'blue',
+        desc: 'Relit, corrige l\'orthographe et améliore la clarté des fiches de cours et articles avant leur publication officielle.'
+      },
+      'Animateur Communauté & Événements': {
+        group: 'editorial',
+        tone: 'blue',
+        desc: 'Conçoit et anime les quiz, défis saisonniers, sondages et événements communautaires pour dynamiser la plateforme.'
+      },
+      'Ambassadeur / Relations Communauté': {
+        group: 'editorial',
+        tone: 'blue',
+        desc: 'Accueille les nouveaux inscrits, recueille les suggestions des membres et fait remonter leurs besoins aux équipes.'
+      },
+      'Créateur Visuels & Galerie': {
+        group: 'technique',
+        tone: 'blue',
+        desc: 'Réalise les bannières, illustrations et supports graphiques du site, des actualités et des annonces officielles.'
+      },
+      'Assistant Technique Web': {
+        group: 'technique',
+        tone: 'blue',
+        desc: 'Teste les fonctionnalités du site, repère les anomalies d\'affichage et contribue aux évolutions techniques de l\'interface.'
+      },
+      'Gestionnaire Bots & Automatisation': {
+        group: 'technique',
+        tone: 'blue',
+        desc: 'Configure et maintient les outils automatisés, notifications et systèmes de liaison utilisés par la communauté.'
+      },
+      'Chargé Réseaux Sociaux': {
+        group: 'technique',
+        tone: 'blue',
+        desc: 'Prépare et diffuse les annonces, visuels et nouveautés de Vos JSP sur les réseaux sociaux pour faire grandir la communauté.'
+      }
+    };
+
     const DEFAULT_TEAM = [
       {
         pseudo: 'Direction Générale',
-        category: 'direction',
-        roleLabel: 'Fondateur & SuperAdmin',
+        staffRoles: ['Fondateur & SuperAdmin'],
         poleName: 'Pôle Direction',
         jspLevel: 'JSP',
-        bio: 'Pilotage global de la plateforme, coordination des pôles, décisions stratégiques et maintenance technique.',
         order: 1
       },
       {
         pseudo: 'Administration Site',
-        category: 'admin',
-        roleLabel: 'Administrateur',
-        poleName: 'Pôle Organisation & Qualité',
+        staffRoles: ['Administrateur', 'Responsable des Ressources Humaines & Équipe'],
+        poleName: 'Pôle Organisation & RH',
         jspLevel: 'JSP',
-        bio: 'Gestion des recrutements, supervision des ressources publiées, paramétrage du site et accompagnement du staff.',
         order: 2
       },
       {
         pseudo: 'Équipe Modération',
-        category: 'moderateur',
-        roleLabel: 'Modérateur Forum & Galerie',
+        staffRoles: ['Modérateur Forum / Discord', 'Modérateur Contenus & Propositions'],
         poleName: 'Pôle Modération & Support',
         jspLevel: 'JSP',
-        bio: 'Veille au respect du règlement sur le forum, validation des photos de la galerie et traitement des signalements.',
         order: 3
       }
     ];
@@ -1032,7 +1130,7 @@
       },
       {
         q: 'Qui sont les administrateurs et les modérateurs du site ?',
-        a: 'L\'équipe est organisée en pôles (Direction, Éditorial, Modération, Ressources Humaines, Communauté, Technique). Les administrateurs gèrent l\'ensemble de la plateforme et les recrutements, tandis que les modérateurs veillent au respect des règles sur le forum, les propositions et la galerie.'
+        a: 'L\'équipe est composée de membres ayant reçu des rôles précis selon leurs compétences : direction, administration, ressources humaines, modération du forum et des propositions, rédaction de fiches JSP ou support technique.'
       },
       {
         q: 'Comment rejoindre le staff ou obtenir une promotion ?',
@@ -1044,27 +1142,14 @@
       },
       {
         q: 'Comment mes données personnelles sont-elles protégées ?',
-        a: 'Les règles de sécurité Firebase interdisent l\'exposition publique des adresses e-mail et données privées des membres et des administrateurs. Seuls ton pseudo et tes éléments publics choisis sont visibles.'
+        a: 'Les règles de sécurité Firebase interdisent l\'exposition publique des adresses e-mail et données privées des membres et des administrateurs. Seuls ton pseudo, tes rôles attribués et tes éléments publics choisis sont visibles.'
       }
     ];
 
     let liveTeam = [];
     let livePoles = [];
+    let liveCustomRolesMap = new Map();
     let activeTeamFilter = 'all';
-
-    function getCategoryLabel(cat) {
-      if (cat === 'direction') return 'Direction';
-      if (cat === 'admin') return 'Administrateur';
-      if (cat === 'moderateur') return 'Modérateur';
-      return 'Staff';
-    }
-
-    function getInitials(name) {
-      const clean = String(name || 'JS').trim();
-      const parts = clean.split(/\s+/);
-      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-      return clean.slice(0, 2).toUpperCase();
-    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1074,43 +1159,165 @@
         .replace(/"/g, '&quot;');
     }
 
+    function getInitials(name) {
+      const clean = String(name || 'JS').trim();
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    // Recupere tous les roles attribues a un membre (staffRoles, customRoleIds, roleLabel)
+    function resolveMemberRoles(member) {
+      const roles = [];
+      if (Array.isArray(member.staffRoles)) {
+        member.staffRoles.forEach((r) => {
+          if (typeof r === 'string' && r.trim() && !roles.includes(r.trim())) {
+            roles.push(r.trim());
+          }
+        });
+      }
+      if (Array.isArray(member.customRoleIds)) {
+        member.customRoleIds.forEach((roleId) => {
+          const customRole = liveCustomRolesMap.get(roleId);
+          const label = customRole ? (customRole.name || customRole.title) : null;
+          if (label && !roles.includes(label)) {
+            roles.push(label);
+          }
+        });
+      }
+      if (!roles.length && typeof member.roleLabel === 'string' && member.roleLabel.trim()) {
+        roles.push(member.roleLabel.trim());
+      }
+      if (!roles.length) {
+        if (member.category === 'direction') roles.push('Fondateur & SuperAdmin');
+        else if (member.category === 'admin') roles.push('Administrateur');
+        else if (member.category === 'moderateur') roles.push('Modérateur Forum / Discord');
+        else roles.push('Membre d\'équipe');
+      }
+      return roles;
+    }
+
+    function getRoleMeta(roleName) {
+      if (ROLE_PROFILES[roleName]) return ROLE_PROFILES[roleName];
+      const lower = roleName.toLowerCase();
+      if (lower.includes('superadmin') || lower.includes('fondateur') || lower.includes('directeur')) {
+        return {
+          group: 'direction',
+          tone: 'gold',
+          desc: `Assure les responsabilités de ${roleName} pour coordonner et faire évoluer la plateforme.`
+        };
+      }
+      if (lower.includes('admin') || lower.includes('ressources humaines') || lower.includes('qualité')) {
+        return {
+          group: 'admin',
+          tone: 'red',
+          desc: `Intervient en tant que ${roleName} dans la gestion, l'organisation et le suivi des équipes.`
+        };
+      }
+      if (lower.includes('modérateur') || lower.includes('moderateur') || lower.includes('support')) {
+        return {
+          group: 'moderateur',
+          tone: 'green',
+          desc: `Exerce la fonction de ${roleName} pour garantir un cadre sain, réactif et respectueux sur le site.`
+        };
+      }
+      if (lower.includes('rédacteur') || lower.includes('redacteur') || lower.includes('relecteur') || lower.includes('animateur') || lower.includes('ambassadeur')) {
+        return {
+          group: 'editorial',
+          tone: 'blue',
+          desc: `Contribue en tant que ${roleName} à la création de contenus pédagogiques, d'actualités et d'animations.`
+        };
+      }
+      return {
+        group: 'technique',
+        tone: 'blue',
+        desc: `Participe au développement et au rayonnement du projet en tant que ${roleName}.`
+      };
+    }
+
+    // Construit une description dynamique selon tous les roles attribues au membre
+    function buildMemberDescription(member, assignedRoles) {
+      if (typeof member.bio === 'string' && member.bio.trim()) {
+        return member.bio.trim();
+      }
+      if (assignedRoles.length === 1) {
+        return getRoleMeta(assignedRoles[0]).desc;
+      }
+      const sentences = assignedRoles.map((role) => {
+        const meta = getRoleMeta(role);
+        return `${role} : ${meta.desc.charAt(0).toLowerCase() + meta.desc.slice(1)}`;
+      });
+      return sentences.join(' ');
+    }
+
+    function getMemberGroups(member, assignedRoles) {
+      const groups = new Set();
+      if (member.category) groups.add(member.category);
+      assignedRoles.forEach((r) => groups.add(getRoleMeta(r).group));
+      return groups;
+    }
+
+    function getDominantTone(assignedRoles) {
+      const tones = assignedRoles.map((r) => getRoleMeta(r).tone);
+      if (tones.includes('gold')) return 'gold';
+      if (tones.includes('red')) return 'red';
+      if (tones.includes('green')) return 'green';
+      return 'blue';
+    }
+
     function renderTeam() {
       const grid = document.getElementById('team-grid');
       if (!grid) return;
 
       const source = liveTeam.length ? liveTeam : DEFAULT_TEAM;
       const sorted = [...source].sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+
+      const enriched = sorted.map((m) => {
+        const assignedRoles = resolveMemberRoles(m);
+        return {
+          raw: m,
+          assignedRoles,
+          groups: getMemberGroups(m, assignedRoles),
+          dominantTone: getDominantTone(assignedRoles),
+          description: buildMemberDescription(m, assignedRoles)
+        };
+      });
+
       const filtered = activeTeamFilter === 'all'
-        ? sorted
-        : sorted.filter((m) => (m.category || 'staff') === activeTeamFilter);
+        ? enriched
+        : enriched.filter((item) => item.groups.has(activeTeamFilter));
 
       if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-size:0.86rem;">Aucun membre affiché dans cette catégorie pour le moment.</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-size:0.86rem;">Aucun membre avec ce rôle affiché pour le moment.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((m) => {
-        const cat = ['direction', 'admin', 'moderateur', 'staff'].includes(m.category) ? m.category : 'staff';
-        const pseudo = escapeHtml(m.pseudo || 'Membre Staff');
-        const roleLabel = escapeHtml(m.roleLabel || getCategoryLabel(cat));
-        const poleName = m.poleName ? `<span class="pole-chip">${escapeHtml(m.poleName)}</span>` : '';
-        const jspTag = m.jspLevel ? `<span class="pole-chip">${escapeHtml(m.jspLevel)}</span>` : '';
-        const bio = escapeHtml(m.bio || 'Membre de l\'équipe d\'encadrement Jeunes Sapeurs-Pompiers de France.');
+      grid.innerHTML = filtered.map(({ raw, assignedRoles, dominantTone, description }) => {
+        const pseudo = escapeHtml(raw.pseudo || 'Membre');
+        const jspTag = raw.jspLevel ? `<span class="jsp-tag">${escapeHtml(raw.jspLevel)}</span>` : '';
+        const poleTag = raw.poleName ? `<span class="pole-chip">${escapeHtml(raw.poleName)}</span>` : '';
+
+        const roleBadgesHtml = assignedRoles.map((roleName) => {
+          const tone = getRoleMeta(roleName).tone;
+          return `<span class="role-badge tone-${tone}">${escapeHtml(roleName)}</span>`;
+        }).join('');
 
         return `
           <article class="member-card">
             <div class="member-head">
-              <div class="member-avatar cat-${cat}">${escapeHtml(getInitials(m.pseudo))}</div>
-              <div>
-                <h3 class="member-name">${pseudo}</h3>
-                <div class="member-badges">
-                  <span class="role-badge cat-${cat}">${roleLabel}</span>
-                  ${poleName}
+              <div class="member-avatar tone-${dominantTone}">${escapeHtml(getInitials(raw.pseudo))}</div>
+              <div style="min-width:0;">
+                <div class="member-title-row">
+                  <h3 class="member-name">${pseudo}</h3>
                   ${jspTag}
+                  ${poleTag}
+                </div>
+                <div class="member-roles-list">
+                  ${roleBadgesHtml}
                 </div>
               </div>
             </div>
-            <p class="member-bio">${bio}</p>
+            <p class="member-bio">${escapeHtml(description)}</p>
           </article>
         `;
       }).join('');
@@ -1211,6 +1418,12 @@
     renderTeam();
     renderPoles();
     renderFaq();
+
+    onSnapshot(collection(db, 'staff_roles'), (snap) => {
+      liveCustomRolesMap = new Map();
+      snap.docs.forEach((d) => liveCustomRolesMap.set(d.id, d.data() || {}));
+      renderTeam();
+    }, () => {});
 
     onSnapshot(collection(db, 'public_admins'), (snap) => {
       liveTeam = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));

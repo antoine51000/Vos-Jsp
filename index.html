@@ -11,12 +11,12 @@
     :root {
       --bg: #070d14;
       --bg-2: #170610;
-      --surface: rgba(20, 11, 20, 0.92);
-      --surface-2: rgba(33, 16, 29, 0.95);
+      --surface: rgba(20, 11, 20, 0.93);
+      --surface-2: rgba(33, 16, 29, 0.96);
       --surface-3: rgba(11, 7, 13, 0.88);
       --ink: #fffdf9;
       --muted: #e2cbe0;
-      --line: rgba(251, 191, 36, 0.35);
+      --line: rgba(251, 191, 36, 0.36);
       --line-soft: rgba(255, 255, 255, 0.11);
       --crimson: #ff1e56;
       --crimson-deep: #a80c38;
@@ -92,12 +92,42 @@
       font-size: 0.84em;
     }
 
+    /* Flocons / etincelles de fond */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 253, 249, 0.75);
+      font-size: var(--size, 14px);
+      animation: snowDrift var(--fall, 8s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes snowDrift {
+      0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      100% {
+        transform: translate3d(var(--sway, 45px), 105vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
     /* Confettis */
     .confetti-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1200;
+      z-index: 1400;
       overflow: hidden;
     }
 
@@ -119,6 +149,103 @@
         transform: translate3d(var(--drift, 40px), 100vh, 0) rotate(680deg);
         opacity: 0;
       }
+    }
+
+    /* Modal / banniere de bienvenue Joyeux Noel */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: rgba(5, 3, 9, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .welcome-overlay.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .welcome-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 26px;
+      padding: 1.85rem 1.55rem 1.65rem;
+      background:
+        radial-gradient(circle at top, rgba(255, 209, 102, 0.24), transparent 60%),
+        linear-gradient(155deg, rgba(44, 12, 28, 0.98), rgba(14, 34, 24, 0.98));
+      border: 2px solid var(--gold);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 209, 102, 0.28);
+      text-align: center;
+      transform: scale(0.72) translateY(24px) rotate(-2deg);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .welcome-overlay.is-visible .welcome-card {
+      transform: scale(1) translateY(0) rotate(0deg);
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--pine), var(--gold), var(--crimson));
+      background-size: 200% 100%;
+      animation: rainbowBar 3.5s linear infinite;
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      animation: badgeGlow 1.8s ease-in-out infinite;
+    }
+
+    .welcome-title {
+      margin: 0.75rem 0 0.45rem;
+      font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #fff, var(--gold), #ff758f, var(--gold), #fff);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShine 2.6s linear infinite;
+    }
+
+    .welcome-text {
+      margin: 0 auto 1.25rem;
+      max-width: 42ch;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .welcome-actions {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     /* Topbar & Drawer */
@@ -316,8 +443,10 @@
       color: var(--muted);
     }
 
-    /* Layout & cartes attrape-touriste */
+    /* Layout & cartes */
     .page-shell {
+      position: relative;
+      z-index: 50;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -342,7 +471,6 @@
       border-radius: var(--radius-lg);
       padding: 1.55rem;
       box-shadow: var(--shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .shiny-card::before {
@@ -980,7 +1108,24 @@
   </style>
 </head>
 <body>
+  <div class="snow-layer" id="snow-layer"></div>
   <div class="confetti-layer" id="confetti-layer"></div>
+
+  <!-- Animation de bienvenue Joyeux Noel -->
+  <div class="welcome-overlay is-visible" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <span class="welcome-badge">🎄 Édition Spéciale Fêtes</span>
+      <h2 class="welcome-title" id="welcome-title">Joyeux Noël !</h2>
+      <p class="welcome-text">
+        Bienvenue sur <strong>Jeunes Sapeurs-Pompiers de France</strong> ! Ouvre les cases du Calendrier de l'Avent,
+        récupère de l'XP et vise une promotion dans nos pôles.
+      </p>
+      <div class="welcome-actions">
+        <button type="button" class="btn btn-gold" id="btn-close-welcome">🎁 C'est parti !</button>
+        <a href="recrutement.html" class="btn btn-secondary">🚀 Voir les postes</a>
+      </div>
+    </div>
+  </div>
 
   <div class="topbar">
     <div class="topbar-left">
@@ -995,6 +1140,7 @@
       </a>
     </div>
     <div class="topbar-right">
+      <button type="button" class="btn btn-secondary btn-small" id="btn-replay-welcome">🎄 Joyeux Noël</button>
       <a href="profil.html" class="xp-pill-top" id="top-xp-badge">⚡ 0 XP</a>
       <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
     </div>
@@ -1046,7 +1192,7 @@
       <section class="shiny-card">
         <div class="hero-grid">
           <div>
-            <span class="badge-pill badge-gold badge-pulse">🔥 Recrutement &amp; Promotions Ouverts</span>
+            <span class="badge-pill badge-gold badge-pulse">🎄 Joyeux Noël • Recrutement &amp; Promotions</span>
             <h1 class="hero-title">On recrute du monde &amp; on fait <span class="hero-shine-word">monter en grade</span></h1>
             <p class="hero-sub">
               Rejoins <strong>Jeunes Sapeurs-Pompiers de France</strong> : cours &amp; fiches JSP, modération, actualités,
@@ -1107,7 +1253,7 @@
         <section class="shiny-card" id="sec-avent-home">
           <div class="sec-header">
             <div>
-              <span class="badge-pill badge-gold badge-pulse">🎄 Décembre Animé</span>
+              <span class="badge-pill badge-gold badge-pulse">🎄 Calendrier Boosté</span>
               <h2>Calendrier de l'Avent</h2>
               <p class="sec-desc">Clique sur une porte pour l'ouvrir, faire pleuvoir l'XP et tenter les mini-défis JSP.</p>
             </div>
@@ -1224,7 +1370,7 @@
       { day: 24, short: 'Noël', title: 'Grande Case du Réveillon', xp: 75, reward: '🏆 +75 XP', text: 'Bravo ! Joyeux Noël et merci pour ton implication.' }
     ];
 
-    function launchConfetti(count = 26) {
+    function launchConfetti(count = 28) {
       const layer = document.getElementById('confetti-layer');
       if (!layer) return;
       const colors = ['#ff1e56', '#ffd166', '#22c55e', '#38bdf8', '#ff9f1c', '#f472b6'];
@@ -1233,12 +1379,49 @@
         piece.className = 'confetti-piece';
         piece.style.left = `${Math.random() * 100}%`;
         piece.style.background = colors[i % colors.length];
-        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 180}px`);
-        piece.style.setProperty('--dur', `${1.15 + Math.random() * 0.85}s`);
+        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 190}px`);
+        piece.style.setProperty('--dur', `${1.2 + Math.random() * 0.9}s`);
         layer.appendChild(piece);
-        setTimeout(() => piece.remove(), 2200);
+        setTimeout(() => piece.remove(), 2300);
       }
     }
+
+    function initSnowfall() {
+      const snow = document.getElementById('snow-layer');
+      if (!snow) return;
+      const glyphs = ['✦', '❄', '✨', '•'];
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.setProperty('--size', `${11 + Math.random() * 9}px`);
+        flake.style.setProperty('--fall', `${6.5 + Math.random() * 7}s`);
+        flake.style.setProperty('--delay', `${-Math.random() * 8}s`);
+        flake.style.setProperty('--sway', `${(Math.random() - 0.5) * 110}px`);
+        snow.appendChild(flake);
+      }
+    }
+
+    const welcomeOverlay = document.getElementById('welcome-overlay');
+    function openWelcomeBanner() {
+      if (!welcomeOverlay) return;
+      welcomeOverlay.classList.add('is-visible');
+      launchConfetti(36);
+    }
+    function closeWelcomeBanner() {
+      if (!welcomeOverlay) return;
+      welcomeOverlay.classList.remove('is-visible');
+    }
+
+    document.getElementById('btn-close-welcome').addEventListener('click', closeWelcomeBanner);
+    document.getElementById('btn-replay-welcome').addEventListener('click', openWelcomeBanner);
+    welcomeOverlay.addEventListener('click', (e) => {
+      if (e.target === welcomeOverlay) closeWelcomeBanner();
+    });
+
+    initSnowfall();
+    setTimeout(() => launchConfetti(32), 250);
 
     let currentUser = null;
     let currentUserXp = 0;
@@ -1307,7 +1490,7 @@
     }
 
     async function grantXp(amount, reasonLabel) {
-      launchConfetti(22);
+      launchConfetti(24);
       if (!currentUser) {
         setToast(xpStatusMsg, 'Connecte-toi pour enregistrer ton XP sur ton profil.', true);
         return;
@@ -1419,13 +1602,13 @@
             const msgEl = document.getElementById('avent-q-msg');
             if (picked === item.quiz.answer) {
               solvedQuizSet.add(item.day);
-              launchConfetti(20);
+              launchConfetti(22);
               if (msgEl) {
                 msgEl.style.color = '#86efac';
                 msgEl.textContent = `✓ Bien joué ! C'était bien « ${item.quiz.answer} » (+${item.quiz.bonusXp} XP)`;
               }
-              if (currentAventUser) {
-                await setDoc(doc(db, 'users', currentAventUser.uid), {
+              if (currentUser) {
+                await setDoc(doc(db, 'users', currentUser.uid), {
                   xp: increment(item.quiz.bonusXp),
                   points: increment(item.quiz.bonusXp),
                   aventSolvedQuizzes: Array.from(solvedQuizSet)
@@ -1471,9 +1654,9 @@
           if (!opened) {
             openedDaysSet.add(item.day);
             justOpenedDay = item.day;
-            launchConfetti(28);
-            if (currentAventUser) {
-              await setDoc(doc(db, 'users', currentAventUser.uid), {
+            launchConfetti(30);
+            if (currentUser) {
+              await setDoc(doc(db, 'users', currentUser.uid), {
                 xp: increment(item.xp),
                 points: increment(item.xp),
                 aventOpenedDays: Array.from(openedDaysSet),
@@ -1550,8 +1733,8 @@
         const d = snap.exists() ? (snap.data() || {}) : {};
         const xpVal = typeof d.xp === 'number' ? d.xp : (typeof d.points === 'number' ? d.points : 0);
         updateXpUI(xpVal);
-        openedDaysSet = new Set(Array.isArray(d.aventOpenedDays) ? d.aventOpenedDays : []);
-        solvedQuizSet = new Set(Array.isArray(d.aventSolvedQuizzes) ? d.aventSolvedQuizzes : []);
+        openedDaysSet = new Set(Array.from(d.aventOpenedDays) ? d.aventOpenedDays : []);
+        solvedQuizSet = new Set(Array.from(d.aventSolvedQuizzes) ? d.aventSolvedQuizzes : []);
         renderAventGrid();
       });
     });

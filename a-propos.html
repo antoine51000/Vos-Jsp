@@ -566,19 +566,19 @@
     .role-badge.tone-gold {
       background: var(--gold-soft);
       color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.34);
+      border: 1px solid rgba(245, 158, 11, 0.34);
     }
 
     .role-badge.tone-red {
       background: var(--accent-soft);
       color: #fb7185;
-      border-color: rgba(225, 29, 72, 0.34);
+      border: 1px solid rgba(225, 29, 72, 0.34);
     }
 
     .role-badge.tone-green {
       background: var(--success-soft);
       color: #34d399;
-      border-color: rgba(16, 185, 129, 0.34);
+      border: 1px solid rgba(16, 185, 129, 0.34);
     }
 
     .pole-chip {
@@ -885,7 +885,7 @@
           <div>
             <span class="eyebrow eyebrow-gold">Organisation &amp; Encadrement</span>
             <h2>Qui sont nos administrateurs, modérateurs &amp; responsables ?</h2>
-            <p class="sec-desc">Chaque membre de l'équipe affiche les rôles exacts qui lui ont été attribués ainsi que ses missions.</p>
+            <p class="sec-desc">Chaque membre affiche les rôles qui lui ont été attribués ainsi que la description correspondante.</p>
           </div>
           <div class="filter-tabs" id="team-filter-tabs">
             <button type="button" class="filter-tab is-active" data-filter="all">Toute l'équipe</button>
@@ -981,8 +981,17 @@
       collection, addDoc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Dictionnaire : associe chaque role attribue a sa description specifique et son groupe de filtre
     const ROLE_PROFILES = {
+      'Directeur Général': {
+        group: 'direction',
+        tone: 'gold',
+        desc: 'Assure la direction générale de Vos JSP, coordonne les pôles, valide les grandes orientations du projet et veille au bon fonctionnement global de la plateforme.'
+      },
+      'Directeur Général Délégué': {
+        group: 'direction',
+        tone: 'gold',
+        desc: 'Seconde la direction générale dans le pilotage du projet, suit l\'avancement des pôles et participe aux décisions clés de la communauté.'
+      },
       'Fondateur & SuperAdmin': {
         group: 'direction',
         tone: 'gold',
@@ -1073,7 +1082,7 @@
     const DEFAULT_TEAM = [
       {
         pseudo: 'Direction Générale',
-        staffRoles: ['Fondateur & SuperAdmin'],
+        staffRoles: ['Directeur Général'],
         poleName: 'Pôle Direction',
         jspLevel: 'JSP',
         order: 1
@@ -1166,76 +1175,92 @@
       return clean.slice(0, 2).toUpperCase();
     }
 
-    // Recupere tous les roles attribues a un membre (staffRoles, customRoleIds, roleLabel)
     function resolveMemberRoles(member) {
       const roles = [];
-      if (Array.isArray(member.staffRoles)) {
-        member.staffRoles.forEach((r) => {
-          if (typeof r === 'string' && r.trim() && !roles.includes(r.trim())) {
-            roles.push(r.trim());
-          }
-        });
-      }
+
+      const pushRole = (val) => {
+        if (typeof val !== 'string') return;
+        const clean = val.trim();
+        if (!clean || clean.toLowerCase() === "membre d'équipe") return;
+        if (!roles.includes(clean)) roles.push(clean);
+      };
+
       if (Array.isArray(member.customRoleIds)) {
         member.customRoleIds.forEach((roleId) => {
           const customRole = liveCustomRolesMap.get(roleId);
-          const label = customRole ? (customRole.name || customRole.title) : null;
-          if (label && !roles.includes(label)) {
-            roles.push(label);
+          if (customRole) {
+            pushRole(customRole.name || customRole.title || customRole.roleName || customRole.label);
           }
         });
       }
-      if (!roles.length && typeof member.roleLabel === 'string' && member.roleLabel.trim()) {
-        roles.push(member.roleLabel.trim());
-      }
+
+      ['staffRoles', 'roles', 'roleNames'].forEach((field) => {
+        if (Array.isArray(member[field])) {
+          member[field].forEach((r) => {
+            if (typeof r === 'string') {
+              const fromMap = liveCustomRolesMap.get(r);
+              pushRole(fromMap ? (fromMap.name || fromMap.title || r) : r);
+            }
+          });
+        }
+      });
+
+      ['roleLabel', 'roleName', 'poste'].forEach((field) => {
+        if (typeof member[field] === 'string' && member[field].trim()) {
+          const raw = member[field].trim();
+          const fromMap = liveCustomRolesMap.get(raw);
+          pushRole(fromMap ? (fromMap.name || fromMap.title || raw) : raw);
+        }
+      });
+
       if (!roles.length) {
-        if (member.category === 'direction') roles.push('Fondateur & SuperAdmin');
+        if (member.category === 'direction') roles.push('Directeur Général');
         else if (member.category === 'admin') roles.push('Administrateur');
         else if (member.category === 'moderateur') roles.push('Modérateur Forum / Discord');
-        else roles.push('Membre d\'équipe');
+        else roles.push('Administrateur');
       }
+
       return roles;
     }
 
     function getRoleMeta(roleName) {
       if (ROLE_PROFILES[roleName]) return ROLE_PROFILES[roleName];
       const lower = roleName.toLowerCase();
-      if (lower.includes('superadmin') || lower.includes('fondateur') || lower.includes('directeur')) {
+      if (lower.includes('directeur') || lower.includes('superadmin') || lower.includes('fondateur')) {
         return {
           group: 'direction',
           tone: 'gold',
-          desc: `Assure les responsabilités de ${roleName} pour coordonner et faire évoluer la plateforme.`
+          desc: `Assure le rôle de ${roleName} pour piloter la stratégie, coordonner l'équipe et faire avancer le projet.`
         };
       }
       if (lower.includes('admin') || lower.includes('ressources humaines') || lower.includes('qualité')) {
         return {
           group: 'admin',
           tone: 'red',
-          desc: `Intervient en tant que ${roleName} dans la gestion, l'organisation et le suivi des équipes.`
+          desc: `Intervient en tant que ${roleName} dans la gestion, l'organisation et le suivi des membres et des pôles.`
         };
       }
       if (lower.includes('modérateur') || lower.includes('moderateur') || lower.includes('support')) {
         return {
           group: 'moderateur',
           tone: 'green',
-          desc: `Exerce la fonction de ${roleName} pour garantir un cadre sain, réactif et respectueux sur le site.`
+          desc: `Exerce la fonction de ${roleName} pour faire respecter le cadre, traiter les signalements et accompagner la communauté.`
         };
       }
       if (lower.includes('rédacteur') || lower.includes('redacteur') || lower.includes('relecteur') || lower.includes('animateur') || lower.includes('ambassadeur')) {
         return {
           group: 'editorial',
           tone: 'blue',
-          desc: `Contribue en tant que ${roleName} à la création de contenus pédagogiques, d'actualités et d'animations.`
+          desc: `Contribue en tant que ${roleName} à la rédaction de fiches, actualités, animations ou relations avec les membres.`
         };
       }
       return {
         group: 'technique',
         tone: 'blue',
-        desc: `Participe au développement et au rayonnement du projet en tant que ${roleName}.`
+        desc: `Participe activement au projet Vos JSP en occupant le rôle de ${roleName}.`
       };
     }
 
-    // Construit une description dynamique selon tous les roles attribues au membre
     function buildMemberDescription(member, assignedRoles) {
       if (typeof member.bio === 'string' && member.bio.trim()) {
         return member.bio.trim();
@@ -1243,11 +1268,12 @@
       if (assignedRoles.length === 1) {
         return getRoleMeta(assignedRoles[0]).desc;
       }
-      const sentences = assignedRoles.map((role) => {
-        const meta = getRoleMeta(role);
-        return `${role} : ${meta.desc.charAt(0).toLowerCase() + meta.desc.slice(1)}`;
-      });
-      return sentences.join(' ');
+      return assignedRoles
+        .map((role) => {
+          const d = getRoleMeta(role).desc;
+          return `${role} : ${d.charAt(0).toLowerCase() + d.slice(1)}`;
+        })
+        .join(' ');
     }
 
     function getMemberGroups(member, assignedRoles) {

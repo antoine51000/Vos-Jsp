@@ -8,6 +8,213 @@
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
+  <style>
+    .home-actions-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .home-xp-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none !important;
+    }
+
+    .countdown-banner {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-banner.visible {
+      display: flex;
+    }
+
+    .cd-digits {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .cd-box {
+      min-width: 56px;
+      padding: 0.4rem 0.5rem;
+      border-radius: 10px;
+      background: rgba(12, 10, 15, 0.78);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .cd-box strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .cd-box span {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .role-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .role-status-open {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(22, 101, 52, 0.32);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .role-status-closed {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .avent-doors-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 640px) {
+      .avent-doors-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .avent-door-btn {
+      appearance: none;
+      min-height: 76px;
+      padding: 0.5rem 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(14, 11, 16, 0.82);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .avent-door-btn:hover:not(.is-locked) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .avent-door-btn.is-locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .avent-door-btn.is-opened {
+      border-color: rgba(74, 222, 128, 0.75);
+      background: rgba(20, 83, 45, 0.28);
+    }
+
+    .avent-door-btn.is-selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+    }
+
+    .avent-door-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .avent-door-label {
+      font-size: 0.66rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .xp-summary-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: rgba(14, 11, 16, 0.78);
+      border: 1px solid var(--line);
+      margin-bottom: 0.75rem;
+    }
+
+    .xp-big-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(12, 10, 15, 0.85);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+
+    .xp-track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .xp-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #86efac;
+      min-height: 1.1rem;
+    }
+
+    .xp-feedback.is-error {
+      color: #ff9ebb;
+    }
+
+    .quiz-choices {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
@@ -22,8 +229,8 @@
         <div>JSP <span>FRANCE</span></div>
       </a>
     </div>
-    <div class="topbar-right">
-      <a href="profil.html" class="xp-pill-top" id="top-xp-badge">0 XP</a>
+    <div class="home-actions-row">
+      <a href="profil.html" class="home-xp-pill" id="top-xp-badge">0 XP</a>
       <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
     </div>
   </div>
@@ -56,122 +263,127 @@
 
   <div class="page-shell">
     <main class="container">
-      <section class="countdown-banner" id="home-countdown-banner">
-        <div>
-          <span class="badge-pill badge-gold" id="home-cd-status-badge">Compte à rebours</span>
-          <div id="home-cd-message"></div>
-        </div>
-        <div class="cd-digits">
-          <div class="cd-box"><strong id="cd-days">00</strong><span>Jours</span></div>
-          <div class="cd-box"><strong id="cd-hours">00</strong><span>Heures</span></div>
-          <div class="cd-box"><strong id="cd-mins">00</strong><span>Min</span></div>
-          <div class="cd-box"><strong id="cd-secs">00</strong><span>Sec</span></div>
-        </div>
-      </section>
-
-      <section class="card hero-card">
-        <div class="hero-grid">
+      <div class="home-stack">
+        <section class="festive-card countdown-banner" id="home-countdown-banner">
           <div>
-            <span class="badge-pill badge-gold">Recrutement &amp; Promotions</span>
-            <h1 class="hero-title">Rejoins l'équipe &amp; fais évoluer ton grade</h1>
-            <p class="hero-sub">
-              Participe au développement de <strong>Jeunes Sapeurs-Pompiers de France</strong> : fiches et cours JSP,
-              modération, actualités, communauté ou technique. Gagne de l'XP et vise les postes à responsabilité.
-            </p>
-            <div class="hero-actions">
-              <a href="recrutement.html" class="btn">Postuler maintenant</a>
-              <a href="#sec-recrutement-home" class="btn btn-secondary">Voir les postes</a>
-              <a href="#sec-xp-home" class="btn btn-gold">Gagner de l'XP</a>
-            </div>
+            <span class="ribbon-tag ribbon-gold" id="home-cd-status-badge">Compte à rebours</span>
+            <div id="home-cd-message" style="font-weight:700;margin-top:0.25rem;"></div>
           </div>
-
-          <div class="hero-spotlight">
-            <div class="spotlight-head">
-              <strong>Progression du compte</strong>
-              <span class="badge-pill badge-pine" id="home-ressource-unlock">300 XP = Cours</span>
-            </div>
-            <p class="spotlight-text">
-              Atteins <code>300 XP</code> (ou confirme ton statut JSP) pour publier tes cours et soutenir ta candidature.
-            </p>
-            <div class="kpi-grid">
-              <div class="kpi-item">
-                <strong id="home-stat-xp">0</strong>
-                <span>XP</span>
-              </div>
-              <div class="kpi-item">
-                <strong id="home-stat-roles">15</strong>
-                <span>Postes</span>
-              </div>
-              <div class="kpi-item">
-                <strong id="home-stat-level">JSP</strong>
-                <span>Statut</span>
-              </div>
-            </div>
-            <a href="profil.html" class="btn btn-secondary btn-small">Voir mon profil</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="card" id="sec-recrutement-home">
-        <div class="sec-header">
-          <div>
-            <span class="badge-pill">Équipe &amp; Pôles</span>
-            <h2>Postes ouverts &amp; opportunités de promotion</h2>
-            <p class="sec-desc">Les membres réguliers et actifs sont promus vers les postes de responsabilité.</p>
-          </div>
-          <div class="sec-actions">
-            <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Afficher les 15 postes</button>
-            <a href="recrutement.html" class="btn btn-small">Candidater</a>
-          </div>
-        </div>
-        <div class="roles-grid" id="home-roles-grid"></div>
-      </section>
-
-      <div class="main-split">
-        <section class="card" id="sec-avent-home">
-          <div class="sec-header">
-            <div>
-              <span class="badge-pill badge-gold">Décembre</span>
-              <h2>Calendrier de l'Avent</h2>
-              <p class="sec-desc">Ouvre une case par jour pour récupérer de l'XP et tenter les mini-défis.</p>
-            </div>
-            <div class="sec-actions">
-              <span class="badge-pill badge-pine" id="avent-progress-pill">0 / 24</span>
-              <button type="button" class="btn btn-secondary btn-small" id="avent-preview-toggle">Mode Aperçu</button>
-            </div>
-          </div>
-
-          <div class="avent-grid" id="avent-grid"></div>
-          <div class="avent-stage" id="avent-stage">
-            <span>Sélectionne une case disponible du calendrier pour afficher sa récompense.</span>
+          <div class="cd-digits">
+            <div class="cd-box"><strong id="cd-days">00</strong><span>Jours</span></div>
+            <div class="cd-box"><strong id="cd-hours">00</strong><span>Heures</span></div>
+            <div class="cd-box"><strong id="cd-mins">00</strong><span>Min</span></div>
+            <div class="cd-box"><strong id="cd-secs">00</strong><span>Sec</span></div>
           </div>
         </section>
 
-        <section class="card" id="sec-xp-home">
-          <div class="sec-header">
+        <section class="festive-card hero-banner">
+          <div class="hero-inner">
+            <div class="hero-logo-wrap">
+              <img src="logo-jspdefrance.jpg" alt="Logo JSP de France" class="hero-logo">
+            </div>
             <div>
-              <span class="badge-pill badge-gold">Progression</span>
-              <h2>Gagner de l'XP</h2>
-              <p class="sec-desc">Cumule de l'XP sur ton compte pour débloquer des droits et monter en grade.</p>
+              <span class="ribbon-tag ribbon-gold">Recrutement &amp; Promotions</span>
+              <h1 class="hero-title">Rejoins l'équipe &amp; <span>fais évoluer ton grade</span></h1>
+              <p class="hero-sub">
+                Participe au développement de <strong>Jeunes Sapeurs-Pompiers de France</strong> : rédaction de fiches et cours JSP,
+                modération, actualités, communauté ou technique. Gagne de l'XP et vise les postes de responsabilité.
+              </p>
+              <div class="hero-actions">
+                <a href="recrutement.html" class="btn">Postuler maintenant</a>
+                <a href="#sec-recrutement-home" class="btn btn-secondary">Voir les postes</a>
+                <a href="#sec-xp-home" class="btn btn-secondary">Gagner de l'XP</a>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-chip">
+                  <strong id="home-stat-xp">0</strong>
+                  <span>XP sur le compte</span>
+                </div>
+                <div class="stat-chip">
+                  <strong id="home-stat-roles">15</strong>
+                  <span>Postes ouverts</span>
+                </div>
+                <div class="stat-chip">
+                  <strong id="home-stat-level">JSP</strong>
+                  <span id="home-ressource-unlock">300 XP = Cours</span>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="xp-box">
-            <div>
-              <span class="xp-label">Ton XP actuel</span>
-              <div class="xp-num" id="xp-card-value">0 XP</div>
-              <small id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
-            </div>
-            <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
-          </div>
-
-          <div class="xp-bar">
-            <div class="xp-bar-fill" id="xp-progress-fill"></div>
-          </div>
-
-          <div class="xp-ways" id="xp-ways-container"></div>
-          <div class="feedback-line" id="xp-status-msg"></div>
         </section>
+
+        <section class="festive-card" id="sec-recrutement-home">
+          <div class="section-head">
+            <div>
+              <span class="ribbon-tag">Équipe &amp; Pôles</span>
+              <h2>Postes ouverts &amp; opportunités de promotion</h2>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.86rem;">
+                Les membres réguliers et actifs sont promus en priorité vers les rôles clés.
+              </p>
+            </div>
+            <div class="home-actions-row">
+              <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Afficher les 15 postes</button>
+              <a href="recrutement.html" class="btn btn-small">Candidater</a>
+            </div>
+          </div>
+          <div class="roadmap-grid" id="home-roles-grid"></div>
+        </section>
+
+        <div class="two-cols">
+          <section class="festive-card" id="sec-avent-home">
+            <div class="section-head">
+              <div>
+                <span class="ribbon-tag ribbon-gold">Décembre</span>
+                <h2>Calendrier de l'Avent</h2>
+                <p class="muted" style="margin:0.2rem 0 0;font-size:0.86rem;">
+                  Ouvre une case par jour pour récupérer de l'XP et tenter les mini-défis.
+                </p>
+              </div>
+              <div class="home-actions-row">
+                <span class="ribbon-tag ribbon-pine" id="avent-progress-pill">0 / 24</span>
+                <button type="button" class="btn btn-secondary btn-small" id="avent-preview-toggle">Mode Aperçu</button>
+              </div>
+            </div>
+
+            <div class="avent-doors-grid" id="avent-grid"></div>
+
+            <div class="advent-preview" id="avent-stage">
+              <div>
+                <span class="ribbon-tag ribbon-gold">Case du jour</span>
+                <h3>Sélectionne une case disponible</h3>
+                <p>Clique sur une case déverrouillée pour récupérer ta récompense d'XP.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="festive-card" id="sec-xp-home">
+            <div class="section-head">
+              <div>
+                <span class="ribbon-tag ribbon-gold">Progression</span>
+                <h2>Gagner de l'XP</h2>
+                <p class="muted" style="margin:0.2rem 0 0;font-size:0.86rem;">
+                  Cumule de l'XP pour débloquer la publication de cours et soutenir ta candidature.
+                </p>
+              </div>
+            </div>
+
+            <div class="xp-summary-box">
+              <div>
+                <span class="muted" style="font-size:0.72rem;font-weight:800;text-transform:uppercase;">Ton XP actuel</span>
+                <div class="xp-big-val" id="xp-card-value">0 XP</div>
+                <small class="muted" id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
+              </div>
+              <button type="button" class="btn btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
+            </div>
+
+            <div class="xp-track">
+              <div class="xp-track-fill" id="xp-progress-fill"></div>
+            </div>
+
+            <div class="feed-list" id="xp-ways-container"></div>
+            <div class="xp-feedback" id="xp-status-msg"></div>
+          </section>
+        </div>
       </div>
     </main>
 
@@ -255,7 +467,6 @@
     let openedDaysSet = new Set();
     let solvedQuizSet = new Set();
     let selectedAventDay = null;
-    let justOpenedDay = null;
     let previewAllUnlocked = false;
     let cdInterval = null;
 
@@ -289,7 +500,7 @@
       if (safeXp >= 300) {
         if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint : publication débloquée.';
         if (homeStatLevel) homeStatLevel.textContent = 'Confirmé';
-        if (homeUnlockTag) homeUnlockTag.textContent = '300 XP atteints';
+        if (homeUnlockTag) homeUnlockTag.textContent = 'Cours débloqués';
       } else {
         const rest = 300 - safeXp;
         if (xpCardNext) xpCardNext.textContent = `Encore ${rest} XP pour atteindre 300 XP (${pct}%)`;
@@ -301,15 +512,15 @@
     function renderXpWays() {
       if (!xpWaysContainer) return;
       xpWaysContainer.innerHTML = XP_WAYS.map((w) => `
-        <div class="xp-way">
-          <div>
+        <div class="feed-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
             <strong>${w.title}</strong>
-            <small>${w.desc}</small>
+            <div class="home-actions-row">
+              <span class="ribbon-tag ribbon-gold">${w.badge}</span>
+              ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Ouvrir</a>` : ''}
+            </div>
           </div>
-          <div class="xp-way-actions">
-            <span class="xp-pill">${w.badge}</span>
-            ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Ouvrir</a>` : ''}
-          </div>
+          <span>${w.desc}</span>
         </div>
       `).join('');
     }
@@ -362,16 +573,14 @@
       grid.innerHTML = visible.map((r) => {
         const isClosed = r.closed === true;
         return `
-          <div class="role-card">
-            <div>
-              <div class="role-top">
-                <span class="badge-pill badge-gold">Promotion</span>
-                <span class="${isClosed ? 'status-closed' : 'status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
-              </div>
-              <h3>${r.title || 'Poste'}</h3>
-              <p>${r.description || ''}</p>
+          <div class="roadmap-card">
+            <div class="role-meta-top">
+              <span class="ribbon-tag ribbon-gold">Promotion</span>
+              <span class="${isClosed ? 'role-status-closed' : 'role-status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
             </div>
-            <div>
+            <h3>${r.title || 'Poste'}</h3>
+            <p>${r.description || ''}</p>
+            <div style="margin-top:auto;padding-top:0.35rem;">
               <a href="recrutement.html?poste=${encodeURIComponent(r.title || '')}" class="${isClosed ? 'btn btn-secondary btn-small' : 'btn btn-small'}">
                 ${isClosed ? 'Consulter' : 'Postuler'}
               </a>
@@ -399,24 +608,27 @@
       const solved = solvedQuizSet.has(item.day);
 
       const quizBlock = item.quiz ? `
-        <div class="avent-quiz">
+        <div style="width:100%;padding-top:0.65rem;margin-top:0.5rem;border-top:1px solid var(--line);">
           <strong>Mini-défi (+${item.quiz.bonusXp} XP) :</strong> ${item.quiz.q}
-          <div class="avent-choices">
+          <div class="quiz-choices">
             ${item.quiz.choices.map((c) => `<button type="button" class="btn btn-secondary btn-small avent-q-btn" data-c="${c.replace(/"/g, '&quot;')}">${c}</button>`).join('')}
           </div>
-          <div id="avent-q-msg" class="avent-q-msg ${solved ? 'is-ok' : ''}">
+          <div id="avent-q-msg" style="margin-top:0.4rem;font-size:0.8rem;font-weight:800;color:${solved ? '#86efac' : 'var(--gold)'};">
             ${solved ? `Défi validé (+${item.quiz.bonusXp} XP)` : ''}
           </div>
         </div>
       ` : '';
 
       stage.innerHTML = `
-        <div class="avent-stage-head">
-          <strong>Case #${item.day} — ${item.title}</strong>
-          <span class="badge-pill badge-gold">+${item.xp} XP · ${item.reward}</span>
+        <div style="width:100%;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="ribbon-tag ribbon-gold">Case #${item.day}</span>
+            <span class="ribbon-tag ribbon-pine">+${item.xp} XP · ${item.reward}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+          ${quizBlock}
         </div>
-        <p>${item.text}</p>
-        ${quizBlock}
       `;
 
       if (item.quiz && !solved) {
@@ -427,7 +639,7 @@
             if (picked === item.quiz.answer) {
               solvedQuizSet.add(item.day);
               if (msgEl) {
-                msgEl.className = 'avent-q-msg is-ok';
+                msgEl.style.color = '#86efac';
                 msgEl.textContent = `Bonne réponse : ${item.quiz.answer} (+${item.quiz.bonusXp} XP)`;
               }
               if (currentUser) {
@@ -438,7 +650,7 @@
                 }, { merge: true });
               }
             } else if (msgEl) {
-              msgEl.className = 'avent-q-msg is-err';
+              msgEl.style.color = '#ff9ebb';
               msgEl.textContent = `Réponse incorrecte (« ${picked} »). Réessaie.`;
             }
           });
@@ -458,25 +670,24 @@
         const opened = openedDaysSet.has(item.day);
         const locked = item.day > maxDay && !opened;
         const selected = selectedAventDay === item.day;
-        const popped = justOpenedDay === item.day;
-        const door = document.createElement('button');
-        door.type = 'button';
-        door.className = `avent-door ${locked ? 'is-locked' : ''} ${opened ? 'is-opened' : ''} ${selected ? 'is-selected' : ''} ${popped ? 'just-opened' : ''}`;
-        door.innerHTML = `
-          <span class="avent-num">${item.day}</span>
-          <span class="avent-short">${item.short}</span>
-          <span class="avent-tag">${opened ? 'Ouverte' : (locked ? 'Verrouillée' : `+${item.xp} XP`)}</span>
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `avent-door-btn ${locked ? 'is-locked' : ''} ${opened ? 'is-opened' : ''} ${selected ? 'is-selected' : ''}`;
+        btn.innerHTML = `
+          <span class="avent-door-num">${item.day}</span>
+          <span class="avent-door-label">${opened ? 'Ouverte' : (locked ? 'Verrouillée' : `+${item.xp} XP`)}</span>
         `;
-        door.addEventListener('click', async () => {
+        btn.addEventListener('click', async () => {
           const stage = document.getElementById('avent-stage');
           if (locked) {
-            if (stage) stage.innerHTML = `<strong class="is-err">Case #${item.day} verrouillée</strong><span>Disponible le ${item.day} décembre (ou via le bouton Mode Aperçu).</span>`;
+            if (stage) {
+              stage.innerHTML = `<div><span class="ribbon-tag">Verrouillée</span><h3>Case #${item.day}</h3><p>Disponible le ${item.day} décembre (ou via le bouton Mode Aperçu).</p></div>`;
+            }
             return;
           }
           selectedAventDay = item.day;
           if (!opened) {
             openedDaysSet.add(item.day);
-            justOpenedDay = item.day;
             if (currentUser) {
               await setDoc(doc(db, 'users', currentUser.uid), {
                 xp: increment(item.xp),
@@ -485,14 +696,11 @@
                 lastAventOpenAt: serverTimestamp()
               }, { merge: true });
             }
-            setTimeout(() => {
-              if (justOpenedDay === item.day) justOpenedDay = null;
-            }, 500);
           }
           renderAventGrid();
           renderAventStage(item);
         });
-        grid.appendChild(door);
+        grid.appendChild(btn);
       });
     }
 

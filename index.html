@@ -4,971 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil — Jeunes Sapeurs-Pompiers de France</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <script type="module" src="js/maintenance-guard.js"></script>
   <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/ban-guard.js"></script>
-  <style>
-    :root {
-      --bg: #0b0d12;
-      --bg-elevated: #12161f;
-      --surface: #161b26;
-      --surface-hover: #1c2230;
-      --surface-subtle: #10131b;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.16);
-      --accent: #e11d48;
-      --accent-hover: #f43f5e;
-      --accent-soft: rgba(225, 29, 72, 0.14);
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.55);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(225, 29, 72, 0.16), transparent),
-        radial-gradient(ellipse 60% 40% at 100% 10%, rgba(245, 158, 11, 0.07), transparent);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    code {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line-strong);
-      padding: 0.12rem 0.42rem;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84em;
-      color: #fde68a;
-    }
-
-    /* Topbar & Drawer */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 980;
-      height: 64px;
-      padding: 0 1.5rem;
-      background: rgba(11, 13, 18, 0.82);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .topbar-left, .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .menu-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .menu-btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .menu-btn span {
-      width: 16px;
-      height: 1.75px;
-      border-radius: 999px;
-      background: var(--ink);
-      display: block;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-
-    .brand-logo {
-      width: 34px !important;
-      height: 34px !important;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      flex-shrink: 0;
-    }
-
-    .brand span {
-      color: var(--accent-hover);
-    }
-
-    .xp-pill-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.36rem 0.8rem;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      color: #fbbf24;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .xp-pill-top:hover {
-      background: rgba(245, 158, 11, 0.22);
-      transform: translateY(-1px);
-    }
-
-    .xp-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 8px #fbbf24;
-    }
-
-    /* Drawer */
-    .nav-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-    }
-
-    .nav-backdrop.open,
-    .nav-backdrop.is-open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 280px;
-      max-width: 86vw;
-      background: var(--bg-elevated);
-      border-right: 1px solid var(--line);
-      z-index: 1010;
-      padding: 1.15rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      overflow-y: auto;
-      transform: translateX(-100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .drawer.open,
-    .drawer.is-open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 1.15rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .drawer-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .profile-widget {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      margin-top: auto;
-    }
-
-    .profile-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #9f1239);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .profile-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .profile-name {
-      font-size: 0.86rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .profile-tag {
-      display: inline-block;
-      width: fit-content;
-      margin-top: 0.15rem;
-      padding: 0.08rem 0.48rem;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-    }
-
-    /* Boutons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1.05rem;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      background: var(--accent);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.55);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      box-shadow: none;
-    }
-
-    .btn-gold {
-      background: #f59e0b;
-      color: #090b10;
-    }
-
-    .btn-gold:hover {
-      background: #fbbf24;
-      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.5);
-    }
-
-    .btn-small {
-      padding: 0.42rem 0.78rem;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    /* Layout principal */
-    .page-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 1.75rem auto 3rem;
-      padding: 0 1.5rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-    }
-
-    /* Bandeau evenement / Noel discret et soigne */
-    .season-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding: 0.85rem 1.2rem;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.14), rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.1));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .season-strip-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .season-pill {
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      color: #fbbf24;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .season-text {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    /* Countdown banner */
-    .countdown-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding: 0.95rem 1.25rem;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .countdown-banner.visible {
-      display: flex;
-    }
-
-    .cd-digits {
-      display: flex;
-      gap: 0.45rem;
-    }
-
-    .cd-box {
-      min-width: 58px;
-      padding: 0.4rem 0.55rem;
-      border-radius: 9px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-
-    .cd-box strong {
-      display: block;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #fbbf24;
-      line-height: 1.15;
-    }
-
-    .cd-box span {
-      font-size: 0.62rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    /* Cartes */
-    .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      padding: 1.65rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #fb7185;
-    }
-
-    .eyebrow-gold {
-      color: #fbbf24;
-    }
-
-    /* Hero */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 1.75rem;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .hero-title {
-      margin: 0.5rem 0 0.7rem;
-      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-title span {
-      background: linear-gradient(120deg, #fb7185, #fbbf24);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-sub {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 56ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .passport-card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .passport-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .passport-head strong {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .badge-status {
-      padding: 0.2rem 0.62rem;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: var(--success-soft);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-    }
-
-    .kpi-item {
-      background: var(--surface-subtle);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 0.5rem;
-      text-align: center;
-    }
-
-    .kpi-item strong {
-      display: block;
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .kpi-item span {
-      font-size: 0.7rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* En-tetes de sections */
-    .sec-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sec-header h2 {
-      margin: 0.25rem 0 0.15rem;
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .sec-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    /* Postes & Promotions */
-    .roles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
-
-    @media (max-width: 960px) {
-      .roles-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 620px) {
-      .roles-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .role-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 1.05rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.9rem;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .role-card:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
-    }
-
-    .role-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .role-cat {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .status-open {
-      padding: 0.16rem 0.56rem;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      background: var(--success-soft);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-
-    .status-closed {
-      padding: 0.16rem 0.56rem;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      border: 1px solid var(--line);
-    }
-
-    .role-card h3 {
-      margin: 0.45rem 0 0.28rem;
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .role-card p {
-      margin: 0;
-      font-size: 0.81rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* Grille Avent + XP */
-    .main-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
-      gap: 1.75rem;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .main-split {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Calendrier de l'Avent soigne */
-    .avent-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-
-    @media (max-width: 720px) {
-      .avent-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 440px) {
-      .avent-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .avent-door {
-      appearance: none;
-      min-height: 82px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      background: linear-gradient(160deg, var(--surface-hover), var(--surface));
-      color: var(--ink);
-      font-family: inherit;
-      cursor: pointer;
-      padding: 0.6rem 0.4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.26rem;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .avent-door:hover:not(.is-locked) {
-      transform: translateY(-3px);
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(160deg, #242b3d, #181e2c);
-    }
-
-    .avent-door.is-locked {
-      opacity: 0.42;
-      background: var(--surface-subtle);
-      border-color: var(--line);
-      cursor: not-allowed;
-    }
-
-    .avent-door.is-opened {
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), var(--surface));
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-
-    .avent-door.is-selected {
-      border-color: #fbbf24;
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3);
-    }
-
-    .avent-door.just-opened {
-      animation: doorFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes doorFlip {
-      0% { transform: scale(0.92); }
-      55% { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
-
-    .avent-num {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    .avent-door:not(.is-locked) .avent-num {
-      color: #fbbf24;
-    }
-
-    .avent-door.is-opened .avent-num {
-      color: #34d399;
-    }
-
-    .avent-short {
-      font-size: 0.67rem;
-      font-weight: 600;
-      color: var(--muted);
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .avent-tag {
-      font-size: 0.6rem;
-      font-weight: 700;
-      padding: 0.08rem 0.44rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-    }
-
-    .avent-door:not(.is-locked):not(.is-opened) .avent-tag {
-      background: var(--gold-soft);
-      color: #fbbf24;
-    }
-
-    .avent-door.is-opened .avent-tag {
-      background: var(--success-soft);
-      color: #34d399;
-    }
-
-    .avent-stage {
-      margin-top: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      padding: 1.05rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      animation: fadeSlide 0.22s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0.4; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .avent-choices {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.45rem;
-    }
-
-    /* Case XP */
-    .xp-box {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-lg);
-      padding: 1rem 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.85rem;
-    }
-
-    .xp-num {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: #fbbf24;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .xp-bar {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      overflow: hidden;
-      margin-bottom: 1rem;
-      border: 1px solid var(--line);
-    }
-
-    .xp-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #fbbf24);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .xp-ways {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .xp-way {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 0.72rem 0.88rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      transition: border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .xp-way:hover {
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
-    }
-
-    .xp-way strong {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .xp-way small {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .xp-pill {
-      padding: 0.2rem 0.58rem;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fbbf24;
-      font-size: 0.71rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .feedback-line {
-      margin-top: 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #34d399;
-      min-height: 1.1rem;
-    }
-
-    .feedback-line.is-error {
-      color: #fb7185;
-    }
-
-    /* Footer */
-    footer {
-      margin: 0 1.5rem 1.75rem;
-      padding: 1.05rem 1.35rem;
-      border-radius: var(--radius-xl);
-      background: var(--bg-elevated);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.83rem;
-    }
-
-    .footer-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.15rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--ink);
-    }
-  </style>
 </head>
 <body>
   <div class="topbar">
@@ -984,10 +23,7 @@
       </a>
     </div>
     <div class="topbar-right">
-      <a href="profil.html" class="xp-pill-top" id="top-xp-badge">
-        <span class="xp-dot"></span>
-        <span id="top-xp-text">0 XP</span>
-      </a>
+      <a href="profil.html" class="xp-pill-top" id="top-xp-badge">0 XP</a>
       <a href="login.html" id="top-auth-btn" class="btn btn-small">Connexion</a>
     </div>
   </div>
@@ -1020,20 +56,10 @@
 
   <div class="page-shell">
     <main class="container">
-      <!-- Bandeau saisonnier sobre et soigne -->
-      <div class="season-strip">
-        <div class="season-strip-left">
-          <span class="season-pill">Édition Décembre</span>
-          <span class="season-text">Joyeux Noël à toute la communauté — Ouvre tes cases de l'Avent et cumule de l'XP chaque jour.</span>
-        </div>
-        <a href="#sec-avent-home" class="btn btn-secondary btn-small">Ouvrir le calendrier</a>
-      </div>
-
-      <!-- Compte a rebours dynamique -->
       <section class="countdown-banner" id="home-countdown-banner">
         <div>
-          <span class="season-pill" id="home-cd-status-badge">Compte à rebours</span>
-          <div style="font-weight:700;font-size:0.92rem;margin-top:0.25rem;" id="home-cd-message"></div>
+          <span class="badge-pill badge-gold" id="home-cd-status-badge">Compte à rebours</span>
+          <div id="home-cd-message"></div>
         </div>
         <div class="cd-digits">
           <div class="cd-box"><strong id="cd-days">00</strong><span>Jours</span></div>
@@ -1043,15 +69,14 @@
         </div>
       </section>
 
-      <!-- Hero -->
-      <section class="card">
+      <section class="card hero-card">
         <div class="hero-grid">
           <div>
-            <span class="eyebrow">Recrutement &amp; Promotions</span>
-            <h1 class="hero-title">Rejoins l'équipe &amp; fais <span>évoluer ton grade</span></h1>
+            <span class="badge-pill badge-gold">Recrutement &amp; Promotions</span>
+            <h1 class="hero-title">Rejoins l'équipe &amp; fais évoluer ton grade</h1>
             <p class="hero-sub">
-              Participe au développement de <strong>Jeunes Sapeurs-Pompiers de France</strong> : rédaction de fiches et cours,
-              modération, actualités, réseaux sociaux, communauté ou technique. Gagne de l'XP et accède aux postes à responsabilité.
+              Participe au développement de <strong>Jeunes Sapeurs-Pompiers de France</strong> : fiches et cours JSP,
+              modération, actualités, communauté ou technique. Gagne de l'XP et vise les postes à responsabilité.
             </p>
             <div class="hero-actions">
               <a href="recrutement.html" class="btn">Postuler maintenant</a>
@@ -1060,13 +85,13 @@
             </div>
           </div>
 
-          <div class="passport-card">
-            <div class="passport-head">
+          <div class="hero-spotlight">
+            <div class="spotlight-head">
               <strong>Progression du compte</strong>
-              <span class="badge-status" id="home-ressource-unlock">300 XP = Cours</span>
+              <span class="badge-pill badge-pine" id="home-ressource-unlock">300 XP = Cours</span>
             </div>
-            <p style="margin:0;font-size:0.81rem;color:var(--muted);">
-              Atteins <code>300 XP</code> (ou confirme ton statut JSP) pour publier directement des ressources et viser une promotion.
+            <p class="spotlight-text">
+              Atteins <code>300 XP</code> (ou confirme ton statut JSP) pour publier tes cours et soutenir ta candidature.
             </p>
             <div class="kpi-grid">
               <div class="kpi-item">
@@ -1082,20 +107,19 @@
                 <span>Statut</span>
               </div>
             </div>
-            <a href="profil.html" class="btn btn-secondary btn-small">Consulter mon profil</a>
+            <a href="profil.html" class="btn btn-secondary btn-small">Voir mon profil</a>
           </div>
         </div>
       </section>
 
-      <!-- Postes ouverts & promotions -->
       <section class="card" id="sec-recrutement-home">
         <div class="sec-header">
           <div>
-            <span class="eyebrow">Équipe &amp; Pôles</span>
+            <span class="badge-pill">Équipe &amp; Pôles</span>
             <h2>Postes ouverts &amp; opportunités de promotion</h2>
-            <p class="sec-desc">Les membres réguliers et impliqués sont promus en priorité vers les rôles clés.</p>
+            <p class="sec-desc">Les membres réguliers et actifs sont promus vers les postes de responsabilité.</p>
           </div>
-          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <div class="sec-actions">
             <button type="button" class="btn btn-secondary btn-small" id="btn-toggle-all-roles">Afficher les 15 postes</button>
             <a href="recrutement.html" class="btn btn-small">Candidater</a>
           </div>
@@ -1103,41 +127,40 @@
         <div class="roles-grid" id="home-roles-grid"></div>
       </section>
 
-      <!-- Calendrier de l'Avent + Case XP -->
       <div class="main-split">
         <section class="card" id="sec-avent-home">
           <div class="sec-header">
             <div>
-              <span class="eyebrow eyebrow-gold">Calendrier de l'Avent</span>
-              <h2>24 cases &amp; mini-défis JSP</h2>
-              <p class="sec-desc">Ouvre une case par jour pour récupérer de l'XP et répondre aux quiz.</p>
+              <span class="badge-pill badge-gold">Décembre</span>
+              <h2>Calendrier de l'Avent</h2>
+              <p class="sec-desc">Ouvre une case par jour pour récupérer de l'XP et tenter les mini-défis.</p>
             </div>
-            <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
-              <span class="badge-status" id="avent-progress-pill">0 / 24</span>
+            <div class="sec-actions">
+              <span class="badge-pill badge-pine" id="avent-progress-pill">0 / 24</span>
               <button type="button" class="btn btn-secondary btn-small" id="avent-preview-toggle">Mode Aperçu</button>
             </div>
           </div>
 
           <div class="avent-grid" id="avent-grid"></div>
           <div class="avent-stage" id="avent-stage">
-            <span style="color:var(--muted);">Sélectionne une case disponible du calendrier pour afficher sa récompense.</span>
+            <span>Sélectionne une case disponible du calendrier pour afficher sa récompense.</span>
           </div>
         </section>
 
         <section class="card" id="sec-xp-home">
           <div class="sec-header">
             <div>
-              <span class="eyebrow eyebrow-gold">Système d'XP</span>
+              <span class="badge-pill badge-gold">Progression</span>
               <h2>Gagner de l'XP</h2>
-              <p class="sec-desc">Cumule de l'XP pour débloquer des droits et soutenir ta candidature.</p>
+              <p class="sec-desc">Cumule de l'XP sur ton compte pour débloquer des droits et monter en grade.</p>
             </div>
           </div>
 
           <div class="xp-box">
             <div>
-              <span style="font-size:0.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Total actuel</span>
+              <span class="xp-label">Ton XP actuel</span>
               <div class="xp-num" id="xp-card-value">0 XP</div>
-              <small style="color:var(--muted);" id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
+              <small id="xp-card-next">Encore 300 XP pour le palier 300 XP</small>
             </div>
             <button type="button" class="btn btn-gold btn-small" id="btn-claim-daily-xp">+25 XP / jour</button>
           </div>
@@ -1199,30 +222,30 @@
     ];
 
     const AVENT_DAYS = [
-      { day: 1, short: 'Départ', title: 'Coup d\'envoi de l\'Avent', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP. Ouvre une case chaque jour pour cumuler de l\'XP.' },
-      { day: 2, short: 'Secours', title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : toujours sécuriser avant d\'intervenir.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
-      { day: 3, short: 'Pôles', title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle contribue à faire avancer la plateforme.' },
+      { day: 1, short: 'Départ', title: 'Coup d\'envoi de l\'Avent', xp: 20, reward: 'Badge Recrue', text: 'Bienvenue dans l\'Avent JSP. Ouvre une case par jour pour cumuler de l\'XP.' },
+      { day: 2, short: 'Secours', title: 'Réflexe Secours', xp: 25, reward: '+25 XP', text: 'Protéger, alerter, secourir : la base avant toute action.', quiz: { q: 'Numéro des sapeurs-pompiers en France ?', choices: ['15', '18', '17'], answer: '18', bonusXp: 20 } },
+      { day: 3, short: 'Pôles', title: 'Esprit de Pôle', xp: 20, reward: 'Boost Staff', text: 'Chaque pôle contribue à faire tourner la plateforme.' },
       { day: 4, short: 'Cursus', title: 'Cursus JSP', xp: 25, reward: '+25 XP', text: 'JSP1 à JSP4 : rigueur, technique et cohésion.' },
-      { day: 5, short: 'Europe', title: 'Urgence Européenne', xp: 20, reward: 'Étoile', text: 'Un numéro essentiel à connaître dans toute l\'Union européenne.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
-      { day: 6, short: '+35 XP', title: 'Bonus XP', xp: 35, reward: '+35 XP', text: 'Un coup d\'accélérateur vers le palier des 300 XP.' },
+      { day: 5, short: 'Europe', title: 'Urgence Européenne', xp: 20, reward: 'Étoile', text: 'Un numéro essentiel à connaître dans toute l\'UE.', quiz: { q: 'Numéro d\'urgence européen ?', choices: ['112', '114', '191'], answer: '112', bonusXp: 20 } },
+      { day: 6, short: '+35 XP', title: 'Coffre d\'XP', xp: 35, reward: '+35 XP', text: 'Un bon coup de boost vers le palier des 300 XP.' },
       { day: 7, short: 'Équipe', title: 'Cohésion', xp: 25, reward: 'Badge Équipe', text: 'L\'entraide renforce toute la communauté.' },
-      { day: 8, short: 'Bilan', title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien est déterminant.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
+      { day: 8, short: 'Bilan', title: 'Bilan Victime', xp: 20, reward: 'Insigne', text: 'Observer vite et bien change tout.', quiz: { q: 'Position si inconscient et respire ?', choices: ['PLS', 'Assise', 'Sur le ventre'], answer: 'PLS', bonusXp: 25 } },
       { day: 9, short: 'Promos', title: 'Recrutement & Promos', xp: 25, reward: 'Cap Promo', text: 'Les membres réguliers sont promus en priorité.' },
-      { day: 10, short: 'Cap 10', title: 'Cap des 10 cases', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases validées. Continue sur cette lancée.' },
+      { day: 10, short: 'Cap 10', title: 'Cap des 10 cases', xp: 40, reward: '+40 XP', text: 'Déjà 10 cases ! Continue sur ta lancée.' },
       { day: 11, short: 'Fiches', title: 'Rédaction JSP', xp: 25, reward: 'Plume', text: 'Des fiches claires aident des dizaines d\'élèves.' },
-      { day: 12, short: 'Urgence', title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros d\'urgence permet d\'agir sans hésiter.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
-      { day: 13, short: '+35 XP', title: 'Réserve d\'XP', xp: 35, reward: '+35 XP', text: 'Nouveau bonus ajouté directement sur ton profil.' },
-      { day: 14, short: 'Étape', title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'La moitié du calendrier est déjà validée.' },
+      { day: 12, short: 'Urgence', title: 'Accessibilité', xp: 20, reward: 'Sang-Froid', text: 'Connaître les numéros d\'urgence, c\'est être prêt.', quiz: { q: 'Numéro d\'urgence sourds/malentendants ?', choices: ['114', '115', '119'], answer: '114', bonusXp: 25 } },
+      { day: 13, short: '+35 XP', title: 'Coffre Bonus', xp: 35, reward: '+35 XP', text: 'Encore de l\'XP ajouté à ton profil.' },
+      { day: 14, short: 'Étape', title: 'Mi-parcours', xp: 30, reward: 'Acteur Avent', text: 'La moitié du calendrier est déjà derrière toi.' },
       { day: 15, short: 'Entraide', title: 'Esprit d\'Entraide', xp: 25, reward: 'Badge Entraide', text: 'Aider un membre fait progresser tout le groupe.' },
-      { day: 16, short: 'Geste', title: 'Hémorragie', xp: 25, reward: 'Insigne Secours', text: 'Réflexe secourisme fondamental.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
+      { day: 16, short: 'Geste', title: 'Hémorragie', xp: 25, reward: 'Insigne Secours', text: 'Réflexe secourisme de base.', quiz: { q: 'Geste prioritaire sur hémorragie ?', choices: ['Compression directe', 'Faire boire', 'Coucher ventre'], answer: 'Compression directe', bonusXp: 25 } },
       { day: 17, short: 'Grade', title: 'Cap Promotion', xp: 35, reward: '+35 XP', text: 'Régularité et initiative ouvrent les portes des pôles.' },
-      { day: 18, short: 'Cadre', title: 'Respect & Fair-Play', xp: 25, reward: 'Bouclier', text: 'Maintenir un espace sain et bienveillant.' },
-      { day: 19, short: '+40 XP', title: 'Bonus Hiver', xp: 40, reward: '+40 XP', text: 'Dernière semaine avant les fêtes, garde le rythme.' },
+      { day: 18, short: 'Cadre', title: 'Respect & Fair-Play', xp: 25, reward: 'Bouclier', text: 'Garder un espace sain et bienveillant.' },
+      { day: 19, short: '+40 XP', title: 'Bonus Hiver', xp: 40, reward: '+40 XP', text: 'On approche des fêtes, garde le rythme.' },
       { day: 20, short: 'SAMU', title: 'Numéro SAMU', xp: 25, reward: 'Expert', text: 'Dernière ligne droite avant le réveillon.', quiz: { q: 'Quel est le numéro du SAMU ?', choices: ['15', '18', '112'], answer: '15', bonusXp: 25 } },
       { day: 21, short: 'Corps', title: 'Esprit de Corps', xp: 35, reward: '+35 XP', text: 'Respect, discipline et solidarité.' },
-      { day: 22, short: '+35 XP', title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence régulière sur le portail.' },
+      { day: 22, short: '+35 XP', title: 'Veille de Fêtes', xp: 35, reward: '+35 XP', text: 'Merci pour ta présence sur le portail.' },
       { day: 23, short: '+45 XP', title: 'Avant Réveillon', xp: 45, reward: '+45 XP', text: 'Plus qu\'une case avant le 24 décembre.' },
-      { day: 24, short: 'Noël', title: 'Case du Réveillon', xp: 75, reward: '+75 XP', text: 'Félicitations et Joyeux Noël à toi pour ton implication.' }
+      { day: 24, short: 'Noël', title: 'Case du Réveillon', xp: 75, reward: '+75 XP', text: 'Joyeux Noël et bravo pour ton implication.' }
     ];
 
     let currentUser = null;
@@ -1236,7 +259,7 @@
     let previewAllUnlocked = false;
     let cdInterval = null;
 
-    const topXpText = document.getElementById('top-xp-text');
+    const topXpBadge = document.getElementById('top-xp-badge');
     const homeStatXp = document.getElementById('home-stat-xp');
     const homeStatRoles = document.getElementById('home-stat-roles');
     const homeStatLevel = document.getElementById('home-stat-level');
@@ -1256,7 +279,7 @@
     function updateXpUI(xpVal) {
       const safeXp = Math.max(0, Number(xpVal) || 0);
       currentUserXp = safeXp;
-      if (topXpText) topXpText.textContent = `${safeXp} XP`;
+      if (topXpBadge) topXpBadge.textContent = `${safeXp} XP`;
       if (homeStatXp) homeStatXp.textContent = `${safeXp}`;
       if (xpCardValue) xpCardValue.textContent = `${safeXp} XP`;
 
@@ -1264,7 +287,7 @@
       if (xpProgressFill) xpProgressFill.style.width = `${pct}%`;
 
       if (safeXp >= 300) {
-        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint — publication débloquée';
+        if (xpCardNext) xpCardNext.textContent = 'Palier 300 XP atteint : publication débloquée.';
         if (homeStatLevel) homeStatLevel.textContent = 'Confirmé';
         if (homeUnlockTag) homeUnlockTag.textContent = '300 XP atteints';
       } else {
@@ -1283,7 +306,7 @@
             <strong>${w.title}</strong>
             <small>${w.desc}</small>
           </div>
-          <div style="display:flex;align-items:center;gap:0.45rem;">
+          <div class="xp-way-actions">
             <span class="xp-pill">${w.badge}</span>
             ${w.href ? `<a href="${w.href}" class="btn btn-secondary btn-small">Ouvrir</a>` : ''}
           </div>
@@ -1342,7 +365,7 @@
           <div class="role-card">
             <div>
               <div class="role-top">
-                <span class="role-cat">Promotion</span>
+                <span class="badge-pill badge-gold">Promotion</span>
                 <span class="${isClosed ? 'status-closed' : 'status-open'}">${isClosed ? 'Complet' : 'Ouvert'}</span>
               </div>
               <h3>${r.title || 'Poste'}</h3>
@@ -1367,7 +390,7 @@
       if (previewAllUnlocked) return 24;
       const now = new Date();
       if (now.getMonth() === 11) return Math.min(24, Math.max(1, now.getDate()));
-      return 5;
+      return 6;
     }
 
     function renderAventStage(item) {
@@ -1376,23 +399,23 @@
       const solved = solvedQuizSet.has(item.day);
 
       const quizBlock = item.quiz ? `
-        <div style="padding-top:0.65rem;border-top:1px solid var(--line);">
+        <div class="avent-quiz">
           <strong>Mini-défi (+${item.quiz.bonusXp} XP) :</strong> ${item.quiz.q}
           <div class="avent-choices">
             ${item.quiz.choices.map((c) => `<button type="button" class="btn btn-secondary btn-small avent-q-btn" data-c="${c.replace(/"/g, '&quot;')}">${c}</button>`).join('')}
           </div>
-          <div id="avent-q-msg" style="margin-top:0.45rem;font-size:0.79rem;font-weight:700;color:${solved ? '#34d399' : '#fbbf24'};">
+          <div id="avent-q-msg" class="avent-q-msg ${solved ? 'is-ok' : ''}">
             ${solved ? `Défi validé (+${item.quiz.bonusXp} XP)` : ''}
           </div>
         </div>
       ` : '';
 
       stage.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <strong style="color:#fbbf24;font-size:0.95rem;">Case #${item.day} — ${item.title}</strong>
-          <span class="season-pill">+${item.xp} XP · ${item.reward}</span>
+        <div class="avent-stage-head">
+          <strong>Case #${item.day} — ${item.title}</strong>
+          <span class="badge-pill badge-gold">+${item.xp} XP · ${item.reward}</span>
         </div>
-        <p style="margin:0;color:var(--muted);">${item.text}</p>
+        <p>${item.text}</p>
         ${quizBlock}
       `;
 
@@ -1404,7 +427,7 @@
             if (picked === item.quiz.answer) {
               solvedQuizSet.add(item.day);
               if (msgEl) {
-                msgEl.style.color = '#34d399';
+                msgEl.className = 'avent-q-msg is-ok';
                 msgEl.textContent = `Bonne réponse : ${item.quiz.answer} (+${item.quiz.bonusXp} XP)`;
               }
               if (currentUser) {
@@ -1415,7 +438,7 @@
                 }, { merge: true });
               }
             } else if (msgEl) {
-              msgEl.style.color = '#fb7185';
+              msgEl.className = 'avent-q-msg is-err';
               msgEl.textContent = `Réponse incorrecte (« ${picked} »). Réessaie.`;
             }
           });
@@ -1447,7 +470,7 @@
         door.addEventListener('click', async () => {
           const stage = document.getElementById('avent-stage');
           if (locked) {
-            if (stage) stage.innerHTML = `<strong style="color:#fb7185;">Case #${item.day} verrouillée</strong><span style="color:var(--muted);">Disponible le ${item.day} décembre (ou via le bouton Mode Aperçu).</span>`;
+            if (stage) stage.innerHTML = `<strong class="is-err">Case #${item.day} verrouillée</strong><span>Disponible le ${item.day} décembre (ou via le bouton Mode Aperçu).</span>`;
             return;
           }
           selectedAventDay = item.day;
